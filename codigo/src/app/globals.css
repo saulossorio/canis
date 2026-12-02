@@ -5,15 +5,11 @@
  */
 :root{--font:var(--font-sans);--mono:var(--font-mono);--radius:var(--radius-md);--hov:var(--hover);--hl:var(--highlight);--row-sel:var(--row-selected);--sidebar-fg:var(--sidebar-foreground);--brand-bd:var(--brand-border);--crit-bd:var(--crit-border);--warn-bd:var(--warn-border);--info-bd:var(--info-border);--ok-bd:var(--ok-border)}
 html,body{height:100%}
-/* Busca da barra lateral (Grin .search): no Canis é um botão que abre a paleta de comandos, com o atalho à direita */
-/* Mesma regra do exemplo Lista de dados do Grin: a busca ocupa a largura da barra e se separa dos itens */
-.sidebar .search{width:100%;margin-bottom:12px}
 /* Conta do Grin (.account) como botão: abre o menu do usuário */
 .sidebar .account{width:100%;text-align:left;font:inherit;cursor:pointer}
 /* Chip de escopo sem botão de remover (Status: Ativo) */
 .chip>span.chip-label{display:inline-flex;align-items:center}
 .chip>.chip-label:last-child{padding-right:10px}
-.canis-busca{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-right:8px!important;text-align:left;color:var(--muted-foreground);cursor:pointer}
 :focus{scroll-margin:64px 0 24px 0}
 ::placeholder{color:var(--muted-foreground);opacity:.85}
 @keyframes canis-slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}

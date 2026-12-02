@@ -83,17 +83,6 @@ export function CanisView({ v }: { v: any }) {
               <span>Canis</span>
               <span className="tag">{CANIS_VERSION}</span>
             </a>
-            {/* Busca do Grin na barra lateral: abre a paleta de comandos do Canis (⌘K) */}
-            <div className="search">
-              {txt(v.Is?.search)}
-              <button type="button" className="input canis-busca" onClick={v.top?.onSearch} aria-label="Buscar: abre a paleta de comandos">
-                <span>Buscar</span>
-                <kbd>{txt(v.top?.kbd)}</kbd>
-              </button>
-            </div>
-            <button type="button" className="nav-item sidebar-search-icon" onClick={v.top?.onSearch} aria-label="Buscar">
-              {txt(v.I?.search)}
-            </button>
             {arr(v.side?.items).map((it, $index: number) => (
               <Fragment key={$index}>
                 <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
