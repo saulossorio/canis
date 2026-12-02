@@ -98,6 +98,7 @@ Fundacionais (discutir primeiro): D-01, D-04, D-06, D-08, D-09, D-11, D-18, D-26
 | D-56 | Consultas livres e busca avançada | DECIDIDO |
 | D-57 | Construção a partir do protótipo | DECIDIDO |
 | D-58 | Canis Lite e regras compartilhadas | DECIDIDO |
+| D-59 | Canis usa o Grin | DECIDIDO |
 
 ## Origem: problemas da v0.1
 | Problema encontrado em `canis.md` v0.1 | Tratado em |
@@ -562,3 +563,13 @@ Fundacionais (discutir primeiro): D-01, D-04, D-06, D-08, D-09, D-11, D-18, D-26
   5. **Listas de 02 iguais às dos produtos:** Tipo de relacionamento com os valores da operação (SIR-102), provisórios até Q-21; Motivo de status com Falecido e Aposentado; Afiliação, Idioma e Status na tabela.
 - **Pendentes:** nenhum. Q-54 e Q-55 respondidas em 20/10/2026: Governo na lista de Categoria e regra de relacionamento da pessoa (RN-PES-012), nos dois produtos.
 - **Afeta:** `CLAUDE.md`, `README.md`, `.claude/rules/`, 01, 02, 03, 08, 09, 13, 16, `lite/`, `src/lib/regras/`. Relacionadas: D-09, D-13, D-14, D-16, D-18, D-28, D-55, D-57.
+
+### D-59 Canis usa o Grin
+- **Status:** DECIDIDO em 02/12/2026 pelo dono do produto, com aplicação por etapas.
+- **Contexto:** o Grin (https://saulossorio.github.io/grin/) é o design system usado pelo Laika e pelo Vezen. O protótipo (D-57) tem estilo próprio, escrito direto em cada elemento.
+- **Decisão:**
+  1. O Canis passa a usar o Grin: tokens, fontes, temas e, por etapas, os componentes. O protótipo segue como referência de telas, fluxos, funcionalidades e textos.
+  2. Entra só o que não quebra nada do Canis. Elementos e funções do Canis feitos a partir do Sirius não são trocados pelo Grin sem discussão com o dono do produto: alguns podem ir para o Grin e, de lá, para as outras ferramentas.
+  3. Etapa 1 (02/12/2026, versão 0.2.0): Grin 3.10 copiado da release em `codigo/src/grin/` e carregado antes de `globals.css`; os nomes de token do protótipo apontam para os tokens do Grin; fonte Geist no lugar de Public Sans e JetBrains Mono. A marcação das telas não mudou.
+- **Em aberto, sem decisão:** barra superior (o Grin não a usa nas telas de um app), paleta de comandos, o conversor `tools/dc-to-tsx.py` (a partir da etapa em que a tela for reescrita com classes do Grin, ele deixa de servir) e quais elementos do Canis vão para o Grin (filtros com operadores, paleta de comandos, indicador de saúde, campos com máscara, campo de data, busca com criação, recursos da tabela, painéis empilhados).
+- **Afeta:** `CLAUDE.md`, 05 §9, `codigo/src/app/`, `codigo/src/grin/`. Relacionadas: D-38, D-57.

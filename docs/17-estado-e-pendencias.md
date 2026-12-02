@@ -35,7 +35,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 | Protótipo (`design/`) | Completo, em roxo, com os dados do Anexo A. Referência; não se edita |
 | Laika (antes Canis Lite) | Projeto à parte desde 29/10/2026 (`Archive/Projects/laika`, repositório próprio). A pasta `lite/` saiu do Canis em 02/12/2026 |
 | Regras (`codigo/src/lib/regras/regras.js`) | Listas, colunas, detecção de problemas, duplicados, gênero pelo nome, CNPJ, NIT, RUT, leitura de valores financeiros. Teste: 77 de 77 em 02/12/2026 (saíram as duas verificações do Lite) |
-| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js (16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
+| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js, com o Grin 3.10 desde a versão 0.2.0 (D-59, etapa 1: tokens, fontes e temas) (Next.js 16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
 
 ### Como o app funciona hoje
 - `src/app/page.tsx` carrega `src/ui/canis-client.tsx` só no navegador.
@@ -135,6 +135,8 @@ Só no Claude Code, nesta pasta. Desde 23/10/2026, por decisão do dono do produ
 4. Ordem proposta: ambiente, lote de decisões do núcleo, alinhar o protótipo ao que já foi decidido (itens 27 e 30), fundação, depois a tela de Empresas.
 
 ## 7. Próximos passos
+
+0. Grin (D-59): etapas seguintes, tela por tela, separando o que o Grin já tem, o que pode ir para o Grin e o que fica só no Canis, discutido antes com o dono do produto.
 
 1. Receber as respostas da seção 6 (2 a 4).
 2. F1: Docker e ambiente local com um comando.

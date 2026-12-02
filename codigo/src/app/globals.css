@@ -1,20 +1,11 @@
 /*
- * Estilos globais do Canis: tokens de cor, espaço e tipografia, tema escuro e animações.
- * Estrutura copiada do protótipo do Claude Design (design/.../Canis.dc.html, bloco <style>). As cores são as da
- * marca da organizadora (D-38, 05 §9).
+ * Estilos globais do Canis sobre o Grin 3.10 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
+ * As cores, fontes, raios, sombras e temas são os do Grin. A tela ainda usa os nomes de token do protótipo,
+ * que aqui apontam para os tokens do Grin; os que têm o mesmo nome nos dois não precisam de linha.
  */
-:root{--font:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--radius:10px;--radius-sm:7px;--radius-lg:14px;--dur:160ms;--dur-slow:200ms;color-scheme:light;
---background:#ffffff;--foreground:#1e2324;--popover:#ffffff;--muted:oklch(0.965 0.007 125);--muted-foreground:#4a5250;--accent:oklch(0.952 0.01 125);--border:oklch(0.905 0.008 125);--border-soft:oklch(0.938 0.007 125);--border-strong:oklch(0.84 0.01 125);--input:oklch(0.6 0.012 180);--field:#ffffff;--ring:#5c8f22;--primary:#8dc63f;--primary-foreground:#1e2324;--link:#4d7c0f;--overlay:oklch(0.2 0.01 210 / 0.28);--hov:oklch(0.2 0.01 210 / 0.06);--hl:oklch(0.92 0.08 128);--row-hover:oklch(0.976 0.007 125);--row-sel:oklch(0.966 0.024 128);--table-head:oklch(0.98 0.005 125);--sidebar:#f6f8f3;--sidebar-fg:oklch(0.32 0.012 200);--sidebar-active:oklch(0.92 0.06 128);--brand-fg:#4d7c0f;--brand-bg:oklch(0.968 0.032 128);--brand-bd:oklch(0.85 0.09 128);--crit-fg:#b91c1c;--crit-bg:oklch(0.965 0.025 27);--crit-bd:oklch(0.86 0.07 27);--crit-solid:oklch(0.52 0.2 27);--crit-on:oklch(0.99 0 0);--warn-fg:#b45309;--warn-bg:oklch(0.97 0.04 85);--warn-bd:oklch(0.86 0.09 80);--warn-solid:oklch(0.72 0.15 70);--info-fg:#1d4ed8;--info-bg:oklch(0.965 0.02 250);--info-bd:oklch(0.86 0.05 250);--ok-fg:#0f766e;--ok-bg:oklch(0.965 0.025 186);--ok-bd:oklch(0.85 0.06 186);--shadow-sm:0 1px 2px oklch(0.2 0.01 210 / 0.08);--shadow-lg:0 16px 48px oklch(0.2 0.01 210 / 0.16),0 2px 6px oklch(0.2 0.01 210 / 0.08)}
-:root[data-theme="dark"]{color-scheme:dark;
---background:#1e2324;--foreground:#e8ecea;--popover:#262c2d;--muted:oklch(0.31 0.009 208);--muted-foreground:#a8b2ae;--accent:oklch(0.33 0.01 208);--border:oklch(0.36 0.01 208);--border-soft:oklch(0.31 0.009 208);--border-strong:oklch(0.44 0.012 208);--input:oklch(0.62 0.014 190);--field:oklch(0.27 0.009 208);--ring:#8dc63f;--primary:#8dc63f;--primary-foreground:#1e2324;--link:#8dc63f;--overlay:oklch(0.05 0.01 210 / 0.6);--hov:oklch(1 0 0 / 0.07);--hl:oklch(0.45 0.09 128);--row-hover:oklch(0.285 0.009 208);--row-sel:oklch(0.32 0.04 140);--table-head:oklch(0.27 0.009 208);--sidebar:oklch(0.225 0.008 210);--sidebar-fg:oklch(0.88 0.006 170);--sidebar-active:oklch(0.34 0.05 135);--brand-fg:#8dc63f;--brand-bg:oklch(0.32 0.06 128);--brand-bd:oklch(0.46 0.1 128);--crit-fg:#fca5a5;--crit-bg:oklch(0.31 0.06 25);--crit-bd:oklch(0.47 0.11 25);--crit-solid:oklch(0.52 0.19 27);--warn-fg:#fcd34d;--warn-bg:oklch(0.32 0.05 70);--warn-bd:oklch(0.5 0.09 70);--warn-solid:oklch(0.75 0.14 70);--info-fg:#93c5fd;--info-bg:oklch(0.31 0.05 250);--info-bd:oklch(0.47 0.08 250);--ok-fg:#5eead4;--ok-bg:oklch(0.31 0.05 186);--ok-bd:oklch(0.47 0.08 186);--shadow-sm:0 1px 2px oklch(0 0 0 / 0.4);--shadow-lg:0 16px 48px oklch(0 0 0 / 0.5),0 2px 6px oklch(0 0 0 / 0.3)}
-html,body{margin:0;height:100%;background:var(--background);color:var(--foreground);font-family:var(--font);-webkit-font-smoothing:antialiased}
-*,*::before,*::after{box-sizing:border-box}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ring);outline-offset:0;border-color:var(--ring)!important}
+:root{--font:var(--font-sans);--mono:var(--font-mono);--radius:var(--radius-md);--hov:var(--hover);--hl:var(--highlight);--row-sel:var(--row-selected);--sidebar-fg:var(--sidebar-foreground);--brand-bd:var(--brand-border);--crit-bd:var(--crit-border);--warn-bd:var(--warn-border);--info-bd:var(--info-border);--ok-bd:var(--ok-border)}
+html,body{height:100%}
 :focus{scroll-margin:64px 0 24px 0}
-a{color:var(--link)}a:hover{text-decoration:underline}
-::selection{background:var(--hl)}
 ::placeholder{color:var(--muted-foreground);opacity:.85}
 @keyframes canis-slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes canis-pop{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%)}}

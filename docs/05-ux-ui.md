@@ -181,6 +181,8 @@ Formato: **o que aconteceu, por quê, o que fazer**, e um código para suporte q
 | Importar | A simulação funciona como confirmação (ver 08) |
 
 ## 9. Design system
+
+**Desde 02/12/2026 (D-59):** o Canis usa o Grin. As cores, fontes e temas abaixo eram os do protótipo; valem agora os tokens do Grin, que mantêm o verde da marca `#8dc63f`.
 **DECIDIDO em 13/10/2026 (D-38).** A base de componentes depende da decisão de D-45.
 - **Base de componentes:** shadcn/ui sobre Radix, que já trazem acessibilidade de teclado e leitores de tela. O código dos componentes fica no repositório do Canis.
 - **Tokens:** cores, espaçamentos, raios, sombras, tipografia e duração de animação definidos como variáveis. Nenhuma cor escrita direto no componente.

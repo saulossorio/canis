@@ -37,7 +37,7 @@ O dono do produto escreve em espanhol: responda em espanhol, curto (conclusão e
 - A tela fica em `src/ui/canis-view.tsx`, gerada de `src/ui/Canis.dc.html` por `tools/dc-to-tsx.py` (`pnpm convert:view`); não edite à mão. `src/ui/Canis.dc.html` é a cópia do template do protótipo com as mudanças aprovadas; o original fica em `design/`. Os módulos do protótipo estão em `src/prototype/`, sem alteração, salvo as mudanças aprovadas listadas no `README.md` dessa pasta. Quando um módulo passar para TypeScript, compare as telas antes e depois.
 - Primeiro a tela fica igual ao protótipo, com os dados fictícios dele (`canis-data.js`); depois os dados passam a vir dos serviços e do banco.
 - O que o protótipo não mostra vem dos documentos: banco, login e papéis reais no lugar do "Ver como" (06), permissões no servidor, auditoria, importação e exportação reais.
-- Cores: as da marca da organizadora (D-38, 05 §9), nos tokens de `src/app/globals.css`. É a única mudança visual aprovada sobre o protótipo, que em `design/` continua roxo.
+- Visual: o do Grin (D-59), copiado da release em `src/grin/` e aplicado por etapas; `src/app/globals.css` liga os nomes de token do protótipo aos do Grin. Elementos e funções do Canis que vieram do Sirius não se trocam pelo Grin sem discutir antes com o dono do produto. O protótipo em `design/` continua roxo, só como referência.
 - Onde o protótipo tem estilo próprio, vale o estilo dele. shadcn/ui e Radix entram para comportamento e acessibilidade (diálogos, menus, foco), sem mudar a aparência.
 - Melhorias sobre o protótipo: liste antes e espere a aprovação do dono do produto. Nenhuma melhoria por conta própria.
 - Ficam fora do produto o seletor "Ver como" e a tela "Notas do protótipo" (`docs/15`, seção 5.1).
