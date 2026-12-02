@@ -171,9 +171,13 @@ export const PROB = {
   pessoal: { label: 'E-mail pessoal autorizado', level: 'info', actions: [] },
   naoContatar: { label: 'Não contatar', level: 'info', actions: [] },
   semContatos: { label: 'Sem contatos no Canis', level: 'info', actions: ['addFuncionario'] },
+  // Dados financeiros: as mesmas regras do Laika (problemasDoFinanceiro, D-17 e Q-20)
+  finAno: { label: 'Ano inválido', level: 'critico', actions: ['editarFin'] },
+  finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
 export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
 export const PROB_EMPRESA = ['nunca', 'verif4', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semContatos'];
+export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Info', rank: 1 } };
 function summarize(pr) {
   pr.sort((a, b) => LEVELS[b.level].rank - LEVELS[a.level].rank);
@@ -202,6 +206,12 @@ export function healthPessoa(p, X) {
   if (p.afiliacao === 'sem') pr.push(mk('sem'));
   if (autorizado) pr.push(mk('pessoal', p.emailPessoal ? 'Autorizado por ' + p.emailPessoal.por + ' em ' + fmtDate(p.emailPessoal.em) + '.' : 'Domínio aceito pela empresa.'));
   if (p.naoContatar) pr.push(mk('naoContatar', 'Desde ' + fmtDate(p.naoContatar.data) + '.'));
+  return summarize(pr);
+}
+export function healthFin(f, e, moedaDoPais) {
+  const pr = [], atual = new Date().getFullYear();
+  if (!/^\d{4}$/.test(String(f.ano)) || f.ano < 1990 || f.ano > atual) pr.push(mk('finAno', 'O ano precisa estar entre 1990 e ' + atual + '. Veio ' + f.ano + '.'));
+  if (e && moedaDoPais && f.moeda && f.moeda !== moedaDoPais) pr.push(mk('finMoeda', f.moeda + ' não é a moeda de ' + e.pais + ' (' + moedaDoPais + '). O país ou a moeda pode estar errado.'));
   return summarize(pr);
 }
 export function healthEmpresa(e, X) {

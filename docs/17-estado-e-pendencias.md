@@ -137,7 +137,7 @@ Só no Claude Code, nesta pasta. Desde 23/10/2026, por decisão do dono do produ
 ## 7. Próximos passos
 
 0. Grin (D-59): etapas seguintes, tela por tela, separando o que o Grin já tem, o que pode ir para o Grin e o que fica só no Canis, discutido antes com o dono do produto.
-   Melhorias trazidas do Laika, na ordem combinada: Revisão (0.5.0), painel do registro (0.5.2) feitos; quantidades na barra lateral testadas na 0.5.3 e retiradas na 0.5.4 (D-59 item 13); faltam a tela Dados financeiros e a tela Duplicados.
+   Melhorias trazidas do Laika, na ordem combinada: Revisão (0.5.0), painel do registro (0.5.2) e tela Dados financeiros (0.6.0) feitos; quantidades na barra lateral testadas na 0.5.3 e retiradas na 0.5.4 (D-59 item 13); falta a tela Duplicados.
 
 1. Receber as respostas da seção 6 (2 a 4).
 2. F1: Docker e ambiente local com um comando.

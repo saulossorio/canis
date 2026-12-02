@@ -344,6 +344,50 @@ export function install(App, K) {
       empty: { module: 'Ainda não há comunidades.', filter: 'Nenhuma comunidade corresponde aos filtros.' },
     };
   };
+  // Dados financeiros: todos os valores, de todas as empresas, numa lista só (como a tabela do Laika, D-59). Um valor por empresa, métrica e ano (D-17)
+  P.cfg_financeiro = function () {
+    const db = this.db, X = this.X, can = this.can; const e = f => X.emp.get(f.empresaId) || {};
+    const rank = h => h && h.level ? { critico: 3, atencao: 2, info: 1 }[h.level] : 0, lvlLabel = h => h && h.level ? C.LEVELS[h.level].label : '';
+    const confTone = c => c === 'Alta' ? 'success' : c === 'Média' ? 'info' : 'atencao';
+    return {
+      key: 'financeiro', title: 'Dados financeiros', file: 'dados_financeiros', sing: 'valor', plur: 'valores', scope: false,
+      rows: () => db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'),
+      search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'empresa', dir: 'asc' }, { key: 'metrica', dir: 'asc' }, { key: 'ano', dir: 'desc' }],
+      cols: [
+        { key: 'saude', label: 'Saúde', w: 104, def: true, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
+        { key: 'empresa', label: 'Empresa', w: 220, def: true, primary: true, get: f => C.norm(e(f).nome), cell: f => ({ isLink: true, parts: parts(e(f).nome, null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(f.empresaId, { tab: 'financeiro' }); } }), exp: f => e(f).nome, desc: 'Empresa do valor. Abre a aba Dados financeiros da empresa.' },
+        { key: 'pais', label: 'País', w: 130, def: true, get: f => C.norm(e(f).pais), cell: f => T(e(f).pais), exp: f => e(f).pais, desc: 'País da empresa. Define a moeda esperada.' },
+        { key: 'metrica', label: 'Métrica', w: 180, def: true, get: f => C.norm(f.metrica), cell: f => T(f.metrica), exp: f => f.metrica, desc: 'O que o valor mede.' },
+        { key: 'ano', label: 'Ano', w: 90, def: true, num: true, prob: ['finAno'], get: f => f.ano, cell: f => T(String(f.ano), null, { fontVariantNumeric: 'tabular-nums' }), exp: f => String(f.ano), desc: 'Ano do valor. Um valor por empresa, métrica e ano.' },
+        { key: 'valor', label: 'Valor', w: 190, def: true, num: true, get: f => f.valor, cell: f => T(C.fmtNum(f.valor), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: f => String(f.valor), desc: 'Valor na moeda da coluna Moeda.' },
+        { key: 'moeda', label: 'Moeda', w: 100, def: true, prob: ['finMoeda'], get: f => f.moeda, cell: f => T(f.moeda), exp: f => f.moeda, desc: 'Moeda do valor. O normal é a moeda do país da empresa.' },
+        { key: 'fonte', label: 'Fonte', w: 190, def: true, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
+        { key: 'confianca', label: 'Confiança', w: 120, def: true, get: f => ({ Alta: 3, Média: 2, Baixa: 1 })[f.confianca] || 0, cell: f => ({ badges: [this.badge(f.confianca, confTone(f.confianca))] }), exp: f => f.confianca, desc: 'Quanto confiamos no valor.' },
+        { key: 'obs', label: 'Observações', w: 240, get: f => f.obs || '~', cell: f => f.obs ? T(f.obs) : M('—'), exp: f => f.obs || '', desc: 'Observações sobre o valor.' },
+        { key: 'codigo', label: 'Código da empresa', w: 140, get: f => f.empresaId, cell: f => T(f.empresaId, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: f => f.empresaId, desc: 'Código da empresa do valor.' },
+      ],
+      filters: [
+        { key: 'metrica', label: 'Métrica', type: 'list', options: () => [...new Set(db.financeiro.map(f => f.metrica))].sort(), get: f => f.metrica },
+        { key: 'ano', label: 'Ano', type: 'number', get: f => f.ano },
+        { key: 'empresa', label: 'Empresa', type: 'list', options: () => [...new Set(db.financeiro.map(f => e(f).nome).filter(Boolean))].sort(), get: f => e(f).nome },
+        { key: 'pais', label: 'País', type: 'list', options: D.PAISES.map(x => x.nome), get: f => e(f).pais },
+        { key: 'moeda', label: 'Moeda', type: 'list', options: D.MOEDAS, get: f => f.moeda },
+        { key: 'fonte', label: 'Fonte', type: 'list', options: () => [...new Set(db.financeiro.map(f => f.fonte))].sort(), get: f => f.fonte },
+        { key: 'confianca', label: 'Confiança', type: 'list', options: ['Alta', 'Média', 'Baixa'], get: f => f.confianca },
+        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção'], get: f => lvlLabel(X.h.get(f.id)) || null },
+        { key: 'problema', label: 'Saúde: tipo de problema', type: 'list', options: C.PROB_FIN.map(k => C.PROB[k].label), get: f => X.h.get(f.id).problems.map(x => C.PROB[x.key].label) },
+      ],
+      views: [
+        { label: 'Todos', f: [] },
+        { label: 'Com problema', f: [{ key: 'saude', op: 'any', values: ['Crítico', 'Atenção'] }] },
+        { label: 'Confiança baixa', f: [{ key: 'confianca', op: 'any', values: ['Baixa'] }] },
+      ],
+      create: null, open: f => this.open(f.empresaId, { tab: 'financeiro' }),
+      rowActions: f => [{ label: 'Ver empresa', icon: 'eye', onClick: () => this.open(f.empresaId, { tab: 'financeiro' }) }, can.edit && { label: 'Editar valor', icon: 'pencil', onClick: () => this.dialog('financeiro', { eid: f.empresaId, id: f.id }) }].filter(Boolean),
+      bulk: [],
+      empty: { module: 'Ainda não há dados financeiros. Cadastre na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
+    };
+  };
   P.cfg_solucoes = function () {
     const db = this.db, X = this.X; const e = s => X.emp.get(s.empresaId) || {};
     return {
@@ -430,7 +474,7 @@ export function install(App, K) {
       const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
-      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, num: c.num ? 'true' : undefined, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
       const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); if (a.menu) a.menu(e); else a.onClick(e); } }));
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),

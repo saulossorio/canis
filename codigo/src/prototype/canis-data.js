@@ -135,6 +135,9 @@ const FIN = [
   ['EMP-000045', 'Investimento em TI', 2025, 214000000, 'BRL', 'Estimativa interna', 'Baixa'],
   ['EMP-000056', 'Faturamento', 2025, 1850000000000, 'COP', 'Fonte de mercado', 'Média'],
   ['EMP-000054', 'Faturamento', 2019, 320000000, 'BRL', 'Migração Sirius', 'Baixa'],
+  ['EMP-000054', 'Investimento em TI', 1985, 4100000, 'BRL', 'Migração Sirius', 'Baixa'],
+  ['EMP-000048', 'Faturamento', 2024, 52000000, 'USD', 'Migração Sirius', 'Baixa'],
+  ['EMP-000048', 'Faturamento', 2023, 238000000, 'BRL', 'Relatório publicado', 'Alta'],
 ];
 
 const EDICOES = [

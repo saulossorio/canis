@@ -446,7 +446,7 @@ export function CanisView({ v }: { v: any }) {
                                     {" "}
                                     {arr(row?.cells).map((c, $index: number) => (
                                       <Fragment key={$index}>
-                                        <td className={c?.tdCls} style={sx(c?.tdStyle)}>
+                                        <td className={c?.tdCls} data-num={c?.num} style={sx(c?.tdStyle)}>
                                           {" "}
                                           <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "flexWrap": "wrap", "minWidth": "0"}}>
                                             {" "}
