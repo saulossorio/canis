@@ -699,7 +699,7 @@ Base: RN-EVT-001 a RN-EVT-008.
 - A idade da verificação é calculada no momento da consulta (RN-ATU-006). No protótipo, "hoje" é 08/10/2026.
 - "Não é duplicado" vale para o par: o aviso some dos dois registros e não volta (RF-DUP-002 CA-1).
 - E-mail pessoal autorizado não gera também o problema de domínio diferente (2.4, item 17).
-- Possíveis duplicados na Revisão vêm só do Anexo A (os dois Carlos Dias). Nos formulários, o aviso de nome parecido pode usar uma comparação simples, sem acentos e sem diferenciar maiúsculas; no produto final, a regra é a similaridade de RN-DUP-002.
+- Possíveis duplicados são calculados pelos critérios de RN-DUP-001 e RN-DUP-002 desde a versão 0.7.0 (D-59 item 16); com os dados do Anexo A, o único grupo é o dos dois Carlos Dias. Nos formulários, o aviso de nome parecido pode usar uma comparação simples, sem acentos e sem diferenciar maiúsculas; no produto final, a regra é a similaridade de RN-DUP-002.
 
 ### 7.9 Status e transições
 

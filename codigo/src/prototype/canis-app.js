@@ -53,7 +53,7 @@ export function buildIcons(size) {
   return out;
 }
 
-const MOD_PATH = { pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'dados-financeiros', config: 'configuracoes', notas: 'notas', entrar: 'entrar' };
+const MOD_PATH = { pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'dados-financeiros', config: 'configuracoes', notas: 'notas', duplicados: 'duplicados', entrar: 'entrar' };
 export const MOD_OF = c => ({ PES: 'pessoas', EMP: 'empresas', EVT: 'edicoes', COM: 'comunidades', SER: 'series', SOL: 'solucoes' })[(c || '').slice(0, 3)];
 const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
 
@@ -114,8 +114,10 @@ export class App {
     X.emp = new Map(db.empresas.map(e => [e.id, e])); X.pes = new Map(db.pessoas.map(p => [p.id, p]));
     X.vinc = new Map(); for (const v of db.vinculos) if (!v.fim) X.vinc.set(v.pessoaId, v);
     X.cont = new Map(); for (const [pid, v] of X.vinc) { const p = X.pes.get(pid); if (p && p.status === 'Ativo') X.cont.set(v.empresaId, (X.cont.get(v.empresaId) || 0) + 1); }
-    X.dup = new Map(); for (const d of db.naoDuplicados) { }
-    for (const pr of (db.duplicados || [])) { for (const [a, b] of [[pr.a, pr.b], [pr.b, pr.a]]) { if (!X.dup.has(a)) X.dup.set(a, []); const o = X.pes.get(b); if (o && o.status !== 'Arquivado') X.dup.get(a).push(o); } }
+    // Duplicados calculados pelos critérios de RN-DUP-001 e RN-DUP-002; os pares marcados como Não é duplicado ficam de fora (RN-DUP-003)
+    X.pares = C.dupPares(db.pessoas, db.empresas, pid => X.vinc.get(pid), new Set((db.naoDuplicados || []).map(d => d.id)), db.config.limites.similaridade || 0.6);
+    X.grupos = C.dupGrupos(X.pares);
+    X.dup = new Map(); for (const pr of X.pares.values()) for (const [a, b] of [[pr.a, pr.b], [pr.b, pr.a]]) { if (!X.dup.has(a)) X.dup.set(a, []); X.dup.get(a).push(X.pes.get(b) || X.emp.get(b)); }
     const ctx = { lim: db.config.limites, emp: id => X.emp.get(id), vinc: pid => X.vinc.get(pid), contatos: id => X.cont.get(id) || 0, pessoais: new Set(db.config.dominiosPessoais.map(d => d.dominio)), funcao: new Set(db.config.emailsFuncao), dups: id => X.dup.get(id) || [] };
     X.ctx = ctx; X.h = new Map();
     for (const p of db.pessoas) X.h.set(p.id, C.healthPessoa(p, ctx));
@@ -179,7 +181,7 @@ export class App {
     if (mod === 'solucoes') { const s = this.rec(code); return this.open(s.empresaId, { tab: 'solucoes' }); }
     if (opt.peek) { this.ov.push({ t: 'record', code, tab: opt.tab || null, peek: true }); this.render(); return; }
     if (opt.page || this.r.code) { this.r = { mod, code, tab: opt.tab || null, sheet: null, sheetTab: null }; this.ov = []; this.pop = null; this.pal = null; this.sync(true); this.render(); return; }
-    if (!LIST_MODS.includes(this.r.mod)) this.r.mod = mod;
+    if (!LIST_MODS.includes(this.r.mod) && this.r.mod !== 'duplicados') this.r.mod = mod; // em Duplicados o painel abre por cima da tela
     this.r.sheet = code; this.r.sheetTab = opt.tab || null; this.ov = this.ov.filter(o => o.t !== 'record'); this.pop = null; this.pal = null; this.sync(true); this.render();
   }
   closeSheet() { this.r.sheet = null; this.r.sheetTab = null; this.sync(true); this.render(); }
@@ -252,6 +254,7 @@ export class App {
       can.edit && { label: 'Nova pessoa', icon: 'userPlus', run: () => this.newPessoa() },
       can.edit && { label: 'Nova empresa', icon: 'building', run: () => this.newEmpresa() },
       { label: 'Ir para Revisão', icon: 'review', run: () => this.go('revisao') },
+      { label: 'Ir para Duplicados', icon: 'copy', run: () => this.go('duplicados') },
       { label: 'Ir para Arquivo', icon: 'archive', run: () => this.go('arquivo') },
     ].filter(Boolean).filter(c => !toks.length || toks.every(t => C.norm(c.label).includes(t)));
     if (cmds.length) groups.push({ title: 'Comandos', items: cmds.map(c => ({ ...c, sub: '', code: '' })) });
@@ -346,10 +349,11 @@ export class App {
     const undo = this.mutate(() => { p.afiliacao = 'sem'; this.touch(p, true); this.log(pid, 'Marcou Sem empresa', '', 'Afiliação', 'Pendente', 'Sem empresa'); });
     this.toast(this.pname(p) + ' foi marcad' + (p.genero === 'Feminino' ? 'a' : 'o') + ' como Sem empresa.', { undo }); this.closePop();
   }
-  naoDup(pid) {
-    const pr = (this.db.duplicados || []).filter(d => d.a === pid || d.b === pid);
-    const undo = this.mutate(() => { this.db.duplicados = this.db.duplicados.filter(d => !pr.includes(d)); for (const d of pr) { this.log(d.a, 'Marcou Não é duplicado', 'Par com ' + d.b); this.log(d.b, 'Marcou Não é duplicado', 'Par com ' + d.a); } });
-    this.toast('Marcado como Não é duplicado. O aviso saiu dos dois registros.', { undo }); this.closePop();
+  naoDup(pid, chaves) { // RN-DUP-003: o par fica gravado e o aviso não volta. Sem chaves, todos os pares do registro
+    const pr = chaves || [...this.X.pares.keys()].filter(k => k.split('|').includes(pid)); if (!pr.length) return;
+    const n = new Set(pr.flatMap(k => k.split('|'))).size;
+    const undo = this.mutate(() => { this.db.naoDuplicados = this.db.naoDuplicados || []; for (const k of pr) { const [a, b] = k.split('|'); this.db.naoDuplicados.push({ id: k, a, b, em: C.nowISO(), por: this.user }); this.log(a, 'Marcou Não é duplicado', 'Par com ' + b); this.log(b, 'Marcou Não é duplicado', 'Par com ' + a); } });
+    this.toast(n > 2 ? 'Marcados como Não são duplicados. O aviso saiu dos ' + n + ' registros.' : 'Marcado como Não é duplicado. O aviso saiu dos dois registros.', { undo }); this.closePop();
   }
   desmarcarNC(pid) {
     const p = this.X.pes.get(pid);

@@ -663,6 +663,73 @@ export function CanisView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
+              {v.dups?.show ? (
+                <section aria-labelledby="canis-dups-title" style={{"display": "flex", "flexDirection": "column", "height": "100%", "minHeight": "0"}}>
+                  <div className="page-header">
+                    <div className="page-title-row">
+                      <div className="page-title">
+                        <h1 id="canis-dups-title">{txt(v.dups?.title)}</h1>
+                        <span aria-live="polite" className="text-secondary" style={{"fontVariantNumeric": "tabular-nums"}}>{txt(v.dups?.count)}</span>
+                      </div>
+                    </div>
+                    <div className="canis-dups-filtros">
+                      <div role="group" aria-label="Módulo" style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
+                        {arr(v.dups?.ents).map((en, $index: number) => (
+                          <button key={$index} type="button" className="btn" aria-pressed={en?.pressed} onClick={en?.onClick}>
+                            {txt(en?.icon)}<span>{txt(en?.label)}</span><span className="count-inline">{txt(en?.count)}</span>
+                          </button>
+                        ))}
+                      </div>
+                      {arr(v.dups?.motivos).length ? <span className="divider-v" /> : null}
+                      {arr(v.dups?.motivos).length ? (
+                        <div role="group" aria-label="Motivo" style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
+                          {arr(v.dups?.motivos).map((mo, $index: number) => (
+                            <button key={$index} type="button" className="btn" aria-pressed={mo?.pressed} onClick={mo?.onClick}>
+                              {mo?.dot ? <span className={mo?.dot} /> : null}<span>{txt(mo?.label)}</span><span className="count-inline">{txt(mo?.count)}</span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                    <p className="text-secondary canis-dups-intro">{txt(v.dups?.intro)}</p>
+                  </div>
+                  <div className="canis-dups">
+                    {v.dups?.empty ? (
+                      <div className="empty-state"><span className="empty-state-icon">{txt(v.Il?.circleCheck)}</span><h3>{txt(v.dups?.emptyText)}</h3></div>
+                    ) : null}
+                    {arr(v.dups?.groups).map((g) => (
+                      <article key={g?.key} className="card canis-dcard">
+                        <header className="canis-dcard-h">
+                          {arr(g?.badges).map((bd, $index: number) => (
+                            <span key={$index} className={bd?.cls}>{txt(bd?.icon)}{txt(bd?.label)}</span>
+                          ))}
+                          <span className="text-secondary" style={{"fontSize": "var(--text-sm)"}}>{txt(g?.sub)}</span>
+                          <span style={{"flex": "1"}} />
+                          {g?.naoDup ? <button type="button" className="btn" onClick={g?.naoDup}>{txt(v.Is?.check)}<span>{"Não são duplicados"}</span></button> : null}
+                        </header>
+                        <div className="canis-dcard-b">
+                          <table className="table compact">
+                            <thead><tr><th>{"Código"}</th>{arr(g?.cols).map((c, $index: number) => <th key={$index}>{txt(c)}</th>)}</tr></thead>
+                            <tbody>{arr(g?.rows).map((r) => (
+                              <tr key={r?.code}><td><button type="button" className="link" title={r?.title} onClick={r?.open}>{txt(r?.code)}</button></td>{arr(r?.cells).map((c, $index: number) => <td key={$index} className={c?.cls} title={c?.text}>{txt(c?.text)}</td>)}</tr>
+                            ))}</tbody>
+                          </table>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  {v.dups?.pager ? (
+                    <div className="pagination canis-dups-pager">
+                      <span style={{"fontVariantNumeric": "tabular-nums"}}>{txt(v.dups?.pager?.range)}</span>
+                      <div style={{"display": "flex", "alignItems": "center", "gap": "10px"}}>
+                        <span style={{"fontVariantNumeric": "tabular-nums"}}>{txt(v.dups?.pager?.page)}</span>
+                        <button type="button" className="btn icon" aria-label="Página anterior" onClick={v.dups?.pager?.prev} disabled={v.dups?.pager?.prevDisabled}>{txt(v.Is?.chevronLeft)}</button>
+                        <button type="button" className="btn icon" aria-label="Próxima página" onClick={v.dups?.pager?.next} disabled={v.dups?.pager?.nextDisabled}>{txt(v.Is?.chevronRight)}</button>
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
+              ) : null}
               {v.notas?.show ? (
                 <>
                   {" "}

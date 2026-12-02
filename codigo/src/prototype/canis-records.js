@@ -222,6 +222,41 @@ export function install(App, K) {
   };
 
   // ---------- estrutura: barra lateral, topo, avisos ----------
+  // ---------- Duplicados (como no Laika): grupos de registros parecidos, lado a lado, com as diferenças marcadas ----------
+  P.dupsVM = function () {
+    const U = this.dupUi || (this.dupUi = { ent: null, motivo: null, page: 1 }), X = this.X, Is = this.Is;
+    const ehPes = id => id.startsWith('PES-'), todos = X.grupos;
+    const porEnt = { pessoas: todos.filter(g => ehPes(g.ids[0])), empresas: todos.filter(g => !ehPes(g.ids[0])) };
+    if (!U.ent) U.ent = porEnt.pessoas.length || !porEnt.empresas.length ? 'pessoas' : 'empresas';
+    const doEnt = porEnt[U.ent], motivos = new Map();
+    for (const g of doEnt) for (const [m, n] of g.motivos) { const x = motivos.get(m) || { n: 0, nivel: 'atencao' }; x.n++; if (n === 'critico') x.nivel = 'critico'; motivos.set(m, x); }
+    if (U.motivo && !motivos.has(U.motivo)) U.motivo = null;
+    const gs = U.motivo ? doEnt.filter(g => g.motivos.has(U.motivo)) : doEnt, porPag = 20, pages = Math.max(1, Math.ceil(gs.length / porPag)); if (U.page > pages) U.page = pages;
+    const lista = gs.slice((U.page - 1) * porPag, U.page * porPag), nRegs = doEnt.reduce((s, g) => s + g.ids.length, 0);
+    const set = o => () => { Object.assign(U, o); this.render(); const m = document.querySelector('.canis-dups'); if (m) m.scrollTop = 0; };
+    const tom = n => n === 'critico' ? 'crit' : 'warn', icn = n => n === 'critico' ? Is.circleAlert : Is.triangleAlert;
+    const v = x => x == null ? '' : String(x);
+    const empDe = pid => { const vn = X.vinc.get(pid); return vn ? { e: X.emp.get(vn.empresaId), cargo: vn.cargo } : null; };
+    const COLS = U.ent === 'pessoas'
+      ? [['Nome', p => p.nome], ['Sobrenome', p => p.sobrenome], ['E-mail', p => p.email], ['Celular', p => C.fmtPhone(p.celular)], ['LinkedIn', p => p.linkedin], ['Empresa', p => { const x = empDe(p.id); return x && x.e ? x.e.nome : p.afiliacao === 'sem' ? 'Sem empresa' : ''; }], ['Cargo', p => { const x = empDe(p.id); return x ? x.cargo : ''; }], ['Status', p => p.status], ['Verificado em', p => C.fmtDate(p.verificadoEm)]]
+      : [['Nome', e => e.nome], ['Razão social', e => e.razao], ['País', e => e.pais], ['Identificação', e => C.identLabel(e)], ['Site', e => e.site], ['LinkedIn', e => e.linkedin], ['Status', e => e.status], ['Verificado em', e => C.fmtDate(e.verificadoEm)]];
+    const grupo = g => {
+      const regs = g.ids.map(id => X.pes.get(id) || X.emp.get(id)), cols = COLS.filter(([, f]) => regs.some(r => v(f(r)).trim()));
+      const dif = cols.map(([, f]) => new Set(regs.map(r => C.norm(v(f(r)).trim()))).size > 1);
+      return { key: g.ids.join(','), sub: regs.length + ' registros',
+        badges: [...g.motivos].sort((a, b) => (b[1] === 'critico') - (a[1] === 'critico')).map(([m, n]) => ({ cls: 'badge ' + tom(n), icon: icn(n), label: m })),
+        naoDup: this.can.edit ? () => this.naoDup(null, g.pares) : null,
+        cols: cols.map(([l]) => l),
+        rows: regs.map(r => ({ code: r.id, title: 'Abrir ' + r.id, open: () => this.open(r.id), cells: cols.map(([, f], i) => ({ text: v(f(r)), cls: dif[i] ? 'cell-diff' : undefined })) })) };
+    };
+    const ent = (k, label, icon) => ({ label, icon: Is[icon], count: C.fmtInt(porEnt[k].length), pressed: U.ent === k, onClick: set({ ent: k, motivo: null, page: 1 }) });
+    return { show: true, title: 'Duplicados', count: C.countText(doEnt.length, 'grupo', 'grupos') + ' · ' + C.countText(nRegs, 'registro', 'registros'),
+      ents: [ent('pessoas', 'Pessoas', 'userRound'), ent('empresas', 'Empresas', 'building')],
+      motivos: doEnt.length ? [{ label: 'Todos', count: C.fmtInt(doEnt.length), pressed: !U.motivo, dot: null, onClick: set({ motivo: null, page: 1 }) }, ...[...motivos].map(([m, x]) => ({ label: m, count: C.fmtInt(x.n), pressed: U.motivo === m, dot: 'dot ' + tom(x.nivel), onClick: set({ motivo: m, page: 1 }) }))] : [],
+      intro: 'Registros que parecem a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', pelos critérios de duplicidade. As diferenças entre eles ficam marcadas. Quando não são a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', “Não são duplicados” tira o aviso de vez. A mescla de registros chega na R2 (RN-DUP-004).',
+      groups: lista.map(grupo), empty: !lista.length, emptyText: 'Nenhum possível duplicado entre ' + (U.ent === 'pessoas' ? 'pessoas' : 'empresas') + '.',
+      pager: pages > 1 ? { range: 'Grupos ' + C.fmtInt((U.page - 1) * porPag + 1) + '–' + C.fmtInt((U.page - 1) * porPag + lista.length) + ' de ' + C.fmtInt(gs.length), page: 'Página ' + U.page + ' de ' + pages, prev: set({ page: U.page - 1 }), prevDisabled: U.page <= 1, next: set({ page: U.page + 1 }), nextDisabled: U.page >= pages } : null };
+  };
   P.sideVM = function () {
     const col = this.prefs.collapsed, I = this.I, m = this.r.mod, n = this.X.criticos;
     const item = (key, label, icon, mods, extra = {}) => { const on = mods.includes(m) && !(this.r.code && extra.noCode); return { label, icon: I[icon], current: on ? 'page' : undefined, title: col ? label : undefined, onClick: () => this.go(key), badge: extra.badge || null, badgeLabel: extra.badgeLabel || '', dot: !!extra.dot, dotLabel: extra.dotLabel || '', showLabel: !col, style: { display: 'flex', alignItems: 'center', gap: '10px', width: '100%', height: extra.small ? '30px' : '34px', padding: col ? '0' : '0 10px', justifyContent: col ? 'center' : 'flex-start', border: 0, borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontFamily: 'inherit', fontSize: extra.small ? '.8125rem' : '.875rem', fontWeight: on ? 600 : 500, color: on ? 'var(--foreground)' : extra.small ? 'var(--muted-foreground)' : 'var(--sidebar-fg)', background: on ? 'var(--sidebar-active)' : 'transparent', textAlign: 'left' } }; };
@@ -229,7 +264,7 @@ export function install(App, K) {
       toggle: () => { this.prefs.collapsed = !col; this.savePrefs(); this.render(); }, toggleLabel: col ? 'Expandir barra lateral' : 'Recolher barra lateral',
       items: [item('pessoas', 'Pessoas', 'userRound', ['pessoas']), item('empresas', 'Empresas', 'building', ['empresas']), item('financeiro', 'Dados financeiros', 'trendingUp', ['financeiro']), item('solucoes', 'Soluções', 'package', ['solucoes']), item('edicoes', 'Eventos', 'calendar', ['edicoes', 'series', 'premios']), item('comunidades', 'Comunidades', 'usersRound', ['comunidades'])],
       // Grin (D-59): Revisão e Arquivo são lugares do produto (grupo Gestão, no alto); configurações vão no rodapé
-      manage: [item('revisao', 'Revisão', 'review', ['revisao'], { dot: n > 0, dotLabel: 'Há registros críticos na Revisão' }), item('arquivo', 'Arquivo', 'archive', ['arquivo'])],
+      manage: [item('revisao', 'Revisão', 'review', ['revisao'], { dot: n > 0, dotLabel: 'Há registros críticos na Revisão' }), item('duplicados', 'Duplicados', 'copy', ['duplicados']), item('arquivo', 'Arquivo', 'archive', ['arquivo'])],
       foot: [this.can.config && item('config', 'Configurações', 'settings', ['config'])].filter(Boolean) };
   };
   P.topVM = function () { const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), oculto = !!this.prefs.topoRecolhido; return { onSearch: () => this.openPalette(), kbd: mac ? '⌘K' : 'Ctrl K', onUser: e => this.userMenu(e), role: this.prefs.role + (this.prefs.role === 'Editor' && !this.prefs.editorExport ? ' sem exportar' : ''), initials: 'LC', name: 'Lia Campos', shown: !oculto, hidden: oculto, toggle: () => { this.prefs.topoRecolhido = !oculto; this.savePrefs(); this.render(); this.focus(oculto ? 'canis-topo-recolher' : 'canis-topo-mostrar'); } }; }; // barra superior recolhível, aprovada em 21/10/2026
@@ -244,8 +279,8 @@ export function install(App, K) {
     this.derive(); const I = this.I || NOICONS, Is = this.Is || NOICONS, Il = this.Il || NOICONS;
     const isLogin = !this.logged || this.r.mod === 'entrar';
     const base = { ready: true, I, Is, Il, live: this.live, isLogin, isShell: !isLogin };
-    if (isLogin) return { ...base, login: this.loginVM(), side: { items: [], foot: [] }, top: {}, L: { show: false }, layers: [], pop: { show: false }, pal: { open: false }, cal: { show: false }, toasts: [], notas: { show: false } };
+    if (isLogin) return { ...base, login: this.loginVM(), side: { items: [], foot: [] }, top: {}, L: { show: false }, layers: [], pop: { show: false }, pal: { open: false }, cal: { show: false }, toasts: [], notas: { show: false }, dups: { show: false } };
     const isList = LIST_MODS.includes(this.r.mod) && !this.r.code;
-    return { ...base, login: { step: '' }, side: this.sideVM(), top: this.topVM(), L: isList ? this.listVM() : { show: false }, notas: this.r.mod === 'notas' && !this.r.code ? this.notasVM() : { show: false }, cfgPage: this.r.mod === 'config' && this.configVM ? this.configVM() : { show: false }, layers: this.layersVM(), pop: this.popVM(), pal: this.palVM(), cal: this.calVM(), toasts: this.toastVM() };
+    return { ...base, login: { step: '' }, side: this.sideVM(), top: this.topVM(), L: isList ? this.listVM() : { show: false }, notas: this.r.mod === 'notas' && !this.r.code ? this.notasVM() : { show: false }, dups: this.r.mod === 'duplicados' && !this.r.code ? this.dupsVM() : { show: false }, cfgPage: this.r.mod === 'config' && this.configVM ? this.configVM() : { show: false }, layers: this.layersVM(), pop: this.popVM(), pal: this.palVM(), cal: this.calVM(), toasts: this.toastVM() };
   };
 }

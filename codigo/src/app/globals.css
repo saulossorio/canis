@@ -34,3 +34,14 @@ body:has(.canis-page-layer) .sidebar { z-index: 25; } /* o botão redondo de rec
 /* D-59 item 14: ponto vermelho da Revisão (há críticos). Com a barra recolhida, vai para o canto do ícone */
 .sidebar.collapsed .nav-item > .canis-nav-dot { display: block; position: absolute; top: 8px; left: calc(50% + 4px); box-shadow: 0 0 0 2px var(--sidebar); }
 .table td[data-num] > div { justify-content: flex-end; } /* números à direita, alinhados com o cabeçalho */
+
+/* Duplicados (D-59, como no Laika): filtros e grupos alinhados às margens do page-header do Grin (56 px, até --size-content) */
+.canis-dups-filtros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.canis-dups-intro { margin: 0; max-width: 72ch; font-size: var(--text-sm); }
+.canis-dups { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 20px max(56px, calc((100% - var(--size-content)) / 2)) 48px; }
+.canis-dcard { flex: 0 0 auto; overflow: hidden; }
+.canis-dcard-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--table-head); }
+.canis-dcard-b { overflow-x: auto; }
+.canis-dcard-b .table td { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.canis-dups-pager { width: 100%; max-width: calc(var(--size-content) + 112px); margin-inline: auto; padding: 8px 56px; border-top: 1px solid var(--border-soft); }
+@media (max-width: 760px) { .canis-dups { padding-left: 16px; padding-right: 16px; } .canis-dups-pager { padding-left: 16px; padding-right: 16px; } }

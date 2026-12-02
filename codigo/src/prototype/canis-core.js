@@ -219,9 +219,49 @@ export function healthEmpresa(e, X) {
   if (identInvalid(e)) pr.push(mk('legado', 'Identificação ' + identLabel(e) + ' não passa na validação.'));
   if (e.identND) pr.push(mk('identND', 'Motivo: ' + e.identND));
   else if (!e.ident) pr.push(mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.')); // RN-EMP-001, 21/10/2026
+  const dups = X.dups(e.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' (' + d.id + ')').join(', '), { outros: dups.map(d => d.id) }));
   if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
   return summarize(pr);
+}
+
+// Duplicados (RN-DUP-001, RN-DUP-002, RN-DUP-003): os mesmos critérios de DUPLICIDADE em src/lib/regras/regras.js,
+// com as diferenças do Canis: identificação compara país, tipo e valor (RN-EMP-003) e o mesmo nome só conta com vínculo atual na mesma empresa
+const chavePessoa = (n, s) => { const t = norm(n + ' ' + s).replace(/[^a-z\s'-]+/g, ' ').split(/\s+/).filter(Boolean); return t.length >= 2 ? t.join(' ') : ''; };
+const chaveEmpresa = s => norm(s).replace(/[^a-z0-9]+/g, ' ').replace(/\b(s a|ltda|ltd|me|epp|eireli|sa|inc|llc|corp|co|cia)\b/g, ' ').replace(/\s+/g, ' ').trim();
+const chaveLinkedIn = s => { const m = /linkedin\.com\/(in|company)\/([^/?#\s]+)/i.exec(s || ''); if (!m) return ''; try { return m[1].toLowerCase() + '/' + decodeURIComponent(m[2]).toLowerCase(); } catch (e) { return m[1].toLowerCase() + '/' + m[2].toLowerCase(); } };
+const chaveSite = s => { if (!s) return ''; try { return new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } };
+const chaveCelular = v => { const x = (v || '').replace(/\D/g, ''); return x.length >= 10 ? x.slice(-11) : ''; };
+const trigramas = s => { const t = new Set(); for (const w of s.split(' ')) { if (!w) continue; const p = '  ' + w + ' '; for (let i = 0; i < p.length - 2; i++) t.add(p.slice(i, i + 3)); } return t; };
+const semelhanca = (a, b) => { let inter = 0; for (const g of a) if (b.has(g)) inter++; return inter / (a.size + b.size - inter); };
+export const DUP_MOTIVOS = { email: ['Mesmo e-mail', 'critico'], ident: ['Mesma identificação', 'critico'], linkedin: ['Mesmo LinkedIn', 'atencao'], site: ['Mesmo site', 'atencao'], celular: ['Mesmo celular', 'atencao'], nome: ['Mesmo nome na mesma empresa', 'atencao'], empresa: ['Nome semelhante', 'atencao'] };
+export const parKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+/* Pares de possíveis duplicados entre registros não arquivados. naoDup: Set de pares marcados como "Não é duplicado".
+   Devolve Map parKey → { a, b, motivos: Map(motivo → nível) } */
+export function dupPares(pessoas, empresas, vincDe, naoDup, limite = 0.6) {
+  const pares = new Map();
+  const add = (a, b, k) => { if (a === b) return; const key = parKey(a, b); if (naoDup.has(key)) return; if (!pares.has(key)) pares.set(key, { a: a < b ? a : b, b: a < b ? b : a, motivos: new Map() }); const [m, n] = DUP_MOTIVOS[k]; pares.get(key).motivos.set(m, n); };
+  const porChave = (regs, k, chaves) => { const m = new Map(); for (const r of regs) for (const c of new Set(chaves(r).filter(Boolean))) { if (!m.has(c)) m.set(c, []); m.get(c).push(r.id); } for (const ids of m.values()) if (ids.length > 1) { const lig = ids.length > 25 ? ids.slice(1).map(x => [ids[0], x]) : ids.flatMap((x, i) => ids.slice(i + 1).map(y => [x, y])); for (const [x, y] of lig) add(x, y, k); } };
+  const P = pessoas.filter(p => p.status !== 'Arquivado'), E = empresas.filter(e => e.status !== 'Arquivado');
+  porChave(P, 'email', p => [p.email, ...(p.emailsAnteriores || []).map(x => x.email || x)].map(x => (x || '').trim().toLowerCase()));
+  porChave(P, 'celular', p => [chaveCelular(p.celular)]);
+  porChave(P, 'linkedin', p => [chaveLinkedIn(p.linkedin)]);
+  porChave(P, 'nome', p => { const v = vincDe(p.id), k = chavePessoa(p.nome, p.sobrenome); return [v && k ? v.empresaId + ':' + k : '']; });
+  porChave(E, 'ident', e => [e.ident && !e.identND && cleanIdent(e.ident).length >= 5 ? e.pais + ':' + identKey(e.idTipo, e.ident) : '']);
+  porChave(E, 'site', e => [chaveSite(e.site)]);
+  porChave(E, 'linkedin', e => [chaveLinkedIn(e.linkedin)]);
+  const nomes = E.map(e => ({ id: e.id, ts: [e.nome, e.razao].map(chaveEmpresa).filter(k => k.length >= 3).map(trigramas) }));
+  for (let i = 0; i < nomes.length; i++) for (let j = i + 1; j < nomes.length; j++) if (nomes[i].ts.some(a => nomes[j].ts.some(b => semelhanca(a, b) >= limite))) add(nomes[i].id, nomes[j].id, 'empresa');
+  return pares;
+}
+/* Grupos: se A repete B e B repete C, os três ficam juntos. Nível do grupo: o mais grave dos motivos */
+export function dupGrupos(pares) {
+  const pai = new Map(), raiz = x => { while (pai.get(x) !== x) { pai.set(x, pai.get(pai.get(x))); x = pai.get(x); } return x; };
+  for (const { a, b } of pares.values()) { for (const x of [a, b]) if (!pai.has(x)) pai.set(x, x); pai.set(raiz(a), raiz(b)); }
+  const g = new Map();
+  for (const pr of pares.values()) { const r = raiz(pr.a); if (!g.has(r)) g.set(r, { ids: new Set(), motivos: new Map(), pares: [] }); const G = g.get(r); G.ids.add(pr.a); G.ids.add(pr.b); G.pares.push(parKey(pr.a, pr.b)); for (const [m, n] of pr.motivos) if (!G.motivos.has(m) || n === 'critico') G.motivos.set(m, n); }
+  return [...g.values()].map(G => ({ ids: [...G.ids].sort(), motivos: G.motivos, pares: G.pares, nivel: [...G.motivos.values()].includes('critico') ? 'critico' : 'atencao' }))
+    .sort((x, y) => (y.nivel === 'critico') - (x.nivel === 'critico') || x.ids[0].localeCompare(y.ids[0]));
 }
 
 // Filtros (6.1)
