@@ -89,7 +89,7 @@ export function CanisView({ v }: { v: any }) {
                 <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
                   {txt(it?.icon)}
                   <span className="label">{txt(it?.label)}</span>
-                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : it?.count ? <span className="nav-count" title={it?.countLabel}>{txt(it?.count)}</span> : null}
+                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : null}
                 </button>
               </Fragment>
             ))}
@@ -99,7 +99,7 @@ export function CanisView({ v }: { v: any }) {
                 <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
                   {txt(it?.icon)}
                   <span className="label">{txt(it?.label)}</span>
-                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : it?.count ? <span className="nav-count" title={it?.countLabel}>{txt(it?.count)}</span> : null}
+                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : null}
                 </button>
               </Fragment>
             ))}
