@@ -119,3 +119,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.25 | 02/12/2026 | Logo do Canis: marca Sirius (três triângulos equiláteros em volta do centro), escolhida por enquanto pelo dono do produto (D-59); app na versão 0.4.1. |
 | v0.3.26 | 02/12/2026 | Busca fora da barra lateral, para a barra não rolar; paleta de comandos no atalho ⌘K (D-59); app na versão 0.4.2. |
 | v0.3.27 | 02/12/2026 | Marca do Canis com a regra do Grin (24 × 24 px, viewBox do desenho) também na entrada e no carregamento; app na versão 0.4.3. |
+| v0.3.28 | 02/12/2026 | Revisão e listas com o que o Laika já tinha melhorado (D-59): tipos de problema agrupados por nível, abas por módulo, Saúde mais leve, células com problema marcadas e contagem no cabeçalho; app na versão 0.5.0. |

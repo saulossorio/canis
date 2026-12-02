@@ -205,44 +205,17 @@ export function CanisView({ v }: { v: any }) {
                       ) : null}
                       {" "}
                       {v.L?.hasSummary ? (
-                        <>
-                          {" "}
-                          <div style={{"display": "flex", "flexDirection": "column", "gap": "10px"}}>
-                            {" "}
-                            <div role="group" aria-label="Contagem por nível; clique para filtrar" style={{"display": "flex", "gap": "10px", "flexWrap": "wrap"}}>
-                              {arr(v.L?.summary?.levels).map((lv, $index: number) => (
-                                <Fragment key={$index}>
-                                  <button type="button" aria-pressed={lv?.pressed} onClick={lv?.onClick} style={sx(lv?.style)}>
-                                    {txt(lv?.icon)}
-                                    <span>
-                                      {txt(lv?.label)}
-                                    </span>
-                                    <span style={{"fontSize": "1.125rem", "fontVariantNumeric": "tabular-nums", "marginLeft": "4px"}}>
-                                      {txt(lv?.count)}
-                                    </span>
-                                  </button>
-                                </Fragment>
-                              ))}
-                            </div>
-                            {" "}
-                            <div role="group" aria-label="Contagem por tipo de problema; clique para filtrar" style={{"display": "flex", "gap": "6px", "flexWrap": "wrap"}}>
-                              {arr(v.L?.summary?.types).map((ty, $index: number) => (
-                                <Fragment key={$index}>
-                                  <button type="button" aria-pressed={ty?.pressed} onClick={ty?.onClick} style={sx(ty?.style)} className="hv-7133d57f">
-                                    <span>
-                                      {txt(ty?.label)}
-                                    </span>
-                                    <span style={sx(ty?.countStyle)}>
-                                      {txt(ty?.count)}
-                                    </span>
-                                  </button>
-                                </Fragment>
-                              ))}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                        </>
+                        <div role="group" aria-label="Módulo" style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
+                          {arr(v.L?.summary?.ents).map((en, $index: number) => (
+                            <Fragment key={$index}>
+                              <button type="button" className="btn" aria-pressed={en?.pressed} onClick={en?.onClick}>
+                                {txt(en?.icon)}
+                                <span>{txt(en?.label)}</span>
+                                <span className="count-inline">{txt(en?.count)}</span>
+                              </button>
+                            </Fragment>
+                          ))}
+                        </div>
                       ) : null}
                       {" "}
                       <div role="toolbar" aria-label="Busca, filtros e visualização" className="toolbar" style={{"gap": "8px", "paddingBottom": "16px"}}>
@@ -312,6 +285,13 @@ export function CanisView({ v }: { v: any }) {
                               </span>
                             </button>
                           </>
+                        ) : null}
+                        {v.L?.probMenu ? (
+                          <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.probMenu?.onClick}>
+                            {txt(v.Is?.filter)}
+                            <span>{txt(v.L?.probMenu?.label)}</span>
+                            {v.L?.probMenu?.n ? <span className="count-inline">{txt(v.L?.probMenu?.n)}</span> : null}
+                          </button>
                         ) : null}
                         {" "}
                         {v.L?.clearAll ? (
@@ -407,6 +387,11 @@ export function CanisView({ v }: { v: any }) {
                                       ) : null}
                                     </button>
                                     {" "}
+                                    {col?.probCount ? (
+                                      <button type="button" onClick={col?.probCount?.onClick} title={col?.probCount?.title} aria-label={col?.probCount?.title} style={sx(col?.probCount?.style)}>
+                                        {txt(col?.probCount?.n)}
+                                      </button>
+                                    ) : null}
                                     <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} style={{"position": "absolute", "right": "0", "top": "6px", "bottom": "6px", "width": "7px", "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
                                     {" "}
                                   </div>
@@ -462,7 +447,7 @@ export function CanisView({ v }: { v: any }) {
                                     {" "}
                                     {arr(row?.cells).map((c, $index: number) => (
                                       <Fragment key={$index}>
-                                        <td style={sx(c?.tdStyle)}>
+                                        <td className={c?.tdCls} style={sx(c?.tdStyle)}>
                                           {" "}
                                           <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "flexWrap": "wrap", "minWidth": "0"}}>
                                             {" "}
@@ -2235,7 +2220,8 @@ export function CanisView({ v }: { v: any }) {
                             ) : null}
                             {mi?.isHeader ? (
                               <>
-                                <div style={{"padding": "6px 8px 2px", "fontSize": ".6875rem", "fontWeight": "600", "color": "var(--muted-foreground)"}}>
+                                <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "padding": "10px 8px 4px", "fontSize": "var(--text-sm)", "fontWeight": "500", "color": mi?.color || "var(--muted-foreground)"}}>
+                                  {mi?.icon ? txt(mi?.icon) : null}
                                   {txt(mi?.label)}
                                 </div>
                               </>

@@ -39,13 +39,13 @@ export function install(App, K) {
       cols: [
         { key: 'saude', label: 'Saúde', w: 104, def: true, get: p => -rank(X.h.get(p.id)), cell: p => ({ health: this.healthVM(p.id) }), exp: p => lvlLabel(X.h.get(p.id)), desc: 'Nível mais grave dos problemas do registro (Crítico, Atenção ou Info). Vazio quando não há problemas.' },
         { key: 'nome', label: 'Nome', w: 220, def: true, primary: true, get: p => C.norm(this.pname(p)), cell: (p, t) => ({ ...T(this.pname(p), t, { fontWeight: 500 }), lead: p.naoContatar ? Is.ban : null, leadTitle: 'Não contatar', leadStyle: { display: 'inline-flex', color: 'var(--info-fg)' }, badges: p.status === 'Inativo' ? [this.badge('Inativo', 'neutral', 'power')] : [] }), exp: p => this.pname(p), desc: 'Nome e sobrenome da pessoa.' },
-        { key: 'empresa', label: 'Empresa', w: 190, def: true, get: p => em(p) ? C.norm(em(p).nome) : p.afiliacao === 'sem' ? '~1' : '~2', cell: (p, t) => { const e = em(p); if (e) return { isLink: true, parts: parts(e.nome, t), onClick: ev => { ev.stopPropagation(); this.open(e.id); } }; if (p.afiliacao === 'sem') return M('Sem empresa'); return { ...T('Pendente', null, { color: 'var(--warn-fg)', fontWeight: 500 }), lead: Is.triangleAlert, leadTitle: 'Vínculo pendente', leadStyle: { display: 'inline-flex', color: 'var(--warn-fg)' } }; }, exp: p => em(p) ? em(p).nome : afl(p), desc: 'Nome comercial da empresa do vínculo atual, ou Sem empresa, ou Pendente.' },
+        { key: 'empresa', label: 'Empresa', w: 190, def: true, prob: ['pendente', 'empStatus'], get: p => em(p) ? C.norm(em(p).nome) : p.afiliacao === 'sem' ? '~1' : '~2', cell: (p, t) => { const e = em(p); if (e) return { isLink: true, parts: parts(e.nome, t), onClick: ev => { ev.stopPropagation(); this.open(e.id); } }; if (p.afiliacao === 'sem') return M('Sem empresa'); return { ...T('Pendente', null, { color: 'var(--warn-fg)', fontWeight: 500 }), lead: Is.triangleAlert, leadTitle: 'Vínculo pendente', leadStyle: { display: 'inline-flex', color: 'var(--warn-fg)' } }; }, exp: p => em(p) ? em(p).nome : afl(p), desc: 'Nome comercial da empresa do vínculo atual, ou Sem empresa, ou Pendente.' },
         { key: 'cargo', label: 'Cargo', w: 210, def: true, get: p => C.norm(vin(p) && vin(p).cargo), cell: p => T(vin(p) && vin(p).cargo), exp: p => (vin(p) && vin(p).cargo) || '', desc: 'Cargo no vínculo atual, como a pessoa o descreve.' },
         { key: 'tipo', label: 'Tipo de cargo', w: 124, def: true, get: p => (vin(p) && vin(p).tipo) || '~', cell: p => T(vin(p) && vin(p).tipo), exp: p => (vin(p) && vin(p).tipo) || '', desc: 'Função padronizada do vínculo atual.' },
         { key: 'nivel', label: 'Nível', w: 120, def: true, get: p => (vin(p) && vin(p).nivel) || '9', cell: p => T(D.NIVEL_LABEL[vin(p) && vin(p).nivel] || ''), exp: p => D.NIVEL_LABEL[vin(p) && vin(p).nivel] || '', desc: 'Hierarquia do vínculo atual: 1 C-level, 2 Diretoria, 3 Gerência.' },
-        { key: 'email', label: 'E-mail', w: 260, def: true, get: p => p.email.toLowerCase(), cell: (p, t) => T(p.email, t), exp: p => p.email, desc: 'E-mail atual.' },
+        { key: 'email', label: 'E-mail', w: 260, def: true, prob: ['dominio', 'funcao'], get: p => p.email.toLowerCase(), cell: (p, t) => T(p.email, t), exp: p => p.email, desc: 'E-mail atual.' },
         { key: 'celular', label: 'Celular', w: 168, def: true, get: p => p.celular || '~', cell: p => T(C.fmtPhone(p.celular), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: p => C.fmtPhone(p.celular), desc: 'Celular em formato internacional (inclui WhatsApp). Exportado como texto.' },
-        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: p => p.verificadoEm || '0', cell: p => DT(p.verificadoEm, 'Nunca verificado'), exp: p => p.verificadoEm ? C.fmtDate(p.verificadoEm) : 'Nunca verificado', desc: 'Última vez que alguém confirmou os dados principais.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: p => p.verificadoEm || '0', cell: p => DT(p.verificadoEm, 'Nunca verificado'), exp: p => p.verificadoEm ? C.fmtDate(p.verificadoEm) : 'Nunca verificado', desc: 'Última vez que alguém confirmou os dados principais.' },
         { key: 'codigo', label: 'Código', w: 120, get: p => p.id, cell: p => T(p.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: p => p.id, desc: 'Código do registro no Canis.' },
         { key: 'telefone', label: 'Telefone comercial', w: 168, get: p => p.telefone || '~', cell: p => T(C.fmtPhone(p.telefone), null, { whiteSpace: 'nowrap' }), exp: p => C.fmtPhone(p.telefone), desc: 'Telefone comercial da pessoa. Exportado como texto.' },
         { key: 'linkedin', label: 'LinkedIn', w: 240, get: p => p.linkedin || '~', cell: p => T(p.linkedin.replace('https://www.', '')), exp: p => p.linkedin, desc: 'Endereço do perfil, normalizado.' },
@@ -146,12 +146,12 @@ export function install(App, K) {
         { key: 'nome', label: 'Nome comercial', w: 200, def: true, primary: true, get: e => C.norm(e.nome), cell: (e, t) => ({ ...T(e.nome, t, { fontWeight: 500 }), badges: e.status === 'Inativo' ? [this.badge('Inativa', 'neutral', 'power')] : [] }), exp: e => e.nome, desc: 'Nome curto pelo qual a empresa é conhecida.' },
         { key: 'razao', label: 'Razão social', w: 240, def: true, get: e => C.norm(e.razao), cell: (e, t) => T(e.razao, t), exp: e => e.razao || '', desc: 'Nome jurídico registrado.' },
         { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
-        { key: 'ident', label: 'Identificação', w: 200, def: true, get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
-        { key: 'categoria', label: 'Categoria', w: 160, def: true, get: e => C.norm(e.categoria), cell: e => ({ ...T(e.categoria), warn: e.categoriaRevisar ? 'A revisar' : '' }), exp: e => e.categoria, desc: 'Categoria da empresa (lista de 24 valores).' },
+        { key: 'ident', label: 'Identificação', w: 200, def: true, prob: ['identND', 'semIdent'], get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
+        { key: 'categoria', label: 'Categoria', w: 160, def: true, prob: ['categoria'], get: e => C.norm(e.categoria), cell: e => ({ ...T(e.categoria), warn: e.categoriaRevisar ? 'A revisar' : '' }), exp: e => e.categoria, desc: 'Categoria da empresa (lista de 24 valores).' },
         { key: 'rel', label: 'Relacionamento', w: 170, def: true, get: e => e.relacionamento, cell: e => ({ badges: [this.relBadge(e.relacionamento)] }), exp: e => e.relacionamento, desc: 'Relação com a organizadora fora dos eventos.' },
         { key: 'selos', label: 'Selos', w: 260, def: true, get: e => selos(e).join(',') || '~', cell: e => ({ badges: this.selos(e.id, 2) }), exp: e => selos(e).join(', '), desc: 'Selos derivados dos eventos, um por papel e ano.' },
         { key: 'contatos', label: 'Contatos no Canis', w: 140, def: true, num: true, get: e => cont(e), cell: e => NUM(cont(e)), exp: e => String(cont(e)), desc: 'Pessoas ativas com vínculo atual nesta empresa. Calculado.' },
-        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: e => e.verificadoEm || '0', cell: e => DT(e.verificadoEm, 'Nunca verificada'), exp: e => e.verificadoEm ? C.fmtDate(e.verificadoEm) : 'Nunca verificada', desc: 'Última vez que alguém confirmou os dados principais.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: e => e.verificadoEm || '0', cell: e => DT(e.verificadoEm, 'Nunca verificada'), exp: e => e.verificadoEm ? C.fmtDate(e.verificadoEm) : 'Nunca verificada', desc: 'Última vez que alguém confirmou os dados principais.' },
         { key: 'codigo', label: 'Código', w: 120, get: e => e.id, cell: e => T(e.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: e => e.id, desc: 'Código do registro.' },
         { key: 'cidade', label: 'Cidade', w: 150, get: e => C.norm(e.cidade), cell: e => T(e.cidade), exp: e => e.cidade || '', desc: 'Cidade do endereço.' },
         { key: 'uf', label: 'UF ou estado', w: 150, get: e => e.uf || '~', cell: e => T(e.uf), exp: e => e.uf || '', desc: 'UF no Brasil; estado ou província nos demais países.' },
@@ -211,9 +211,9 @@ export function install(App, K) {
       cols: [
         { key: 'saude', label: 'Saúde', w: 104, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
         { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); }, sub: r.id }), exp: r => r.name + ' (' + r.id + ')', desc: 'Nome e código.' },
-        { key: 'modulo', label: 'Módulo', w: 110, def: true, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
-        { key: 'problemas', label: 'Problemas', w: 320, def: true, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
-        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
+        { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
+        { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
         { key: 'acoes', label: 'Ações rápidas', w: 330, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
       ],
       filters: [
@@ -222,13 +222,12 @@ export function install(App, K) {
         { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].filter(k => C.PROB[k].level !== 'info').map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
       ],
       views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [],
+      probMenu: true,
+      // Como no Laika (D-59): abas por módulo, com a quantidade, no lugar da coluna Módulo e dos botões por nível e por tipo
       summary: () => {
-        const s = this.ls_('revisao'); const lv = s.f.find(f => f.key === 'nivel'), pr = s.f.find(f => f.key === 'problema');
-        const toggle = (key, val) => () => { const i = s.f.findIndex(f => f.key === key); if (i >= 0 && s.f[i].values.length === 1 && s.f[i].values[0] === val) s.f.splice(i, 1); else { if (i >= 0) s.f.splice(i, 1); s.f.push({ key, op: 'any', values: [val] }); } s.page = 1; this.sync(false); this.render(); };
-        const levels = [['critico', 'Crítico'], ['atencao', 'Atenção']].map(([k, lab]) => { const n = rows.filter(r => r.h.level === k).length; const on = lv && lv.values.length === 1 && lv.values[0] === lab; const [fg, bg, bd] = st.tone(k); return { label: lab, count: String(n), icon: this.Is[K.LEVEL_ICON[k]], pressed: on ? 'true' : 'false', onClick: toggle('nivel', lab), style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius)', border: '1px solid ' + (on ? fg : bd), background: bg, color: fg, cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', fontWeight: 600, boxShadow: on ? '0 0 0 2px ' + fg + ' inset' : 'none' } }; });
-        const counts = new Map(); for (const r of rows) for (const p of probs(r)) { const l = C.PROB[p.key].label; counts.set(l, (counts.get(l) || 0) + 1); }
-        const types = [...counts].sort((a, b) => b[1] - a[1]).map(([lab, n]) => { const on = pr && pr.values.length === 1 && pr.values[0] === lab; return { label: lab, count: String(n), pressed: on ? 'true' : 'false', onClick: toggle('problema', lab), style: { ...st.btn(on ? 'primary' : 'outline', 'sm'), gap: '8px' }, countStyle: { fontVariantNumeric: 'tabular-nums', fontWeight: 600, opacity: 0.85 } }; });
-        return { levels, types };
+        const s = this.ls_('revisao'); const md = s.f.find(f => f.key === 'modulo');
+        const ents = [['Pessoas', 'userRound'], ['Empresas', 'building']].map(([lab, ic]) => { const n = rows.filter(r => r.mod === lab).length; const on = !!(md && md.values.length === 1 && md.values[0] === lab); return { label: lab, count: C.fmtInt(n), icon: this.Is[ic], pressed: on ? 'true' : 'false', onClick: () => { const i = s.f.findIndex(f => f.key === 'modulo'); if (i >= 0) s.f.splice(i, 1); if (!on) s.f.push({ key: 'modulo', op: 'any', values: [lab] }); s.page = 1; this.sync(false); this.render(); } }; });
+        return { ents };
       },
       empty: { module: 'Nenhum registro precisa de revisão.', filter: 'Nenhum registro corresponde aos filtros.' },
     };
@@ -409,8 +408,14 @@ export function install(App, K) {
     const pidx = Math.max(0, visCols.findIndex(c => c.primary));
     let left = selectable ? 44 : 0; const lefts = visCols.map((c, i) => { const w = cp.w[c.key] || c.w; const l = left; left += w; return i <= pidx ? l : null; });
     const sort = s.sort;
+    // Problemas por coluna (como no Laika): a célula com problema fica marcada e o cabeçalho mostra quantas linhas filtradas têm
+    const X = this.X, probsOf = r => ((X.h.get(r.id) || {}).problems || []), RANKL = { critico: 2, atencao: 1 };
+    const probLvl = (r, keys) => { let best = null; for (const p of probsOf(r)) if (keys.includes(p.key) && RANKL[p.level] && (!best || RANKL[p.level] > RANKL[best])) best = p.level; return best; };
+    const probFilter = cfg.filters.find(f => f.key === 'problema');
+    const addProbFilter = keys => { const labs = keys.map(k => C.PROB[k].label); const i = s.f.findIndex(f => f.key === 'problema'); if (i >= 0) s.f.splice(i, 1); s.f.push({ key: 'problema', op: 'any', values: labs }); s.page = 1; this.startLoad(); this.sync(false); this.render(); };
     const columns = visCols.map((c, i) => {
-      const w = cp.w[c.key] || c.w; const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
+      const w = cp.w[c.key] || c.w;
+      let probCount = null; if (c.prob) { let n = 0, lv = null; for (const r of rows) { const l = probLvl(r, c.prob); if (l) { n++; if (!lv || RANKL[l] > RANKL[lv]) lv = l; } } if (n) probCount = { n: C.fmtInt(n), style: { ...st.badge(lv), height: '20px', padding: '0 7px', cursor: probFilter ? 'pointer' : 'default', fontFamily: 'inherit' }, title: n + (n === 1 ? ' linha com problema' : ' linhas com problemas') + ' nesta coluna' + (probFilter ? '. O clique filtra.' : ''), onClick: probFilter ? e => { e.stopPropagation(); addProbFilter(c.prob); } : undefined }; } const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
       return {
         label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : 'none', sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '', iconStyle: { display: 'inline-flex', opacity: so ? 1 : 0.45 },
         // Grin (D-59): fonte, altura, recuo e cores vêm de .table th; aqui só largura, coluna fixa e alinhamento
@@ -418,14 +423,14 @@ export function install(App, K) {
         btnStyle: { width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', cursor: 'pointer', whiteSpace: 'nowrap' },
         onSort: e => { const add = e.shiftKey; const cur = s.sort.find(o => o.key === c.key); if (!add) s.sort = cur ? (cur.dir === 'asc' ? [{ key: c.key, dir: 'desc' }] : []) : [{ key: c.key, dir: 'asc' }]; else { if (cur) { if (cur.dir === 'asc') cur.dir = 'desc'; else s.sort = s.sort.filter(o => o !== cur); } else s.sort.push({ key: c.key, dir: 'asc' }); } this.sync(false); this.render(); },
         sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
-        onResize: e => this.startResize(e, mod, c.key, w),
+        onResize: e => this.startResize(e, mod, c.key, w), probCount,
       };
     });
     const rowsVM = pageRows.map(r => {
       const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
-      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; return { ...cv, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
       const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); if (a.menu) a.menu(e); else a.onClick(e); } }));
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
@@ -458,6 +463,11 @@ export function install(App, K) {
       scope: cfg.scope && !hasStatus ? { label: s.inativos ? 'Status: Ativo ou Inativo' : 'Status: Ativo', removable: s.inativos, onRemove: () => { s.inativos = false; s.page = 1; this.startLoad(); this.sync(false); this.render(); } } : null,
       inativos: cfg.scope ? { on: s.inativos, pressed: s.inativos ? 'true' : 'false', icon: s.inativos ? Is.check : null, onClick: () => { s.inativos = !s.inativos; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, style: st.btn(s.inativos ? 'primary' : 'outline', 'sm', s.inativos ? {} : { borderStyle: 'dashed' }) } : null,
       addFilter: cfg.filters.length ? e => this.filterPop(e, mod, null) : null,
+      // Tipos de problema agrupados por nível, escolha múltipla (como o painel Filtros do Laika)
+      probMenu: cfg.probMenu && probFilter ? (() => { const curVals = () => (s.f.find(f => f.key === 'problema') || { values: [] }).values; const cnt = new Map(); for (const r of cfg.rows()) for (const p of probsOf(r)) if (RANKL[p.level]) cnt.set(p.key, (cnt.get(p.key) || 0) + 1);
+        const items = () => ['critico', 'atencao'].flatMap(lv => { const ks = [...cnt.keys()].filter(k => C.PROB[k].level === lv).sort((a, b) => cnt.get(b) - cnt.get(a)); return ks.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ks.map(k => ({ label: C.PROB[k].label, hint: C.fmtInt(cnt.get(k)), checked: curVals().includes(C.PROB[k].label), keep: true, onClick: toggle(C.PROB[k].label) }))] : []; });
+        const toggle = lab => () => { const i = s.f.findIndex(f => f.key === 'problema'); const vals = i >= 0 ? s.f[i].values.slice() : []; const j = vals.indexOf(lab); if (j >= 0) vals.splice(j, 1); else vals.push(lab); if (i >= 0) s.f.splice(i, 1); if (vals.length) s.f.push({ key: 'problema', op: 'any', values: vals }); s.page = 1; this.startLoad(); this.sync(false); this.pop.items = items(); };
+        const n = curVals().length; return { label: 'Tipos de problema', n: n ? String(n) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
       chips, clearAll: nConds >= 2 ? () => { s.f = []; s.inativos = false; s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
       views: cfg.views ? { label: curView ? curView.label : 'Personalizada', onClick: e => this.menu(e, cfg.views.map(v => ({ label: v.label, checked: curView === v, onClick: () => { s.f = JSON.parse(JSON.stringify(v.f)); s.view = v.label; s.page = 1; this.startLoad(); this.sync(false); } })), 260) } : null,
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
