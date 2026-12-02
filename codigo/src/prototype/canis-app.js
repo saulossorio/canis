@@ -19,19 +19,21 @@ const TONES = {
 };
 export const st = {
   btn(variant = 'outline', size = 'md', extra) {
-    const h = { md: '36px', sm: '32px', xs: '28px', icon: '32px', iconSm: '28px' }[size];
-    const base = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', height: h, minWidth: size.startsWith('icon') ? h : undefined, padding: size.startsWith('icon') ? '0' : size === 'md' ? '0 14px' : '0 10px', borderRadius: 'var(--radius-sm)', fontSize: size === 'md' ? '.875rem' : '.8125rem', fontWeight: 500, whiteSpace: 'nowrap', cursor: 'pointer', border: '1px solid transparent', transition: 'background-color var(--dur), color var(--dur), border-color var(--dur)', fontFamily: 'inherit', lineHeight: 1, flexShrink: 0, textDecoration: 'none' };
+    // Medidas do .btn do Grin (D-59): altura e texto seguem a densidade do painel Aparência
+    const small = size === 'xs' || size === 'iconSm';
+    const h = small ? 'var(--size-control-xs)' : 'var(--control-h)';
+    const base = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: small ? '6px' : '8px', height: h, minWidth: size.startsWith('icon') ? h : undefined, padding: size.startsWith('icon') ? '0' : size === 'md' ? '0 16px' : size === 'sm' ? '0 12px' : '0 10px', borderRadius: small ? 'var(--radius-sm)' : 'var(--radius-md)', fontSize: small ? 'var(--text-sm)' : 'var(--control-text)', fontWeight: 600, lineHeight: 1, whiteSpace: 'nowrap', cursor: 'pointer', border: '1px solid transparent', transition: 'background-color var(--dur), color var(--dur), border-color var(--dur)', fontFamily: 'inherit', lineHeight: 1, flexShrink: 0, textDecoration: 'none' };
     const v = {
-      primary: { background: 'var(--primary)', color: 'var(--primary-foreground)' },
-      outline: { background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border-strong)' },
-      ghost: { background: 'transparent', color: 'var(--foreground)' },
+      primary: { background: 'var(--primary)', color: 'var(--primary-foreground)', borderColor: 'oklch(0 0 0 / 0.12)' },
+      outline: { background: 'var(--surface)', color: 'var(--foreground)', borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-control)' },
+      ghost: { background: 'transparent', color: 'var(--muted-foreground)' },
       muted: { background: 'transparent', color: 'var(--muted-foreground)' },
       destructive: { background: 'var(--crit-solid)', color: 'var(--crit-on)' },
       link: { background: 'transparent', color: 'var(--link)', padding: '0 2px', height: 'auto', minHeight: '24px', textDecoration: 'underline', textUnderlineOffset: '2px' },
     }[variant];
     return { ...base, ...v, ...(extra || {}) };
   },
-  badge(tone = 'neutral', extra) { const [fg, bg, bd] = TONES[tone]; return { display: 'inline-flex', alignItems: 'center', gap: '4px', height: '22px', padding: '0 8px', borderRadius: '999px', fontSize: '.75rem', fontWeight: 500, lineHeight: 1, whiteSpace: 'nowrap', color: fg, background: bg, border: '1px solid ' + bd, ...(extra || {}) }; },
+  badge(tone = 'neutral', extra) { const [fg, bg, bd] = TONES[tone]; return { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '24px', padding: '0 10px', borderRadius: 'var(--radius-pill)', fontSize: 'var(--text-sm)', fontWeight: 500, lineHeight: 1, whiteSpace: 'nowrap', color: fg, background: bg, border: '1px solid ' + bd, ...(extra || {}) }; },
   tone: t => TONES[t],
   disabled: { opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' },
 };

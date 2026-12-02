@@ -13,7 +13,7 @@ import { CANIS_VERSION, GRIN_VERSION, grinIcon } from "./grin";
 
 export function CanisView({ v }: { v: any }) {
   return (
-    <div style={{"height": "100vh", "display": "flex", "background": "var(--background)", "color": "var(--foreground)", "fontFamily": "var(--font)", "fontSize": ".875rem", "lineHeight": "1.45", "overflow": "hidden"}}>
+    <div style={{"height": "100vh", "display": "flex", "background": "var(--background)", "color": "var(--foreground)", "fontFamily": "var(--font)", "overflow": "hidden"}}>
       {v.notReady ? (
         <>
           {" "}
@@ -78,7 +78,28 @@ export function CanisView({ v }: { v: any }) {
               <span>Canis</span>
               <span className="tag">{CANIS_VERSION}</span>
             </a>
+            {/* Busca do Grin na barra lateral: abre a paleta de comandos do Canis (⌘K) */}
+            <div className="search">
+              {txt(v.Is?.search)}
+              <button type="button" className="input canis-busca" onClick={v.top?.onSearch} aria-label="Buscar: abre a paleta de comandos">
+                <span>Buscar</span>
+                <kbd>{txt(v.top?.kbd)}</kbd>
+              </button>
+            </div>
+            <button type="button" className="nav-item sidebar-search-icon" onClick={v.top?.onSearch} aria-label="Buscar">
+              {txt(v.I?.search)}
+            </button>
             {arr(v.side?.items).map((it, $index: number) => (
+              <Fragment key={$index}>
+                <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
+                  {txt(it?.icon)}
+                  <span className="label">{txt(it?.label)}</span>
+                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : null}
+                </button>
+              </Fragment>
+            ))}
+            <span className="nav-heading">Gestão</span>
+            {arr(v.side?.manage).map((it, $index: number) => (
               <Fragment key={$index}>
                 <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
                   {txt(it?.icon)}
@@ -97,66 +118,21 @@ export function CanisView({ v }: { v: any }) {
                 </button>
                 </Fragment>
               ))}
-              {v.top?.hidden ? (
-                <button type="button" id="canis-topo-mostrar" className="nav-item small" onClick={v.top?.toggle}>
-                  {txt(v.I?.chevronDown)}
-                  <span className="label">Mostrar barra superior</span>
-                </button>
-              ) : null}
               {/* O conteúdo destes três botões é do Grin (o tema troca o ícone e o rótulo): o React não o redesenha. */}
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-ajuda" dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
               <button type="button" className="nav-item small" data-theme-toggle dangerouslySetInnerHTML={{ __html: grinIcon("moon") + '<span class="label">Tema escuro</span>' }} />
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-aparencia" dangerouslySetInnerHTML={{ __html: grinIcon("sliders") + '<span class="label">Aparência</span>' }} />
+              {/* Conta do Grin: abre o menu do usuário (Ver como, idioma, sessões, notas do protótipo, sair) */}
+              <button type="button" className="account" onClick={v.top?.onUser} aria-haspopup="menu" aria-label="Menu do usuário">
+                <span className="avatar ok">{txt(v.top?.initials)}</span>
+                <div><b>{txt(v.top?.name)}</b><small>Ver como: {txt(v.top?.role)}</small></div>
+              </button>
             </div>
           </nav>
           {" "}
           <div className="app-main" style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "height": "100vh"}}>
             {" "}
-            {v.top?.shown ? (
-              <>
-                <header style={{"height": "56px", "flex": "0 0 auto", "display": "flex", "alignItems": "center", "gap": "12px", "padding": "0 20px", "borderBottom": "1px solid var(--border)", "background": "var(--background)", "position": "relative", "zIndex": "15"}}>
-                  {" "}
-                  <button type="button" onClick={v.top?.onSearch} aria-label="Buscar: abre a paleta de comandos" style={{"display": "flex", "alignItems": "center", "gap": "10px", "width": "min(520px, 50vw)", "height": "36px", "padding": "0 8px 0 12px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--muted)", "color": "var(--muted-foreground)", "cursor": "pointer", "fontSize": ".875rem", "textAlign": "left"}} className="hv-e2317508">
-                    {txt(v.Is?.search)}
-                    <span style={{"flex": "1", "whiteSpace": "nowrap", "overflow": "hidden", "textOverflow": "ellipsis"}}>
-                      {"Buscar pessoas, empresas, edições e comunidades"}
-                    </span>
-                    <kbd style={{"fontFamily": "var(--mono)", "fontSize": ".6875rem", "padding": "2px 6px", "border": "1px solid var(--border-strong)", "borderRadius": "5px", "background": "var(--background)", "color": "var(--muted-foreground)"}}>
-                      {txt(v.top?.kbd)}
-                    </kbd>
-                  </button>
-                  {" "}
-                  <div style={{"flex": "1"}} />
-                  {" "}
-                  <button type="button" onClick={v.top?.onUser} aria-haspopup="menu" aria-label="Menu do usuário" style={{"display": "flex", "alignItems": "center", "gap": "10px", "height": "42px", "padding": "0 8px 0 5px", "border": "1px solid transparent", "borderRadius": "var(--radius-sm)", "background": "transparent", "cursor": "pointer", "color": "var(--foreground)"}} className="hv-2da4ded6">
-                    {" "}
-                    <span style={{"width": "32px", "height": "32px", "borderRadius": "999px", "background": "var(--brand-bg)", "color": "var(--brand-fg)", "border": "1px solid var(--brand-bd)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "fontWeight": "600", "fontSize": ".75rem"}}>
-                      {txt(v.top?.initials)}
-                    </span>
-                    {" "}
-                    <span style={{"display": "flex", "flexDirection": "column", "alignItems": "flex-start", "lineHeight": "1.2"}}>
-                      <span style={{"fontWeight": "600", "fontSize": ".8125rem"}}>
-                        {txt(v.top?.name)}
-                      </span>
-                      <span style={{"fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                        {"Ver como: "}
-                        {txt(v.top?.role)}
-                      </span>
-                    </span>
-                    {" "}
-                    <span style={{"display": "inline-flex", "color": "var(--muted-foreground)"}}>
-                      {txt(v.Is?.chevronDown)}
-                    </span>
-                    {" "}
-                  </button>
-                  {" "}
-                  <button type="button" id="canis-topo-recolher" onClick={v.top?.toggle} aria-label="Recolher barra superior" title="Recolher barra superior" style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                    {txt(v.I?.chevronUp)}
-                  </button>
-                  {" "}
-                </header>
-              </>
-            ) : null}
+
             {" "}
             <main id="canis-main" style={{"flex": "1 1 auto", "minHeight": "0", "position": "relative"}}>
               {" "}
@@ -165,25 +141,36 @@ export function CanisView({ v }: { v: any }) {
                   {" "}
                   <section aria-labelledby="canis-list-title" style={{"display": "flex", "flexDirection": "column", "height": "100%", "minHeight": "0", "position": "relative"}}>
                     {" "}
-                    <div style={{"padding": "20px 24px 0", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
+                    <div className="page-header">
                       {" "}
-                      <div style={{"display": "flex", "alignItems": "flex-end", "justifyContent": "space-between", "gap": "16px", "flexWrap": "wrap"}}>
+                      <div className="page-title-row">
                         {" "}
-                        <div style={{"display": "flex", "alignItems": "baseline", "gap": "12px", "flexWrap": "wrap"}}>
+                        <div className="page-title">
                           {" "}
-                          <h1 id="canis-list-title" style={{"margin": "0", "fontSize": "1.375rem", "fontWeight": "650", "letterSpacing": "-0.015em"}}>
+                          <h1 id="canis-list-title">
                             {txt(v.L?.title)}
                           </h1>
                           {" "}
-                          <span aria-live="polite" style={{"color": "var(--muted-foreground)", "fontSize": ".875rem", "fontVariantNumeric": "tabular-nums"}}>
+                          <span aria-live="polite" className="text-secondary" style={{"fontVariantNumeric": "tabular-nums"}}>
                             {txt(v.L?.count)}
                           </span>
                           {" "}
                         </div>
                         {" "}
+                        <div className="toolbar">
+                        {v.L?.exportBtn ? (
+                          <>
+                            <button type="button" className="btn" onClick={v.L?.exportBtn}>
+                              {txt(v.Is?.download)}
+                              <span>
+                                {"Exportar"}
+                              </span>
+                            </button>
+                          </>
+                        ) : null}
                         {v.L?.create ? (
                           <>
-                            <button type="button" onClick={v.L?.create?.onClick} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "36px", "padding": "0 14px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "var(--primary)", "color": "var(--primary-foreground)", "fontWeight": "500", "cursor": "pointer"}} className="hv-7133d57f">
+                            <button type="button" className="btn primary" onClick={v.L?.create?.onClick}>
                               {txt(v.Is?.plus)}
                               <span>
                                 {txt(v.L?.create?.label)}
@@ -191,6 +178,7 @@ export function CanisView({ v }: { v: any }) {
                             </button>
                           </>
                         ) : null}
+                        </div>
                         {" "}
                       </div>
                       {" "}
@@ -262,19 +250,16 @@ export function CanisView({ v }: { v: any }) {
                         </>
                       ) : null}
                       {" "}
-                      <div role="toolbar" aria-label="Busca, filtros e visualização" style={{"display": "flex", "alignItems": "center", "gap": "8px", "flexWrap": "wrap", "paddingBottom": "12px"}}>
+                      <div role="toolbar" aria-label="Busca, filtros e visualização" className="toolbar" style={{"gap": "8px", "paddingBottom": "16px"}}>
                         {" "}
-                        <div style={{"position": "relative", "width": "min(340px, 100%)"}}>
+                        <div className="search">
+                          {txt(v.I?.search)}
                           {" "}
-                          <span style={{"position": "absolute", "left": "10px", "top": "50%", "transform": "translateY(-50%)", "color": "var(--muted-foreground)", "display": "inline-flex", "pointerEvents": "none"}}>
-                            {txt(v.Is?.search)}
-                          </span>
-                          {" "}
-                          <input type="text" role="searchbox" aria-label="Buscar na lista" value={v.L?.search?.value ?? ""} onChange={v.L?.search?.onChange} onKeyDown={v.L?.search?.onKey} placeholder={v.L?.search?.placeholder} autoComplete="off" style={{"width": "100%", "height": "32px", "padding": "0 30px 0 32px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontSize": ".8125rem"}} />
+                          <input type="text" role="searchbox" aria-label="Buscar na lista" value={v.L?.search?.value ?? ""} onChange={v.L?.search?.onChange} onKeyDown={v.L?.search?.onKey} placeholder={v.L?.search?.placeholder} autoComplete="off" className="input" />
                           {" "}
                           {v.L?.search?.clear ? (
                             <>
-                              <button type="button" aria-label="Limpar busca" onClick={v.L?.search?.clear} style={{"position": "absolute", "right": "3px", "top": "50%", "transform": "translateY(-50%)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "26px", "height": "26px", "border": "0", "borderRadius": "6px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                              <button type="button" className="btn ghost xs" aria-label="Limpar busca" onClick={v.L?.search?.clear}>
                                 {txt(v.Is?.x)}
                               </button>
                             </>
@@ -284,8 +269,8 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {v.L?.scope ? (
                           <>
-                            <span style={{"display": "inline-flex", "alignItems": "center", "gap": "4px", "height": "32px", "padding": "0 4px 0 10px", "borderRadius": "var(--radius-sm)", "background": "var(--muted)", "border": "1px solid var(--border)", "fontSize": ".8125rem", "fontWeight": "500"}}>
-                              <span>
+                            <span className="chip">
+                              <span className="chip-label">
                                 {txt(v.L?.scope?.label)}
                               </span>
                               {v.L?.scope?.removable ? (
@@ -295,7 +280,6 @@ export function CanisView({ v }: { v: any }) {
                                   </button>
                                 </>
                               ) : null}
-                              <span style={{"width": "6px"}} />
                             </span>
                           </>
                         ) : null}
@@ -313,11 +297,11 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {arr(v.L?.chips).map((ch, $index: number) => (
                           <Fragment key={$index}>
-                            <span style={{"display": "inline-flex", "alignItems": "center", "height": "32px", "borderRadius": "var(--radius-sm)", "background": "var(--brand-bg)", "border": "1px solid var(--brand-bd)", "color": "var(--brand-fg)", "fontSize": ".8125rem", "fontWeight": "500"}}>
-                              <button type="button" onClick={ch?.onEdit} title="Editar filtro" style={{"height": "30px", "padding": "0 6px 0 10px", "border": "0", "background": "transparent", "color": "inherit", "cursor": "pointer", "fontWeight": "500", "maxWidth": "340px", "overflow": "hidden", "textOverflow": "ellipsis", "whiteSpace": "nowrap"}}>
+                            <span className="chip">
+                              <button type="button" className="chip-label" onClick={ch?.onEdit} title="Editar filtro">
                                 {txt(ch?.label)}
                               </button>
-                              <button type="button" aria-label={ch?.removeLabel} onClick={ch?.onRemove} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "26px", "height": "26px", "marginRight": "2px", "border": "0", "borderRadius": "5px", "background": "transparent", "color": "inherit", "cursor": "pointer"}} className="hv-db4dc83e">
+                              <button type="button" className="chip-remove" aria-label={ch?.removeLabel} onClick={ch?.onRemove}>
                                 {txt(v.Is?.x)}
                               </button>
                             </span>
@@ -326,7 +310,7 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {v.L?.addFilter ? (
                           <>
-                            <button type="button" onClick={v.L?.addFilter} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "32px", "padding": "0 10px", "border": "1px dashed var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500"}} className="hv-2da4ded6">
+                            <button type="button" className="btn dashed" onClick={v.L?.addFilter}>
                               {txt(v.Is?.plus)}
                               <span>
                                 {"Filtro"}
@@ -337,7 +321,7 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {v.L?.clearAll ? (
                           <>
-                            <button type="button" onClick={v.L?.clearAll} style={{"height": "32px", "padding": "0 10px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500", "textDecoration": "underline", "textUnderlineOffset": "2px"}}>
+                            <button type="button" className="link" onClick={v.L?.clearAll}>
                               {"Limpar tudo"}
                             </button>
                           </>
@@ -347,7 +331,7 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {v.L?.views ? (
                           <>
-                            <button type="button" aria-haspopup="menu" onClick={v.L?.views?.onClick} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "32px", "padding": "0 10px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500"}} className="hv-2da4ded6">
+                            <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.views?.onClick}>
                               {txt(v.Is?.layers)}
                               <span>
                                 {txt(v.L?.views?.label)}
@@ -357,30 +341,21 @@ export function CanisView({ v }: { v: any }) {
                           </>
                         ) : null}
                         {" "}
-                        <button type="button" aria-haspopup="dialog" onClick={v.L?.columnsBtn} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "32px", "padding": "0 10px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500"}} className="hv-2da4ded6">
+                        <button type="button" className="btn" aria-haspopup="dialog" onClick={v.L?.columnsBtn}>
                           {txt(v.Is?.columns)}
                           <span>
                             {"Colunas"}
                           </span>
                         </button>
                         {" "}
-                        <button type="button" aria-haspopup="menu" onClick={v.L?.density?.onClick} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "32px", "padding": "0 10px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500"}} className="hv-2da4ded6">
+                        <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.density?.onClick}>
                           {txt(v.Is?.rows)}
                           <span>
                             {txt(v.L?.density?.label)}
                           </span>
                         </button>
                         {" "}
-                        {v.L?.exportBtn ? (
-                          <>
-                            <button type="button" onClick={v.L?.exportBtn} style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "height": "32px", "padding": "0 10px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontSize": ".8125rem", "fontWeight": "500"}} className="hv-2da4ded6">
-                              {txt(v.Is?.download)}
-                              <span>
-                                {"Exportar"}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
+
                         {" "}
                       </div>
                       {" "}
@@ -399,17 +374,17 @@ export function CanisView({ v }: { v: any }) {
                       </>
                     ) : null}
                     {" "}
-                    <div style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
+                    <div data-density={v.L?.densKey} style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
                       {" "}
-                      <table style={sx(v.L?.tableStyle)}>
+                      <table className="table" style={sx(v.L?.tableStyle)}>
                         {" "}
                         <thead>
                           <tr>
                             {" "}
                             {v.L?.selectable ? (
                               <>
-                                <th scope="col" style={sx(v.L?.headSel)}>
-                                  <input type="checkbox" aria-label="Selecionar todas as linhas da página" checked={v.L?.selAll?.checked ?? false} onChange={v.L?.selAll?.onChange} ref={v.L?.selAll?.ref} style={{"width": "16px", "height": "16px", "margin": "0", "accentColor": "var(--primary)", "cursor": "pointer", "verticalAlign": "middle"}} />
+                                <th scope="col" className="select-col" style={sx(v.L?.headSel)}>
+                                  <input type="checkbox" aria-label="Selecionar todas as linhas da página" checked={v.L?.selAll?.checked ?? false} onChange={v.L?.selAll?.onChange} ref={v.L?.selAll?.ref} />
                                 </th>
                               </>
                             ) : null}
@@ -421,7 +396,7 @@ export function CanisView({ v }: { v: any }) {
                                   {" "}
                                   <div style={{"position": "relative", "display": "flex", "alignItems": "center"}}>
                                     {" "}
-                                    <button type="button" onClick={col?.onSort} title={col?.sortTitle} style={sx(col?.btnStyle)} className="hv-60101100">
+                                    <button type="button" onClick={col?.onSort} title={col?.sortTitle} style={sx(col?.btnStyle)}>
                                       <span style={{"overflow": "hidden", "textOverflow": "ellipsis"}}>
                                         {txt(col?.label)}
                                       </span>
@@ -484,8 +459,8 @@ export function CanisView({ v }: { v: any }) {
                                     {" "}
                                     {v.L?.selectable ? (
                                       <>
-                                        <td style={sx(row?.selTd)} onClick={row?.stop}>
-                                          <input type="checkbox" aria-label={row?.selLabel} checked={row?.selected ?? false} onChange={row?.onSel} onClick={row?.stop} style={{"width": "16px", "height": "16px", "margin": "0", "accentColor": "var(--primary)", "cursor": "pointer", "verticalAlign": "middle"}} />
+                                        <td className="select-col" style={sx(row?.selTd)} onClick={row?.stop}>
+                                          <input type="checkbox" aria-label={row?.selLabel} checked={row?.selected ?? false} onChange={row?.onSel} onClick={row?.stop} />
                                         </td>
                                       </>
                                     ) : null}
@@ -669,7 +644,7 @@ export function CanisView({ v }: { v: any }) {
                       </>
                     ) : null}
                     {" "}
-                    <div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "flexWrap": "wrap", "padding": "8px 24px", "borderTop": "1px solid var(--border)", "fontSize": ".8125rem", "color": "var(--muted-foreground)"}}>
+                    <div className="pagination" style={{"padding": "8px 56px", "borderTop": "1px solid var(--border)"}}>
                       {" "}
                       <span style={{"fontVariantNumeric": "tabular-nums"}}>
                         {txt(v.L?.pager?.text)}
@@ -677,9 +652,9 @@ export function CanisView({ v }: { v: any }) {
                       {" "}
                       <div style={{"display": "flex", "alignItems": "center", "gap": "10px"}}>
                         {" "}
-                        <label style={{"display": "flex", "alignItems": "center", "gap": "6px"}}>
+                        <label className="rows-per-page">
                           {"Linhas por página"}
-                          <select value={v.L?.pager?.size ?? ""} onChange={v.L?.pager?.onSize} style={{"height": "30px", "padding": "0 4px", "border": "1px solid var(--input)", "borderRadius": "6px", "background": "var(--field)"}}>
+                          <select className="select" value={v.L?.pager?.size ?? ""} onChange={v.L?.pager?.onSize}>
                             {arr(v.L?.pager?.sizes).map((o, $index: number) => (
                               <Fragment key={$index}>
                                 <option value={o?.value ?? ""} label={o?.label} />

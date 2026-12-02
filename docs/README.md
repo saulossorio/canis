@@ -115,3 +115,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.21 | 02/12/2026 | Canis Lite fora do Canis: virou o Laika, projeto à parte desde 29/10/2026. Sai a pasta `lite/`, o teste das regras deixa de comparar o Lite, e os docs passam a apontar para o Laika (D-58 com nota de atualização). Canis no GitHub, com publicação no GitHub Pages; Next.js 16.4.6. |
 | v0.3.22 | 02/12/2026 | Canis usa o Grin (D-59), etapa 1: tokens, fontes e temas do Grin 3.10; app na versão 0.2.0. |
 | v0.3.23 | 02/12/2026 | Grin, etapa 2 (D-59): barra lateral, Ajuda, Tema e Aparência do Grin; tema e fonte saem do menu do usuário; tela editada à mão, sem o conversor; app na versão 0.3.0. |
+| v0.3.24 | 02/12/2026 | Grin, etapa 3 (D-59): telas de lista com as medidas do Grin, sem barra superior (busca e conta na barra lateral), Revisão e Arquivo no grupo Gestão, Exportar no cabeçalho; app na versão 0.4.0. |

@@ -21,5 +21,6 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 | Data | Arquivos | Mudança |
 |---|---|---|
 | 21/10/2026 | `canis-forms.js`, `canis-core.js`, `canis-lists.js` | Identificação da empresa opcional (RN-EMP-001): CNPJ e identificação sem asterisco; vazios, o formulário avisa "Sem CNPJ, fica mais difícil achar duplicados" e salva; a saúde mostra "Sem identificação" (Atenção); o filtro Situação da identificação ganhou esse valor (`docs/16` §10, item 29) |
+| 02/12/2026 | `canis-app.js`, `canis-lists.js`, `canis-records.js` | Grin (D-59), etapa 3: `st.btn` e `st.badge` com as medidas do Grin; tabela das listas sem fonte, recuo e bordas próprios (vêm de `.table`), densidade da lista seguindo o painel Aparência quando não escolhida; barra lateral com o grupo Gestão (Revisão e Arquivo) e Configurações no rodapé |
 | 02/12/2026 | `canis-app.js` | Grin (D-59): tema e tamanho da fonte saem do menu do usuário e passam ao painel Aparência do Grin, no rodapé da barra lateral; `applyPrefs` deixa de mudar o tema e a fonte |
 | 21/10/2026 | `canis-records.js` e `src/ui/Canis.dc.html` | Barra superior recolhível: a seta no canto da barra recolhe, a seta no alto da barra lateral traz de volta, e o navegador lembra a escolha. A tela passa a ser gerada da cópia do template em `src/ui/` (`docs/16` §10, item 31) |

@@ -35,7 +35,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 | Protótipo (`design/`) | Completo, em roxo, com os dados do Anexo A. Referência; não se edita |
 | Laika (antes Canis Lite) | Projeto à parte desde 29/10/2026 (`Archive/Projects/laika`, repositório próprio). A pasta `lite/` saiu do Canis em 02/12/2026 |
 | Regras (`codigo/src/lib/regras/regras.js`) | Listas, colunas, detecção de problemas, duplicados, gênero pelo nome, CNPJ, NIT, RUT, leitura de valores financeiros. Teste: 77 de 77 em 02/12/2026 (saíram as duas verificações do Lite) |
-| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js, com o Grin 3.10 (D-59): tokens, fontes e temas desde a 0.2.0; barra lateral, Ajuda, Tema e Aparência do Grin desde a 0.3.0 (Next.js 16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
+| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js, com o Grin 3.10 (D-59): tokens, fontes e temas desde a 0.2.0; barra lateral, Ajuda, Tema e Aparência do Grin desde a 0.3.0; telas de lista com as medidas do Grin e sem barra superior desde a 0.4.0 (detalhe, formulários e diálogos ainda com o estilo do protótipo) (Next.js 16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
 
 ### Como o app funciona hoje
 - `src/app/page.tsx` carrega `src/ui/canis-client.tsx` só no navegador.

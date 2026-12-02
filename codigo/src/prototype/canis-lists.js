@@ -403,18 +403,19 @@ export function install(App, K) {
     const { rows, toks } = this.computeList(mod, cfg, s); const total = rows.length;
     const pages = Math.max(1, Math.ceil(total / s.size)); if (s.page > pages) s.page = pages;
     const pageRows = rows.slice((s.page - 1) * s.size, s.page * s.size);
-    const cp = this.colPrefs(mod, cfg); const dens = this.prefs.density[mod] || 'comfortable';
+    const cp = this.colPrefs(mod, cfg); const densSet = this.prefs.density[mod] || null; const dens = densSet || (document.documentElement.dataset.density === 'comfortable' ? 'comfortable' : 'compact'); // sem escolha na lista, vale a densidade do painel Aparência (Grin)
     const visCols = cp.order.map(k => cfg.cols.find(c => c.key === k)).filter(c => c && cp.vis[c.key]);
     const selectable = (cfg.bulk || []).length > 0; const sel = s.sel;
     const pidx = Math.max(0, visCols.findIndex(c => c.primary));
     let left = selectable ? 44 : 0; const lefts = visCols.map((c, i) => { const w = cp.w[c.key] || c.w; const l = left; left += w; return i <= pidx ? l : null; });
-    const sort = s.sort; const padY = dens === 'compact' ? '5px' : '10px';
+    const sort = s.sort;
     const columns = visCols.map((c, i) => {
       const w = cp.w[c.key] || c.w; const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
       return {
         label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : 'none', sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '', iconStyle: { display: 'inline-flex', opacity: so ? 1 : 0.45 },
-        thStyle: { width: w + 'px', minWidth: w + 'px', maxWidth: w + 'px', position: 'sticky', top: 0, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 4 : 3, background: 'var(--table-head)', textAlign: c.num ? 'right' : 'left', padding: 0, borderBottom: '1px solid var(--border)', boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : undefined },
-        btnStyle: { display: 'flex', alignItems: 'center', gap: '4px', width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', height: '36px', padding: '0 10px 0 12px', border: 0, background: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '.75rem', fontWeight: 600, color: 'var(--muted-foreground)', textTransform: 'none', whiteSpace: 'nowrap' },
+        // Grin (D-59): fonte, altura, recuo e cores vêm de .table th; aqui só largura, coluna fixa e alinhamento
+        thStyle: { width: w + 'px', minWidth: w + 'px', maxWidth: w + 'px', position: 'sticky', top: 0, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 4 : 3, textAlign: c.num ? 'right' : 'left', boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : undefined },
+        btnStyle: { width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', cursor: 'pointer', whiteSpace: 'nowrap' },
         onSort: e => { const add = e.shiftKey; const cur = s.sort.find(o => o.key === c.key); if (!add) s.sort = cur ? (cur.dir === 'asc' ? [{ key: c.key, dir: 'desc' }] : []) : [{ key: c.key, dir: 'asc' }]; else { if (cur) { if (cur.dir === 'asc') cur.dir = 'desc'; else s.sort = s.sort.filter(o => o !== cur); } else s.sort.push({ key: c.key, dir: 'asc' }); } this.sync(false); this.render(); },
         sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
         onResize: e => this.startResize(e, mod, c.key, w),
@@ -422,9 +423,9 @@ export function install(App, K) {
     });
     const rowsVM = pageRows.map(r => {
       const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
-      const bg = isSel ? 'var(--row-sel)' : hov ? 'var(--row-hover)' : 'var(--background)';
+      const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
-      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; return { ...cv, tdStyle: { padding: padY + ' 12px', borderBottom: '1px solid var(--border-soft)', background: bg, verticalAlign: 'middle', textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; return { ...cv, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
       const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); if (a.menu) a.menu(e); else a.onClick(e); } }));
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
@@ -432,8 +433,8 @@ export function install(App, K) {
         onClick: () => { if (cfg.open) cfg.open(r); }, onKey: e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); cfg.open && cfg.open(r); } },
         onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
         onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
-        selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg, padding: '0 0 0 14px', width: '44px', borderBottom: '1px solid var(--border-soft)' },
-        actTd: { position: 'sticky', right: 0, zIndex: 1, background: bg, padding: '0 8px', borderBottom: '1px solid var(--border-soft)', width: '1%', whiteSpace: 'nowrap' },
+        selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg },
+        actTd: { position: 'sticky', right: 0, zIndex: 1, background: bg, width: '1%' },
         actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, transition: 'opacity var(--dur)' },
         trStyle: { cursor: cfg.open ? 'pointer' : 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
       };
@@ -468,9 +469,10 @@ export function install(App, K) {
       bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
       empty: emptyKind && !this.loading() ? (emptyKind === 'module' ? { text: cfg.empty.module, action: cfg.empty.moduleAction || null } : emptyKind === 'search' ? { text: 'Nada encontrado para “' + s.q + '”. Tente o e-mail ou parte do nome.', action: s.f.length ? { label: 'Limpar filtros', onClick: () => { s.f = []; this.sync(false); this.render(); } } : null } : { text: cfg.empty.filter, action: { label: 'Limpar filtros', onClick: () => { s.f = []; s.inativos = false; s.view = 'Todas'; this.sync(false); this.render(); } } }) : null,
       pager: { text: total ? C.fmtInt((s.page - 1) * s.size + 1) + '–' + C.fmtInt(Math.min(total, s.page * s.size)) + ' de ' + (total > 10000 ? 'mais de 10.000' : C.fmtInt(total)) : '0 resultados', page: 'Página ' + s.page + ' de ' + pages, size: String(s.size), sizes: [{ value: '25', label: '25' }, { value: '50', label: '50' }, { value: '100', label: '100' }], onSize: e => { s.size = +e.target.value; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, prev: s.page > 1 ? () => { s.page--; this.startLoad(); this.sync(false); this.render(); } : null, next: s.page < pages ? () => { s.page++; this.startLoad(); this.sync(false); this.render(); } : null, prevStyle: st.btn('outline', 'icon', s.page > 1 ? {} : st.disabled), nextStyle: st.btn('outline', 'icon', s.page < pages ? {} : st.disabled), prevDisabled: s.page <= 1, nextDisabled: s.page >= pages },
-      tableStyle: { width: left + (cfg.rowActions ? 190 : 0) + 'px', minWidth: '100%', borderCollapse: 'separate', borderSpacing: 0, tableLayout: 'fixed', fontSize: dens === 'compact' ? '.8125rem' : '.875rem' },
-      headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5, background: 'var(--table-head)', width: '44px', padding: '0 0 0 14px', borderBottom: '1px solid var(--border)' },
-      headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, background: 'var(--table-head)', borderBottom: '1px solid var(--border)', width: '190px' },
+      // Grin (D-59): a densidade da lista vai como data-density na tabela; fonte, altura das linhas e bordas vêm de .table
+      densKey: densSet || undefined, tableStyle: { width: left + (cfg.rowActions ? 190 : 0) + 'px', minWidth: '100%', tableLayout: 'fixed' },
+      headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5 },
+      headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, width: '190px' },
     };
   };
   P.startResize = function (e, mod, key, w0) {
