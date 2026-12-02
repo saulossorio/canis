@@ -5,7 +5,7 @@ Registro dos 175 chamados de melhoria do Sirius levantados pela equipe de Leads,
 * **Fonte:** documento "Chamados Leads, Triangulação: melhorias em sistema (doc geral)", recebido em 29/09/2026, com 176 entradas no índice e 463 capturas de tela. Uma entrada do índice é a continuação do título da anterior, por isso o registro tem 175 itens.
 * **Base de comparação:** documentos 00 a 13 deste projeto na versão v0.3.
 * **Método:** cada chamado foi lido junto com as capturas. O campo "Imagens" descreve o que elas mostram, sem reproduzi-las. A cobertura foi avaliada contra regras (RN), requisitos (RF), decisões (D), questões (Q), requisitos não funcionais (NFR) e seções dos documentos (por exemplo, 05 §4).
-* **Confidencialidade:** seguindo 10 §12 e RN-LGP-009, nomes de pessoas, e-mails, telefones e nomes de empresas clientes não foram transcritos, e as capturas não foram reproduzidas. Os links do ClickUp foram mantidos para consulta interna.
+* **Confidencialidade:** seguindo 10 §12 e RN-LGP-009, nomes de pessoas, e-mails, telefones e nomes de empresas clientes não foram transcritos, e as capturas não foram reproduzidas. Os links e números dos chamados no sistema de tarefas foram retirados, porque o repositório é público.
 * **Numeração:** SIR-001 a SIR-175, agrupados por tema. Cada registro traz o número do item no documento original.
 * **Situação dos chamados:** segundo a equipe de Leads, nenhum chamado está confirmado como resolvido no Sirius, inclusive os marcados como concluídos. A situação que aparece em cada item é a declarada no documento, sem validação, e todos os itens ficam abertos para revisão.
 * **Decisão de escopo:** nem todo item será adotado no Canis. Alguns serão discutidos antes, quanto à viabilidade e à conveniência para o projeto. O registro mapeia todos, com campos para a validação e para a decisão de cada um (seções 2 e 7).
@@ -452,7 +452,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-001 · Campos obrigatórios da empresa (país, CNPJ, inscrições estadual e municipal)
 
-**Original:** item 41 · **Prioridade:** Imediata · **Chamado:** [86a5ebprx](https://app.clickup.com/t/86a5ebprx) · **Situação declarada:** Concluído, em produção
+**Original:** item 41 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -470,7 +470,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-002 · Campos obrigatórios com asterisco
 
-**Original:** item 40 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 40 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -486,7 +486,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-003 · Novo layout do cadastro de empresas
 
-**Original:** item 89 · **Prioridade:** Imediata · **Chamado:** [86a5ebprx](https://app.clickup.com/t/86a5ebprx) · **Situação declarada:** Concluído, em produção
+**Original:** item 89 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -502,7 +502,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-004 · CNPJ colado com pontuação perdia os dois últimos dígitos
 
-**Original:** item 42 · **Prioridade:** Imediata · **Chamado:** [86a4kdzva](https://app.clickup.com/t/86a4kdzva) · **Situação declarada:** Concluído, em produção
+**Original:** item 42 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -522,7 +522,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-005 · CNPJ: máscara impedia empresa sem CNPJ, duplicidade e rótulo para empresas estrangeiras
 
-**Original:** item 43 · **Prioridade:** Imediata · **Chamado:** [86afteyqt](https://app.clickup.com/t/86afteyqt) · **Situação declarada:** Em produção
+**Original:** item 43 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -538,7 +538,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-006 · CNPJ: máscara não deixava criar empresa sem CNPJ (segundo chamado)
 
-**Original:** item 44 · **Prioridade:** Imediata · **Chamado:** [86aje2ufn](https://app.clickup.com/t/3052655/86aje2ufn) · **Situação declarada:** Em produção
+**Original:** item 44 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -556,7 +556,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-007 · Inscrição estadual e municipal: erro ao salvar
 
-**Original:** item 83 · **Prioridade:** Imediata · **Chamado:** [86a8njdpu](https://app.clickup.com/t/86a8njdpu) · **Situação declarada:** Em produção
+**Original:** item 83 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar.
 
@@ -576,7 +576,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-008 · Nome fantasia passa a ser "nome crachá empresa"
 
-**Original:** item 97 · **Prioridade:** Imediata · **Chamado:** [86ak2tkkj](https://app.clickup.com/t/3052655/86ak2tkkj) · **Situação declarada:** Na fila
+**Original:** item 97 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -594,7 +594,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-009 · Histórico de nomes da empresa
 
-**Original:** item 96 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 96 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-11).
 
@@ -612,7 +612,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-010 · Padrões de escrita da razão social
 
-**Original:** item 98 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 98 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar.
 
@@ -630,7 +630,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-011 · Segmentos, segmento pesquisa, setor e estrutura administrativa
 
-**Original:** item 137 · **Prioridade:** Imediata (pedido da diretoria) · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 137 · **Prioridade:** Imediata (pedido da diretoria) · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-05).
 
@@ -648,7 +648,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-012 · Setores: corrigir os dados do campo que era texto livre
 
-**Original:** item 131 · **Prioridade:** Imediata · **Chamado:** [86acjfjnw](https://app.clickup.com/t/86acjfjnw) · **Situação declarada:** Na fila
+**Original:** item 131 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -664,7 +664,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-013 · Número de funcionários: obrigatório e com definição clara
 
-**Original:** item 104 · **Prioridade:** Imediata · **Chamado:** [86ad09m1h](https://app.clickup.com/t/86ad09m1h) · **Situação declarada:** Concluído, em produção
+**Original:** item 104 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-07).
 
@@ -682,7 +682,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-014 · Novos campos de infraestrutura de TI (notebooks, multifuncionais, servidores virtuais)
 
-**Original:** item 82 · **Prioridade:** Média (incluído por ser simples) · **Chamado:** [86a41dc7a](https://app.clickup.com/t/86a41dc7a) · **Situação declarada:** Concluído, em produção
+**Original:** item 82 · **Prioridade:** Média (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-07).
 
@@ -700,7 +700,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-015 · Nº de notebooks e nº de servidores virtuais (criar campos)
 
-**Original:** item 100 · **Prioridade:** Imediata · **Chamado:** [86a41dc7a](https://app.clickup.com/t/86a41dc7a) · **Situação declarada:** Concluído, em produção
+**Original:** item 100 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-07).
 
@@ -716,7 +716,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-016 · Retirar o campo "Informações extras (descrição)"
 
-**Original:** item 87 · **Prioridade:** Média · **Chamado:** [86a361ky9](https://app.clickup.com/t/86a361ky9) · **Situação declarada:** Concluído, em produção
+**Original:** item 87 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -734,7 +734,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-017 · Informações extras: opções duplicadas no combo e nas caixas
 
-**Original:** item 88 · **Prioridade:** Imediata · **Chamado:** [86a5d9a4t](https://app.clickup.com/t/86a5d9a4t) · **Situação declarada:** Concluído, em produção
+**Original:** item 88 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -752,7 +752,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-018 · Opções repetidas nos combos e caixas (optins)
 
-**Original:** item 110 · **Prioridade:** Imediata · **Chamado:** vinculado a outro chamado · **Situação declarada:** Concluído, em produção
+**Original:** item 110 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -766,7 +766,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-019 · Salvar edição: o sistema não salvava e não dizia o motivo
 
-**Original:** item 124 · **Prioridade:** Imediata · **Chamado:** [86a88uqw8](https://app.clickup.com/t/86a88uqw8) · **Situação declarada:** Concluído, em produção
+**Original:** item 124 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -780,7 +780,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-020 · Empresas patrocinadoras surgindo sozinhas com nome de cota
 
-**Original:** item 111 · **Prioridade:** Imediata · **Chamado:** [86ahhmzeb](https://app.clickup.com/t/3052655/86ahhmzeb) · **Situação declarada:** Na fila
+**Original:** item 111 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -798,7 +798,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-021 · Caixa "indicação de empresa"
 
-**Original:** item 53 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 53 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-17).
 
@@ -818,7 +818,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-022 · Situação "Empresa sem CIO": a automação parou e deixou empresas em falso ativo
 
-**Original:** item 126 · **Prioridade:** Imediata · **Chamado:** [86aj0et9m](https://app.clickup.com/t/3052655/86aj0et9m) · **Situação declarada:** Concluído, em produção
+**Original:** item 126 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
 
@@ -838,7 +838,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-023 · Empresa ativa sem CIO: o sistema não pode permitir
 
-**Original:** item 135 · **Prioridade:** Imediata · **Chamado:** [86a74p5r7](https://app.clickup.com/t/86a74p5r7) · **Situação declarada:** Concluído, em produção
+**Original:** item 135 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
 
@@ -858,7 +858,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-024 · "Sem CIO" em empresas patrocinadoras (relacionamento Comercial Evento)
 
-**Original:** item 133 · **Prioridade:** Imediata · **Chamado:** [86aemg8wb](https://app.clickup.com/t/86aemg8wb) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 133 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03, L-04).
 
@@ -876,7 +876,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-025 · Empresa aparece "sem CIO" mesmo tendo CIO
 
-**Original:** item 132 · **Prioridade:** Imediata · **Chamado:** [86ajzy12j](https://app.clickup.com/t/3052655/86ajzy12j) · **Situação declarada:** Na fila
+**Original:** item 132 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
 
@@ -894,7 +894,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-026 · Situação da empresa patrocinadora afetava inscrições no EVE
 
-**Original:** item 134 · **Prioridade:** Imediata · **Chamado:** não informado · **Situação declarada:** Concluído, em produção
+**Original:** item 134 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01, L-03).
 
@@ -912,7 +912,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-027 · Atualizar as opções de situação da empresa
 
-**Original:** item 129 · **Prioridade:** Longa (incluído por ser simples) · **Chamado:** [86a5d9a4t](https://app.clickup.com/t/86a5d9a4t), incorporado a [86a5ebprx](https://app.clickup.com/t/86a5ebprx) · **Situação declarada:** Concluído, em produção
+**Original:** item 129 · **Prioridade:** Longa (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
 
@@ -930,7 +930,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-028 · Retirar a opção "Selecione" da situação da empresa
 
-**Original:** item 127 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 127 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -946,7 +946,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-029 · Dizer de qual situação se trata
 
-**Original:** item 128 · **Prioridade:** Longa (incluído por ser simples) · **Chamado:** incorporado a outro chamado · **Situação declarada:** Concluído, em produção
+**Original:** item 128 · **Prioridade:** Longa (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -962,7 +962,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-030 · Retirar a pré-seleção "Ativas" da pesquisa avançada
 
-**Original:** item 130 · **Prioridade:** Imediata · **Chamado:** [86a309ex2](https://app.clickup.com/t/86a309ex2) · **Situação declarada:** Concluído, em produção
+**Original:** item 130 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -980,7 +980,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-031 · Empresa inativa aparecia no relatório filtrado por país
 
-**Original:** item 125 · **Prioridade:** Imediata · **Chamado:** [86ajfb4pk](https://app.clickup.com/t/3052655/86ajfb4pk) · **Situação declarada:** Concluído, com questionamento adicional ao desenvolvedor
+**Original:** item 125 · **Prioridade:** Imediata · **Situação declarada:** Concluído, com questionamento adicional ao desenvolvedor
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -998,7 +998,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-032 · Diferenciar por cores empresas patrocinadoras e empresas de CIO
 
-**Original:** item 56 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 56 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-03).
 
@@ -1018,7 +1018,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-033 · Nova seção para desenhar a estrutura da empresa
 
-**Original:** item 3 · **Prioridade:** Imediata · **Chamado:** [86ajqqjhr](https://app.clickup.com/t/3052655/86ajqqjhr) · **Situação declarada:** Na fila
+**Original:** item 3 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-11).
 
@@ -1036,7 +1036,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-034 · Guarda-chuva de empresas: grupos, matriz e filiais
 
-**Original:** item 69 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 69 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-11).
 
@@ -1054,7 +1054,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-035 · Campo Institucional: esclarecer ou retirar
 
-**Original:** item 11 · **Prioridade:** Imediata · **Chamado:** [86ag4wp91](https://app.clickup.com/t/86ag4wp91) · **Situação declarada:** Na fila
+**Original:** item 11 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-16).
 
@@ -1072,7 +1072,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-036 · Aba Rankings: manter e reestruturar
 
-**Original:** item 12 · **Prioridade:** Imediata · **Chamado:** [86ag5f4mp](https://app.clickup.com/t/86ag5f4mp) · **Situação declarada:** Na fila
+**Original:** item 12 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-12).
 
@@ -1090,7 +1090,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-037 · Ocultar a aba Comercial
 
-**Original:** item 15 · **Prioridade:** Imediata · **Chamado:** [86ad9ujqy](https://app.clickup.com/t/86ad9ujqy) · **Situação declarada:** Na fila
+**Original:** item 15 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -1108,7 +1108,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-038 · Aba Responsável comercial: reestruturar
 
-**Original:** item 16 · **Prioridade:** Imediata · **Chamado:** [86ag74u5y](https://app.clickup.com/t/86ag74u5y) · **Situação declarada:** Na fila
+**Original:** item 16 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-13).
 
@@ -1126,7 +1126,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-039 · Abas Visitas efetuadas e Canais: explicar e manter como histórico
 
-**Original:** item 17 · **Prioridade:** Imediata · **Chamado:** [86ag773z6](https://app.clickup.com/t/86ag773z6) · **Situação declarada:** Na fila
+**Original:** item 17 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -1144,7 +1144,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-040 · Visitas a empresas na pessoa
 
-**Original:** item 25 · **Prioridade:** Imediata · **Chamado:** [86ag773z6](https://app.clickup.com/t/86ag773z6) · **Situação declarada:** Na fila
+**Original:** item 25 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -1164,7 +1164,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-041 · País diferente entre os dados gerais e o endereço da empresa
 
-**Original:** item 115 · **Prioridade:** Imediata · **Chamado:** [86a4va18u](https://app.clickup.com/t/86a4va18u), incorporado a [86a5ebprx](https://app.clickup.com/t/86a5ebprx) · **Situação declarada:** Concluído, em produção
+**Original:** item 115 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1184,7 +1184,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-042 · Triangulação entre país, país do endereço e moeda parou
 
-**Original:** item 114 · **Prioridade:** Imediata · **Chamado:** [86a2br4pt](https://app.clickup.com/t/86a2br4pt) · **Situação declarada:** Concluído, em produção
+**Original:** item 114 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1202,7 +1202,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-043 · Empresas com país divergente: lista para correção
 
-**Original:** item 116 · **Prioridade:** Imediata · **Chamado:** [86a4rzkeb](https://app.clickup.com/t/86a4rzkeb) · **Situação declarada:** Concluído, em produção
+**Original:** item 116 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -1220,7 +1220,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-044 · Estados nulos ou preenchidos incorretamente
 
-**Original:** item 117 · **Prioridade:** Imediata · **Chamado:** [86a4tz05v](https://app.clickup.com/t/86a4tz05v) · **Situação declarada:** Concluído, em produção
+**Original:** item 117 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1238,7 +1238,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-045 · Países sem lista de estados
 
-**Original:** item 118 · **Prioridade:** Imediata · **Chamado:** [86a5c45d9](https://app.clickup.com/t/86a5c45d9) · **Situação declarada:** Em produção
+**Original:** item 118 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1258,7 +1258,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-046 · Colômbia sem lista de departamentos na pesquisa do relatório
 
-**Original:** item 119 · **Prioridade:** Imediata · **Chamado:** [86a6652hd](https://app.clickup.com/t/86a6652hd) · **Situação declarada:** Em produção
+**Original:** item 119 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1278,7 +1278,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-047 · Combo de estados: seleção múltipla e título
 
-**Original:** item 52 · **Prioridade:** Imediata · **Chamado:** [86a9t2x1w](https://app.clickup.com/t/86a9t2x1w) · **Situação declarada:** Em produção
+**Original:** item 52 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1296,7 +1296,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-048 · Pesquisa avançada: estado só do Brasil e sem filtro de país
 
-**Original:** item 5 · **Prioridade:** Imediata · **Chamado:** [86akh33pd](https://app.clickup.com/t/3052655/86akh33pd) · **Situação declarada:** Na fila
+**Original:** item 5 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1314,7 +1314,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-049 · Chile: a capital não aparece na lista de estados
 
-**Original:** item 31 · **Prioridade:** Imediata · **Chamado:** [86afq7zvf](https://app.clickup.com/t/3052655/86afq7zvf) · **Situação declarada:** Em produção
+**Original:** item 31 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1332,7 +1332,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-050 · México: cidades duplicadas no Distrito Federal
 
-**Original:** item 62 · **Prioridade:** Imediata · **Chamado:** [86aj6mbdq](https://app.clickup.com/t/3052655/86aj6mbdq) · **Situação declarada:** Na fila
+**Original:** item 62 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
 
@@ -1350,7 +1350,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-051 · Endereço da empresa e da pessoa: tipos, cópias e home office
 
-**Original:** item 13 · **Prioridade:** Imediata · **Chamado:** [86a8uwy72](https://app.clickup.com/t/86a8uwy72) · **Situação declarada:** Na fila
+**Original:** item 13 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -1368,7 +1368,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-052 · Endereço da empresa: campos obrigatórios
 
-**Original:** item 63 · **Prioridade:** Média · **Chamado:** feito junto com outros chamados · **Situação declarada:** Concluído, em produção
+**Original:** item 63 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -1386,7 +1386,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-053 · Número do endereço com letras e caracteres especiais
 
-**Original:** item 99 · **Prioridade:** Imediata · **Chamado:** estudado junto com outro chamado · **Situação declarada:** Concluído com ressalva: não foi possível resolver
+**Original:** item 99 · **Prioridade:** Imediata · **Situação declarada:** Concluído com ressalva: não foi possível resolver
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1404,7 +1404,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-054 · CEP preenche o endereço automaticamente
 
-**Original:** item 45 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 45 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -1424,7 +1424,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-055 · Histórico financeiro: faturamento e investimento em TI por ano
 
-**Original:** item 65 · **Prioridade:** Imediata · **Chamado:** [86a0hm299](https://app.clickup.com/t/86a0hm299) · **Situação declarada:** Versão 1.0 em produção desde 11/2025; versão 2.0 priorizada pelo comitê de sistemas
+**Original:** item 65 · **Prioridade:** Imediata · **Situação declarada:** Versão 1.0 em produção desde 11/2025; versão 2.0 priorizada pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
 
@@ -1444,7 +1444,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-056 · Retirar os campos financeiros em faixa e alinhar a moeda ao país
 
-**Original:** item 64 · **Prioridade:** Imediata · **Chamado:** [86a4ataru](https://app.clickup.com/t/86a4ataru) · **Situação declarada:** Concluído, em produção
+**Original:** item 64 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1462,7 +1462,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-057 · Moeda alinhada ao país
 
-**Original:** item 90 · **Prioridade:** Imediata · **Chamado:** incluído no chamado [86a4ataru](https://app.clickup.com/t/86a4ataru) · **Situação declarada:** Concluído, em produção
+**Original:** item 90 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1478,7 +1478,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-058 · Moeda: a triangulação com o país parou
 
-**Original:** item 91 · **Prioridade:** Imediata · **Chamado:** [86aj4ttjw](https://app.clickup.com/t/3052655/86aj4ttjw) · **Situação declarada:** Concluído, em produção
+**Original:** item 91 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1498,7 +1498,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-059 · Conversão automática de moeda
 
-**Original:** item 92 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 92 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -1516,7 +1516,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-060 · Percentual de investimento em TI (campo calculado)
 
-**Original:** item 80 · **Prioridade:** Imediata · **Chamado:** [86a655gmn](https://app.clickup.com/t/86a655gmn) · **Situação declarada:** Concluído, em produção
+**Original:** item 80 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
 
@@ -1536,7 +1536,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-061 · Percentual de investimento de empresa mista parou de calcular
 
-**Original:** item 78 · **Prioridade:** Imediata · **Chamado:** [86aekb12y](https://app.clickup.com/t/86aekb12y) · **Situação declarada:** Em produção
+**Original:** item 78 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
 
@@ -1554,7 +1554,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-062 · Maior investimento sempre no topo
 
-**Original:** item 81 · **Prioridade:** Imediata · **Chamado:** analisado junto com outro chamado · **Situação declarada:** Concluído com ressalva: o desenvolvedor informou que não é possível
+**Original:** item 81 · **Prioridade:** Imediata · **Situação declarada:** Concluído com ressalva: o desenvolvedor informou que não é possível
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1572,7 +1572,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-063 · Liberar a aba Histórico financeiro para RP
 
-**Original:** item 70 · **Prioridade:** Imediata · **Chamado:** [86aehzekb](https://app.clickup.com/t/3052655/86aehzekb) · **Situação declarada:** Em produção
+**Original:** item 70 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1590,7 +1590,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-064 · Dado anterior vale como principal quando não há outro
 
-**Original:** item 71 · **Prioridade:** Imediata · **Chamado:** [86ad2qxey](https://app.clickup.com/t/86ad2qxey) · **Situação declarada:** Em produção
+**Original:** item 71 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
 
@@ -1608,7 +1608,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-065 · Correções financeiras no relatório Vínculos Empresariais
 
-**Original:** item 72 · **Prioridade:** Imediata · **Chamado:** [86ad41g5m](https://app.clickup.com/t/86ad41g5m) · **Situação declarada:** Em produção
+**Original:** item 72 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
 
@@ -1626,7 +1626,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-066 · Histórico financeiro: melhorias da fase 2
 
-**Original:** item 73 · **Prioridade:** Imediata · **Chamado:** [86adnxya0](https://app.clickup.com/t/86adnxya0) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 73 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
 
@@ -1644,7 +1644,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-067 · Pesquisa própria: quatro valores, Capex e Opex
 
-**Original:** item 74 · **Prioridade:** Imediata · **Chamado:** [86ajd6rhr](https://app.clickup.com/t/3052655/86ajd6rhr) · **Situação declarada:** Em produção
+**Original:** item 74 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
 
@@ -1664,7 +1664,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-068 · Relatório financeiro: percentual desconfigurado e moeda errada
 
-**Original:** itens 75 e 76 · **Prioridade:** Imediata · **Chamado:** [86ajd6bdj](https://app.clickup.com/t/3052655/86ajd6bdj) · **Situação declarada:** Em produção
+**Original:** itens 75 e 76 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1682,7 +1682,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-069 · Relatório com moeda errada e percentual com muitas casas
 
-**Original:** item 163 · **Prioridade:** Média · **Chamado:** [86aae3hxd](https://app.clickup.com/t/86aae3hxd) e [86ajd6bdj](https://app.clickup.com/t/3052655/86ajd6bdj) · **Situação declarada:** Em produção
+**Original:** item 163 · **Prioridade:** Média · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1698,7 +1698,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-070 · Fontes e links dos dados financeiros somem
 
-**Original:** item 77 · **Prioridade:** Imediata · **Chamado:** [86ajd71e5](https://app.clickup.com/t/3052655/86ajd71e5) · **Situação declarada:** Em produção
+**Original:** item 77 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1716,7 +1716,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-071 · Histórico financeiro: melhorias da fase 3
 
-**Original:** item 79 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 79 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
 
@@ -1734,7 +1734,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-072 · Percentual de investimento também para dados antigos
 
-**Original:** item 159 · **Prioridade:** Imediata · **Chamado:** [86ajrzuhh](https://app.clickup.com/t/3052655/86ajrzuhh) · **Situação declarada:** Na fila
+**Original:** item 159 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
 
@@ -1752,7 +1752,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-073 · Contatos da empresa, da pessoa e de terceiros
 
-**Original:** item 29 · **Prioridade:** Imediata · **Chamado:** [86a9r6pne](https://app.clickup.com/t/86a9r6pne) · **Situação declarada:** Na fila
+**Original:** item 29 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08).
 
@@ -1770,7 +1770,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-074 · Contatos da empresa copiados para a pessoa
 
-**Original:** item 28 · **Prioridade:** Imediata · **Chamado:** [86acbdc3c](https://app.clickup.com/t/86acbdc3c) · **Situação declarada:** Cancelamento do chamado solicitado ao desenvolvedor
+**Original:** item 28 · **Prioridade:** Imediata · **Situação declarada:** Cancelamento do chamado solicitado ao desenvolvedor
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08, L-19).
 
@@ -1788,7 +1788,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-075 · Contato da empresa: título e obrigatórios
 
-**Original:** item 46 · **Prioridade:** Média · **Chamado:** feito junto com outros chamados · **Situação declarada:** Concluído, em produção
+**Original:** item 46 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08).
 
@@ -1806,7 +1806,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-076 · Contato vindo de parceria ou site: levar ao relatório
 
-**Original:** item 47 · **Prioridade:** Imediata · **Chamado:** [86ac8ug3e](https://app.clickup.com/t/86ac8ug3e) · **Situação declarada:** Na fila
+**Original:** item 47 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-17).
 
@@ -1824,7 +1824,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-077 · Incluir mais de um contato já na inserção
 
-**Original:** item 48 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 48 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1840,7 +1840,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-078 · Celular do Brasil: copiar e máscara
 
-**Original:** item 32 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 32 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1858,7 +1858,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-079 · Celular internacional
 
-**Original:** item 33 · **Prioridade:** Imediata · **Chamado:** não localizado · **Situação declarada:** Concluído, em produção
+**Original:** item 33 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1874,7 +1874,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-080 · Telefones dos EUA no formato brasileiro
 
-**Original:** item 139 · **Prioridade:** Não informada · **Chamado:** [86aae32c5](https://app.clickup.com/t/86aae32c5) · **Situação declarada:** Na fila
+**Original:** item 139 · **Prioridade:** Não informada · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1892,7 +1892,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-081 · Telefones duplicados ao levar a pessoa para outra empresa
 
-**Original:** item 140 · **Prioridade:** Média · **Chamado:** [86a30g6r4](https://app.clickup.com/t/86a30g6r4) · **Situação declarada:** Na fila
+**Original:** item 140 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1908,7 +1908,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-082 · Inativar o e-mail deixava a pessoa sem e-mail
 
-**Original:** item 60 · **Prioridade:** Imediata · **Chamado:** [86a81nwd5](https://app.clickup.com/t/86a81nwd5) · **Situação declarada:** Na fila
+**Original:** item 60 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1926,7 +1926,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-083 · E-mails marcados com ".old"
 
-**Original:** item 105 · **Prioridade:** Imediata · **Chamado:** [86a5enrba](https://app.clickup.com/t/86a5enrba) · **Situação declarada:** Concluído, em produção
+**Original:** item 105 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1944,7 +1944,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-084 · Duplicidade de contatos
 
-**Original:** item 57 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 57 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1962,7 +1962,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-085 · Mesclar cadastros duplicados
 
-**Original:** item 93 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 93 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1980,7 +1980,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-086 · Sugerir pessoas existentes enquanto se digita o nome
 
-**Original:** item 10 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 10 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -1998,7 +1998,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-087 · Situação da pessoa: só Ativo e Inativo
 
-**Original:** item 19 · **Prioridade:** Imediata · **Chamado:** [86ag7aaw8](https://app.clickup.com/t/86ag7aaw8) · **Situação declarada:** Na fila
+**Original:** item 19 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2016,7 +2016,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-088 · Situação da pessoa: ocultar opções em desuso
 
-**Original:** item 136 · **Prioridade:** Média · **Chamado:** [86a5d9at7](https://app.clickup.com/t/86a5d9at7) e [86a4jvdb2](https://app.clickup.com/t/3052655/86a4jvdb2) · **Situação declarada:** Concluído, em produção
+**Original:** item 136 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2034,7 +2034,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-089 · Exclusão definitiva de pessoa não era definitiva
 
-**Original:** item 6 · **Prioridade:** Imediata · **Chamado:** [86ad8eyu6](https://app.clickup.com/t/86ad8eyu6) · **Situação declarada:** Na fila
+**Original:** item 6 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2052,7 +2052,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-090 · Foto: não é possível excluir
 
-**Original:** item 21 · **Prioridade:** Imediata · **Chamado:** [86a9r6b8u](https://app.clickup.com/t/86a9r6b8u) · **Situação declarada:** Na fila
+**Original:** item 21 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-08, L-16).
 
@@ -2070,7 +2070,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-091 · Foto: não é possível excluir (segundo chamado)
 
-**Original:** item 67 · **Prioridade:** Imediata · **Chamado:** [86a9r6b8u](https://app.clickup.com/t/3052655/86a9r6b8u) · **Situação declarada:** Na fila
+**Original:** item 67 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-16).
 
@@ -2086,7 +2086,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-092 · Estado civil: retirar
 
-**Original:** item 18 · **Prioridade:** Imediata · **Chamado:** [86ag79cu6](https://app.clickup.com/t/86ag79cu6) · **Situação declarada:** Na fila
+**Original:** item 18 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -2104,7 +2104,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-093 · Natural de: retirar
 
-**Original:** item 22 · **Prioridade:** Imediata · **Chamado:** [86ag7vgvd](https://app.clickup.com/t/86ag7vgvd) · **Situação declarada:** Na fila
+**Original:** item 22 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -2122,7 +2122,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-094 · Data de nascimento: permitir digitar
 
-**Original:** item 55 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 55 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -2140,7 +2140,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-095 · Passaporte
 
-**Original:** item 120 · **Prioridade:** Imediata · **Chamado:** [86afjakvn](https://app.clickup.com/t/3052655/86afjakvn) · **Situação declarada:** Na fila
+**Original:** item 120 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -2158,7 +2158,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-096 · Sexo passa a ser Gênero
 
-**Original:** item 123 · **Prioridade:** Imediata · **Chamado:** [86a700ugw](https://app.clickup.com/t/3052655/86a700ugw) · **Situação declarada:** Em produção, mas questionado porque a alteração não apareceu no Sirius
+**Original:** item 123 · **Prioridade:** Imediata · **Situação declarada:** Em produção, mas questionado porque a alteração não apareceu no Sirius
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2174,7 +2174,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-097 · Caixa "Receber news": o que faz
 
-**Original:** item 27 · **Prioridade:** Média · **Chamado:** [86agb9x2d](https://app.clickup.com/t/86agb9x2d) · **Situação declarada:** Na fila
+**Original:** item 27 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
 
@@ -2192,7 +2192,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-098 · Dados inativos poluem a visualização
 
-**Original:** item 54 · **Prioridade:** Imediata · **Chamado:** [86ag8faxc](https://app.clickup.com/t/86ag8faxc) · **Situação declarada:** Na fila
+**Original:** item 54 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2208,7 +2208,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-099 · Observação da pessoa perde o espaçamento
 
-**Original:** item 107 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 107 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2226,7 +2226,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-100 · Observação da pessoa não sai no relatório
 
-**Original:** item 108 · **Prioridade:** Imediata · **Chamado:** vinculado ao chamado [86a52nmgq](https://app.clickup.com/t/86a52nmgq) · **Situação declarada:** Concluído, em produção
+**Original:** item 108 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
 
@@ -2244,7 +2244,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-101 · Observação da empresa não sai no relatório
 
-**Original:** item 109 · **Prioridade:** Imediata · **Chamado:** vinculado a outro chamado · **Situação declarada:** Concluído, em produção
+**Original:** item 109 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
 
@@ -2262,7 +2262,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-102 · Relacionamento de empresa e pessoa: limpar a lista e criar regras
 
-**Original:** item 14 · **Prioridade:** Imediata · **Chamado:** [86a9y7b4e](https://app.clickup.com/t/86a9y7b4e) · **Situação declarada:** Na fila
+**Original:** item 14 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-04).
 
@@ -2280,7 +2280,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-103 · Vínculos empresariais da pessoa e cargos
 
-**Original:** item 30 · **Prioridade:** Imediata · **Chamado:** [86ad9q57b](https://app.clickup.com/t/86ad9q57b) · **Situação declarada:** Na fila
+**Original:** item 30 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-02, L-04).
 
@@ -2298,7 +2298,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-104 · Grau de importância e nível do cargo: incluir CMO
 
-**Original:** item 68 · **Prioridade:** Imediata · **Chamado:** [86ahe51h2](https://app.clickup.com/t/3052655/86ahe51h2) · **Situação declarada:** Em produção no Sirius; demais sistemas aguardando
+**Original:** item 68 · **Prioridade:** Imediata · **Situação declarada:** Em produção no Sirius; demais sistemas aguardando
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-01, L-04, L-15).
 
@@ -2316,7 +2316,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-105 · Nível de cargo: trocar não exclui o anterior
 
-**Original:** item 101 · **Prioridade:** Imediata · **Chamado:** [86ahn41n4](https://app.clickup.com/t/3052655/86ahn41n4) · **Situação declarada:** Concluído, em produção
+**Original:** item 101 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -2334,7 +2334,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-106 · Nível de cargo: mesmo defeito, novo caso
 
-**Original:** item 102 · **Prioridade:** Imediata · **Chamado:** [86akjyu9n](https://app.clickup.com/t/3052655/86akjyu9n) · **Situação declarada:** Na fila
+**Original:** item 102 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -2350,7 +2350,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-107 · Inativações automáticas de empresa e pessoa
 
-**Original:** item 85 · **Prioridade:** Imediata · **Chamado:** [86a48ywjb](https://app.clickup.com/t/86a48ywjb) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 85 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-14).
 
@@ -2370,7 +2370,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-108 · Inativar a empresa de um CIO deve inativar o e-mail da secretária
 
-**Original:** item 84 · **Prioridade:** Imediata · **Chamado:** [86a8f421b](https://app.clickup.com/t/86a8f421b) · **Situação declarada:** Chamado aberto, sem status informado
+**Original:** item 84 · **Prioridade:** Imediata · **Situação declarada:** Chamado aberto, sem status informado
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01, L-08, L-14).
 
@@ -2388,7 +2388,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-109 · Inativar pessoa ou empresa inativa o relacionamento
 
-**Original:** item 86 · **Prioridade:** Imediata · **Chamado:** [86a30g7m2](https://app.clickup.com/t/86a30g7m2) · **Situação declarada:** Concluído, em produção
+**Original:** item 86 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2404,7 +2404,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-110 · Relacionamento "Portal" reativado sozinho em ex-profissionais
 
-**Original:** item 153 · **Prioridade:** Imediata · **Chamado:** [86agf36bw](https://app.clickup.com/t/3052655/86agf36bw) · **Situação declarada:** Concluído, em produção
+**Original:** item 153 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2424,7 +2424,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-111 · Fidelidade: renomear para pontuação Fraterno e retirar a categoria de premiação
 
-**Original:** item 20 · **Prioridade:** Imediata · **Chamado:** [86ag7c3e6](https://app.clickup.com/t/86ag7c3e6) · **Situação declarada:** Na fila
+**Original:** item 20 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-15).
 
@@ -2442,7 +2442,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-112 · Participações em eventos: inclusão pela pessoa e ordem
 
-**Original:** item 23 · **Prioridade:** Imediata · **Chamado:** [86a4mddu0](https://app.clickup.com/t/86a4mddu0) · **Situação declarada:** Na fila
+**Original:** item 23 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-01, L-21).
 
@@ -2460,7 +2460,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-113 · Participações da empresa em ordem cronológica
 
-**Original:** item 113 · **Prioridade:** Imediata · **Chamado:** [86a2br4pt](https://app.clickup.com/t/86a2br4pt) · **Situação declarada:** Concluído, em produção
+**Original:** item 113 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -2478,7 +2478,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-114 · Parceiro SAP, informações de eventos e premiações: explicar a origem
 
-**Original:** item 24 · **Prioridade:** Imediata · **Chamado:** [86ag935wg](https://app.clickup.com/t/86ag935wg) · **Situação declarada:** Na fila
+**Original:** item 24 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-07).
 
@@ -2498,7 +2498,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-115 · Ficha de inscrição do EVE: levar os dados para o Sirius
 
-**Original:** item 66 · **Prioridade:** Imediata · **Chamado:** [86agqbyfq](https://app.clickup.com/t/86agqbyfq) · **Situação declarada:** Na fila
+**Original:** item 66 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01).
 
@@ -2516,7 +2516,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-116 · Participações em eventos: espelhamento em tempo real entre EVE e Sirius
 
-**Original:** item 112 · **Prioridade:** Imediata · **Chamado:** [86aj84cyq](https://app.clickup.com/t/3052655/86aj84cyq) · **Situação declarada:** Na fila; o teste de 25/9/26 falhou
+**Original:** item 112 · **Prioridade:** Imediata · **Situação declarada:** Na fila; o teste de 25/9/26 falhou
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01).
 
@@ -2536,7 +2536,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-117 · Usuário do Portal: tipo de usuário e caixa de newsletter
 
-**Original:** item 26 · **Prioridade:** Imediata · **Chamado:** [86ag9eh46](https://app.clickup.com/t/86ag9eh46) e [86a5pjm3a](https://app.clickup.com/t/3052655/86a5pjm3a) · **Situação declarada:** Na fila, parcialmente concluído
+**Original:** item 26 · **Prioridade:** Imediata · **Situação declarada:** Na fila, parcialmente concluído
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02).
 
@@ -2556,7 +2556,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-118 · Integração com o Salesforce
 
-**Original:** item 1 · **Prioridade:** Não informada · **Chamado:** [86a550wfd](https://app.clickup.com/t/86a550wfd) · **Situação declarada:** Em desenvolvimento pelo projeto de API
+**Original:** item 1 · **Prioridade:** Não informada · **Situação declarada:** Em desenvolvimento pelo projeto de API
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-13).
 
@@ -2574,7 +2574,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-119 · Consulta automática de CNPJ (CNPJá)
 
-**Original:** item 2 · **Prioridade:** Não informada · **Chamado:** [86ach34t6](https://app.clickup.com/t/3052655/86ach34t6) · **Situação declarada:** Em produção
+**Original:** item 2 · **Prioridade:** Não informada · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -2592,7 +2592,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-120 · Aviso automático de alterações de CIOs
 
-**Original:** item 59 · **Prioridade:** Média · **Chamado:** [86a5ayzb6](https://app.clickup.com/t/86a5ayzb6) · **Situação declarada:** Na fila
+**Original:** item 59 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-03, L-20).
 
@@ -2610,7 +2610,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-121 · Avisos para o e-mail geral de Leads
 
-**Original:** item 58 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 58 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-20).
 
@@ -2628,7 +2628,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-122 · Responsáveis comerciais: dados desatualizados
 
-**Original:** item 154 · **Prioridade:** Imediata · **Chamado:** [86a2bk3w4](https://app.clickup.com/t/86a2bk3w4) · **Situação declarada:** Concluído, em produção
+**Original:** item 154 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-13).
 
@@ -2650,7 +2650,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-123 · Catálogo de soluções e catálogo de interesses: a aba certa para cada tipo de empresa
 
-**Original:** item 34 · **Prioridade:** Imediata · **Chamado:** [86a44w7be](https://app.clickup.com/t/86a44w7be) · **Situação declarada:** Concluído, em produção
+**Original:** item 34 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-04, L-09).
 
@@ -2668,7 +2668,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-124 · Relatório do catálogo de interesses
 
-**Original:** item 35 · **Prioridade:** Imediata · **Chamado:** [86a44w7be](https://app.clickup.com/t/86a44w7be) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 35 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
 
@@ -2684,7 +2684,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-125 · Script de carga do catálogo de interesses
 
-**Original:** item 39 · **Prioridade:** Imediata · **Chamado:** [86a5c62bc](https://app.clickup.com/t/86a5c62bc) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 39 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
 
@@ -2700,7 +2700,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-126 · Catálogo de soluções: abas não selecionadas aparecem na tela
 
-**Original:** item 36 · **Prioridade:** Imediata · **Chamado:** [86a7c3jz6](https://app.clickup.com/t/86a7c3jz6) · **Situação declarada:** Concluído, em produção
+**Original:** item 36 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
 
@@ -2718,7 +2718,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-127 · Catálogo de soluções: macro como micro e idioma por país
 
-**Original:** item 37 · **Prioridade:** Imediata · **Chamado:** [86adhwaad](https://app.clickup.com/t/3052655/86adhwaad) · **Situação declarada:** Na fila
+**Original:** item 37 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-09).
 
@@ -2736,7 +2736,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-128 · Script de carga do catálogo de soluções
 
-**Original:** item 38 · **Prioridade:** Imediata · **Chamado:** [86a227v2z](https://app.clickup.com/t/86a227v2z) · **Situação declarada:** Em pausa
+**Original:** item 38 · **Prioridade:** Imediata · **Situação declarada:** Em pausa
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2752,7 +2752,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-129 · Estados de atuação passa a ser abrangência da atuação
 
-**Original:** item 61 · **Prioridade:** Imediata · **Chamado:** [86a34auea](https://app.clickup.com/t/86a34auea) · **Situação declarada:** Na fila
+**Original:** item 61 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
 
@@ -2770,7 +2770,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-130 · Nichos: retirar da pesquisa avançada e do relatório
 
-**Original:** item 103 · **Prioridade:** Imediata · **Chamado:** [86a3k8j5b](https://app.clickup.com/t/86a3k8j5b) · **Situação declarada:** Concluído, em produção
+**Original:** item 103 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2786,7 +2786,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-131 · Relatório do catálogo: seleção múltipla de serviços
 
-**Original:** item 141 · **Prioridade:** Média · **Chamado:** [86a6fa4ec](https://app.clickup.com/t/86a6fa4ec) · **Situação declarada:** Concluído, em produção
+**Original:** item 141 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2802,7 +2802,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-132 · Relatório do catálogo: pessoas da empresa, região e contatos
 
-**Original:** item 142 · **Prioridade:** Média · **Chamado:** [86a74amp7](https://app.clickup.com/t/86a74amp7) · **Situação declarada:** Na fila
+**Original:** item 142 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-09).
 
@@ -2820,7 +2820,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-133 · Relatório "catálogo de soluções outros" publicado por engano
 
-**Original:** item 143 · **Prioridade:** Imediata · **Chamado:** [86a5610g4](https://app.clickup.com/t/86a5610g4) · **Situação declarada:** Concluído, em produção
+**Original:** item 143 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
 
@@ -2836,7 +2836,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-134 · Relatório do catálogo: razão social como primeira coluna
 
-**Original:** item 144 · **Prioridade:** Imediata · **Chamado:** [86a560xfn](https://app.clickup.com/t/86a560xfn) · **Situação declarada:** Concluído, em produção
+**Original:** item 144 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2854,7 +2854,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-135 · Catálogo de soluções: liberar a edição para toda a equipe de Leads
 
-**Original:** item 145 · **Prioridade:** Imediata · **Chamado:** [86a26maup](https://app.clickup.com/t/86a26maup) · **Situação declarada:** Concluído, em produção
+**Original:** item 145 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2872,7 +2872,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-136 · Relatório do catálogo: ajustes iniciais
 
-**Original:** item 146 · **Prioridade:** Imediata · **Chamado:** [86a5610g4](https://app.clickup.com/t/86a5610g4) · **Situação declarada:** Concluído, em produção
+**Original:** item 146 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2892,7 +2892,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-137 · Comunidades: categorizar pessoas automaticamente
 
-**Original:** item 51 · **Prioridade:** Imediata · **Chamado:** [86adcdfhv](https://app.clickup.com/t/86adcdfhv) · **Situação declarada:** Na fila
+**Original:** item 51 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-10).
 
@@ -2910,7 +2910,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-138 · Comunidades: revisar ao alterar dado financeiro
 
-**Original:** item 49 · **Prioridade:** Imediata · **Chamado:** [86a51gdp0](https://app.clickup.com/t/86a51gdp0) · **Situação declarada:** Concluído, em produção
+**Original:** item 49 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-10).
 
@@ -2928,7 +2928,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-139 · Comunidades: edição não funciona na pessoa aberta pela empresa
 
-**Original:** item 50 · **Prioridade:** Imediata · **Chamado:** [86a80qxde](https://app.clickup.com/t/86a80qxde) · **Situação declarada:** Em produção
+**Original:** item 50 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2948,7 +2948,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-140 · Relatório Vínculos Empresariais: filtros para trazer menos dados
 
-**Original:** item 168 · **Prioridade:** Imediata · **Chamado:** [86a3ugg6h](https://app.clickup.com/t/86a3ugg6h) · **Situação declarada:** Concluído no que foi possível implementar
+**Original:** item 168 · **Prioridade:** Imediata · **Situação declarada:** Concluído no que foi possível implementar
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2966,7 +2966,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-141 · Relatório Vínculos Empresariais: seleção múltipla, nulos, limite de linhas e títulos
 
-**Original:** item 169 · **Prioridade:** Imediata · **Chamado:** [86a547k51](https://app.clickup.com/t/86a547k51) · **Situação declarada:** Concluído no que foi possível implementar
+**Original:** item 169 · **Prioridade:** Imediata · **Situação declarada:** Concluído no que foi possível implementar
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -2982,7 +2982,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-142 · Relatório Vínculos Empresariais: dados saem do lugar
 
-**Original:** item 160 · **Prioridade:** Média · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 160 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3000,7 +3000,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-143 · Exportação trazia resultado diferente da tela
 
-**Original:** item 166 · **Prioridade:** Imediata · **Chamado:** [86a8a6adn](https://app.clickup.com/t/86a8a6adn) · **Situação declarada:** Concluído, em produção
+**Original:** item 166 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3018,7 +3018,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-144 · Data da última alteração: alteração de quê?
 
-**Original:** item 174 · **Prioridade:** Imediata · **Chamado:** [86a9cu0am](https://app.clickup.com/t/86a9cu0am) · **Situação declarada:** Priorizado pelo comitê de sistemas
+**Original:** item 174 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3036,7 +3036,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-145 · Filtro por estado trazia empresas de outros estados
 
-**Original:** item 158 · **Prioridade:** Imediata · **Chamado:** [86a6x9e0k](https://app.clickup.com/t/86a6x9e0k) · **Situação declarada:** Concluído, em produção
+**Original:** item 158 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3056,7 +3056,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-146 · Empresas estrangeiras com estado do Brasil no relatório
 
-**Original:** item 157 · **Prioridade:** Média · **Chamado:** [86a2ewxky](https://app.clickup.com/t/86a2ewxky) · **Situação declarada:** Concluído, em produção
+**Original:** item 157 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3076,7 +3076,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-147 · EUA: número antes da rua
 
-**Original:** item 161 · **Prioridade:** Média · **Chamado:** [86a59kw52](https://app.clickup.com/t/86a59kw52) · **Situação declarada:** Concluído, em produção
+**Original:** item 161 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3096,7 +3096,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-148 · Última participação em evento no relatório
 
-**Original:** item 162 · **Prioridade:** Média · **Chamado:** [86a59kw52](https://app.clickup.com/t/86a59kw52) e [86a502gyb](https://app.clickup.com/t/3052655/86a502gyb) · **Situação declarada:** Na fila
+**Original:** item 162 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
 
@@ -3114,7 +3114,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-149 · Observações e situação da pessoa no relatório
 
-**Original:** item 167 · **Prioridade:** Imediata · **Chamado:** [86a52nmgq](https://app.clickup.com/t/86a52nmgq) · **Situação declarada:** Concluído, em produção
+**Original:** item 167 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
 
@@ -3134,7 +3134,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-150 · Relatório mostrava relacionamento antigo
 
-**Original:** item 156 · **Prioridade:** Imediata · **Chamado:** [86a3a2896](https://app.clickup.com/t/86a3a2896) · **Situação declarada:** Concluído, em produção
+**Original:** item 156 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3150,7 +3150,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-151 · Descrever o conteúdo do relatório na tela de pesquisa
 
-**Original:** item 164 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 164 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -3168,7 +3168,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-152 · Seleção múltipla no filtro de cidade
 
-**Original:** item 165 · **Prioridade:** Imediata · **Chamado:** [86akjee5w](https://app.clickup.com/t/3052655/86akjee5w) · **Situação declarada:** Na fila
+**Original:** item 165 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
 
@@ -3186,7 +3186,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-153 · Relatório do catálogo sem pré-visualização
 
-**Original:** item 170 · **Prioridade:** Imediata · **Chamado:** [86a40btyy](https://app.clickup.com/t/86a40btyy) · **Situação declarada:** Concluído, em produção
+**Original:** item 170 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3202,7 +3202,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-154 · Relatórios com empresas em ordens diferentes
 
-**Original:** item 171 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 171 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3218,7 +3218,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-155 · Razão social antes do nome fantasia no relatório
 
-**Original:** item 172 · **Prioridade:** Imediata · **Chamado:** [86a41dc7a](https://app.clickup.com/t/86a41dc7a) · **Situação declarada:** Concluído, em produção
+**Original:** item 172 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3234,7 +3234,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-156 · Relatório não era gerado
 
-**Original:** item 173 · **Prioridade:** Imediata · **Chamado:** [86a48mb9h](https://app.clickup.com/t/86a48mb9h) · **Situação declarada:** Concluído, em produção
+**Original:** item 173 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
 
@@ -3252,7 +3252,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-157 · Filtrar por uma coluna oculta dava erro
 
-**Original:** item 175 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 175 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3270,7 +3270,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-158 · Seleção múltipla no tipo de empresa
 
-**Original:** item 176 · **Prioridade:** Imediata · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 176 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-05).
 
@@ -3288,7 +3288,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-159 · Pesquisa avançada de empresa: retirar opções em desuso
 
-**Original:** item 4 · **Prioridade:** Média · **Chamado:** [86agd8d16](https://app.clickup.com/t/86agd8d16) · **Situação declarada:** Em produção
+**Original:** item 4 · **Prioridade:** Média · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3306,7 +3306,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-160 · Pesquisa avançada de pessoa: retirar o pré-filtro
 
-**Original:** item 121 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 121 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3324,7 +3324,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-161 · Resultados de busca espalhados em muitas páginas
 
-**Original:** item 122 · **Prioridade:** Média · **Chamado:** [86a2yxf7k](https://app.clickup.com/t/86a2yxf7k) · **Situação declarada:** Na fila
+**Original:** item 122 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3338,7 +3338,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-162 · Nível do poder público: filtro trazia opções não pedidas
 
-**Original:** item 95 · **Prioridade:** Imediata · **Chamado:** [86a3dtw3n](https://app.clickup.com/t/3052655/86a3dtw3n) · **Situação declarada:** Na fila
+**Original:** item 95 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3356,7 +3356,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-163 · Gerador de relatório de participação em eventos
 
-**Original:** item 147 · **Prioridade:** Imediata · **Chamado:** [86a3n2b1j](https://app.clickup.com/t/86a3n2b1j) · **Situação declarada:** Concluído, em produção
+**Original:** item 147 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3372,7 +3372,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-164 · Gerador de relatório: desativar se não funciona
 
-**Original:** item 148 · **Prioridade:** Imediata · **Chamado:** [86a3n2b1j](https://app.clickup.com/t/86a3n2b1j) · **Situação declarada:** Concluído, em produção
+**Original:** item 148 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3390,7 +3390,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-165 · Gerador de relatório: erros diversos
 
-**Original:** item 149 · **Prioridade:** Imediata · **Chamado:** [86a3j4f1g](https://app.clickup.com/t/86a3j4f1g) · **Situação declarada:** Concluído, em produção
+**Original:** item 149 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3408,7 +3408,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-166 · Importação em lote de dados
 
-**Original:** item 150 · **Prioridade:** Imediata · **Chamado:** [86akhn8nx](https://app.clickup.com/t/3052655/86akhn8nx) · **Situação declarada:** Na fila
+**Original:** item 150 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3426,7 +3426,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-167 · Log do sistema sem os valores financeiros digitados
 
-**Original:** item 151 · **Prioridade:** Média · **Chamado:** [86a6651vx](https://app.clickup.com/t/86a6651vx) · **Situação declarada:** Na fila
+**Original:** item 151 · **Prioridade:** Média · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3442,7 +3442,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-168 · Relatórios de rankings e de responsáveis comerciais
 
-**Original:** item 152 · **Prioridade:** Imediata · **Chamado:** [86a5pmva4](https://app.clickup.com/t/86a5pmva4) · **Situação declarada:** Em produção
+**Original:** item 152 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-12).
 
@@ -3460,7 +3460,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-169 · Barra de rolagem horizontal sumiu nos relatórios
 
-**Original:** item 155 · **Prioridade:** Imediata · **Chamado:** [86a40bvza](https://app.clickup.com/t/86a40bvza) · **Situação declarada:** Concluído, em produção
+**Original:** item 155 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3476,7 +3476,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-170 · Botão "Remover marcações" não faz nada
 
-**Original:** item 7 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 7 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-21).
 
@@ -3494,7 +3494,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-171 · Botão de chamados de Leads na intranet
 
-**Original:** item 8 · **Prioridade:** Imediata · **Chamado:** [86a5vh49u](https://app.clickup.com/t/86a5vh49u) · **Situação declarada:** Concluído, em produção
+**Original:** item 8 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
 
@@ -3508,7 +3508,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-172 · Receita líquida exibida como link de telefone
 
-**Original:** item 9 · **Prioridade:** Imediata · **Chamado:** [86ajybrzm](https://app.clickup.com/t/3052655/86ajybrzm) · **Situação declarada:** Concluído, em produção
+**Original:** item 9 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
 
@@ -3524,7 +3524,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-173 · Navegador acusava que a página não respondia
 
-**Original:** item 94 · **Prioridade:** Imediata · **Chamado:** não informado · **Situação declarada:** Em produção
+**Original:** item 94 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3540,7 +3540,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-174 · Ordenar os campos por prioridade de uso
 
-**Original:** item 106 · **Prioridade:** Longa · **Chamado:** sem chamado · **Situação declarada:** Sem chamado aberto
+**Original:** item 106 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
@@ -3556,7 +3556,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 #### SIR-175 · Tela de visualização incompleta e desordenada
 
-**Original:** item 138 · **Prioridade:** Imediata · **Chamado:** [86a8e0kkb](https://app.clickup.com/t/86a8e0kkb) · **Situação declarada:** Na fila
+**Original:** item 138 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
 **Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
 
