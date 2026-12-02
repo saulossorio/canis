@@ -15,7 +15,7 @@ Registro dos 175 chamados de melhoria do Sirius levantados pela equipe de Leads,
 
 Situação declarada no documento, sem validação da equipe: 83 itens marcados como concluídos ou em produção, 3 fechados com ressalva, 50 na fila, 6 priorizados pelo comitê de sistemas, 5 parciais ou em andamento, 1 com cancelamento solicitado e 27 que nunca viraram chamado. Segundo a equipe, nenhum está confirmado como resolvido; para o Canis, todos contam como necessidades em aberto.
 
-Cobertura no Canis: 77 previstos, 46 parciais, 37 lacunas, 10 fora do escopo e 5 que não se aplicam. Decisão de escopo tomada em 02/12/2026 para os 175 itens (D-59 item 18): 84 Adotar, 24 Adotar com ajuste, 32 Adiar para release futura, 6 Resolver fora do Canis e 29 Não adotar. A validação da equipe segue pendente.
+Cobertura no Canis: 77 previstos, 46 parciais, 37 lacunas, 10 fora do escopo e 5 que não se aplicam. Decisão de escopo tomada em 02/12/2026 para os 175 itens (D-59 item 18): 89 Adotar, 22 Adotar com ajuste, 30 Adiar para release futura, 6 Resolver fora do Canis e 28 Não adotar. O que o Laika já aplica conta como aprovado. A validação da equipe segue pendente.
 
 Leitura rápida:
 
@@ -100,8 +100,8 @@ Situação declarada no documento, sem validação da equipe:
 Cada item tem a validação da equipe e a linha de decisão; a decisão se repete no quadro de triagem da seção 7:
 
 * **Validação da equipe:** hoje "Pendente" em todos. Valores sugeridos: Confirmado resolvido no Sirius, Não resolvido, Resolvido em parte, Regrediu, Não se aplica mais. A validação pesa sobretudo na migração, porque correções que não pegaram deixam defeitos nos dados legados, e na prioridade.
-* **Decisão em 02/12/2026:** Adotar, Adotar com ajuste, Não adotar, Resolver fora do Canis (outro sistema ou processo, como o Vezen ou o EVE) ou Adiar para release futura. Itens PREVISTO ficaram como Adotar; FORA DO ESCOPO e NÃO SE APLICA, como Não adotar; integrações, como Adiar para a R3 (D-03); os demais foram decididos um a um (D-59 item 18).
-* **No Canis hoje:** Sim (já está no protótipo publicado), Em parte, Ainda não (decidido, falta fazer), Previsto (está na especificação), Não se aplica (não vai entrar).
+* **Decisão em 02/12/2026:** Adotar, Adotar com ajuste, Não adotar, Resolver fora do Canis (outro sistema ou processo, como o Vezen ou o EVE) ou Adiar para release futura. Itens PREVISTO ficaram como Adotar; FORA DO ESCOPO e NÃO SE APLICA, como Não adotar; integrações, como Adiar para a R3 (D-03); os demais foram decididos um a um, conferindo a especificação atual e o Laika (D-59 item 18). O campo "Canis" de cada item é a avaliação de 29/09/2026 e pode estar desatualizado; a linha de decisão vale sobre ele.
+* **No Canis hoje:** Sim (já está no protótipo publicado), Sim, no Laika (o Laika já aplica a regra, que vale para o Canis), Em parte, Ainda não (decidido, falta fazer), Previsto (está na especificação), Não se aplica (não vai entrar).
 * **Por quê:** o motivo da decisão, em uma ou duas frases.
 
 A cobertura no Canis foi avaliada pela necessidade por trás de cada chamado, e não pelo status no Sirius. Como o Canis substitui o Sirius, um item declarado como concluído lá continua precisando de cobertura aqui.
@@ -271,16 +271,16 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 | SIR | Item | Título | Prioridade | Situação declarada | Cobertura | Lacuna | Validação | Decisão |
 |---|---|---|---|---|---|---|---|---|
-| SIR-001 | 41 | Campos obrigatórios da empresa (país, CNPJ, inscrições estadual e municipal) | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-001 | 41 | Campos obrigatórios da empresa (país, CNPJ, inscrições estadual e municipal) | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar |
 | SIR-002 | 40 | Campos obrigatórios com asterisco | Média | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
 | SIR-003 | 89 | Novo layout do cadastro de empresas | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-004 | 42 | CNPJ colado com pontuação perdia os dois últimos dígitos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-005 | 43 | CNPJ: máscara impedia empresa sem CNPJ, duplicidade e rótulo para empresas estrangeiras | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-006 | 44 | CNPJ: máscara não deixava criar empresa sem CNPJ (segundo chamado) | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-007 | 83 | Inscrição estadual e municipal: erro ao salvar | Imediata | Concluído ou em produção | LACUNA |  | Pendente | Não adotar |
-| SIR-008 | 97 | Nome fantasia passa a ser "nome crachá empresa" | Imediata | Na fila | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-008 | 97 | Nome fantasia passa a ser "nome crachá empresa" | Imediata | Na fila | PARCIAL |  | Pendente | Adotar |
 | SIR-009 | 96 | Histórico de nomes da empresa | Média | Sem chamado aberto | PARCIAL | L-11 | Pendente | Adiar para release futura |
-| SIR-010 | 98 | Padrões de escrita da razão social | Média | Sem chamado aberto | LACUNA |  | Pendente | Não adotar |
+| SIR-010 | 98 | Padrões de escrita da razão social | Média | Sem chamado aberto | LACUNA |  | Pendente | Adotar com ajuste |
 | SIR-011 | 137 | Segmentos, segmento pesquisa, setor e estrutura administrativa | Imediata | Sem chamado aberto | LACUNA | L-05 | Pendente | Adiar para release futura |
 | SIR-012 | 131 | Setores: corrigir os dados do campo que era texto livre | Imediata | Na fila | PREVISTO | L-05 | Pendente | Adotar |
 | SIR-013 | 104 | Número de funcionários: obrigatório e com definição clara | Imediata | Concluído ou em produção | PARCIAL | L-07 | Pendente | Adotar com ajuste |
@@ -336,7 +336,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 | SIR-063 | 70 | Liberar a aba Histórico financeiro para RP | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-064 | 71 | Dado anterior vale como principal quando não há outro | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | Adotar |
 | SIR-065 | 72 | Correções financeiras no relatório Vínculos Empresariais | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | Não adotar |
-| SIR-066 | 73 | Histórico financeiro: melhorias da fase 2 | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-06 | Pendente | Adotar com ajuste |
+| SIR-066 | 73 | Histórico financeiro: melhorias da fase 2 | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-06 | Pendente | Adotar |
 | SIR-067 | 74 | Pesquisa própria: quatro valores, Capex e Opex | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | Adotar com ajuste |
 | SIR-068 | 75 e 76 | Relatório financeiro: percentual desconfigurado e moeda errada | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | Adotar |
 | SIR-069 | 163 | Relatório com moeda errada e percentual com muitas casas | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
@@ -372,7 +372,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 | SIR-099 | 107 | Observação da pessoa perde o espaçamento | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
 | SIR-100 | 108 | Observação da pessoa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
 | SIR-101 | 109 | Observação da empresa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
-| SIR-102 | 14 | Relacionamento de empresa e pessoa: limpar a lista e criar regras | Imediata | Na fila | PARCIAL | L-04 | Pendente | Adotar com ajuste |
+| SIR-102 | 14 | Relacionamento de empresa e pessoa: limpar a lista e criar regras | Imediata | Na fila | PARCIAL | L-04 | Pendente | Adotar |
 | SIR-103 | 30 | Vínculos empresariais da pessoa e cargos | Imediata | Na fila | PARCIAL | L-02, L-04 | Pendente | Adotar com ajuste |
 | SIR-104 | 68 | Grau de importância e nível do cargo: incluir CMO | Imediata | Parcial ou em andamento | PARCIAL | L-01, L-04, L-15 | Pendente | Adotar |
 | SIR-105 | 101 | Nível de cargo: trocar não exclui o anterior | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar com ajuste |
@@ -422,7 +422,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 | SIR-149 | 167 | Observações e situação da pessoa no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
 | SIR-150 | 156 | Relatório mostrava relacionamento antigo | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-151 | 164 | Descrever o conteúdo do relatório na tela de pesquisa | Imediata | Sem chamado aberto | PARCIAL |  | Pendente | Adotar |
-| SIR-152 | 165 | Seleção múltipla no filtro de cidade | Imediata | Na fila | PARCIAL |  | Pendente | Adiar para release futura |
+| SIR-152 | 165 | Seleção múltipla no filtro de cidade | Imediata | Na fila | PARCIAL |  | Pendente | Adotar |
 | SIR-153 | 170 | Relatório do catálogo sem pré-visualização | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-154 | 171 | Relatórios com empresas em ordens diferentes | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
 | SIR-155 | 172 | Razão social antes do nome fantasia no relatório | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
@@ -438,7 +438,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 | SIR-165 | 149 | Gerador de relatório: erros diversos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-166 | 150 | Importação em lote de dados | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
 | SIR-167 | 151 | Log do sistema sem os valores financeiros digitados | Média | Na fila | PREVISTO |  | Pendente | Adotar |
-| SIR-168 | 152 | Relatórios de rankings e de responsáveis comerciais | Imediata | Concluído ou em produção | PARCIAL | L-12 | Pendente | Adiar para release futura |
+| SIR-168 | 152 | Relatórios de rankings e de responsáveis comerciais | Imediata | Concluído ou em produção | PARCIAL | L-12 | Pendente | Adotar com ajuste |
 | SIR-169 | 155 | Barra de rolagem horizontal sumiu nos relatórios | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
 | SIR-170 | 7 | Botão "Remover marcações" não faz nada | Longa | Sem chamado aberto | PARCIAL | L-21 | Pendente | Não adotar |
 | SIR-171 | 8 | Botão de chamados de Leads na intranet | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | Não adotar |
@@ -457,7 +457,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Os obrigatórios de RN-EMP-001 continuam: nome comercial, país, categoria, tipo de relacionamento e identificação ou "não disponível", com asterisco. Razão social e endereço seguem opcionais, porque o Canis serve ao contato com executivos e não depende deles. Inscrições estadual e municipal não entram (SIR-007).
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-09, RN-EMP-001): nome comercial, razão social, país e relacionamento são obrigatórios; a identificação é opcional, com aviso. O Laika já marca empresa sem razão social e sem relacionamento como Crítico. O formulário do protótipo ainda pede categoria e não pede razão social: falta alinhar. Inscrições estadual e municipal não entram (SIR-007).
 
 **Problema:** A tela de cadastro de empresa não mostrava quais campos eram obrigatórios: só se descobria ao salvar. Havia campos obrigatórios escondidos em tabela auxiliar, que travavam os testes do desenvolvedor sem explicação.
 
@@ -595,7 +595,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** O nome comercial já é o nome curto mostrado em listas, títulos e crachás. A razão social segue opcional (RN-EMP-001).
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Nome comercial é o nome curto de listas e crachás, e a razão social é obrigatória (D-09, RN-EMP-001), como o Laika já confere.
 
 **Problema:** O campo nome fantasia é aberto, sem padrão, e nem sempre existe nas bases usadas na pesquisa.
 
@@ -635,7 +635,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Corrigir a escrita da razão social altera um dado oficial. A razão social vem como a empresa registra.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** O Laika já avisa nome todo em maiúsculas, espaços extras e a mesma empresa escrita de formas diferentes, sem corrigir sozinho (D-55). Normalização automática da razão social não entra.
 
 **Problema:** Razões sociais são digitadas sem padrão.
 
@@ -865,7 +865,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra como aviso calculado pelas pessoas com vínculo atual, nunca marcado à mão. Assim não depende de uma automação que pode parar.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra como aviso calculado pelas pessoas com vínculo atual, nunca marcado à mão, usando as condições pela empresa das pessoas (RF-GER-005, D-56). A definição de quem conta como CIO fecha a lacuna L-03.
 
 **Problema:** A automação que alterna a situação entre "Ativa" e "Empresa sem CIO" parou de funcionar e deixou empresas marcadas como ativas sem ter CIO (caso visto no México). O erro afeta listas de convidados, relatórios e visitas, que usam essa situação para saber se a empresa tem liderança de TI cadastrada.
 
@@ -949,7 +949,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** Chamado aberto por duas usuárias sobre um possível defeito: empresa patrocinadora marcada como "sem CIO" afetava, no EVE, a inscrição de executivos e staffs e o responsável pela cota. O EVE também não trazia alguns patrocinadores na lista de acompanhantes para o tipo "Staff Marketing Revezamento".
 
@@ -1127,7 +1127,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** Ninguém sabe de onde vem nem para que serve o campo Institucional (texto e imagem de 250x250).
 
@@ -1291,7 +1291,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** O Canis já não deixa a empresa ter dois países. O que está errado no Sirius é corrigido no perfilamento da migração (10 §7).
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** O Canis não deixa a empresa ter dois países. O legado é corrigido na limpeza com o Laika antes da importação e no perfilamento da migração (10 §7).
 
 **Problema:** Havia empresas com país diferente entre o cadastro e o endereço.
 
@@ -1311,7 +1311,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Os estados errados do Sirius são corrigidos na migração, com tabela de-para.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** O Laika já avisa UF inválida no Brasil e corrige com "Trocar valores" antes da importação.
 
 **Problema:** Há estados vazios ou com valores errados.
 
@@ -1353,7 +1353,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Os departamentos digitados de formas diferentes são corrigidos na migração. A lista por país segue SIR-045.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** Os departamentos escritos de formas diferentes são corrigidos com "Trocar valores" no Laika antes da importação. A lista por país segue SIR-045.
 
 **Problema:** Faltava o combo de departamentos da Colômbia na pesquisa avançada do relatório. O combo montado a partir de valores digitados trouxe opções erradas: códigos, siglas, cidades e variações de grafia da capital e do departamento dela.
 
@@ -1435,7 +1435,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** A cidade segue como texto. As cidades duplicadas são corrigidas na migração.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** A cidade segue como texto. As escritas duplicadas são corrigidas com "Trocar valores" no Laika antes da importação.
 
 **Problema:** Para o Distrito Federal, o combo de cidades lista a Ciudad de México e as 16 alcaldías como cidades separadas, o que distorce filtros, segmentação, relatórios e a seleção de empresas para eventos.
 
@@ -1761,7 +1761,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** Fonte e ano de cada valor já existem, e o valor principal é o mais recente (SIR-064). O "não divulga dados financeiros" entra como campo da empresa (D-17).
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Fonte, ano, moeda e confiança de cada valor já existem, e o valor principal é o mais recente (SIR-064). "Não divulga dados financeiros" é campo da empresa (D-17) e o Laika já confere a coluna. Falta no protótipo do Canis.
 
 **Problema:** Pendências da versão 1.0 do histórico financeiro.
 
@@ -2235,7 +2235,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** Não é possível excluir a foto de um cadastro, o que a LGPD exige a pedido. Clientes trocam a foto pelo Portal ou pelo Exclusive Lounge; RP às vezes troca pelo Sirius e a foto vai automaticamente ao Portal. Leads não adiciona foto.
 
@@ -2255,7 +2255,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** Duplicado de SIR-090.
 
@@ -2469,7 +2469,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Vale um tipo de relacionamento por empresa, mais os selos tirados dos eventos (RN-EMP-007, D-18). O relacionamento múltiplo do EVE entra com a integração, na R3.
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-28, Q-21): Evento, Patrocinador, Fornecedor e Parceiro, um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012), e cada relacionamento da pessoa precisa existir na empresa. O Laika já aplica. O protótipo do Canis ainda tem um só por empresa: falta alinhar.
 
 **Problema:** A lista de relacionamentos tem valores obsoletos, e nenhuma regra liga o relacionamento da empresa ao tipo de pessoa cadastrada nela.
 
@@ -2489,7 +2489,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Cargo em texto, com tipo e nível em listas (RN-VIN-005), já está no Canis. O lado patrocinador e a tabela dos níveis antigos são tratados na migração.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** Cargo em texto, com tipo e nível em listas (RN-VIN-005). Os vários graus juntos numa célula do Sirius são separados no Laika ("Mais de um valor" e "Separar valores") antes da importação.
 
 **Problema:** Seis problemas: (1) criar vínculo na pessoa aberta pela empresa dava erro técnico exposto ao usuário, um erro do banco PostgreSQL na tabela de vínculos; (2) a caixa "Atualizar dados no Portal" vem marcada, e muitos dados atualizados no Sirius não chegavam ao Exclusive Lounge; (3) o nível do cargo só aparece no vínculo, não sai no relatório e tem uma lista única para todos os casos; (4) o grau de importância não tem explicação; (5) o cargo é texto no vínculo, mas lista fechada enorme no contato de terceiros; (6) o formulário de pessoa muda conforme o caminho (pela empresa ou por Pessoas).
 
@@ -2529,7 +2529,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Tipo e nível são únicos em cada vínculo, o que evita o defeito. Na migração vale o grau de CIO, não o de patrocinador.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** Tipo e nível são únicos em cada vínculo, o que evita o defeito. Os graus juntos do Sirius são separados no Laika antes da importação; vale o grau de CIO, não o de patrocinador.
 
 **Problema:** Trocar CIO nível 2 por CSO nível 2 mantinha os dois.
 
@@ -2549,7 +2549,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Mesmo motivo de SIR-105.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, no Laika · **Por quê:** Mesmo motivo de SIR-105.
 
 **Problema:** Mudar o nível de um CSO acrescenta um nível de CIO (fica CIO nível 2 e CSO nível 2).
 
@@ -2731,7 +2731,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** Não se sabe quais campos da inscrição no EVE chegam ao Sirius. Os telefones não estão chegando: a data de atualização no Sirius fica antiga enquanto a ficha tem data nova.
 
@@ -2751,7 +2751,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** A participação só aparece no Sirius depois do evento, e a equipe quer vê-la assim que a pessoa é convidada, para pessoas e empresas. O teste de 25/9/26 falhou: o convite de um evento nos EUA não apareceu na pessoa nem na empresa.
 
@@ -2773,7 +2773,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** O Sirius cria usuários do Portal para os contatos, pelo diálogo "Integração Sirius/Portal", com tipos confusos e uma caixa sem uso.
 
@@ -2795,7 +2795,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** O sistema comercial (Salesforce) e o Sirius não conversam; houve caso de contato com e-mail e telefone desatualizados no Salesforce enquanto o Sirius estava correto.
 
@@ -2875,7 +2875,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da integração com outro sistema (EVE, Portal, Salesforce ou Serpente). Integrações novas ficam para a R3 (D-03), como o dono do produto confirmou em 02/12/2026.
 
 **Problema:** O relatório de responsáveis comerciais tinha atualizações só até 2022.
 
@@ -3069,7 +3069,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra o filtro por país da empresa no catálogo. As pessoas da empresa não saem na exportação do catálogo.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Decidido em 13/10/2026 (D-56): condições pela empresa das pessoas (RF-GER-005) e contagem agrupada, como patrocinadoras com soluções por estado (RF-GER-006). Falta o filtro por país da empresa no catálogo do protótipo.
 
 **Problema:** O relatório não traz as pessoas da empresa nem permite filtrar por região.
 
@@ -3475,7 +3475,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** A cidade segue como texto. A seleção de várias cidades vem quando a cidade virar lista.
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Ainda não · **Por quê:** Decidido em 13/10/2026 (D-56): o operador "é qualquer de" vale também para texto, como cidade (RF-GER-005). Falta no protótipo.
 
 **Problema:** O filtro de cidade aceita um só valor.
 
@@ -3589,7 +3589,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da taxonomia de SIR-011.
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** A seleção múltipla em filtros já está prevista (05 §4, D-56), mas o tipo de empresa depende da taxonomia de SIR-011.
 
 **Problema:** Não se consegue selecionar privada e mista juntas, para bases em que o evento não separa por tipo.
 
@@ -3781,7 +3781,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende de SIR-036 e SIR-038.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** As visualizações salvas substituem o gerador de relatórios do Sirius (RF-GER-003, D-56). Os relatórios de rankings e de responsáveis comerciais dependem de SIR-036 e SIR-038.
 
 **Problema:** Os relatórios de rankings e de responsáveis comerciais não funcionam, mas continuam no menu.
 
