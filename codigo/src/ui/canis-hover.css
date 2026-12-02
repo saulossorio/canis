@@ -1,0 +1,8 @@
+/* Estados de passagem do mouse do protótipo (style-hover), gerados por tools/dc-to-tsx.py. */
+.hv-2da4ded6:hover{background: var(--accent) !important}
+.hv-60101100:hover{color: var(--foreground) !important}
+.hv-7133d57f:hover{background-image: linear-gradient(var(--hov), var(--hov)) !important}
+.hv-91314b88:hover{border-right-color: var(--ring) !important}
+.hv-b305c5e0:hover{text-decoration: underline !important}
+.hv-db4dc83e:hover{background: var(--hov) !important}
+.hv-e2317508:hover{border-color: var(--input) !important}

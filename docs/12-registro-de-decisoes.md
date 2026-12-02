@@ -1,0 +1,564 @@
+# 12. Registro de decisões
+
+Memória das decisões do Canis. Cada item traz o problema, as opções consideradas, a recomendação e o status. Os números D-01 a D-51 são os mesmos da análise de 24/09/2026, para manter a referência da conversa.
+
+## Como registrar uma decisão
+1. Mudar o status para **DECIDIDO em dd/mm/aaaa** e indicar a opção escolhida.
+2. Anotar ajustes feitos na discussão.
+3. Atualizar os arquivos listados em "Afeta" e remover a marca PROPOSTO das regras correspondentes.
+4. Registrar no changelog do [README.md](README.md).
+
+## Fatos registrados
+| Data | Fato |
+|---|---|
+| 24/09/2026 | O Canis será construído com ferramentas de IA (Claude Design e Claude Code) |
+| 24/09/2026 | A empresa não usa provedor de identidade corporativo para a equipe |
+| 24/09/2026 | O Sirius é uma aplicação própria |
+| 25/09/2026 | O Sirius tem mais de 20.000 empresas e um número bem maior de pessoas |
+| 25/09/2026 | Existe uma captura da página inicial do Sirius para análise (Q-22) |
+| 25/09/2026 | No Sirius todos os usuários têm o mesmo acesso, sem perfis |
+| 25/09/2026 | Cerca de 10 pessoas usam o Sirius com frequência. Até 100 pessoas da empresa podem ter acesso |
+| 25/09/2026 | Listas de convite, envio de e-mail, teleatendimento, Classificar e Consolidar existem no Sirius, mas não são usados |
+| 25/09/2026 | O Sirius troca dados com o Portal e com o Serpente, sistema financeiro interno legado |
+| 25/09/2026 | Eventos e participações estão no Sirius e possivelmente em outros sistemas legados |
+| 25/09/2026 | Empresas têm soluções cadastradas no Sirius (Catálogo de Soluções) |
+| 25/09/2026 | Não há restrição de hospedagem nem de orçamento |
+| 25/09/2026 | Princípio: o Sirius é referência de contexto, não modelo a copiar |
+| 09/10/2026 | O MVP será apresentado à empresa e principalmente ao departamento de TI, que poderá revisar o código e sugerir mudanças (D-54) |
+| 13/10/2026 | A TI da empresa não é a equipe que mantém o Sirius e trabalha com stack web moderna, em JavaScript e TypeScript (Q-52) |
+| 13/10/2026 | O dono do produto delegou ao Claude Code as decisões do Lote 1 (16 §9) que não dependem de informação dele, pedindo que sigam as recomendações registradas e as diretrizes do projeto. Ele revisa o resultado no uso e pede mudanças quando quiser |
+| 14/10/2026 | A primeira construção (13/10/2026) partiu do texto de 15 e refez as telas, seguindo o `CLAUDE.md` de então, que tratava o protótipo só como referência visual. Foi descartada (D-57) |
+| 13/10/2026 | O código e a documentação ficam, por enquanto, num repositório na conta do dono do produto. A pasta local do projeto passa a ser a fonte de verdade da documentação |
+| 20/10/2026 | O dono do produto respondeu às pendências: relacionamento da pessoa é crítico, por ser inconsistência, e a empresa não pode ficar sem relacionamento (D-28); Categoria é opcional, com lista fixa e criação de novas pelo usuário (RN-EMP-006); aprovou os campos obrigatórios (D-09). Depois pediu estado pela sigla ou pelo nome (RN-FMT-002), erro vermelho para pessoa sem nome e empresa sem razão social, e o Canis com as cores do Lite (D-38). Deixou a critério do Claude as siglas dos documentos (ficam nos documentos técnicos), o tipo de identificação vazio (D-10) e as ações do Lite |
+| 21/10/2026 | O dono do produto decidiu que empresa sem identificação (o CNPJ, no Brasil) não é erro: o Canis salva com advertência e o Lite só adverte (RN-EMP-001, D-09). Avisou que o Canis vai consultar o CNPJ por API, com bases como o CNPJá, para preencher o nome e, se possível, a categoria, com especificação depois (Q-36) |
+| 21/10/2026 | O dono do produto aprovou as métricas financeiras do Sirius no Canis, ao lado de faturamento e investimento em TI: receita líquida, valores empenhado, orçado e licitado, OPEX e CAPEX (D-17). Pediu que as barras lateral e superior possam ser recolhidas, nos dois produtos (05 §2) |
+| 22/10/2026 | O dono do produto definiu que os valores da pesquisa do Sirius (faturamento e investimento em TI) são métricas próprias, dentro da aba de dados financeiros, sem misturar com as demais (D-17) |
+| 22/10/2026 | O dono do produto deixou a critério do Claude o "não divulga" e a porcentagem: o "não divulga" vira campo da empresa, e a porcentagem é calculada pelo Canis (D-17). Pediu para manter o gráfico de evolução na aba financeira e avisou que quer, aos poucos, uma API ou integração que estime valores de forma automática (Q-56) |
+
+## Painel
+Fundacionais (discutir primeiro): D-01, D-04, D-06, D-08, D-09, D-11, D-18, D-26, D-45, D-50.
+
+| ID | Tema | Status |
+|---|---|---|
+| D-01 | Plataforma | DECIDIDO |
+| D-02 | Estrutura da documentação | DECIDIDO em parte |
+| D-03 | Releases | PROPOSTO (revisado) |
+| D-04 | Usuário separado de Pessoa | DECIDIDO em 13/10/2026 |
+| D-05 | Autenticação | DECIDIDO em 13/10/2026 |
+| D-06 | Papéis e permissões | DECIDIDO em 13/10/2026 |
+| D-07 | Aprovações | PROPOSTO |
+| D-08 | Modelo de entidades | DECIDIDO em 13/10/2026 |
+| D-09 | Campos obrigatórios | DECIDIDO |
+| D-10 | Identificação da empresa e CNPJ | DECIDIDO |
+| D-11 | Vínculos e afiliação | PROPOSTO |
+| D-12 | E-mail corporativo e histórico | PROPOSTO |
+| D-13 | Domínios de e-mail pessoal | PROPOSTO |
+| D-14 | Duplicados e mescla | PROPOSTO |
+| D-15 | Tipo e nível do cargo | PROPOSTO (revisado) |
+| D-16 | Gênero ou forma de tratamento | PROPOSTO |
+| D-17 | Dados financeiros e porte | PROPOSTO (revisado) |
+| D-18 | Relacionamento e patrocínio | PROPOSTO |
+| D-19 | Séries e edições de eventos | PROPOSTO |
+| D-20 | Participação em eventos | PROPOSTO |
+| D-21 | Comunidades | DECIDIDO |
+| D-22 | Prêmios | PROPOSTO (revisado) |
+| D-23 | Notas | PROPOSTO |
+| D-24 | Formatos de dados de contato | PROPOSTO |
+| D-25 | Status e ciclo de vida | PROPOSTO |
+| D-26 | Dado desatualizado | DECIDIDO em 13/10/2026 |
+| D-27 | Saúde do registro | PROPOSTO |
+| D-28 | Regra de incompatibilidade pessoa e empresa | DECIDIDO |
+| D-29 | Arquivo, exclusão e cascata | PROPOSTO |
+| D-30 | Formatos de importação e exportação | DECIDIDO em 13/10/2026 |
+| D-31 | Fluxo de importação | DECIDIDO em 13/10/2026 |
+| D-32 | Regras de exportação | PROPOSTO |
+| D-33 | Navegação | PROPOSTO |
+| D-34 | Tabelas | PROPOSTO |
+| D-35 | Filtros e busca | PROPOSTO |
+| D-36 | Detalhe e formulários | PROPOSTO |
+| D-37 | Mensagens, confirmação e desfazer | PROPOSTO |
+| D-38 | Design system e acessibilidade | DECIDIDO em 13/10/2026 |
+| D-39 | Idioma da interface | DECIDIDO |
+| D-40 | Protótipo antes de construir | PROPOSTO |
+| D-41 | Base legal e minimização | PROPOSTO |
+| D-42 | Direitos do titular e supressão | PROPOSTO |
+| D-43 | Retenção | PROPOSTO |
+| D-44 | Auditoria e incidentes | DECIDIDO em 13/10/2026 |
+| D-45 | Stack | DECIDIDO em 13/10/2026 |
+| D-46 | Arquitetura e padrões de código | DECIDIDO em 13/10/2026 |
+| D-47 | Testes | DECIDIDO em 13/10/2026 |
+| D-48 | Ambientes e entrega | DECIDIDO em 13/10/2026 |
+| D-49 | Requisitos não funcionais | DECIDIDO em 13/10/2026 |
+| D-50 | Migração do Sirius | PROPOSTO |
+| D-51 | Fluxo de desenvolvimento com IA | DECIDIDO em 13/10/2026 |
+| D-52 | Avisos de alteração por e-mail | PROPOSTO |
+| D-53 | Catálogo de soluções | PROPOSTO |
+| D-54 | Escopo e finalidade do MVP | DECIDIDO |
+| D-55 | Uso como ferramenta de limpeza | DECIDIDO |
+| D-56 | Consultas livres e busca avançada | DECIDIDO |
+| D-57 | Construção a partir do protótipo | DECIDIDO |
+| D-58 | Canis Lite e regras compartilhadas | DECIDIDO |
+
+## Origem: problemas da v0.1
+| Problema encontrado em `canis.md` v0.1 | Tratado em |
+|---|---|
+| Campos obrigatórios de pessoa em três versões diferentes | D-09 |
+| Campos obrigatórios de empresa em duas versões diferentes | D-09 |
+| Exportação com e sem Markdown | D-30 |
+| Importação "no mesmo formato da exportação" incluindo PDF | D-30 |
+| Status da empresa sem Arquivado em uma seção | D-25 |
+| "Pertence a apenas uma empresa" e "um vínculo ativo por vez" | D-11 |
+| Eventos centrais no v1 e "Should Have" no MVP | D-03 |
+| Tema escuro obrigatório e "Should Have" | D-03, D-38 |
+| Painel como aba e "Later" no MVP | D-03 |
+| Restaurar por perfis autorizados ou só por administradores | D-06 |
+| Auditoria opcional e permissões auditáveis | D-44 |
+| Credenciais de login para toda pessoa, senha padrão por idioma | D-04, D-05 |
+| Tipo e nível sem repetição, sem escopo definido | D-15 |
+| "Relação da pessoa não coincide com a empresa" sem campo para comparar | D-28 |
+| Dado desatualizado com três redações e base em "última atualização" | D-26 |
+| Vermelho para "sem vínculo" e para "mais de 4 anos" | D-27 |
+| Três estados de afiliação, apenas dois alcançáveis | D-11 |
+| Número de funcionários "derivado ou manual" | D-17 |
+| Domínios pessoais definidos só por exemplos | D-13 |
+| Nome de uma palavra | D-09 |
+| Ação rápida "copiar" sem definição | D-34 |
+| Aprovação para "cargas sensíveis" sem definição | D-07 |
+| "Gestores de empresa" sem perfil | D-06 |
+| CPF citado apenas na seção em inglês | D-41 |
+| Gênero obrigatório sem finalidade | D-16 |
+| Eventos e Comunidades sem campos | D-19, D-20, D-21 |
+| Patrocínio como atributo fixo da empresa | D-18 |
+| Prêmios sem estrutura | D-22 |
+| Dados financeiros sem moeda e fonte | D-17 |
+| Endereço, telefone e país sem formato | D-24 |
+| LGPD ausente | D-41 a D-44 |
+| Stack, arquitetura, testes e ambientes ausentes | D-45 a D-48 |
+| Requisitos não funcionais sem números | D-49 |
+| Migração do Sirius ausente | D-50 |
+| Seções duplicadas, dois idiomas, resto do nome Sirius v2, sem IDs | D-02 |
+
+---
+
+## A. Fundação do produto
+
+### D-01 Plataforma · fundacional
+- **Status:** DECIDIDO em 25/09/2026.
+- **Opções:** A. Aplicação web. B. Aplicativo desktop (Electron ou Tauri). C. Web instalável (PWA).
+- **Decisão:** A, somente web por enquanto. PWA e desktop podem ser reavaliados no futuro.
+- **Afeta:** 00, 09.
+
+### D-02 Estrutura da documentação, idioma e IDs
+- **Status:** DECIDIDO em parte em 25/09/2026: documentação dividida em arquivos por tema, com estrutura definida na v0.2. Formato de IDs e critérios de aceite: PROPOSTO.
+- **Opções:** A. Arquivo único revisado. B. Pasta com arquivos pequenos por tema. C. Ferramenta de documentos.
+- **Recomendação:** B, com IDs (RN, RF, CA, D, Q, NFR), cada regra escrita uma vez, documentação em português e código em inglês, critérios Dado/Quando/Então. Arquivos pequenos são o que ferramentas de IA carregam melhor.
+- **Afeta:** todos.
+
+### D-03 Releases
+- **Status:** PROPOSTO.
+- **Opções:** A. Tudo no v1. B. Só o núcleo, eventos depois. C. Três releases.
+- **Recomendação original:** C (R1 Base confiável, R2 Eventos, R3 Inteligência).
+- **Revisão em 25/09/2026:** o Sirius tem eventos, participações, comunidades e soluções. Regra nova: tudo que tem dados no Sirius entra no R1, para a migração ter onde gravar.
+  - **R1:** Pessoas, Empresas, Vínculos, Comunidades, Eventos e participações, Empresas no evento, Soluções, Prêmios (se houver dados no Sirius), substituto das integrações com Portal e Serpente, validações, saúde e revisão, arquivo, papéis, busca e filtros, exportação CSV e XLSX, auditoria, notas, temas, três idiomas, migração.
+  - **R2:** assistente de importação, mescla de duplicados, visualizações pessoais, exportação PDF, avisos de alteração por e-mail, direitos do titular completos.
+  - **R3:** painel, integrações novas, relatórios avançados.
+- **Revisão em 09/10/2026 (D-54):** antes do R1 vem o MVP, um demonstrador sem dados reais. O assistente de importação sai do R2 e entra no MVP. Integrações e migração continuam no R1; as integrações, depois de entrevistas com os setores que as usam. Proposta para a migração: usar a carga completa da importação (16 §3).
+- **Afeta:** 00, 04, 11, 16.
+
+## B. Identidade e acesso
+
+### D-04 Usuário separado de Pessoa · fundacional
+- **Status:** DECIDIDO em 13/10/2026: opção A, entidades separadas, com Usuário podendo apontar para uma Pessoa. Resposta do dono do produto.
+- **Opções:** A. Entidades separadas, Usuário pode apontar para uma Pessoa. B. Uma entidade com marca "tem login".
+- **Recomendação:** A. Remove credenciais de contatos e a senha padrão por idioma.
+- **Afeta:** 02, 06, 10.
+
+### D-05 Autenticação
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: somente por convite, chave de acesso (opção B) como método principal e senha com segundo fator (opção A) como alternativa, com política de senha conforme NIST SP 800-63B rev. 4. A biblioteca de autenticação segue a decisão de D-45; o domínio de e-mail dos convites e da recuperação de acesso depende de Q-53.
+- **Opções:** A. Senha com segundo fator obrigatório. B. Chave de acesso (passkey) com link por e-mail como alternativa. C. Serviço gerenciado (Clerk, Auth0, WorkOS). D. Adotar Google Workspace ou Microsoft 365 e usar SSO.
+- **Recomendação:** somente por convite, B como principal e A como alternativa, com Better Auth. Política de senha conforme NIST SP 800-63B rev. 4. D fica possível no futuro.
+- **Afeta:** 06, 09.
+
+### D-06 Papéis e permissões · fundacional
+- **Status:** DECIDIDO em 13/10/2026: opção B, papel por módulo mais Administrador global, com a matriz de 06 e permissão verificada no servidor em toda operação. Resposta do dono do produto.
+- **Ponto de partida:** no Sirius todos têm o mesmo acesso. Papéis continuam necessários porque valores de patrocínio são restritos (Q-12) e porque restaurar e excluir precisam de controle. Na implantação, a maioria dos usuários pode receber Editor em todos os módulos.
+- **Opções:** A. Papéis globais fixos. B. Papel por módulo (Leitor, Editor, Gestor) mais Administrador global. C. Editor de perfis personalizados.
+- **Recomendação:** B, com a matriz de 06. Permissão verificada no servidor em toda operação.
+- **Afeta:** 06, 09.
+
+### D-07 Aprovações
+- **Status:** PROPOSTO.
+- **Opções:** A. Sem aprovações: papéis, simulação de importação e auditoria. B. Fila de aprovação para importações grandes e exclusões. C. Duas pessoas para excluir.
+- **Recomendação:** A no R1.
+- **Afeta:** 06, 08.
+
+## C. Modelo de dados
+
+### D-08 Modelo de entidades · fundacional
+- **Status:** DECIDIDO em 13/10/2026: modelo de 02, com restrições no banco, UUID v7 e códigos legíveis. Resposta do dono do produto. Ficam fora desta decisão, e seguem abertos, o tipo de relacionamento múltiplo (L-04) e a taxonomia da empresa (L-05), do Lote 4.
+- **Recomendação:** modelo de 02, com restrições no banco, UUID v7 e códigos legíveis (PES-000123).
+- **Afeta:** 02, 09.
+
+### D-09 Campos obrigatórios · fundacional
+- **Status:** DECIDIDO em 20/10/2026: opção C, aprovada pelo dono do produto, sem a categoria, que ele definiu como opcional (RN-EMP-006), e com a razão social, que ele pediu como obrigatória no mesmo dia (RN-EMP-001). No Canis Lite, os obrigatórios vazios entram no aviso da exportação, com a contagem por campo (D-58). Em 21/10/2026, o dono do produto tirou a identificação dos obrigatórios: empresa sem ela é salva com advertência, nos dois produtos (RN-EMP-001).
+- **Opções:** A. União de todas as versões da v0.1. B. Mínimo (nomes e e-mail). C. Conjunto de RN-PES-007 e RN-EMP-001.
+- **Recomendação:** C. Descrição da empresa deixa de ser obrigatória. Gênero depende de D-16.
+- **Afeta:** 02, 03, 04, 05.
+
+### D-10 Identificação da empresa e CNPJ
+- **Status:** DECIDIDO em 25/09/2026 para filiais: opção A, um registro por CNPJ. Sem aviso de mesma raiz. Demais itens (unicidade por país, tipo e valor, "Não disponível" só fora do Brasil): PROPOSTO.
+- **Contexto:** a Receita emitiu o primeiro CNPJ com letras em 31/07/2026. Doze caracteres alfanuméricos e dois dígitos numéricos, verificador em módulo 11 com valor ASCII menos 48.
+- **Opções para filiais:** A. Um registro por estabelecimento. B. Um registro por raiz. C. CNPJ completo com aviso de mesma raiz.
+- **Recomendação original:** C. Substituída pela decisão A.
+- **Tipo de identificação vazio:** empresa do Brasil, ou sem país, sem tipo de identificação tem a identificação tratada como CNPJ, como as regras compartilhadas já fazem. Decidido por delegação em 20/10/2026 (08 §4).
+- **Empresa sem identificação:** permitida, com advertência e saúde Atenção, nos dois produtos. Decidido pelo dono do produto em 21/10/2026 (RN-EMP-001, D-09). A consulta automática do CNPJ por API, com bases como o CNPJá, vai ser especificada depois (Q-36).
+- **Afeta:** 02, 03, 08, 10. Relacionado: Q-07.
+
+### D-11 Vínculos e afiliação · fundacional
+- **Status:** PROPOSTO.
+- **Opções:** A. Três estados escolhidos pelo usuário. B. Usuário escolhe Empresa ou Sem empresa; Pendente só pelo sistema.
+- **Recomendação:** B. Um vínculo atual por pessoa, histórico preservado, cargo no vínculo. Empresa arquivada mantém o vínculo com aviso.
+- **Afeta:** 02, 03, 04, 05.
+
+### D-12 E-mail corporativo e histórico
+- **Status:** PROPOSTO.
+- **Opções:** A. E-mail na pessoa, sobrescrito. B. E-mail no vínculo. C. E-mail atual na pessoa e histórico de e-mails.
+- **Recomendação:** C. E-mails antigos continuam bloqueando duplicados em importações.
+- **Afeta:** 02, 03.
+
+### D-13 Domínios de e-mail pessoal
+- **Status:** PROPOSTO.
+- **Opções:** A. Bloqueio rígido por lista. B. Só aviso. C. Bloqueio com exceção por empresa e por registro (Gestor, com justificativa).
+- **Recomendação:** C, com lista pública mantida de provedores gratuitos. Aviso para e-mails de função.
+- **Afeta:** 03, 06, 09.
+
+### D-14 Duplicados e mescla
+- **Status:** PROPOSTO.
+- **Opções:** A. Só bloqueios exatos. B. Bloqueios e avisos por semelhança. C. B mais ferramenta de mescla.
+- **Recomendação:** B no R1 e mescla no R2.
+- **Revisão em 13/10/2026 (D-55):** a mescla, sempre manual, sai do R2 e entra no MVP. O sistema só detecta e avisa.
+- **Afeta:** 03, 04, 09, 10, 16.
+
+### D-15 Tipo e nível do cargo
+- **Status:** PROPOSTO.
+- **Opções:** A. Remover a regra. B. Único por empresa. C. Aviso por empresa.
+- **Recomendação:** C. Nível indica hierarquia (resposta de 25/09/2026): 1 C-level, 2 Diretoria, 3 Gerência, demais a definir (Q-08).
+- **Afeta:** 02, 03.
+
+### D-16 Gênero ou forma de tratamento
+- **Status:** PROPOSTO. Finalidade informada em 25/09/2026: provavelmente saudação e diversidade (Q-02).
+- **Opções:** A. Remover. B. Gênero opcional com "Prefiro não informar". C. Forma de tratamento opcional (Sr., Sra., neutro).
+- **Recomendação:** B, com a saudação derivada do gênero e ajustável. Um campo atende as duas finalidades. Sempre opcional.
+- **Afeta:** 02, 03, 07.
+
+### D-17 Dados financeiros e porte
+- **Status:** PROPOSTO.
+- **Opções financeiras:** A. Duas tabelas. B. Uma tabela com métrica. C. Tabela genérica chave e valor.
+- **Opções de porte:** A. Manual. B. Calculado. C. Porte manual (faixa e ano) e contatos no Canis calculado, separados.
+- **Recomendação:** B e C. Moeda, fonte e confiança obrigatórias. Moeda padrão é a do país da empresa (resposta de 25/09/2026, Q-20). Sem conversão no R1.
+- **Métricas:** faturamento e investimento em TI e, desde 21/10/2026, as do Sirius: receita líquida, valor empenhado, valor orçado, valor licitado, OPEX e CAPEX; desde 22/10/2026, também faturamento e investimento em TI da pesquisa do Sirius, como métricas próprias na aba de dados financeiros. Decidido pelo dono do produto. Em 22/10/2026, por delegação do dono do produto: "não divulga dados financeiros" vira campo da empresa, e a porcentagem de investimento em TI não é guardada, porque o Canis calcula (investimento em TI dividido pelo faturamento do mesmo ano). Os dois entram no layout de importação junto com os dados financeiros do Lite. No Lite, feito em 22/10/2026: tabela Dados financeiros e terceiro arquivo, com a leitura dos valores nas regras compartilhadas (08 §8). A aba mantém o gráfico de evolução de cada métrica, a pedido dele. Estimativa automática de valores: Q-56.
+- **Afeta:** 02, 03.
+
+### D-18 Relacionamento e patrocínio · fundacional
+- **Status:** PROPOSTO.
+- **Opções:** A. Rótulos fixos na empresa. B. Tudo derivado de eventos. C. Tipo de relacionamento manual mais selos derivados de eventos.
+- **Recomendação:** C. Patrocínio é por edição e por ano. Valores de patrocínio ficam no Canis com acesso restrito (resposta de 25/09/2026, Q-12).
+- **Afeta:** 02, 03. Relacionado: Q-12, Q-21.
+
+### D-19 Séries e edições de eventos
+- **Status:** PROPOSTO.
+- **Opções:** A. Um evento por ocorrência. B. Série mais edição.
+- **Recomendação:** B.
+- **Afeta:** 02, 03, 04.
+
+### D-20 Participação em eventos
+- **Status:** PROPOSTO.
+- **Opções:** A. Só referência atual à empresa. B. Gravar empresa e cargo na data do evento.
+- **Recomendação:** B, com papéis e status de presença controlados e empresas no evento em relação própria.
+- **Afeta:** 02, 03, 04.
+
+### D-21 Comunidades
+- **Status:** DECIDIDO em 25/09/2026: opção A. Comunidade é um grupo permanente de executivos, sem data de fim (Q-03).
+- **Opções:** A. Catálogo com associação e papel. B. Comunidade com encontros recorrentes, reutilizando eventos. C. Etiquetas na pessoa.
+- **Recomendação:** A, ou B se houver encontros recorrentes. C contraria a regra de vínculos formais.
+- **Afeta:** 02, 03, 04.
+
+### D-22 Prêmios
+- **Status:** PROPOSTO (revisado). Prêmios são centrais (resposta de 25/09/2026, Q-04).
+- **Opções:** A. Lista de texto na pessoa. B. Entidade prêmio com premiados (pessoa ou empresa) e edição opcional.
+- **Recomendação:** B, na mesma release dos eventos. R1 se houver prêmios registrados no Sirius.
+- **Afeta:** 02, 03.
+
+### D-23 Notas
+- **Status:** PROPOSTO.
+- **Opções:** A. Campo único. B. Linha do tempo. C. Resumo curto mais linha do tempo.
+- **Recomendação:** C.
+- **Afeta:** 02, 03.
+
+### D-24 Formatos de dados de contato
+- **Status:** PROPOSTO.
+- **Recomendação:** ISO 3166 para país, endereço estruturado, telefone E.164, LinkedIn validado e normalizado, domínio do site alimentando os domínios da empresa, idioma ISO 639-1.
+- **UF do Brasil:** vale a sigla ou o nome completo do estado, por exemplo PR ou Paraná. Decidido pelo dono do produto em 20/10/2026 (RN-FMT-002).
+- **Afeta:** 02, 03.
+
+## D. Regras e ciclo de vida
+
+### D-25 Status e ciclo de vida
+- **Status:** PROPOSTO.
+- **Recomendação:** definições, transições, motivo obrigatório e visibilidade de RN-STA-001 a RN-STA-004.
+- **Afeta:** 03, 06.
+
+### D-26 Dado desatualizado · fundacional
+- **Status:** DECIDIDO em 13/10/2026: opção B, pela última verificação humana. Resposta do dono do produto.
+- **Opções:** A. Pela última atualização. B. Pela última verificação humana. C. Por campo.
+- **Recomendação:** B. Limites da v0.1 mantidos em dias (730 e 1.461). Migrados sem data confiável ficam "Nunca verificado".
+- **Afeta:** 02, 03, 05, 10.
+
+### D-27 Saúde do registro
+- **Status:** PROPOSTO.
+- **Opções:** A. Selo por problema. B. Indicador único com lista de problemas. C. Pontuação numérica.
+- **Recomendação:** B, com três níveis, cor mais ícone mais texto e fila de revisão. Empresa sem pessoas é Informativo.
+- **Afeta:** 03, 04, 05.
+
+### D-28 Regra de incompatibilidade pessoa e empresa
+- **Status:** DECIDIDO em 20/10/2026 para a opção D (RN-PES-012). B e C seguem PROPOSTO.
+- **Opções:** A. Remover. B. Domínio do e-mail diferente dos domínios da empresa. C. Executivo patrocinador em edição onde a empresa não patrocina.
+- **Recomendação:** B e C, como avisos.
+- **Opção D, proposta pelo dono do produto em 18/10/2026:** cada relacionamento da pessoa precisa existir na empresa dela. Empresa só patrocinadora não tem empregado convidado; empresa patrocinadora e convidada tem empregados de um, de outro ou dos dois. Pede relacionamento na pessoa e vários por empresa. Em 20/10/2026, o dono do produto definiu que é erro crítico, por ser inconsistência, como o gênero errado, e que a empresa não pode ficar sem relacionamento (RN-EMP-007, Q-55); o chamado SIR-102 também pede erro. Por delegação: no Lite, o problema oferece "Tirar da pessoa" e "Acrescentar na empresa". A lista passa a ser Evento, Patrocinador, Fornecedor e Parceiro, os valores do novo EVE, com um ou mais por empresa e por pessoa (RN-EMP-007, Q-21).
+- **Afeta:** 03.
+
+### D-29 Arquivo, exclusão e cascata
+- **Status:** PROPOSTO.
+- **Opções:** A. Excluir em cascata. B. Bloquear quando houver vínculos. C. Anonimizar.
+- **Recomendação:** C para pessoas, B para empresas. Arquivar não cascateia. Arquivados há mais de 12 meses destacados, sem exclusão automática.
+- **Afeta:** 03, 04, 07.
+
+## E. Importação e exportação
+
+### D-30 Formatos de importação e exportação
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: importar CSV e XLSX; exportar CSV e XLSX no MVP, PDF no R2. Markdown fica fora: ninguém apontou uso concreto (Q-06), e o formato volta à mesa se alguém pedir.
+- **Afeta:** 08.
+
+### D-31 Fluxo de importação
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: a recomendação abaixo, com as duas entradas de 16 §3 (assistente para o Gestor do módulo, carga completa só para Administrador). A carga completa grava tudo ou nada; o assistente grava em lotes com arquivo de erros.
+- **Opções para existentes:** A. Pular. B. Preencher vazios. C. Sobrescrever informados.
+- **Recomendação:** o Gestor escolhe a cada importação, com A como padrão. Simulação obrigatória, segundo plano, arquivo de erros, supressão verificada. Limite ajustado para o volume: 50.000 linhas ou 20 MB.
+- **Revisão em 09/10/2026 (D-54):** a importação entra no MVP. Proposta em 16 §3: o mesmo motor de validação com duas entradas, este assistente e uma carga completa de todas as entidades, só para Administrador.
+- **Revisão em 13/10/2026 (D-55):** a importação segue um modelo de colunas com instruções; dentro do modelo, problemas nas células entram sinalizados em vez de rejeitados.
+- **Afeta:** 08, 16.
+
+### D-32 Regras de exportação
+- **Status:** PROPOSTO.
+- **Recomendação:** visualização atual ou tabela completa, permissões e campos restritos respeitados, Não contatar fora por padrão, auditoria, segundo plano acima de 10.000 linhas, CSV acima do limite do XLSX.
+- **Revisão em 13/10/2026 (D-55):** a exportação traz as edições feitas no Canis. Proposta para a limpeza: o ID do Sirius, a situação de cada linha e a lista de mesclas (16 §13).
+- **Afeta:** 08, 16.
+
+## F. UX e UI
+
+### D-33 Navegação
+- **Status:** PROPOSTO.
+- **Opções:** A. Abas no topo. B. Barra lateral.
+- **Recomendação:** B, com Revisão, Arquivo e Configurações no rodapé e paleta de comandos.
+- **Afeta:** 05.
+
+### D-34 Tabelas
+- **Status:** PROPOSTO.
+- **Recomendação:** tudo no servidor, colunas configuráveis, ações na linha, "copiar" sem duplicar registro, ações em lote, estado na URL, visualizações pré-definidas no R1 e pessoais no R2. "Ocultar linhas" depende de Q-09.
+- **Afeta:** 05.
+
+### D-35 Filtros e busca
+- **Status:** PROPOSTO.
+- **Recomendação:** chips removíveis, "Limpar tudo", operadores por tipo com "está vazio", busca sem acentos com contagem de resultados.
+- **Afeta:** 05.
+
+### D-36 Detalhe e formulários
+- **Status:** PROPOSTO.
+- **Opções de salvamento:** A. Automático. B. Explícito.
+- **Recomendação:** B, com painel lateral e página inteira, larguras por token, criação de empresa em painel lateral.
+- **Afeta:** 04, 05.
+
+### D-37 Mensagens, confirmação e desfazer
+- **Status:** PROPOSTO.
+- **Recomendação:** mensagem "o que, por quê, o que fazer", desfazer para ações reversíveis, confirmação só para irreversíveis.
+- **Afeta:** 03, 05.
+
+### D-38 Design system e acessibilidade
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: tokens, temas desde o R1 e alvo WCAG 2.2 AA. A base de componentes (opção C, shadcn/ui sobre Radix) depende da decisão de D-45.
+- **Opções:** A. Componentes próprios. B. MUI. C. shadcn/ui sobre Radix.
+- **Recomendação:** C, com tokens, temas desde o R1 e alvo WCAG 2.2 AA.
+- **Refinamento em 13/10/2026:** pedido do dono do produto de aproximar as cores da marca da organizadora. Verde `#8dc63f`, quase preto `#1e2324` e azul petróleo `#084c51`, verificados na folha de estilo do site da organizadora em 13/10/2026. O verde entra como preenchimento com texto escuro e como acento, nunca como texto ou contorno sobre branco (2,04:1 contra o mínimo de 3:1). Sucesso sai do verde para o azul petróleo esverdeado, para não competir com a marca. Tokens e contrastes medidos em 05 §9.
+- **Em 20/10/2026:** o app do Canis ainda usava o roxo do protótipo. A pedido do dono do produto, passou a usar os mesmos tokens do Canis Lite, e o teste das regras compara os dois (05 §9).
+- **Afeta:** 05, 09.
+
+### D-39 Idioma da interface
+- **Status:** DECIDIDO em 25/09/2026: opção C, português, inglês e espanhol no lançamento (Q-15).
+- **Opções:** A. Português com textos no código. B. Português com textos externos, pronto para tradução. C. Português, inglês e espanhol no lançamento.
+- **Recomendação original:** B. Substituída pela decisão C. A documentação continua em português.
+- **Afeta:** 05, 09.
+
+### D-40 Protótipo antes de construir
+- **Status:** PROPOSTO.
+- **Recomendação:** seis fluxos no Claude Design, teste com 3 a 5 usuários, depois entrega ao Claude Code.
+- **Afeta:** 05, 11.
+
+## G. LGPD e governança
+
+### D-41 Base legal e minimização
+- **Status:** PROPOSTO. Validar com jurídico.
+- **Recomendação:** legítimo interesse com teste de balanceamento documentado, sem dados sensíveis nem CPF no Canis.
+- **Afeta:** 07.
+
+### D-42 Direitos do titular e supressão
+- **Status:** PROPOSTO.
+- **Recomendação:** Não contatar, exportação dos dados do titular, exclusão com lista de supressão, registro de solicitações.
+- **Afeta:** 03, 04, 07.
+
+### D-43 Retenção
+- **Status:** PROPOSTO (Q-16).
+- **Opções:** A. Guardar para sempre. B. Revisão após N anos sem verificação nem participação. C. Exclusão automática.
+- **Recomendação:** B, com N inicial de 5 anos.
+- **Afeta:** 07.
+
+### D-44 Auditoria e incidentes
+- **Status:** DECIDIDO em 13/10/2026: opção B, registro por campo, somente inserção. Resposta do dono do produto.
+- **Opções:** A. Só criado e atualizado por e em. B. Registro por campo, somente inserção. C. Event sourcing.
+- **Recomendação:** B, obrigatório desde o R1, particionado por mês. Roteiro de incidentes para o prazo de três dias úteis da ANPD.
+- **Afeta:** 07, 09.
+
+## H. Engenharia
+
+### D-45 Stack · fundacional
+- **Status:** DECIDIDO em 13/10/2026: opção A, Next.js, TypeScript, PostgreSQL, Drizzle, Better Auth e shadcn/ui. Resposta do dono do produto a Q-52: a TI não é a equipe que mantém o Sirius e trabalha com stack web moderna, então o código fica legível para ela (D-54). Confiança média, porque a informação vem do dono do produto e não da própria TI; Q-53 (padrões obrigatórios de hospedagem, repositório e integração contínua) segue aberta e pode ajustar D-48 sem mudar a linguagem.
+- **Opções:** A. Next.js, TypeScript, PostgreSQL, Drizzle, Better Auth, shadcn/ui. B. Supabase com Next.js. C. Django. D. Low-code.
+- **Recomendação:** A. PostgreSQL em qualquer caso. Com mais de 20.000 empresas e muito mais pessoas, low-code fica ainda menos adequado.
+- **Afeta:** 09, 11.
+
+### D-46 Arquitetura e padrões de código
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: opção B, monólito modular, com camadas, regras no serviço, permissão no servidor, tarefas em segundo plano e os padrões de código de 09. Vale em qualquer linguagem, então não depende de D-45.
+- **Opções:** A. Microsserviços. B. Monólito modular.
+- **Recomendação:** B, com camadas, regras no serviço, permissão no servidor, tarefas em segundo plano e padrões de código de 09.
+- **Afeta:** 09, 11.
+
+### D-47 Testes
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: os quatro níveis de teste, integração contra Postgres real, ponta a ponta com acessibilidade, desempenho no volume de NFR-01 e CA ligados a testes pelo ID. As ferramentas da tabela de 09 §7 seguem a decisão de D-45.
+- **Recomendação:** unidade, integração com Postgres real, ponta a ponta com acessibilidade, desempenho com 1.000.000 de pessoas, CA ligados a testes.
+- **Afeta:** 09, 11.
+
+### D-48 Ambientes e entrega
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: os quatro ambientes, integração contínua, migrações só para frente, observabilidade e teste de restauração trimestral. Hospedagem, repositório e integração contínua confirmados com a TI em Q-53; o ambiente de homologação com cópia anonimizada só existe no caminho do R1, já que o MVP não recebe dados reais (D-55).
+- **Recomendação:** local, pré-visualização, homologação com dados anonimizados, produção. Integração contínua, migrações só para frente, observabilidade, teste de restauração trimestral.
+- **Afeta:** 09.
+
+### D-49 Requisitos não funcionais
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: NFR-01 a NFR-15 de 09, com projeto para 5 vezes o volume da migração. Atualizado em 25/09/2026 com o volume real, cerca de 10 usuários frequentes e até 100 com acesso. Os valores seguem provisórios até Q-01 ser respondida.
+- **Recomendação:** NFR-01 a NFR-15 de 09. Projeto para 5 vezes o volume da migração, referência de 100.000 empresas e 1.000.000 de pessoas até Q-01.
+- **Afeta:** 00, 09.
+
+### D-50 Migração do Sirius · fundacional
+- **Status:** PROPOSTO (Q-05, Q-17).
+- **Opções:** A. Rigorosa. B. Tolerante. C. Tolerante com limpeza planejada.
+- **Recomendação:** C, com dois ensaios, reconciliação, Sirius somente leitura por 60 a 90 dias.
+- **Revisão em 09/10/2026 (D-54):** a carga dos dados do Sirius sai do caminho do MVP e fica no do R1. A escolha entre A e C passa a definir se a carga completa rejeita a linha fora das regras ou a grava sinalizada (16 §3).
+- **Afeta:** 10, 16.
+
+### D-51 Fluxo de desenvolvimento com IA
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto: o método como recomendado, com as três camadas de revisão de 11 §8. A escolha do profissional da revisão humana segue aberta em Q-13.
+- **Recomendação:** CLAUDE.md curto, regras por caminho, hooks para o obrigatório, fatias verticais por ID, revisão humana nas áreas sensíveis. Revisão em três camadas: verificações automáticas em todo pull request, desenvolvedor sênior contratado por hora para as áreas sensíveis e teste de invasão antes do lançamento (11, seção 8).
+- **Afeta:** 11.
+
+## I. Novas decisões
+
+### D-52 Avisos de alteração por e-mail
+- **Status:** PROPOSTO. Pedido do dono do produto em 25/09/2026: receber e-mail, de forma opcional, quando um dado é atualizado, mostrando o que mudou.
+- **Opções de alcance:** A. Seguir registros escolhidos. B. Seguir por filtro (por exemplo, empresas de Energia). C. Todas as alterações da base.
+- **Opções de frequência:** na hora, resumo diário, ou o usuário escolhe.
+- **Recomendação:** A, com o usuário escolhendo entre na hora e resumo diário (padrão: resumo diário). Desligado por padrão. O aviso mostra campo, valor anterior, valor novo, autor e data. B pode vir depois. C gera volume alto demais para ser útil.
+- **Release:** R2.
+- **Afeta:** 02, 03, 04, 05, 07, 09.
+
+### D-53 Catálogo de soluções
+- **Status:** PROPOSTO. Empresas têm soluções cadastradas no Sirius (resposta de 25/09/2026, Q-32).
+- **Recomendação:** entidade Solução ligada à empresa, com nome, categoria e descrição. Campos finais definidos a partir do Sirius (Q-32). Aba Soluções na empresa e lista de catálogo com busca e filtros.
+- **Release:** R1, por ter dados no Sirius.
+- **Afeta:** 01, 02, 03, 04, 05, 08, 10.
+
+### D-54 Escopo e finalidade do MVP
+- **Status:** DECIDIDO em 09/10/2026.
+- **Contexto:** a versão 1 de 16 tratava o MVP como o R1, que desliga o Sirius e depende das integrações e da extração dos dados.
+- **Decisão do dono do produto:**
+  1. O Canis funciona sem o banco do Sirius. Pode começar vazio, com cadastro manual, ou receber em lote todos os dados do Sirius que estiverem limpos e compatíveis.
+  2. O foco são as funções novas do produto e os usos conhecidos do Sirius, não a obtenção exata dos dados do Sirius.
+  3. As integrações usadas por outros setores (Portal, Serpente, EVE e outras) ficam para uma versão próxima, depois de entrevistas com quem as usa. Funções extrapoladas para esses setores podem entrar, mas não são prioridade.
+  4. O MVP mostra à empresa, e principalmente à TI, como o Canis seria implementado. O código precisa ser limpo, fácil de entender e de manter, e revisável pela TI para pequenas mudanças ou sugestões.
+  5. Os papéis de usuário funcionam no MVP, provavelmente com login real.
+- **Consequências propostas (16 §1):** MVP antes do R1, só com dados fictícios; importação com carga completa no MVP (16 §3); login real conforme 06 (16 §4); integrações, dados reais e virada no caminho do R1.
+- **Afeta:** 00, 04, 06, 08, 10, 11, 16. Relacionadas: D-03, D-31, D-50.
+
+### D-55 Uso como ferramenta de limpeza
+- **Status:** DECIDIDO em 13/10/2026. Os itens 1 a 3 são resposta do dono do produto; os itens 4 a 6 foram decididos por delegação dele, no fechamento do Lote 1.
+- **Contexto:** pergunta do dono do produto: e se o Canis nunca substituir o Sirius e for usado para limpar os dados, importando, corrigindo e exportando? Análise em 16 §13.
+- **Decidido em 13/10/2026:**
+  1. O Canis também serve para limpar dados: importar, corrigir e exportar com as edições feitas nele.
+  2. A importação segue um modelo de colunas, com instruções para quem prepara o arquivo. Dentro do modelo, problemas nas células entram sinalizados em vez de rejeitados.
+  3. A mescla de duplicados é sempre manual e entra no MVP. O sistema só detecta e avisa; nada é mesclado nem excluído automaticamente.
+  4. Duplicados exatos vindos de importação continuam bloqueados: RN-DUP-001 não muda. A segunda cópia vai para o arquivo de erros e é resolvida na planilha antes da reimportação. Dentro da base seguem valendo o aviso por semelhança (RN-DUP-002) e a mescla manual (RN-DUP-004). Confiança média: se a limpeza real mostrar muitos duplicados exatos no mesmo arquivo, a opção B volta à mesa.
+  5. O MVP não recebe dados reais do Sirius. Só dados fictícios (RN-LGP-009, RN-LGP-010); os de 15, Anexo A, são a base. A limpeza com dados reais acontece no caminho do R1, depois da base de segurança de 16 §7 e dos itens do Lote 9.
+  6. A ordem das fatias continua a de 16 §2: núcleo, complementares, depois importação e mescla. Importação e mescla gravam em empresas, pessoas e vínculos, então dependem do modelo das fatias de núcleo.
+- **Proposto:** exportação de limpeza com o ID do Sirius, a situação de cada linha (sem mudança, editada, mesclada, arquivada) e a lista de mesclas; modelo para download com as abas Instruções e Valores aceitos (16 §3).
+- **Afeta:** 03, 04, 08, 10, 15, 16. Relacionadas: D-14, D-31, D-32, D-50, D-54.
+### D-56 Consultas livres e busca avançada
+- **Status:** DECIDIDO em 13/10/2026, por delegação do dono do produto.
+- **Contexto:** pedido do dono do produto em 13/10/2026: deixar o usuário escrever SQL para as buscas que os filtros não cobrem. A leitura dos 175 chamados de 14 mostrou que 94 tratam de busca, filtros, relatórios ou exportação, e que o gerador de relatórios do Sirius foi desativado por não funcionar (SIR-163 a SIR-165). O pedido tem causa real; a forma pedida é que não se sustenta.
+- **Opções:** A. Console de SQL livre para o usuário. B. Construtor de condições (busca avançada) com visualizações salvas. C. Consultas salvas com parâmetros, escritas por quem desenvolve e executadas pelo usuário.
+- **Decisão:** B no MVP, com as capacidades da tabela abaixo. C no R1, se a operação ainda sentir falta. A não entra.
+- **Por que A não entra:** SQL livre passa por cima do papel por módulo (D-06) e dos campos restritos, como valores de patrocínio (Q-12); a auditoria registraria "alguém rodou uma consulta" em vez do que foi visto (D-44); e a LGPD exige demonstrar finalidade e minimização do acesso (07), o que um campo de texto livre torna impossível. Soma-se o risco operacional: uma consulta pesada trava o banco para todos, e uma escrita errada apaga dados entre dois backups. Confiança alta.
+- **Se um dia entrar:** somente para Administrador, em conexão de banco somente leitura, com tempo máximo por consulta, limite de linhas e registro de cada consulta na auditoria, com contagem de linhas devolvidas. Custo estimado de 1 a 2 semanas só para a parte de contenção. Confiança média.
+- **O que os chamados realmente pedem:**
+
+| Necessidade | Chamados | Situação |
+|---|---|---|
+| "Está vazio" e "não está vazio" em todo tipo de campo | SIR-140, SIR-141, SIR-165 | Já previsto (05 §4) |
+| Seleção múltipla em todo filtro de lista | SIR-047, SIR-131, SIR-141, SIR-158 | Já previsto (05 §4) |
+| Vários valores num campo de texto (cidade) | SIR-152 | Novo: operador "é qualquer de" também para texto (RF-GER-005) |
+| Grupos E / OU na mesma busca | SIR-136, SIR-165 | Novo (RF-GER-005) |
+| Condições sobre entidades relacionadas: empresa pelas pessoas e vínculos dela, ou pela participação | SIR-022, SIR-023, SIR-025, SIR-132, SIR-141, SIR-148 | Novo (RF-GER-005). A definição de "empresa sem CIO" depende de L-03 |
+| Contagem agrupada, por exemplo patrocinadoras com soluções por estado | SIR-132 | Novo (RF-GER-006) |
+| Consultas flexíveis guardadas, no lugar do gerador de relatórios | SIR-163, SIR-164, SIR-168 | RF-GER-003 sobe de R2 para o MVP |
+| Filtrar por um campo cuja coluna está oculta | SIR-157 | Novo critério de aceite em 04 |
+| Exportação igual ao resultado da tela | SIR-142, SIR-143 | Novo critério de aceite em 04 |
+| Colunas derivadas (última participação, telefone da empresa, notas) | SIR-100, SIR-101, SIR-148, SIR-149 | Segue em L-19 |
+| Histórico financeiro com uma coluna por ano e métrica | SIR-055, SIR-067, SIR-071 | Fora do construtor: é formato de relatório, segue em L-06 |
+| Rankings, ainda usados por RP | SIR-036, SIR-168 | Segue em L-12 |
+| Marcadores de vazio no legado (".", "..", "X", "NI", "0000") | SIR-140 | Nova regra de transformação em 10 §5, senão "está vazio" mente |
+
+- **Afeta:** 04, 05, 10, 16. Relacionadas: D-32, D-34, D-35, L-03, L-06, L-12, L-19.
+
+### D-57 Construção a partir do protótipo
+- **Status:** DECIDIDO em 14/10/2026. Pedido do dono do produto; os itens 2 a 5 foram propostos por Claude e aceitos por ele.
+- **Contexto:** a primeira construção, em 13/10/2026, partiu do texto de 15 e refez as telas, porque o `CLAUDE.md` de então tratava o protótipo só como referência visual e mandava não copiar o código dele. O resultado não seguiu nem o visual nem as funcionalidades do protótipo: as telas só consultam dados, sem criar, editar, vincular, arquivar ou exportar.
+- **Decisão:**
+  1. A construção parte do código do protótipo do Claude Design (`design/`): telas, fluxos, funcionalidades, textos e visual vêm dele.
+  2. O que o protótipo não mostra vem dos documentos: banco, login e papéis reais no lugar do "Ver como", permissões no servidor, auditoria, importação e exportação reais.
+  3. Melhorias sobre o protótipo entram primeiro numa lista e só são feitas com aprovação do dono do produto. Já aprovadas: as cores da marca da organizadora (refinamento de D-38), aplicadas em 14/10/2026, e a busca avançada (D-56).
+  4. A primeira construção foi descartada. Nada dela é reaproveitado.
+  5. Trabalho em passos pequenos: uma tela por vez, com plano curto aprovado antes e comparação lado a lado com o protótipo antes de dar por pronta.
+- **Consequência para D-38 e D-45:** onde o protótipo tem estilo próprio, vale o estilo dele; shadcn/ui e Radix entram para comportamento e acessibilidade (diálogos, menus, foco), sem mudar a aparência.
+- **Afeta:** `CLAUDE.md`, `.claude/rules/interface.md`, 16. Relacionadas: D-38, D-40, D-45, D-54, D-56.
+
+### D-58 Canis Lite e regras compartilhadas
+- **Atualização em 02/12/2026:** o Canis Lite virou o Laika, projeto à parte desde 29/10/2026, com repositório, documentação e cópia própria das regras. A pasta `lite/` saiu do Canis, e o teste das regras deixou de comparar o Lite. O texto abaixo é o registro de 18/10/2026.
+- **Status:** DECIDIDO em 18/10/2026. Os itens 1 e 3, menos os dois últimos marcadores, e o aviso de gênero do item 4 vêm de pedidos do dono do produto entre 13 e 18/10/2026. O restante foi decidido por delegação dele, no pedido de 18/10/2026 para resolver as divergências entre o Canis e o Lite.
+- **Contexto:** o Canis Lite (`lite/canis-lite.html`) foi criado em 13 e 14/10/2026 para abrir, limpar e exportar no layout do Canis as planilhas importadas, principalmente o relatório "Vínculos Empresariais" do Sirius. Ele copiava as listas e as validações do protótipo, ganhou regras próprias em 15/10/2026 e não estava nos documentos. Em 18/10/2026 o dono do produto definiu que o Canis e o Lite são produtos diferentes, que compartilham colunas, listas e detecção de erros e diferem no uso, na portabilidade e na implantação.
+- **Decisão:**
+  1. **Dois produtos.** O Canis é o sistema da equipe, com banco, login, papéis e auditoria. O Canis Lite é um arquivo HTML único, que abre no navegador sem internet e sem instalar nada, para analisar, limpar e exportar planilhas no layout de 08 §2. Os dados ficam só no navegador de quem usa, e RN-LGP-009 vale também para ele.
+  2. **Fonte única do que é comum.** `src/lib/regras/regras.js` tem as listas controladas (02), as colunas de importação e exportação (08 §2), a detecção de problemas nos valores com o nível de cada um (03), os critérios de duplicados (RN-DUP-001, RN-DUP-002) e o aviso de gênero (RN-PES-011). `node lite/montar.cjs` copia o arquivo para dentro do Lite, que continua um arquivo único; os validadores do Canis usam o mesmo arquivo, sem cópia. `node src/lib/regras/testar.cjs` falha se as listas divergirem de 02, se as colunas divergirem de 08 §2, se um ID citado não existir nos documentos ou se o Lite estiver montado com outra versão. Procedimento em `src/lib/regras/README.md`.
+  3. **Diferenças de uso do Lite:**
+     - nenhum campo é obrigatório: uma linha pode ter só a empresa ou só a pessoa (15/10/2026). Exceções, erros críticos desde 20/10/2026: pessoa sem nome, empresa sem razão social e empresa sem relacionamento (RN-PES-007, RN-EMP-001, RN-EMP-007). Linha só com dado de pessoa, sem nome, e-mail, celular, LinkedIn nem cargo, não vira pessoa, e o aviso da importação conta (08 §8);
+     - Categoria fora da lista vira nota (Info) e o valor fica (15/10/2026), como no Canis, onde entra como categoria nova (RN-EMP-006, 20/10/2026); as outras listas continuam travadas;
+     - ferramentas de limpeza, histórico com o resumo da limpeza, exportado sempre em XLSX, e conferência de linhas, que o Canis não tem (15/10/2026);
+     - o aviso da exportação conta as linhas que a importação do Canis recusa: problema crítico ou campo obrigatório vazio (D-09), com a contagem por campo;
+     - o mesmo nome e sobrenome é procurado em todo o arquivo, e a identificação repetida compara só o valor; no Canis valem RN-DUP-002 e RN-EMP-003.
+  4. **Detecção que passa a valer nos dois:** o aviso "Gênero diferente do nome" (RN-PES-011), pedido em 15/10/2026 para o Lite; as listas ampliadas de domínios de e-mail pessoal e de e-mails de função (RN-PES-003, RN-PES-004), com 11 domínios e 6 usuários a mais que o protótipo; e os avisos de mesmo site, mesmo celular e mesmo LinkedIn de empresa (RN-DUP-002).
+  5. **Listas de 02 iguais às dos produtos:** Tipo de relacionamento com os valores da operação (SIR-102), provisórios até Q-21; Motivo de status com Falecido e Aposentado; Afiliação, Idioma e Status na tabela.
+- **Pendentes:** nenhum. Q-54 e Q-55 respondidas em 20/10/2026: Governo na lista de Categoria e regra de relacionamento da pessoa (RN-PES-012), nos dois produtos.
+- **Afeta:** `CLAUDE.md`, `README.md`, `.claude/rules/`, 01, 02, 03, 08, 09, 13, 16, `lite/`, `src/lib/regras/`. Relacionadas: D-09, D-13, D-14, D-16, D-18, D-28, D-55, D-57.

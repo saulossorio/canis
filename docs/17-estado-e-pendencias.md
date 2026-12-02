@@ -1,0 +1,144 @@
+# 17. Estado do projeto e pendências
+
+Atualizado em 02/12/2026: o Canis Lite saiu desta pasta (virou o Laika, projeto à parte) e o Canis foi para o GitHub, com publicação no GitHub Pages. Leitura completa dos documentos 00 a 16 e do código em 23/10/2026.
+
+Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sabe o que existe, o que falta, o que bloqueia e onde está cada assunto, sem reler o projeto inteiro. Os detalhes continuam nos arquivos de origem; em divergência, valem eles. Ao terminar uma tarefa que mude o estado, atualize este arquivo.
+
+## 1. Onde ler cada assunto
+
+| Assunto | Onde |
+|---|---|
+| Visão, usuários, escopo, volume | 00 |
+| Nomes no código | 01 |
+| Entidades, campos, listas controladas, restrições do banco | 02 |
+| Regras de negócio (RN) e nível de cada problema de saúde | 03 (saúde em RN-SAU-002) |
+| Requisitos e critérios de aceite | 04 |
+| Navegação, listas, filtros, formulários, mensagens, tokens de cor, acessibilidade | 05 (cores em §9) |
+| Login, papéis, matriz de permissões | 06 (matriz em §4) |
+| LGPD, auditoria, incidentes | 07 |
+| Layout de colunas, fluxo de importação, exportação | 08 |
+| Stack, arquitetura, NFR, testes, ambientes | 09 |
+| Migração do Sirius | 10 |
+| Fatias S0 a S11, definição de pronto, revisão humana | 11 (§6, §7, §8) |
+| Decisões e o status de cada uma | 12 (painel no topo) |
+| Perguntas abertas | 13 |
+| Chamados do Sirius e lacunas L-01 a L-21 | 14 (não ler inteiro: §1, §3, §4 e §6 bastam; o resto por ID) |
+| Telas, campos, mensagens e dados fictícios do protótipo | 15 (telas em §6, campos e mensagens em §7, dados no Anexo A) |
+| Plano do MVP, lotes de pendências, inconsistências | 16 (§2 fases, §9 lotes, §10 inconsistências, §14 método de porte) |
+| Resumo para o dono do produto, sem siglas | `briefing/canis.md` |
+
+## 2. Estado em 02/12/2026
+
+| Parte | Situação |
+|---|---|
+| Especificação | Fundação DECIDIDA (Lote 1). Muitas regras do dia a dia seguem PROPOSTAS: ver seção 4 |
+| Protótipo (`design/`) | Completo, em roxo, com os dados do Anexo A. Referência; não se edita |
+| Laika (antes Canis Lite) | Projeto à parte desde 29/10/2026 (`Archive/Projects/laika`, repositório próprio). A pasta `lite/` saiu do Canis em 02/12/2026 |
+| Regras (`codigo/src/lib/regras/regras.js`) | Listas, colunas, detecção de problemas, duplicados, gênero pelo nome, CNPJ, NIT, RUT, leitura de valores financeiros. Teste: 77 de 77 em 02/12/2026 (saíram as duas verificações do Lite) |
+| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js (16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
+
+### Como o app funciona hoje
+- `src/app/page.tsx` carrega `src/ui/canis-client.tsx` só no navegador.
+- `canis-client.tsx` instala os módulos de `src/prototype/` (React sem JSX, estado no navegador) na classe `App` e passa o modelo de tela para `src/ui/canis-view.tsx`.
+- `canis-view.tsx` (186 KB) é gerado de `src/ui/Canis.dc.html` por `tools/dc-to-tsx.py` (`pnpm convert:view`). Não editar à mão. `src/ui/dc.ts` repete os ajudantes do runtime do Claude Design.
+- Diferenças aprovadas em relação a `design/`: cores da marca, identificação da empresa opcional, barra superior recolhível (`src/prototype/README.md`).
+- Os dados do protótipo ainda usam "Evento (CxOs)" e um relacionamento por empresa, e só duas métricas financeiras (16 §10, itens 27 e 30).
+
+### Ambiente desta máquina (02/12/2026)
+| Item | Situação |
+|---|---|
+| Node.js | v26.12.1 |
+| pnpm | Instalado |
+| Dependências do projeto | Instaladas na cópia com git (`~/OpenClaw/OpenClawWorkspace-Lerdo/repos/canis/codigo`), nunca no Proton |
+| Git | Repositório público `saulossorio/canis`. A cópia com git fica em `~/OpenClaw/OpenClawWorkspace-Lerdo/repos/canis`; os commits chegam sozinhos ao Proton, e o que muda no Proton o agente Lerdo leva ao GitHub depois de perguntar (`~/OpenClaw/CLAUDE.md`) |
+| Docker | Não instalado. Necessário para Postgres local, Mailpit e testes de integração |
+| psql | Instalado (só o cliente confirmado) |
+| Playwright | Não instalado |
+| Pasta | Proton Drive é a base dos documentos; build e dependências só na cópia com git |
+
+### Estrutura da pasta (reorganizada em 23/10/2026)
+`docs/` especificação; `briefing/` resumo e especificação v0.1; `design/` protótipo; `codigo/` app, regras e ferramentas; `.github/workflows/pages.yml` publica no GitHub Pages. Comandos rodam dentro de `codigo/`. `src/lib/regras/testar.cjs` lê `../docs` a partir de `codigo/`.
+
+## 3. O que falta para o MVP
+
+Ordem de 16 §2 e 11 §6. Nada abaixo começou, salvo onde indicado.
+
+| Fase | Conteúdo | Situação |
+|---|---|---|
+| F1 Repositório e ambientes | Git, repositório remoto, integração contínua, ambiente local com um comando (app, tarefas, Postgres, Mailpit), demonstração hospedada | Em parte (02/12/2026): repositório no GitHub, publicação automática no Pages com o teste das regras. Falta Docker, Postgres e Mailpit |
+| F2 Fundação (S0) | Estrutura de módulos, Drizzle e migrações, Better Auth com convite, chave de acesso e senha com segundo fator, papéis por módulo, auditoria por campo, idiomas (pt-BR, en, es), tokens, hooks de 11 §5 | Liberada: todas as decisões dela estão DECIDIDAS |
+| F3 Núcleo (S1 a S9) | Empresas, pessoas, vínculos, busca e filtros, saúde e revisão, ciclo de vida, notas e histórico, exportação, configurações | Bloqueada pelas decisões da seção 4 |
+| F4 Complementares (S9a a S9c) | Soluções, comunidades, eventos e prêmios | Bloqueada em parte (seção 4) |
+| F5 Importação e mescla | Assistente do Gestor, carga completa do Admin, mescla manual | Decidida; depende de F3 e F4 |
+| F6 Endurecimento | Desempenho, acessibilidade, segurança, pacote da TI | Depende de F3 a F5 |
+| F7 Demonstração | Apresentação à empresa e à TI | Depende de F6 |
+
+Método de cada tela (16 §14): plano curto aprovado, porte para TypeScript com a mesma marcação, dados fictícios primeiro, comparação lado a lado com o protótipo, depois serviço e banco com permissão e auditoria.
+
+## 4. Decisões que bloqueiam a construção
+
+Só se implementa o que está DECIDIDO (`CLAUDE.md`). Situação no painel de 12 em 23/10/2026:
+
+| Fatia | Decididas | Ainda PROPOSTAS |
+|---|---|---|
+| S0 Fundação | D-04, D-05, D-06, D-38, D-39, D-44, D-45, D-46, D-47, D-48, D-51 | Nenhuma |
+| S1 Empresas | D-08, D-09, D-10 | D-17 (moeda, fonte, confiança e porte; as métricas estão decididas), D-18 (selos derivados), D-24 (formatos) |
+| S2 Pessoas | D-09, D-28 (relacionamento da pessoa) | D-11 (afiliação e vínculo), D-12 (histórico de e-mail), D-13 (domínios pessoais), D-16 (gênero e saudação) |
+| S3 Vínculos | | D-11, D-15 (aviso de tipo e nível) |
+| S4 Busca e filtros | D-56 (busca avançada) | D-34 (tabelas), D-35 (filtros) |
+| S5 Saúde e revisão | D-26 | D-14 (duplicados), D-27 (saúde) |
+| S6 Ciclo de vida | | D-25 (status), D-29 (arquivo e exclusão), D-42 (supressão) |
+| S7 Notas e histórico | D-44 | D-23 (notas) |
+| S8 Exportação | D-30 | D-32 (regras de exportação) |
+| S9 Configurações | D-26 | D-13 |
+| S9a Soluções | | D-53 (campos dependem de Q-32) |
+| S9b Comunidades | D-21 | |
+| S9c Eventos e prêmios | | D-19, D-20, D-22 |
+| Telas em geral | D-57 (protótipo é a base) | D-33, D-36, D-37 (navegação, formulários, mensagens). O protótipo já segue as recomendações; falta a aprovação formal |
+| Outras | D-01, D-02 em parte, D-54, D-55, D-58 | D-03 (releases), D-07 (aprovações), D-40, D-41, D-43, D-50 (migração), D-52 (avisos por e-mail: entra no MVP?) |
+
+Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as PROPOSTAS de S1 a S8 e das telas em geral, em tabela (item, opções, recomendação, impacto), para aprovação em bloco com exceções (16 §9, Lote 5).
+
+## 5. Outras pendências
+
+### Inconsistências abertas de 16 §10
+Abertas: 1 a 13, 15, 17 a 23, 27 e 30. Fechadas: 14, 16, 24, 25, 26, 28, 29 e 31.
+- 27: o protótipo usa "Evento (CxOs)" e um relacionamento por empresa. Ao portar, usar as listas de `regras.js`.
+- 30: aba Dados financeiros e diálogo de valor com só duas métricas. Ajustar com plano aprovado.
+- 12: Q-37 a Q-51, propostas em 14 §4, ainda não estão em 13 (Lote 8).
+
+### Perguntas abertas que importam para o MVP
+| Pergunta | Bloqueia |
+|---|---|
+| Q-08 Lista de tipos de cargo | Lista inicial; sai provisória e editável (16 §1, item 6) |
+| Q-21 Cotas de patrocínio | Lista inicial de eventos; sai provisória |
+| Q-53 Padrões da TI e domínio de e-mail | Hospedagem da demonstração e envio de convites |
+| Q-13 Quem faz a revisão humana | Áreas sensíveis antes da demonstração |
+| Q-32 Campos das soluções | S9a |
+| Q-09 "Ocultar linhas" | Detalhe de tabela |
+| Q-36 Consulta de CNPJ por API | R1, não o MVP |
+| Q-56 Estimativa automática de valores financeiros | Depois do MVP |
+
+Lacunas de criticidade alta de 14 §4 (L-01 a L-06, L-08, L-14) seguem abertas; só bloqueiam as fatias que tocam cada tema (16 §1, item 7). L-04 e L-06 já foram em parte resolvidas por D-28 e D-17.
+
+### Lote 2 (teste do protótipo com a equipe)
+Não há registro de que o teste de 15 §8 tenha sido feito. Anotações, quando vierem, são classificadas em ajuste de tela, regra nova ou fora do escopo.
+
+### Onde se trabalha
+Só no Claude Code, nesta pasta. Desde 23/10/2026, por decisão do dono do produto, não se mantém cópia no projeto do claude.ai, e nada precisa ser subido lá.
+
+## 6. Perguntas feitas ao dono do produto em 23/10/2026, sem resposta
+
+1. Respondida em 02/12/2026: o projeto inteiro vai para o GitHub, com publicação no Pages, e a cópia com git fica com o agente Lerdo, como os outros projetos.
+2. Dependências: instaladas em 02/12/2026 na cópia com git. Docker Desktop: falta autorização.
+3. O teste do protótipo com a equipe foi feito? Há anotações?
+4. Ordem proposta: ambiente, lote de decisões do núcleo, alinhar o protótipo ao que já foi decidido (itens 27 e 30), fundação, depois a tela de Empresas.
+
+## 7. Próximos passos
+
+1. Receber as respostas da seção 6 (2 a 4).
+2. F1: Docker e ambiente local com um comando.
+3. Lote de decisões do núcleo (seção 4), registrado em 12, 13 e nos arquivos afetados.
+4. Alinhar os dados e listas do protótipo em `src/prototype/` às decisões de relacionamento e métricas (itens 27 e 30), com plano aprovado.
+5. F2 Fundação, em paralelo ao lote de decisões, porque não depende dele.
+6. Porte da tela de Empresas (S1), depois Pessoas (S2) e seguintes, uma por vez.

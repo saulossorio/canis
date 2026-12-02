@@ -1,0 +1,531 @@
+// Canis — padrão de lista (6.1): configurações por módulo, filtros, colunas, seleção
+export function install(App, K) {
+  const { D, C, st, MOD_OF } = K; const P = App.prototype;
+  const HL = { background: 'var(--hl)', color: 'inherit', borderRadius: '2px' }, NO = {};
+  const parts = (text, toks, s) => { text = text == null ? '' : String(text); const hp = toks && toks.length ? C.hlParts(text, toks) : null; return (hp || [{ t: text, hl: false }]).map(x => ({ t: x.t, s: x.hl ? { ...HL, ...(s || {}) } : (s || NO) })); };
+  const T = (text, toks, s) => ({ isText: true, parts: parts(text, toks), textStyle: s || NO });
+  const M = text => ({ isText: true, parts: parts(text), textStyle: { color: 'var(--muted-foreground)' } });
+  const DT = (iso, empty) => iso ? T(C.fmtDate(iso), null, { fontVariantNumeric: 'tabular-nums' }) : (empty ? M(empty) : T(''));
+  const NUM = n => T(n == null ? '' : C.fmtInt(n), null, { fontVariantNumeric: 'tabular-nums' });
+  K.cell = { parts, T, M, DT, NUM };
+  const lvlLabel = h => h && h.level ? C.LEVELS[h.level].label : '';
+  const rank = h => h && h.level ? C.LEVELS[h.level].rank : 0;
+  P.lv = function (k) { return (this.db.config.listas[k] || { valores: [] }).valores.filter(v => v.ativo).map(v => v.pt); };
+  P.badge = function (label, tone, icon, extra) { return { label, icon: icon ? this.Is[icon] : null, style: st.badge(tone, extra), tab: undefined }; };
+  P.relBadge = function (rel) { const ic = { 'Evento (CxOs)': 'usersRound', Patrocinador: 'award', Fornecedor: 'briefcase', Parceiro: 'handshake' }[rel]; return rel ? this.badge(rel, rel === 'Patrocinador' ? 'brand' : 'neutral', ic) : null; };
+  P.selos = function (eid, max) {
+    const m = this.X.selos.get(eid); if (!m) return [];
+    const arr = [...m.values()].sort((a, b) => b.year.localeCompare(a.year) || a.label.localeCompare(b.label));
+    const shown = max ? arr.slice(0, max) : arr;
+    const out = shown.map(s => ({ label: s.label, icon: this.Is.medal, style: st.badge('success'), tab: 0, onEnter: e => this.tip(e, [s.label + ' — calculado pelos eventos:', ...s.eds]), onLeave: () => this.untip() }));
+    if (max && arr.length > max) out.push({ label: '+' + (arr.length - max), icon: null, style: st.badge('neutral'), tab: 0, onEnter: e => this.tip(e, arr.slice(max).map(s => s.label + ': ' + s.eds.join(', '))), onLeave: () => this.untip() });
+    return out;
+  };
+  P.statusBadge = function (r, fem) { if (!r || r.status === 'Ativo') return null; const lab = r.status === 'Inativo' ? (fem ? 'Inativa' : 'Inativo') : (fem ? 'Arquivada' : 'Arquivado'); return this.badge(lab, r.status === 'Inativo' ? 'neutral' : 'atencao', r.status === 'Inativo' ? 'power' : 'archive'); };
+
+  // ---------- Pessoas (6.2) ----------
+  P.cfg_pessoas = function () {
+    const X = this.X, db = this.db, can = this.can, Is = this.Is;
+    const vin = p => X.vinc.get(p.id), em = p => { const v = vin(p); return v ? X.emp.get(v.empresaId) : null; };
+    const coms = p => db.membros.filter(m => m.pessoaId === p.id && !m.ate).map(m => (db.comunidades.find(c => c.id === m.comunidadeId) || {}).nome).filter(Boolean);
+    const pts = p => db.participacoes.filter(x => x.pessoaId === p.id).map(x => ({ ...x, ed: db.edicoes.find(e => e.id === x.edicaoId) })).filter(x => x.ed).sort((a, b) => b.ed.inicio.localeCompare(a.ed.inicio));
+    const afl = p => p.afiliacao === 'empresa' ? 'Empresa' : p.afiliacao === 'sem' ? 'Sem empresa' : 'Pendente';
+    const exE = (p, f) => { const e = em(p); return e ? (f(e) || '') : ''; };
+    return {
+      key: 'pessoas', title: 'Pessoas', file: 'pessoas', sing: 'pessoa', plur: 'pessoas', ativo: ['pessoa ativa', 'pessoas ativas'], scope: true, ncAware: true,
+      rows: () => db.pessoas.filter(p => p.status !== 'Arquivado'),
+      search: p => [this.pname(p), p.email, ...p.emailsAnteriores.map(x => x.email), em(p) && em(p).nome, p.id],
+      defaultSort: [{ key: 'nome', dir: 'asc' }],
+      cols: [
+        { key: 'saude', label: 'Saúde', w: 104, def: true, get: p => -rank(X.h.get(p.id)), cell: p => ({ health: this.healthVM(p.id) }), exp: p => lvlLabel(X.h.get(p.id)), desc: 'Nível mais grave dos problemas do registro (Crítico, Atenção ou Info). Vazio quando não há problemas.' },
+        { key: 'nome', label: 'Nome', w: 220, def: true, primary: true, get: p => C.norm(this.pname(p)), cell: (p, t) => ({ ...T(this.pname(p), t, { fontWeight: 500 }), lead: p.naoContatar ? Is.ban : null, leadTitle: 'Não contatar', leadStyle: { display: 'inline-flex', color: 'var(--info-fg)' }, badges: p.status === 'Inativo' ? [this.badge('Inativo', 'neutral', 'power')] : [] }), exp: p => this.pname(p), desc: 'Nome e sobrenome da pessoa.' },
+        { key: 'empresa', label: 'Empresa', w: 190, def: true, get: p => em(p) ? C.norm(em(p).nome) : p.afiliacao === 'sem' ? '~1' : '~2', cell: (p, t) => { const e = em(p); if (e) return { isLink: true, parts: parts(e.nome, t), onClick: ev => { ev.stopPropagation(); this.open(e.id); } }; if (p.afiliacao === 'sem') return M('Sem empresa'); return { ...T('Pendente', null, { color: 'var(--warn-fg)', fontWeight: 500 }), lead: Is.triangleAlert, leadTitle: 'Vínculo pendente', leadStyle: { display: 'inline-flex', color: 'var(--warn-fg)' } }; }, exp: p => em(p) ? em(p).nome : afl(p), desc: 'Nome comercial da empresa do vínculo atual, ou Sem empresa, ou Pendente.' },
+        { key: 'cargo', label: 'Cargo', w: 210, def: true, get: p => C.norm(vin(p) && vin(p).cargo), cell: p => T(vin(p) && vin(p).cargo), exp: p => (vin(p) && vin(p).cargo) || '', desc: 'Cargo no vínculo atual, como a pessoa o descreve.' },
+        { key: 'tipo', label: 'Tipo de cargo', w: 124, def: true, get: p => (vin(p) && vin(p).tipo) || '~', cell: p => T(vin(p) && vin(p).tipo), exp: p => (vin(p) && vin(p).tipo) || '', desc: 'Função padronizada do vínculo atual.' },
+        { key: 'nivel', label: 'Nível', w: 120, def: true, get: p => (vin(p) && vin(p).nivel) || '9', cell: p => T(D.NIVEL_LABEL[vin(p) && vin(p).nivel] || ''), exp: p => D.NIVEL_LABEL[vin(p) && vin(p).nivel] || '', desc: 'Hierarquia do vínculo atual: 1 C-level, 2 Diretoria, 3 Gerência.' },
+        { key: 'email', label: 'E-mail', w: 260, def: true, get: p => p.email.toLowerCase(), cell: (p, t) => T(p.email, t), exp: p => p.email, desc: 'E-mail atual.' },
+        { key: 'celular', label: 'Celular', w: 168, def: true, get: p => p.celular || '~', cell: p => T(C.fmtPhone(p.celular), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: p => C.fmtPhone(p.celular), desc: 'Celular em formato internacional (inclui WhatsApp). Exportado como texto.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: p => p.verificadoEm || '0', cell: p => DT(p.verificadoEm, 'Nunca verificado'), exp: p => p.verificadoEm ? C.fmtDate(p.verificadoEm) : 'Nunca verificado', desc: 'Última vez que alguém confirmou os dados principais.' },
+        { key: 'codigo', label: 'Código', w: 120, get: p => p.id, cell: p => T(p.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: p => p.id, desc: 'Código do registro no Canis.' },
+        { key: 'telefone', label: 'Telefone comercial', w: 168, get: p => p.telefone || '~', cell: p => T(C.fmtPhone(p.telefone), null, { whiteSpace: 'nowrap' }), exp: p => C.fmtPhone(p.telefone), desc: 'Telefone comercial da pessoa. Exportado como texto.' },
+        { key: 'linkedin', label: 'LinkedIn', w: 240, get: p => p.linkedin || '~', cell: p => T(p.linkedin.replace('https://www.', '')), exp: p => p.linkedin, desc: 'Endereço do perfil, normalizado.' },
+        { key: 'catEmp', label: 'Categoria da empresa', w: 170, get: p => exE(p, e => e.categoria) || '~', cell: p => T(exE(p, e => e.categoria)), exp: p => exE(p, e => e.categoria), desc: 'Categoria da empresa atual, lida da empresa.' },
+        { key: 'paisEmp', label: 'País da empresa', w: 140, get: p => exE(p, e => e.pais) || '~', cell: p => T(exE(p, e => e.pais)), exp: p => exE(p, e => e.pais), desc: 'País da empresa atual.' },
+        { key: 'relEmp', label: 'Relacionamento da empresa', w: 190, get: p => exE(p, e => e.relacionamento) || '~', cell: p => ({ badges: em(p) ? [this.relBadge(em(p).relacionamento)] : [] }), exp: p => exE(p, e => e.relacionamento), desc: 'Relacionamento da empresa atual com a organizadora.' },
+        { key: 'idioma', label: 'Idioma', w: 110, get: p => p.idioma || '~', cell: p => T(p.idioma), exp: p => p.idioma || '', desc: 'Idioma de contato.' },
+        { key: 'alcance', label: 'Alcance', w: 120, get: p => p.alcance || '~', cell: p => T(p.alcance), exp: p => p.alcance || '', desc: 'Nacional ou Internacional.' },
+        { key: 'genero', label: 'Gênero', w: 150, get: p => p.genero || '~', cell: p => T(p.genero), exp: p => p.genero || '', desc: 'Gênero informado (opcional).' },
+        { key: 'status', label: 'Status', w: 110, get: p => p.status, cell: p => T(p.status), exp: p => p.status, desc: 'Ativo ou Inativo.' },
+        { key: 'atualizado', label: 'Atualizado em', w: 140, get: p => p.atualizadoEm || '0', cell: p => DT(p.atualizadoEm), exp: p => C.fmtDate(p.atualizadoEm), desc: 'Última alteração de qualquer tipo.' },
+        { key: 'naoContatar', label: 'Não contatar', w: 120, get: p => p.naoContatar ? 0 : 1, cell: p => p.naoContatar ? { ...T('Sim'), lead: Is.ban, leadTitle: 'Não contatar', leadStyle: { display: 'inline-flex', color: 'var(--info-fg)' } } : M('Não'), exp: p => p.naoContatar ? 'Sim' : 'Não', desc: 'Pedido da pessoa para não ser contatada.' },
+        { key: 'comunidades', label: 'Comunidades', w: 220, get: p => coms(p).join(', ') || '~', cell: p => T(coms(p).join(', ')), exp: p => coms(p).join(', '), desc: 'Comunidades em que a pessoa é membro hoje.' },
+        { key: 'telEmpresa', label: 'Telefone da empresa', w: 170, get: p => exE(p, e => e.telefone) || '~', cell: p => { const t = exE(p, e => C.fmtPhone(e.telefone)); return t ? { ...T(t, null, { whiteSpace: 'nowrap' }), sub: 'da empresa' } : T(''); }, exp: p => exE(p, e => C.fmtPhone(e.telefone)), desc: 'Derivada: telefone lido da empresa atual. Nada é copiado para a pessoa.' },
+        { key: 'ultimaPart', label: 'Última participação', w: 230, get: p => (pts(p)[0] && pts(p)[0].ed.inicio) || '0', cell: p => { const x = pts(p)[0]; return x ? { ...T(x.ed.nome), sub: C.fmtDate(x.ed.inicio) + ' · ' + x.papel } : T(''); }, exp: p => { const x = pts(p)[0]; return x ? x.ed.nome : ''; }, desc: 'Derivada: edição mais recente em que a pessoa tem participação.' },
+      ],
+      filters: [
+        { key: 'status', label: 'Status', type: 'list', options: ['Ativo', 'Inativo'], get: p => p.status },
+        { key: 'afiliacao', label: 'Afiliação', type: 'list', options: ['Empresa', 'Sem empresa', 'Pendente'], get: afl },
+        { key: 'empresa', label: 'Empresa', type: 'list', options: () => db.empresas.filter(e => e.status !== 'Arquivado').map(e => e.nome).sort((a, b) => a.localeCompare(b)), get: p => em(p) ? em(p).nome : null },
+        { key: 'catEmp', label: 'Categoria da empresa', type: 'list', options: () => this.lv('categoria'), get: p => exE(p, e => e.categoria) || null },
+        { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: p => exE(p, e => e.pais) || null },
+        { key: 'relEmp', label: 'Relacionamento da empresa', type: 'list', options: () => this.lv('relacionamento'), get: p => exE(p, e => e.relacionamento) || null },
+        { key: 'tipo', label: 'Tipo de cargo', type: 'list', options: () => this.lv('tipoCargo'), get: p => (vin(p) && vin(p).tipo) || null },
+        { key: 'nivel', label: 'Nível', type: 'list', options: ['1', '2', '3'], labelOf: v => D.NIVEL_LABEL[v], get: p => (vin(p) && vin(p).nivel) || null },
+        { key: 'alcance', label: 'Alcance', type: 'list', options: () => this.lv('alcance'), get: p => p.alcance || null },
+        { key: 'idioma', label: 'Idioma', type: 'list', options: () => this.lv('idioma'), get: p => p.idioma || null },
+        { key: 'genero', label: 'Gênero', type: 'list', options: () => this.lv('genero'), get: p => p.genero || null },
+        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Info'], get: p => lvlLabel(X.h.get(p.id)) || null },
+        { key: 'problema', label: 'Saúde: tipo de problema', type: 'list', options: C.PROB_PESSOA.map(k => C.PROB[k].label), get: p => X.h.get(p.id).problems.map(x => C.PROB[x.key].label) },
+        { key: 'verificado', label: 'Verificado em', type: 'date', get: p => p.verificadoEm },
+        { key: 'atualizado', label: 'Atualizado em', type: 'date', get: p => p.atualizadoEm },
+        { key: 'naoContatar', label: 'Não contatar', type: 'list', options: ['Sim', 'Não'], get: p => p.naoContatar ? 'Sim' : 'Não' },
+        { key: 'comunidade', label: 'Comunidade', type: 'list', options: () => db.comunidades.map(c => c.nome), get: coms },
+        { key: 'edicao', label: 'Participou da edição', type: 'list', options: () => db.edicoes.map(e => e.nome), get: p => pts(p).map(x => x.ed.nome) },
+        { key: 'papelEvento', label: 'Papel em evento', type: 'list', options: () => this.lv('papelEvento'), get: p => [...new Set(pts(p).map(x => x.papel))] },
+      ],
+      views: [
+        { label: 'Todas', f: [] },
+        { label: 'Sem empresa', f: [{ key: 'afiliacao', op: 'any', values: ['Sem empresa'] }] },
+        { label: 'Críticos', f: [{ key: 'saude', op: 'any', values: ['Crítico'] }] },
+        { label: 'Verificados há mais de 2 anos', f: [{ key: 'verificado', op: 'before', value: C.addPeriod(C.todayISO(), -2, 'anos') }] },
+      ],
+      create: can.edit ? { label: 'Nova pessoa', onClick: () => this.newPessoa() } : null,
+      open: p => this.open(p.id),
+      rowActions: p => {
+        const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(p.id) }];
+        if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editPessoa(p.id) });
+        out.push({ label: 'Copiar', icon: 'copy', menu: e => this.menu(e, [{ label: 'Copiar e-mail', icon: 'mail', onClick: () => this.copy(p.email, 'E-mail') }, { label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(p.id), 'Link') }, { label: 'Copiar código', icon: 'copy', onClick: () => this.copy(p.id, 'Código') }], 200, true) });
+        if (can.edit) out.push(vin(p) ? { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: p.id }) } : { label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: p.id }) });
+        if (can.edit) out.push({ label: 'Mais', icon: 'more', menu: e => this.menu(e, this.moreItems(p.id, true), 220, true) });
+        return out;
+      },
+      bulk: can.edit ? [
+        { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) },
+        can.export && { label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'pessoas', ids }) },
+        { label: 'Adicionar à edição', icon: 'calendar', onClick: ids => this.dialog('edicaoAdd', { pids: ids }) },
+        { label: 'Adicionar à comunidade', icon: 'usersRound', onClick: ids => this.dialog('comunidadeAdd', { pids: ids }) },
+      ].filter(Boolean) : (can.export ? [{ label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'pessoas', ids }) }] : []),
+      empty: { module: 'Ainda não há pessoas cadastradas.', moduleAction: can.edit ? { label: 'Criar pessoa', onClick: () => this.newPessoa() } : null, filter: 'Nenhuma pessoa corresponde aos filtros.' },
+    };
+  };
+  P.moreItems = function (code, inList) {
+    const mod = MOD_OF(code), r = this.rec(code), can = this.can, items = [];
+    if (!r) return items;
+    if (can.edit && r.status !== 'Arquivado') {
+      if (inList) items.push({ label: 'Confirmar dados', icon: 'circleCheck', onClick: () => this.confirmar(code) });
+      if (mod === 'pessoas' && !inList) {
+        const v = this.X.vinc.get(code);
+        if (v) items.push({ label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: code }) }, { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: code }) });
+        else items.push({ label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: code }) });
+        items.push(r.naoContatar ? { label: 'Remover Não contatar', icon: 'ban', onClick: () => this.desmarcarNC(code) } : { label: 'Marcar Não contatar', icon: 'ban', onClick: () => this.dialog('naoContatar', { pid: code }) });
+      }
+      if (mod === 'empresas' && inList) items.push({ label: 'Adicionar funcionário', icon: 'userPlus', onClick: () => this.dialog('funcionario', { eid: code }) });
+      items.push({ sep: true });
+      items.push(r.status === 'Inativo' ? { label: 'Reativar', icon: 'power', onClick: () => this.setStatus([code], 'Ativo') } : { label: 'Inativar', icon: 'power', onClick: () => this.dialog('status', { codes: [code], to: 'Inativo' }) });
+      items.push({ label: 'Arquivar', icon: 'archive', danger: true, onClick: () => this.dialog('status', { codes: [code], to: 'Arquivado' }) });
+    }
+    if (!inList) { if (items.length) items.push({ sep: true }); items.push({ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(code), 'Link') }); }
+    if (!inList && mod === 'empresas' && can.authorize && r.status !== 'Arquivado') items.push({ label: 'Domínios de e-mail autorizados', icon: 'shield', onClick: () => this.dialog('dominios', { eid: code }) });
+    return items;
+  };
+
+  // ---------- Empresas (6.7) ----------
+  P.cfg_empresas = function () {
+    const X = this.X, db = this.db, can = this.can;
+    const cont = e => X.cont.get(e.id) || 0;
+    const tipos = e => [...new Set([...X.vinc.values()].filter(v => v.empresaId === e.id && v.tipo && X.pes.get(v.pessoaId) && X.pes.get(v.pessoaId).status === 'Ativo').map(v => v.tipo))].sort();
+    const selos = e => [...(X.selos.get(e.id) || new Map()).keys()];
+    const identSit = e => e.identND ? 'Não disponível' : C.identInvalid(e) ? 'Inválida (migração)' : 'Informada';
+    return {
+      key: 'empresas', title: 'Empresas', file: 'empresas', sing: 'empresa', plur: 'empresas', ativo: ['empresa ativa', 'empresas ativas'], scope: true,
+      rows: () => db.empresas.filter(e => e.status !== 'Arquivado'),
+      search: e => [e.nome, e.razao, e.ident, C.fmtIdent(e.idTipo, e.ident), ...(e.dominios || []), e.id],
+      defaultSort: [{ key: 'nome', dir: 'asc' }],
+      cols: [
+        { key: 'saude', label: 'Saúde', w: 104, def: true, get: e => -rank(X.h.get(e.id)), cell: e => ({ health: this.healthVM(e.id) }), exp: e => lvlLabel(X.h.get(e.id)), desc: 'Nível mais grave dos problemas do registro.' },
+        { key: 'nome', label: 'Nome comercial', w: 200, def: true, primary: true, get: e => C.norm(e.nome), cell: (e, t) => ({ ...T(e.nome, t, { fontWeight: 500 }), badges: e.status === 'Inativo' ? [this.badge('Inativa', 'neutral', 'power')] : [] }), exp: e => e.nome, desc: 'Nome curto pelo qual a empresa é conhecida.' },
+        { key: 'razao', label: 'Razão social', w: 240, def: true, get: e => C.norm(e.razao), cell: (e, t) => T(e.razao, t), exp: e => e.razao || '', desc: 'Nome jurídico registrado.' },
+        { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
+        { key: 'ident', label: 'Identificação', w: 200, def: true, get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
+        { key: 'categoria', label: 'Categoria', w: 160, def: true, get: e => C.norm(e.categoria), cell: e => ({ ...T(e.categoria), warn: e.categoriaRevisar ? 'A revisar' : '' }), exp: e => e.categoria, desc: 'Categoria da empresa (lista de 24 valores).' },
+        { key: 'rel', label: 'Relacionamento', w: 170, def: true, get: e => e.relacionamento, cell: e => ({ badges: [this.relBadge(e.relacionamento)] }), exp: e => e.relacionamento, desc: 'Relação com a organizadora fora dos eventos.' },
+        { key: 'selos', label: 'Selos', w: 260, def: true, get: e => selos(e).join(',') || '~', cell: e => ({ badges: this.selos(e.id, 2) }), exp: e => selos(e).join(', '), desc: 'Selos derivados dos eventos, um por papel e ano.' },
+        { key: 'contatos', label: 'Contatos no Canis', w: 140, def: true, num: true, get: e => cont(e), cell: e => NUM(cont(e)), exp: e => String(cont(e)), desc: 'Pessoas ativas com vínculo atual nesta empresa. Calculado.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: e => e.verificadoEm || '0', cell: e => DT(e.verificadoEm, 'Nunca verificada'), exp: e => e.verificadoEm ? C.fmtDate(e.verificadoEm) : 'Nunca verificada', desc: 'Última vez que alguém confirmou os dados principais.' },
+        { key: 'codigo', label: 'Código', w: 120, get: e => e.id, cell: e => T(e.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: e => e.id, desc: 'Código do registro.' },
+        { key: 'cidade', label: 'Cidade', w: 150, get: e => C.norm(e.cidade), cell: e => T(e.cidade), exp: e => e.cidade || '', desc: 'Cidade do endereço.' },
+        { key: 'uf', label: 'UF ou estado', w: 150, get: e => e.uf || '~', cell: e => T(e.uf), exp: e => e.uf || '', desc: 'UF no Brasil; estado ou província nos demais países.' },
+        { key: 'porte', label: 'Porte', w: 160, get: e => e.porte || '~', cell: e => e.porte ? { ...T(e.porte), sub: 'Ano ' + e.porteAno } : T(''), exp: e => e.porte ? e.porte + ' (' + e.porteAno + ')' : '', desc: 'Faixa de funcionários informada, com o ano.' },
+        { key: 'site', label: 'Site', w: 230, get: e => e.site || '~', cell: e => T((e.site || '').replace(/^https?:\/\//, '')), exp: e => e.site || '', desc: 'Site da empresa.' },
+        { key: 'telefone', label: 'Telefone', w: 170, get: e => e.telefone || '~', cell: e => T(C.fmtPhone(e.telefone), null, { whiteSpace: 'nowrap' }), exp: e => C.fmtPhone(e.telefone), desc: 'Telefone da empresa. Exportado como texto.' },
+        { key: 'tipos', label: 'Tipos de cargo atuais', w: 180, get: e => tipos(e).join(',') || '~', cell: e => T(tipos(e).join(', ')), exp: e => tipos(e).join(', '), desc: 'Derivada: tipos de cargo dos vínculos atuais. Não é a regra de empresa sem CIO.' },
+        { key: 'atualizado', label: 'Atualizado em', w: 140, get: e => e.atualizadoEm || '0', cell: e => DT(e.atualizadoEm), exp: e => C.fmtDate(e.atualizadoEm), desc: 'Última alteração de qualquer tipo.' },
+        { key: 'status', label: 'Status', w: 110, get: e => e.status, cell: e => T(e.status === 'Ativo' ? 'Ativa' : 'Inativa'), exp: e => e.status === 'Ativo' ? 'Ativa' : 'Inativa', desc: 'Ativa ou Inativa.' },
+      ],
+      filters: [
+        { key: 'status', label: 'Status', type: 'list', options: ['Ativo', 'Inativo'], labelOf: v => v === 'Ativo' ? 'Ativa' : 'Inativa', get: e => e.status },
+        { key: 'pais', label: 'País', type: 'list', options: D.PAISES.map(x => x.nome), get: e => e.pais },
+        { key: 'uf', label: 'UF ou estado', type: 'list', options: () => [...new Set(db.empresas.map(e => e.uf).filter(Boolean))].sort(), get: e => e.uf || null },
+        { key: 'cidade', label: 'Cidade', type: 'text', get: e => e.cidade },
+        { key: 'categoria', label: 'Categoria', type: 'list', options: () => this.lv('categoria'), get: e => e.categoria },
+        { key: 'rel', label: 'Relacionamento', type: 'list', options: () => this.lv('relacionamento'), get: e => e.relacionamento },
+        { key: 'selo', label: 'Selo de evento', type: 'list', options: () => [...new Set([...X.selos.values()].flatMap(m => [...m.keys()]))].sort().reverse(), get: selos },
+        { key: 'porte', label: 'Porte', type: 'list', options: () => this.lv('porte'), get: e => e.porte || null },
+        { key: 'contatos', label: 'Contatos no Canis', type: 'number', get: cont },
+        { key: 'tipos', label: 'Tipos de cargo atuais', type: 'list', options: () => this.lv('tipoCargo'), get: tipos },
+        { key: 'identSit', label: 'Situação da identificação', type: 'list', options: ['Informada', 'Não disponível', 'Inválida (migração)'], get: identSit },
+        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Info'], get: e => lvlLabel(X.h.get(e.id)) || null },
+        { key: 'problema', label: 'Saúde: tipo de problema', type: 'list', options: C.PROB_EMPRESA.map(k => C.PROB[k].label), get: e => X.h.get(e.id).problems.map(x => C.PROB[x.key].label) },
+        { key: 'verificado', label: 'Verificado em', type: 'date', get: e => e.verificadoEm },
+        { key: 'atualizado', label: 'Atualizado em', type: 'date', get: e => e.atualizadoEm },
+      ],
+      views: [
+        { label: 'Todas', f: [] },
+        { label: 'Críticas', f: [{ key: 'saude', op: 'any', values: ['Crítico'] }] },
+        { label: 'Verificadas há mais de 2 anos', f: [{ key: 'verificado', op: 'before', value: C.addPeriod(C.todayISO(), -2, 'anos') }] },
+        { label: 'Sem contatos no Canis', f: [{ key: 'contatos', op: 'eq', value: '0' }] },
+      ],
+      create: can.edit ? { label: 'Nova empresa', onClick: () => this.newEmpresa() } : null,
+      open: e => this.open(e.id),
+      rowActions: e => {
+        const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(e.id) }];
+        if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editEmpresa(e.id) });
+        out.push({ label: 'Copiar', icon: 'copy', menu: ev => this.menu(ev, [{ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(e.id), 'Link') }, { label: 'Copiar código', icon: 'copy', onClick: () => this.copy(e.id, 'Código') }, e.ident && { label: 'Copiar identificação', icon: 'copy', onClick: () => this.copy(C.fmtIdent(e.idTipo, e.ident), 'Identificação') }], 210, true) });
+        if (can.edit) out.push({ label: 'Mais', icon: 'more', menu: ev => this.menu(ev, this.moreItems(e.id, true), 230, true) });
+        return out;
+      },
+      bulk: [can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }, can.export && { label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'empresas', ids }) }].filter(Boolean),
+      empty: { module: 'Ainda não há empresas cadastradas.', moduleAction: can.edit ? { label: 'Criar empresa', onClick: () => this.newEmpresa() } : null, filter: 'Nenhuma empresa corresponde aos filtros.' },
+    };
+  };
+
+  // ---------- Revisão (6.10) ----------
+  P.cfg_revisao = function () {
+    const X = this.X, db = this.db;
+    const rows = [...db.pessoas.map(p => ({ id: p.id, rec: p, mod: 'Pessoas', name: this.pname(p) })), ...db.empresas.map(e => ({ id: e.id, rec: e, mod: 'Empresas', name: e.nome }))]
+      .filter(r => r.rec.status === 'Ativo' && ['critico', 'atencao'].includes((X.h.get(r.id) || {}).level)).map(r => ({ ...r, status: 'Ativo', h: X.h.get(r.id) }));
+    const probs = r => r.h.problems.filter(p => p.level !== 'info');
+    return {
+      key: 'revisao', title: 'Revisão', file: 'revisao', sing: 'registro', plur: 'registros', scope: false, noCreate: true,
+      rows: () => rows, search: r => [r.name, r.id], defaultSort: [{ key: 'saude', dir: 'asc' }, { key: 'registro', dir: 'asc' }],
+      cols: [
+        { key: 'saude', label: 'Saúde', w: 104, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
+        { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); }, sub: r.id }), exp: r => r.name + ' (' + r.id + ')', desc: 'Nome e código.' },
+        { key: 'modulo', label: 'Módulo', w: 110, def: true, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
+        { key: 'problemas', label: 'Problemas', w: 320, def: true, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
+        { key: 'verificado', label: 'Verificado em', w: 140, def: true, get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
+        { key: 'acoes', label: 'Ações rápidas', w: 330, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
+      ],
+      filters: [
+        { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas'], get: r => r.mod },
+        { key: 'nivel', label: 'Nível', type: 'list', options: ['Crítico', 'Atenção'], get: r => lvlLabel(r.h) },
+        { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].filter(k => C.PROB[k].level !== 'info').map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
+      ],
+      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [],
+      summary: () => {
+        const s = this.ls_('revisao'); const lv = s.f.find(f => f.key === 'nivel'), pr = s.f.find(f => f.key === 'problema');
+        const toggle = (key, val) => () => { const i = s.f.findIndex(f => f.key === key); if (i >= 0 && s.f[i].values.length === 1 && s.f[i].values[0] === val) s.f.splice(i, 1); else { if (i >= 0) s.f.splice(i, 1); s.f.push({ key, op: 'any', values: [val] }); } s.page = 1; this.sync(false); this.render(); };
+        const levels = [['critico', 'Crítico'], ['atencao', 'Atenção']].map(([k, lab]) => { const n = rows.filter(r => r.h.level === k).length; const on = lv && lv.values.length === 1 && lv.values[0] === lab; const [fg, bg, bd] = st.tone(k); return { label: lab, count: String(n), icon: this.Is[K.LEVEL_ICON[k]], pressed: on ? 'true' : 'false', onClick: toggle('nivel', lab), style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius)', border: '1px solid ' + (on ? fg : bd), background: bg, color: fg, cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', fontWeight: 600, boxShadow: on ? '0 0 0 2px ' + fg + ' inset' : 'none' } }; });
+        const counts = new Map(); for (const r of rows) for (const p of probs(r)) { const l = C.PROB[p.key].label; counts.set(l, (counts.get(l) || 0) + 1); }
+        const types = [...counts].sort((a, b) => b[1] - a[1]).map(([lab, n]) => { const on = pr && pr.values.length === 1 && pr.values[0] === lab; return { label: lab, count: String(n), pressed: on ? 'true' : 'false', onClick: toggle('problema', lab), style: { ...st.btn(on ? 'primary' : 'outline', 'sm'), gap: '8px' }, countStyle: { fontVariantNumeric: 'tabular-nums', fontWeight: 600, opacity: 0.85 } }; });
+        return { levels, types };
+      },
+      empty: { module: 'Nenhum registro precisa de revisão.', filter: 'Nenhum registro corresponde aos filtros.' },
+    };
+  };
+
+  // ---------- Arquivo (6.11) ----------
+  P.cfg_arquivo = function () {
+    const db = this.db, can = this.can;
+    const rows = [...db.pessoas.filter(p => p.status === 'Arquivado').map(p => ({ id: p.id, rec: p, mod: 'Pessoas', name: this.pname(p) })), ...db.empresas.filter(e => e.status === 'Arquivado').map(e => ({ id: e.id, rec: e, mod: 'Empresas', name: e.nome })), ...db.solucoes.filter(s => s.status === 'Arquivado').map(s => ({ id: s.id, rec: s, mod: 'Soluções', name: s.nome }))].map(r => ({ ...r, status: 'Ativo', dias: r.rec.arquivadoEm ? C.daysBetween(r.rec.arquivadoEm, C.todayISO()) : 0 }));
+    const faixa = r => r.dias <= 30 ? 'Até 30 dias' : r.dias <= 365 ? 'De 1 a 12 meses' : 'Mais de 12 meses';
+    return {
+      key: 'arquivo', title: 'Arquivo', file: 'arquivo', sing: 'registro arquivado', plur: 'registros arquivados', scope: false, noCreate: true,
+      notice: can.restore ? null : 'Para restaurar um registro, peça a um Gestor.',
+      rows: () => rows, search: r => [r.name, r.id], defaultSort: [{ key: 'em', dir: 'desc' }],
+      cols: [
+        { key: 'registro', label: 'Registro', w: 240, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); }, sub: r.id }), exp: r => r.name + ' (' + r.id + ')', desc: 'Nome e código.' },
+        { key: 'modulo', label: 'Módulo', w: 110, def: true, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Módulo do registro.' },
+        { key: 'motivo', label: 'Motivo', w: 200, def: true, get: r => r.rec.statusMotivo || '', cell: r => T(r.rec.statusMotivo), exp: r => r.rec.statusMotivo || '', desc: 'Motivo do arquivamento.' },
+        { key: 'em', label: 'Arquivado em', w: 150, def: true, get: r => r.rec.arquivadoEm || '', cell: r => T(C.fmtDateTime(r.rec.arquivadoEm), null, { fontVariantNumeric: 'tabular-nums' }), exp: r => C.fmtDateTime(r.rec.arquivadoEm), desc: 'Data e hora do arquivamento.' },
+        { key: 'por', label: 'Por', w: 160, def: true, get: r => r.rec.arquivadoPor || '', cell: r => T(r.rec.arquivadoPor), exp: r => r.rec.arquivadoPor || '', desc: 'Quem arquivou.' },
+        { key: 'tempo', label: 'Há quanto tempo', w: 220, def: true, get: r => r.dias, cell: r => ({ ...T(C.ago(r.rec.arquivadoEm)), badges: r.dias > 365 ? [this.badge('Mais de 12 meses', 'atencao', 'clock')] : [] }), exp: r => C.ago(r.rec.arquivadoEm), desc: 'Tempo desde o arquivamento. Mais de 12 meses fica destacado para decisão do Administrador.' },
+        { key: 'acoes', label: 'Ações', w: 300, def: true, get: () => 0, noExport: true, cell: r => ({ actions: [can.restore && { label: 'Restaurar', icon: this.Is.restore, style: st.btn('outline', 'xs'), title: 'Restaurar ' + r.name, onClick: ev => { ev.stopPropagation(); this.restaurar(r.id); } }, can.delete && r.mod !== 'Soluções' && { label: 'Excluir permanentemente', icon: this.Is.trash, style: st.btn('outline', 'xs', { color: 'var(--crit-fg)' }), title: 'Excluir permanentemente ' + r.name, onClick: ev => { ev.stopPropagation(); this.dialog('excluir', { code: r.id }); } }].filter(Boolean) }), exp: () => '' },
+      ],
+      filters: [
+        { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas', 'Soluções'], get: r => r.mod },
+        { key: 'motivo', label: 'Motivo', type: 'list', options: () => this.lv('motivo'), get: r => r.rec.statusMotivo },
+        { key: 'tempo', label: 'Tempo arquivado', type: 'list', options: ['Até 30 dias', 'De 1 a 12 meses', 'Mais de 12 meses'], get: faixa },
+      ],
+      rowStyle: r => r.dias > 365 ? { boxShadow: 'inset 3px 0 0 var(--warn-solid)' } : null,
+      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [],
+      empty: { module: 'O Arquivo está vazio.', filter: 'Nenhum registro arquivado corresponde aos filtros.' },
+    };
+  };
+
+  // ---------- Eventos, Comunidades e Soluções (P2) ----------
+  P.cfg_edicoes = function () {
+    const db = this.db, can = this.can;
+    const serie = x => (db.series.find(s => s.id === x.serieId) || {}).nome || '';
+    const np = x => db.participacoes.filter(p => p.edicaoId === x.id).length, ne = x => db.empresasEvento.filter(p => p.edicaoId === x.id).length;
+    const datas = x => x.inicio === x.fim ? C.fmtDate(x.inicio) : C.fmtDate(x.inicio) + ' a ' + C.fmtDate(x.fim);
+    const stTone = { Planejada: 'neutral', Confirmada: 'info', Realizada: 'success', Cancelada: 'critico' };
+    return {
+      key: 'edicoes', title: 'Eventos', file: 'edicoes', sing: 'edição', plur: 'edições', scope: false, sub: 'edicoes',
+      rows: () => db.edicoes, search: x => [x.nome, x.id, x.cidade], defaultSort: [{ key: 'datas', dir: 'desc' }],
+      cols: [
+        { key: 'edicao', label: 'Edição', w: 260, def: true, primary: true, get: x => C.norm(x.nome), cell: (x, t) => ({ ...T(x.nome, t, { fontWeight: 500 }), sub: x.id }), exp: x => x.nome, desc: 'Nome e código da edição.' },
+        { key: 'serie', label: 'Série', w: 200, def: true, get: x => serie(x), cell: x => T(serie(x)), exp: serie, desc: 'Série do evento.' },
+        { key: 'datas', label: 'Datas', w: 200, def: true, get: x => x.inicio, cell: x => T(datas(x), null, { fontVariantNumeric: 'tabular-nums' }), exp: datas, desc: 'Início e fim.' },
+        { key: 'local', label: 'Cidade e país', w: 180, def: true, get: x => C.norm(x.cidade), cell: x => T([x.cidade, x.pais].filter(Boolean).join(', ')), exp: x => [x.cidade, x.pais].filter(Boolean).join(', '), desc: 'Cidade e país.' },
+        { key: 'formato', label: 'Formato', w: 120, def: true, get: x => x.formato, cell: x => T(x.formato), exp: x => x.formato, desc: 'Presencial, Online ou Híbrido.' },
+        { key: 'status', label: 'Status da edição', w: 150, def: true, get: x => x.status, cell: x => ({ badges: [this.badge(x.status, stTone[x.status])] }), exp: x => x.status, desc: 'Planejada, Confirmada, Realizada ou Cancelada.' },
+        { key: 'part', label: 'Participantes', w: 120, def: true, num: true, get: np, cell: x => NUM(np(x)), exp: x => String(np(x)), desc: 'Número de participações.' },
+        { key: 'emps', label: 'Empresas', w: 110, def: true, num: true, get: ne, cell: x => NUM(ne(x)), exp: x => String(ne(x)), desc: 'Empresas com papel na edição.' },
+      ],
+      filters: [
+        { key: 'serie', label: 'Série', type: 'list', options: () => db.series.map(s => s.nome), get: serie },
+        { key: 'ano', label: 'Ano', type: 'list', options: () => [...new Set(db.edicoes.map(x => x.inicio.slice(0, 4)))].sort().reverse(), get: x => x.inicio.slice(0, 4) },
+        { key: 'cidade', label: 'Cidade', type: 'list', options: () => [...new Set(db.edicoes.map(x => x.cidade).filter(Boolean))].sort(), get: x => x.cidade || null },
+        { key: 'formato', label: 'Formato', type: 'list', options: () => this.lv('formato'), get: x => x.formato },
+        { key: 'status', label: 'Status da edição', type: 'list', options: () => this.lv('statusEdicao'), get: x => x.status },
+      ],
+      views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.dialog('edicaoForm', {}) } : null, open: x => this.open(x.id), rowActions: null, bulk: [],
+      empty: { module: 'Ainda não há edições cadastradas.', filter: 'Nenhuma edição corresponde aos filtros.' },
+    };
+  };
+  P.cfg_series = function () {
+    const db = this.db, can = this.can; const eds = s => db.edicoes.filter(x => x.serieId === s.id).sort((a, b) => b.inicio.localeCompare(a.inicio));
+    return {
+      key: 'series', title: 'Eventos', file: 'series', sing: 'série', plur: 'séries', scope: false, sub: 'series',
+      rows: () => db.series, search: s => [s.nome, s.id], defaultSort: [{ key: 'nome', dir: 'asc' }],
+      cols: [
+        { key: 'nome', label: 'Série', w: 260, def: true, primary: true, get: s => C.norm(s.nome), cell: (s, t) => T(s.nome, t, { fontWeight: 500 }), exp: s => s.nome, desc: 'Nome da série.' },
+        { key: 'codigo', label: 'Código', w: 130, def: true, get: s => s.id, cell: s => T(s.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: s => s.id, desc: 'Código.' },
+        { key: 'n', label: 'Edições', w: 110, def: true, num: true, get: s => eds(s).length, cell: s => NUM(eds(s).length), exp: s => String(eds(s).length), desc: 'Número de edições.' },
+        { key: 'ultima', label: 'Última edição', w: 280, def: true, get: s => (eds(s)[0] || {}).inicio || '', cell: s => eds(s)[0] ? { ...T(eds(s)[0].nome), sub: C.fmtDate(eds(s)[0].inicio) + ' · ' + eds(s)[0].status } : T(''), exp: s => (eds(s)[0] || {}).nome || '', desc: 'Edição mais recente.' },
+      ],
+      filters: [], views: null, create: can.edit ? { label: 'Nova série', onClick: () => this.dialog('serieForm', {}) } : null, open: s => this.open(s.id), rowActions: null, bulk: [],
+      empty: { module: 'Ainda não há séries.', filter: 'Nenhuma série corresponde aos filtros.' },
+    };
+  };
+  P.cfg_premios = function () {
+    const db = this.db, can = this.can; const ed = p => (db.edicoes.find(x => x.id === p.edicaoId) || {}).nome || '';
+    const quem = p => p.premiados.map(x => ({ id: x.id, nome: this.title(x.id) }));
+    return {
+      key: 'premios', title: 'Eventos', file: 'premios', sing: 'prêmio', plur: 'prêmios', scope: false, sub: 'premios',
+      rows: () => db.premios, search: p => [p.nome, p.categoria, ...quem(p).map(x => x.nome)], defaultSort: [{ key: 'ano', dir: 'desc' }],
+      cols: [
+        { key: 'nome', label: 'Prêmio', w: 220, def: true, primary: true, get: p => C.norm(p.nome), cell: (p, t) => T(p.nome, t, { fontWeight: 500 }), exp: p => p.nome, desc: 'Nome do prêmio.' },
+        { key: 'categoria', label: 'Categoria', w: 220, def: true, get: p => C.norm(p.categoria), cell: p => T(p.categoria), exp: p => p.categoria || '', desc: 'Categoria.' },
+        { key: 'ano', label: 'Ano', w: 90, def: true, num: true, get: p => p.ano, cell: p => T(String(p.ano), null, { fontVariantNumeric: 'tabular-nums' }), exp: p => String(p.ano), desc: 'Ano.' },
+        { key: 'edicao', label: 'Edição', w: 230, def: true, get: ed, cell: p => T(ed(p)), exp: ed, desc: 'Edição (opcional).' },
+        { key: 'premiado', label: 'Premiado', w: 240, def: true, get: p => quem(p).map(x => x.nome).join(','), cell: p => { const q = quem(p)[0]; return q ? { isLink: true, parts: parts(q.nome), onClick: ev => { ev.stopPropagation(); this.open(q.id); }, sub: MOD_OF(q.id) === 'pessoas' ? 'Pessoa' : 'Empresa' } : T(''); }, exp: p => quem(p).map(x => x.nome).join(', '), desc: 'Pessoa ou empresa premiada.' },
+      ],
+      filters: [{ key: 'ano', label: 'Ano', type: 'list', options: () => [...new Set(db.premios.map(p => String(p.ano)))].sort().reverse(), get: p => String(p.ano) }],
+      views: null, create: can.edit ? { label: 'Novo prêmio', onClick: () => this.dialog('premioForm', {}) } : null,
+      open: p => can.edit ? this.dialog('premioForm', { id: p.id }) : (p.premiados[0] && this.open(p.premiados[0].id)), rowActions: null, bulk: [],
+      empty: { module: 'Ainda não há prêmios.', filter: 'Nenhum prêmio corresponde aos filtros.' },
+    };
+  };
+  P.cfg_comunidades = function () {
+    const db = this.db, can = this.can; const n = c => db.membros.filter(m => m.comunidadeId === c.id && !m.ate && this.X.pes.get(m.pessoaId) && this.X.pes.get(m.pessoaId).status !== 'Arquivado').length;
+    return {
+      key: 'comunidades', title: 'Comunidades', file: 'comunidades', sing: 'comunidade', plur: 'comunidades', scope: false,
+      rows: () => db.comunidades, search: c => [c.nome, c.id, c.responsavel], defaultSort: [{ key: 'nome', dir: 'asc' }],
+      cols: [
+        { key: 'nome', label: 'Comunidade', w: 280, def: true, primary: true, get: c => C.norm(c.nome), cell: (c, t) => T(c.nome, t, { fontWeight: 500 }), exp: c => c.nome, desc: 'Nome da comunidade.' },
+        { key: 'codigo', label: 'Código', w: 130, def: true, get: c => c.id, cell: c => T(c.id, null, { fontFamily: 'var(--mono)', fontSize: '.75rem' }), exp: c => c.id, desc: 'Código.' },
+        { key: 'resp', label: 'Responsável', w: 180, def: true, get: c => c.responsavel, cell: c => T(c.responsavel), exp: c => c.responsavel, desc: 'Usuário responsável.' },
+        { key: 'membros', label: 'Membros atuais', w: 140, def: true, num: true, get: n, cell: c => NUM(n(c)), exp: c => String(n(c)), desc: 'Membros sem data de fim.' },
+        { key: 'status', label: 'Status', w: 110, def: true, get: c => c.status, cell: c => T(c.status === 'Ativo' ? 'Ativa' : 'Inativa'), exp: c => c.status === 'Ativo' ? 'Ativa' : 'Inativa', desc: 'Status.' },
+      ],
+      filters: [{ key: 'resp', label: 'Responsável', type: 'list', options: () => [...new Set(db.comunidades.map(c => c.responsavel))], get: c => c.responsavel }],
+      views: null, create: can.edit ? { label: 'Nova comunidade', onClick: () => this.dialog('comunidadeForm', {}) } : null, open: c => this.open(c.id), rowActions: null, bulk: [],
+      empty: { module: 'Ainda não há comunidades.', filter: 'Nenhuma comunidade corresponde aos filtros.' },
+    };
+  };
+  P.cfg_solucoes = function () {
+    const db = this.db, X = this.X; const e = s => X.emp.get(s.empresaId) || {};
+    return {
+      key: 'solucoes', title: 'Soluções', file: 'solucoes', sing: 'solução', plur: 'soluções', scope: false,
+      rows: () => db.solucoes.filter(s => s.status === 'Ativo' && e(s).status === 'Ativo'), search: s => [s.nome], defaultSort: [{ key: 'nome', dir: 'asc' }],
+      cols: [
+        { key: 'nome', label: 'Solução', w: 240, def: true, primary: true, get: s => C.norm(s.nome), cell: (s, t) => T(s.nome, t, { fontWeight: 500 }), exp: s => s.nome, desc: 'Nome da solução.' },
+        { key: 'empresa', label: 'Empresa', w: 200, def: true, get: s => C.norm(e(s).nome), cell: s => ({ isLink: true, parts: parts(e(s).nome), onClick: ev => { ev.stopPropagation(); this.open(s.empresaId, { tab: 'solucoes' }); } }), exp: s => e(s).nome, desc: 'Empresa que oferece a solução.' },
+        { key: 'categoria', label: 'Categoria', w: 200, def: true, get: s => s.categoria || '~', cell: s => T(s.categoria), exp: s => s.categoria || '', desc: 'Categoria (valores de exemplo).' },
+        { key: 'descricao', label: 'Descrição', w: 300, def: true, get: s => s.descricao || '~', cell: s => s.descricao ? T(s.descricao) : M('—'), exp: s => s.descricao || '', desc: 'Descrição curta.' },
+        { key: 'status', label: 'Status', w: 100, def: true, get: s => s.status, cell: s => T('Ativa'), exp: () => 'Ativa', desc: 'Status.' },
+      ],
+      filters: [
+        { key: 'categoria', label: 'Categoria', type: 'list', options: () => this.lv('categoriaSolucao'), get: s => s.categoria || null },
+        { key: 'empresa', label: 'Empresa', type: 'list', options: () => [...new Set(db.solucoes.map(s => e(s).nome).filter(Boolean))].sort(), get: s => e(s).nome },
+        { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: s => e(s).pais },
+      ],
+      views: null, create: null, open: s => this.open(s.empresaId, { tab: 'solucoes' }), rowActions: null, bulk: [],
+      empty: { module: 'Ainda não há soluções. Cadastre na aba Soluções da empresa.', filter: 'Nenhuma solução corresponde aos filtros.' },
+    };
+  };
+
+  // ---------- motor da lista ----------
+  P.colPrefs = function (mod, cfg) {
+    const c = this.prefs.cols[mod] || {}; const keys = cfg.cols.map(x => x.key);
+    const order = (c.order || []).filter(k => keys.includes(k)); for (const k of keys) if (!order.includes(k)) order.push(k);
+    const vis = { ...Object.fromEntries(cfg.cols.map(x => [x.key, !!x.def])), ...(c.vis || {}) };
+    return { order, vis, w: c.w || {} };
+  };
+  P.computeList = function (mod, cfg, s, opts = {}) {
+    let rows = cfg.rows();
+    const hasStatus = s.f.some(f => f.key === 'status');
+    if (cfg.scope && !opts.full && !s.inativos && !hasStatus) rows = rows.filter(r => r.status === 'Ativo');
+    if (!opts.full) for (const f of s.f) { const def = cfg.filters.find(d => d.key === f.key); if (def) rows = rows.filter(r => C.matchFilter(def.get(r), f, def.type)); }
+    const toks = !opts.full && s.q.trim().length >= 2 ? C.tokens(s.q) : [];
+    if (toks.length) rows = rows.filter(r => { const hay = C.norm(cfg.search(r).filter(Boolean).join(' ')); return toks.every(t => hay.includes(t)); });
+    const sort = s.sort.length ? s.sort : cfg.defaultSort; const cols = Object.fromEntries(cfg.cols.map(c => [c.key, c]));
+    const cmp = (a, b) => { for (const o of sort) { const c = cols[o.key]; if (!c) continue; let x = c.get(a), y = c.get(b); if (typeof x === 'string' || typeof y === 'string') { x = String(x ?? ''); y = String(y ?? ''); } const r = x < y ? -1 : x > y ? 1 : 0; if (r) return o.dir === 'desc' ? -r : r; } return 0; };
+    rows = rows.slice().sort(cmp);
+    return { rows, toks };
+  };
+  P.countLine = function (cfg, s, n) {
+    if (!cfg.scope) return C.countText(n, cfg.sing, cfg.plur);
+    const active = s.f.length || s.q.trim().length >= 2;
+    if (!active && !s.inativos) return C.countText(n, cfg.ativo[0], cfg.ativo[1]);
+    return C.countText(n, cfg.sing, cfg.plur);
+  };
+  P.loading = function () { return Date.now() < this.loadingUntil; };
+  P.startLoad = function (ms = 260) { this.loadingUntil = Date.now() + ms; setTimeout(() => this.render(), ms + 10); };
+  P.setSearch = function (mod, v) {
+    const s = this.ls_(mod); s.qIn = v; clearTimeout(this._qT); this.render();
+    this._qT = setTimeout(() => { const q = v.trim().length >= 2 ? v : ''; if (q !== s.q) { s.q = q; s.page = 1; s.sel = new Set(); s.selAll = false; this.startLoad(); this.sync(false); } this.render(); }, 300);
+  };
+  P.listVM = function () {
+    const mod = this.r.mod, cfg = this.cfg(mod), s = this.ls_(mod), can = this.can, Is = this.Is, I = this.I;
+    const { rows, toks } = this.computeList(mod, cfg, s); const total = rows.length;
+    const pages = Math.max(1, Math.ceil(total / s.size)); if (s.page > pages) s.page = pages;
+    const pageRows = rows.slice((s.page - 1) * s.size, s.page * s.size);
+    const cp = this.colPrefs(mod, cfg); const dens = this.prefs.density[mod] || 'comfortable';
+    const visCols = cp.order.map(k => cfg.cols.find(c => c.key === k)).filter(c => c && cp.vis[c.key]);
+    const selectable = (cfg.bulk || []).length > 0; const sel = s.sel;
+    const pidx = Math.max(0, visCols.findIndex(c => c.primary));
+    let left = selectable ? 44 : 0; const lefts = visCols.map((c, i) => { const w = cp.w[c.key] || c.w; const l = left; left += w; return i <= pidx ? l : null; });
+    const sort = s.sort; const padY = dens === 'compact' ? '5px' : '10px';
+    const columns = visCols.map((c, i) => {
+      const w = cp.w[c.key] || c.w; const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
+      return {
+        label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : 'none', sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '', iconStyle: { display: 'inline-flex', opacity: so ? 1 : 0.45 },
+        thStyle: { width: w + 'px', minWidth: w + 'px', maxWidth: w + 'px', position: 'sticky', top: 0, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 4 : 3, background: 'var(--table-head)', textAlign: c.num ? 'right' : 'left', padding: 0, borderBottom: '1px solid var(--border)', boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : undefined },
+        btnStyle: { display: 'flex', alignItems: 'center', gap: '4px', width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', height: '36px', padding: '0 10px 0 12px', border: 0, background: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '.75rem', fontWeight: 600, color: 'var(--muted-foreground)', textTransform: 'none', whiteSpace: 'nowrap' },
+        onSort: e => { const add = e.shiftKey; const cur = s.sort.find(o => o.key === c.key); if (!add) s.sort = cur ? (cur.dir === 'asc' ? [{ key: c.key, dir: 'desc' }] : []) : [{ key: c.key, dir: 'asc' }]; else { if (cur) { if (cur.dir === 'asc') cur.dir = 'desc'; else s.sort = s.sort.filter(o => o !== cur); } else s.sort.push({ key: c.key, dir: 'asc' }); } this.sync(false); this.render(); },
+        sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
+        onResize: e => this.startResize(e, mod, c.key, w),
+      };
+    });
+    const rowsVM = pageRows.map(r => {
+      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
+      const bg = isSel ? 'var(--row-sel)' : hov ? 'var(--row-hover)' : 'var(--background)';
+      const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
+      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; return { ...cv, tdStyle: { padding: padY + ' 12px', borderBottom: '1px solid var(--border-soft)', background: bg, verticalAlign: 'middle', textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
+      const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); if (a.menu) a.menu(e); else a.onClick(e); } }));
+      return {
+        id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
+        onSel: e => { e.stopPropagation(); if (s.selAll) { s.selAll = false; s.sel = new Set(rows.map(x => x.id)); } if (s.sel.has(r.id)) s.sel.delete(r.id); else s.sel.add(r.id); this.render(); },
+        onClick: () => { if (cfg.open) cfg.open(r); }, onKey: e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); cfg.open && cfg.open(r); } },
+        onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
+        onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
+        selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg, padding: '0 0 0 14px', width: '44px', borderBottom: '1px solid var(--border-soft)' },
+        actTd: { position: 'sticky', right: 0, zIndex: 1, background: bg, padding: '0 8px', borderBottom: '1px solid var(--border-soft)', width: '1%', whiteSpace: 'nowrap' },
+        actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, transition: 'opacity var(--dur)' },
+        trStyle: { cursor: cfg.open ? 'pointer' : 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
+      };
+    });
+    const pageAll = pageRows.length > 0 && pageRows.every(r => s.selAll || sel.has(r.id));
+    const nSel = s.selAll ? total : sel.size;
+    const hasStatus = s.f.some(f => f.key === 'status');
+    const chips = s.f.map((f, i) => { const def = cfg.filters.find(d => d.key === f.key); if (!def) return null; return { label: def.label + ': ' + C.filterSummary(f, def), onEdit: e => this.filterPop(e, mod, i), onRemove: e => { e.stopPropagation(); s.f.splice(i, 1); s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); }, removeLabel: 'Remover filtro ' + def.label }; }).filter(Boolean);
+    const nConds = s.f.length + (s.inativos ? 1 : 0) + (s.q ? 1 : 0);
+    const bulk = (cfg.bulk || []).map(b => ({ label: b.label, icon: Is[b.icon], style: st.btn('outline', 'sm'), onClick: () => { const ids = s.selAll ? rows.map(x => x.id) : [...sel]; b.onClick(ids); } }));
+    const curView = cfg.views ? (cfg.views.find(v => JSON.stringify(v.f) === JSON.stringify(s.f)) || null) : null;
+    const emptyKind = total ? null : (!cfg.rows().length ? 'module' : (s.q ? 'search' : 'filter'));
+    const sum = cfg.summary ? cfg.summary() : null;
+    const subnav = cfg.sub ? [['edicoes', 'Edições'], ['series', 'Séries'], ['premios', 'Prêmios']].map(([k, l]) => ({ label: l, current: k === mod ? 'page' : undefined, onClick: () => this.go(k), style: { height: '34px', padding: '0 12px', border: 0, borderBottom: '2px solid ' + (k === mod ? 'var(--foreground)' : 'transparent'), background: 'transparent', cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', fontWeight: k === mod ? 600 : 500, color: k === mod ? 'var(--foreground)' : 'var(--muted-foreground)' } })) : [];
+    return {
+      show: true, key: mod, title: cfg.title, count: this.countLine(cfg, s, total), loading: this.loading(), skel: Array.from({ length: 8 }, (_, i) => ({ w: (40 + (i * 37) % 45) + '%' })),
+      create: cfg.create ? { label: cfg.create.label, onClick: cfg.create.onClick } : null,
+      subnav, hasSubnav: subnav.length > 0, notice: cfg.notice || null,
+      summary: sum, hasSummary: !!sum,
+      search: { value: s.qIn, onChange: e => this.setSearch(mod, e.target.value), placeholder: { pessoas: 'Buscar por nome, e-mail, empresa ou código', empresas: 'Buscar por nome, razão social, identificação, domínio ou código', revisao: 'Buscar registro', arquivo: 'Buscar registro arquivado', edicoes: 'Buscar edição', series: 'Buscar série', premios: 'Buscar prêmio ou premiado', comunidades: 'Buscar comunidade', solucoes: 'Buscar solução por nome' }[mod], onKey: e => { if (e.key === 'Escape' && s.qIn) { e.preventDefault(); e.stopPropagation(); this.setSearch(mod, ''); } }, clear: s.qIn ? () => this.setSearch(mod, '') : null },
+      scope: cfg.scope && !hasStatus ? { label: s.inativos ? 'Status: Ativo ou Inativo' : 'Status: Ativo', removable: s.inativos, onRemove: () => { s.inativos = false; s.page = 1; this.startLoad(); this.sync(false); this.render(); } } : null,
+      inativos: cfg.scope ? { on: s.inativos, pressed: s.inativos ? 'true' : 'false', icon: s.inativos ? Is.check : null, onClick: () => { s.inativos = !s.inativos; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, style: st.btn(s.inativos ? 'primary' : 'outline', 'sm', s.inativos ? {} : { borderStyle: 'dashed' }) } : null,
+      addFilter: cfg.filters.length ? e => this.filterPop(e, mod, null) : null,
+      chips, clearAll: nConds >= 2 ? () => { s.f = []; s.inativos = false; s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
+      views: cfg.views ? { label: curView ? curView.label : 'Personalizada', onClick: e => this.menu(e, cfg.views.map(v => ({ label: v.label, checked: curView === v, onClick: () => { s.f = JSON.parse(JSON.stringify(v.f)); s.view = v.label; s.page = 1; this.startLoad(); this.sync(false); } })), 260) } : null,
+      columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
+      density: { label: dens === 'compact' ? 'Compacta' : 'Confortável', onClick: e => this.menu(e, [{ header: 'Densidade' }, { label: 'Confortável', checked: dens !== 'compact', onClick: () => { this.prefs.density[mod] = 'comfortable'; this.savePrefs(); } }, { label: 'Compacta', checked: dens === 'compact', onClick: () => { this.prefs.density[mod] = 'compact'; this.savePrefs(); } }], 200, true) },
+      exportBtn: can.export && !['revisao', 'arquivo'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
+      selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: !!cfg.rowActions,
+      selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
+      selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
+      bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
+      empty: emptyKind && !this.loading() ? (emptyKind === 'module' ? { text: cfg.empty.module, action: cfg.empty.moduleAction || null } : emptyKind === 'search' ? { text: 'Nada encontrado para “' + s.q + '”. Tente o e-mail ou parte do nome.', action: s.f.length ? { label: 'Limpar filtros', onClick: () => { s.f = []; this.sync(false); this.render(); } } : null } : { text: cfg.empty.filter, action: { label: 'Limpar filtros', onClick: () => { s.f = []; s.inativos = false; s.view = 'Todas'; this.sync(false); this.render(); } } }) : null,
+      pager: { text: total ? C.fmtInt((s.page - 1) * s.size + 1) + '–' + C.fmtInt(Math.min(total, s.page * s.size)) + ' de ' + (total > 10000 ? 'mais de 10.000' : C.fmtInt(total)) : '0 resultados', page: 'Página ' + s.page + ' de ' + pages, size: String(s.size), sizes: [{ value: '25', label: '25' }, { value: '50', label: '50' }, { value: '100', label: '100' }], onSize: e => { s.size = +e.target.value; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, prev: s.page > 1 ? () => { s.page--; this.startLoad(); this.sync(false); this.render(); } : null, next: s.page < pages ? () => { s.page++; this.startLoad(); this.sync(false); this.render(); } : null, prevStyle: st.btn('outline', 'icon', s.page > 1 ? {} : st.disabled), nextStyle: st.btn('outline', 'icon', s.page < pages ? {} : st.disabled), prevDisabled: s.page <= 1, nextDisabled: s.page >= pages },
+      tableStyle: { width: left + (cfg.rowActions ? 190 : 0) + 'px', minWidth: '100%', borderCollapse: 'separate', borderSpacing: 0, tableLayout: 'fixed', fontSize: dens === 'compact' ? '.8125rem' : '.875rem' },
+      headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5, background: 'var(--table-head)', width: '44px', padding: '0 0 0 14px', borderBottom: '1px solid var(--border)' },
+      headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, background: 'var(--table-head)', borderBottom: '1px solid var(--border)', width: '190px' },
+    };
+  };
+  P.startResize = function (e, mod, key, w0) {
+    e.preventDefault(); e.stopPropagation(); const x0 = e.clientX; const cfg = this.cfg(mod);
+    const move = ev => { const cp = this.colPrefs(mod, cfg); const w = Math.max(70, Math.min(600, w0 + ev.clientX - x0)); this.prefs.cols[mod] = { ...cp, w: { ...cp.w, [key]: w } }; cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(() => this.render()); };
+    const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); this.savePrefs(); };
+    window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+  };
+
+  // ---------- filtros: popover ----------
+  P.filterPop = function (e, mod, idx) {
+    const s = this.ls_(mod); const f = idx != null ? JSON.parse(JSON.stringify(s.f[idx])) : null;
+    const st0 = f ? { step: 'value', key: f.key, op: f.op, values: f.values || [], value: f.value || '', value2: f.value2 || '', n: f.n || '2', unit: f.unit || 'anos' } : { step: 'field', q: '' };
+    this.openPop('filter', e, { mod, idx, fs: st0 }, 320); setTimeout(() => { const el = document.getElementById('canis-filter-q') || document.querySelector('[data-pop-first]'); if (el) el.focus(); }, 40);
+  };
+  P.filterVM = function () {
+    const { mod, idx, fs } = this.pop; const cfg = this.cfg(mod); const s = this.ls_(mod); const Is = this.Is;
+    if (fs.step === 'field') {
+      const used = new Set(s.f.map(f => f.key)); const t = C.norm(fs.q || '');
+      return { isField: true, q: fs.q, onQ: e => { fs.q = e.target.value; this.render(); }, fields: cfg.filters.filter(d => !t || C.norm(d.label).includes(t)).map(d => ({ label: d.label, hint: used.has(d.key) ? 'em uso' : '', type: { text: 'Texto', list: 'Lista', date: 'Data', number: 'Número' }[d.type], onClick: () => { fs.step = 'value'; fs.key = d.key; fs.op = d.type === 'list' ? 'any' : d.type === 'text' ? 'contains' : d.type === 'date' ? 'last' : 'eq'; fs.values = []; fs.value = ''; fs.value2 = ''; fs.n = '2'; fs.unit = 'anos'; fs.q2 = ''; this.render(); } })) };
+    }
+    const def = cfg.filters.find(d => d.key === fs.key); const type = def.type;
+    const opts = (typeof def.options === 'function' ? def.options() : (def.options || []));
+    const t2 = C.norm(fs.q2 || '');
+    const needVal = !['empty', 'notEmpty'].includes(fs.op);
+    const dIn = (k) => ({ value: fs[k + 'Txt'] != null ? fs[k + 'Txt'] : C.fmtDate(fs[k]), onChange: e => { const v = C.maskDate(e.target.value); fs[k + 'Txt'] = v; fs[k] = C.parseBR(v) || ''; this.render(); }, onCal: ev => this.openCal(ev, fs[k] || null, iso => { fs[k] = iso; fs[k + 'Txt'] = C.fmtDate(iso); this.render(); }) });
+    let valid = true;
+    if (needVal) { if (type === 'list') valid = fs.values.length > 0; else if (type === 'text') valid = !!fs.value.trim(); else if (type === 'date') valid = fs.op === 'last' ? Number(fs.n) > 0 : fs.op === 'between' ? !!(fs.value && fs.value2) : !!fs.value; else if (type === 'number') valid = fs.op === 'between' ? fs.value !== '' && fs.value2 !== '' : fs.value !== ''; }
+    const apply = () => {
+      if (!valid) return; const f = { key: fs.key, op: fs.op };
+      if (needVal) { if (type === 'list') f.values = fs.values; else if (type === 'date' && fs.op === 'last') { f.n = fs.n; f.unit = fs.unit; } else { f.value = fs.value; if (fs.op === 'between') f.value2 = fs.value2; } }
+      if (idx != null) s.f[idx] = f; else s.f.push(f); s.page = 1; s.view = 'Todas'; s.sel = new Set(); s.selAll = false; this.pop = null; this.startLoad(); this.sync(false); this.render();
+    };
+    return {
+      isValue: true, title: def.label, ops: C.OPS[type].map(([v, l]) => ({ value: v, label: l })), op: fs.op, onOp: e => { fs.op = e.target.value; this.render(); },
+      isList: needVal && type === 'list', many: opts.length > 8, q2: fs.q2 || '', onQ2: e => { fs.q2 = e.target.value; this.render(); },
+      opts: opts.filter(o => !t2 || C.norm(def.labelOf ? def.labelOf(o) : o).includes(t2)).map(o => ({ label: def.labelOf ? def.labelOf(o) : o, checked: fs.values.includes(o), onChange: () => { fs.values = fs.values.includes(o) ? fs.values.filter(x => x !== o) : [...fs.values, o]; this.render(); } })),
+      isText: needVal && type === 'text', text: fs.value, onText: e => { fs.value = e.target.value; this.render(); },
+      isDate1: needVal && type === 'date' && fs.op !== 'last', d1: dIn('value'), isDate2: needVal && type === 'date' && fs.op === 'between', d2: dIn('value2'),
+      isLast: needVal && type === 'date' && fs.op === 'last', n: fs.n, onN: e => { fs.n = e.target.value.replace(/\D/g, '').slice(0, 4); this.render(); }, unit: fs.unit, units: [{ value: 'dias', label: 'dias' }, { value: 'meses', label: 'meses' }, { value: 'anos', label: 'anos' }], onUnit: e => { fs.unit = e.target.value; this.render(); },
+      isNum: needVal && type === 'number', num1: fs.value, onNum1: e => { fs.value = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); }, isNum2: needVal && type === 'number' && fs.op === 'between', num2: fs.value2, onNum2: e => { fs.value2 = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); },
+      apply, applyStyle: st.btn('primary', 'sm', valid ? {} : st.disabled), applyLabel: idx != null ? 'Atualizar filtro' : 'Aplicar filtro',
+      back: idx == null ? () => { fs.step = 'field'; this.render(); } : null, remove: idx != null ? () => { s.f.splice(idx, 1); this.pop = null; this.startLoad(); this.sync(false); this.render(); } : null,
+      onKey: e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); apply(); } },
+    };
+  };
+
+  // ---------- colunas: popover ----------
+  P.columnsVM = function () {
+    const mod = this.pop.mod, cfg = this.cfg(mod), cp = this.colPrefs(mod, cfg), Is = this.Is;
+    const save = (order, vis) => { this.prefs.cols[mod] = { order, vis, w: cp.w }; this.savePrefs(); this.render(); };
+    const move = (k, d) => { const o = cp.order.slice(); const i = o.indexOf(k), j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; save(o, cp.vis); };
+    return {
+      items: cp.order.map((k, i) => { const c = cfg.cols.find(x => x.key === k); return { key: k, label: c.label, checked: !!cp.vis[k], disabled: !!c.primary, onToggle: () => { if (c.primary) return; save(cp.order, { ...cp.vis, [k]: !cp.vis[k] }); }, up: () => move(k, -1), down: () => move(k, 1), upLabel: 'Mover ' + c.label + ' para cima', downLabel: 'Mover ' + c.label + ' para baixo', onDragStart: e => { this.pop.drag = k; e.dataTransfer.effectAllowed = 'move'; }, onDragOver: e => { e.preventDefault(); }, onDrop: e => { e.preventDefault(); const from = this.pop.drag; if (!from || from === k) return; const o = cp.order.filter(x => x !== from); o.splice(o.indexOf(k), 0, from); save(o, cp.vis); }, rowStyle: { display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 4px', borderRadius: 'var(--radius-sm)', background: this.pop.drag === k ? 'var(--accent)' : 'transparent' } }; }),
+      reset: () => { delete this.prefs.cols[mod]; this.savePrefs(); this.render(); },
+    };
+  };
+}

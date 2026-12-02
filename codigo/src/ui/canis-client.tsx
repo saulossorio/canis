@@ -1,0 +1,63 @@
+"use client";
+/*
+ * Liga a tela ao protótipo. Faz o mesmo que o bloco <script> de Canis.dc.html:
+ * carrega os módulos do protótipo, instala telas, formulários, diálogos e registros
+ * na classe App e redesenha a tela a cada mudança de estado.
+ */
+/* eslint-disable @typescript-eslint/no-explicit-any -- os módulos do protótipo ainda não têm tipos */
+import * as React from "react";
+import * as lucide from "lucide";
+import * as D from "../prototype/canis-data.js";
+import * as C from "../prototype/canis-core.js";
+import * as A from "../prototype/canis-app.js";
+import * as L from "../prototype/canis-lists.js";
+import * as F from "../prototype/canis-forms.js";
+import * as G from "../prototype/canis-dialogs.js";
+import * as R from "../prototype/canis-records.js";
+import { CanisView } from "./canis-view";
+
+let installed = false;
+
+/** Instala os módulos uma única vez, mesmo quando o React monta a tela duas vezes. */
+function installPrototype() {
+  if (installed) return;
+  // O protótipo desenha os ícones a partir do Lucide global.
+  (window as any).lucide = lucide;
+  A.init(D, C, React);
+  const K = { D, C, st: A.st, MOD_OF: A.MOD_OF, RANK: A.RANK, ROLES: A.ROLES, LEVEL_ICON: A.LEVEL_ICON };
+  L.install(A.App, K);
+  F.install(A.App, K);
+  G.install(A.App, K);
+  R.install(A.App, K);
+  installed = true;
+}
+
+export default function CanisClient() {
+  const [, rerender] = React.useReducer((n: number) => n + 1, 0);
+  const [app, setApp] = React.useState<any>(null);
+  const [error, setError] = React.useState("");
+
+  React.useEffect(() => {
+    let created: any = null;
+    try {
+      installPrototype();
+      created = new A.App(() => rerender());
+      setApp(created);
+    } catch (e: any) {
+      console.error(e);
+      setError("Erro ao carregar: " + (e?.message ?? e));
+    }
+    return () => created?.destroy();
+  }, []);
+
+  let v: any = { notReady: true, err: error };
+  if (app) {
+    try {
+      v = { notReady: false, err: "", ...app.vm() };
+    } catch (e: any) {
+      console.error(e);
+      v = { notReady: true, err: "Erro: " + (e?.message ?? e) };
+    }
+  }
+  return <CanisView v={v} />;
+}

@@ -1,0 +1,315 @@
+// Canis — regras: formatos, validação, saúde, filtros e exportação
+export const pad = n => String(n).padStart(2, '0');
+export const norm = s => (s ?? '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const tokens = q => norm(q).trim().split(/\s+/).filter(Boolean);
+
+let TODAY = '2026-10-08';
+export const setToday = d => { TODAY = d; };
+export const todayISO = () => TODAY;
+export function nowISO() { const d = new Date(); return TODAY + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+const ymd = iso => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return [y, m - 1, d]; };
+export const daysBetween = (a, b) => Math.round((Date.UTC(...ymd(b)) - Date.UTC(...ymd(a))) / 864e5);
+export function fmtDate(iso) { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return d + '/' + m + '/' + y; }
+export function fmtDateTime(iso) { if (!iso) return ''; return fmtDate(iso) + (iso.length > 10 ? ' ' + iso.slice(11, 16) : ''); }
+export function parseBR(s) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((s || '').trim()); if (!m) return null;
+  const [, d, mo, y] = m; const dt = new Date(+y, +mo - 1, +d);
+  if (dt.getFullYear() !== +y || dt.getMonth() !== +mo - 1 || dt.getDate() !== +d) return null;
+  return y + '-' + mo + '-' + d;
+}
+export function maskDate(v) { const d = (v || '').replace(/\D/g, '').slice(0, 8); return d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4) : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }
+export function addPeriod(iso, n, unit) {
+  const [y, m, d] = ymd(iso); const dt = new Date(Date.UTC(y, m, d));
+  if (unit === 'dias') dt.setUTCDate(dt.getUTCDate() + n); else if (unit === 'meses') dt.setUTCMonth(dt.getUTCMonth() + n); else dt.setUTCFullYear(dt.getUTCFullYear() + n);
+  return dt.toISOString().slice(0, 10);
+}
+export function ago(iso) {
+  if (!iso) return ''; const days = daysBetween(iso, TODAY);
+  if (days <= 0) return 'hoje'; if (days === 1) return 'há 1 dia'; if (days < 31) return 'há ' + days + ' dias';
+  const months = Math.floor(days / 30.44); if (months < 12) return months === 1 ? 'há 1 mês' : 'há ' + months + ' meses';
+  const y = Math.floor(months / 12), r = months % 12;
+  return 'há ' + (y === 1 ? '1 ano' : y + ' anos') + (r ? ' e ' + (r === 1 ? '1 mês' : r + ' meses') : '');
+}
+export const fmtNum = (n, dec = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const fmtInt = n => Number(n).toLocaleString('pt-BR');
+export const fmtMoney = (moeda, v) => (v == null || v === '') ? '' : moeda + ' ' + fmtNum(v, 2);
+export function parseMoney(s) {
+  s = (s ?? '').toString().trim().replace(/\s|[A-Za-z]/g, ''); if (!s) return null;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  const n = Number(s); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
+}
+export function countText(n, sing, plur) { if (n > 10000) return 'mais de 10.000 ' + plur; return fmtInt(n) + ' ' + (n === 1 ? sing : plur); }
+
+// Destaque de busca, sem acentos e sem maiúsculas
+export function hlParts(text, toks) {
+  text = text == null ? '' : String(text); if (!toks || !toks.length || !text) return null;
+  let ns = ''; const map = [];
+  for (let i = 0; i < text.length; i++) for (const ch of norm(text[i])) { ns += ch; map.push(i); }
+  const mark = new Array(text.length).fill(false); let any = false;
+  for (const t of toks) { let k = ns.indexOf(t); while (k >= 0 && t) { any = true; for (let j = k; j < k + t.length; j++) mark[map[j]] = true; k = ns.indexOf(t, k + t.length); } }
+  if (!any) return null;
+  const parts = []; let cur = null;
+  for (let i = 0; i < text.length; i++) { if (!cur || cur.hl !== mark[i]) { cur = { t: '', hl: mark[i] }; parts.push(cur); } cur.t += text[i]; }
+  return parts;
+}
+
+// Identificação
+export const cleanIdent = s => (s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+export function cnpjDV(s) {
+  const v = [...s.slice(0, 12)].map(c => c.charCodeAt(0) - 48);
+  const w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2], w2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  const a = v.reduce((t, x, i) => t + x * w1[i], 0) % 11; const d1 = a < 2 ? 0 : 11 - a;
+  const b = [...v, d1].reduce((t, x, i) => t + x * w2[i], 0) % 11; const d2 = b < 2 ? 0 : 11 - b;
+  return '' + d1 + d2;
+}
+const nitDV = n => { const w = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71]; const s = [...n].reverse().reduce((t, x, i) => t + Number(x) * w[i], 0) % 11; return String(s > 1 ? 11 - s : s); };
+const rutDV = n => { let s = 0, m = 2; for (const c of [...n].reverse()) { s += Number(c) * m; m = m === 7 ? 2 : m + 1; } const r = 11 - (s % 11); return r === 11 ? '0' : r === 10 ? 'K' : String(r); };
+const groupDots = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export function fmtIdent(tipo, v) {
+  if (!v) return '';
+  if (tipo === 'CNPJ' && v.length === 14) return v.slice(0, 2) + '.' + v.slice(2, 5) + '.' + v.slice(5, 8) + '/' + v.slice(8, 12) + '-' + v.slice(12);
+  if ((tipo === 'NIT' || tipo === 'RUT') && v.length > 1) return groupDots(v.slice(0, -1)) + '-' + v.slice(-1);
+  return v;
+}
+export function identLabel(e) { if (e.identND) return 'Não disponível'; if (!e.ident) return ''; const f = fmtIdent(e.idTipo, e.ident); return e.idTipo === 'CNPJ' ? f : e.idTipo + ' ' + f; }
+export function identKey(tipo, v) { return tipo + ':' + cleanIdent(v); }
+export function validateIdent(tipo, raw) {
+  const c = cleanIdent(raw);
+  if (!c) return { error: tipo === 'CNPJ' ? 'Informe o CNPJ.' : 'Informe a identificação ou marque Não disponível.' };
+  if (tipo === 'CNPJ') {
+    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return { value: c, error: 'CNPJ inválido: informe os 14 caracteres, por exemplo 48.291.735/0001-48.' };
+    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return { value: c, error: 'CNPJ inválido: dígito verificador não confere. Confira os dois últimos dígitos.' };
+    return { value: c };
+  }
+  if (tipo === 'NIT') { if (!/^\d{9,10}$/.test(c.slice(0, -1)) || !/^\d$/.test(c.slice(-1)) || nitDV(c.slice(0, -1)) !== c.slice(-1)) return { value: c, error: 'NIT inválido: dígito verificador não confere.' }; return { value: c }; }
+  if (tipo === 'RUT') { if (!/^\d{7,8}[0-9K]$/.test(c) || rutDV(c.slice(0, -1)) !== c.slice(-1)) return { value: c, error: 'RUT inválido: dígito verificador não confere.' }; return { value: c }; }
+  return { value: raw.trim().toUpperCase() };
+}
+export function identInvalid(e) { if (e.identND || !e.ident) return false; return !!validateIdent(e.idTipo, e.ident).error; }
+
+// Telefone (E.164)
+const DDI = { 'Brasil': '55', 'Argentina': '54', 'Chile': '56', 'Colômbia': '57', 'Estados Unidos': '1', 'México': '52', 'Peru': '51' };
+export const PHONE_PAISES = Object.keys(DDI);
+const LEN = { 'Brasil': [10, 11], 'Argentina': [10, 11], 'Chile': [9, 9], 'Colômbia': [10, 10], 'Estados Unidos': [10, 10], 'México': [10, 10], 'Peru': [8, 9] };
+export function splitE164(e164) {
+  if (!e164) return { pais: 'Brasil', num: '' };
+  const d = e164.replace(/\D/g, '');
+  const hit = Object.entries(DDI).sort((a, b) => b[1].length - a[1].length).find(([, c]) => d.startsWith(c));
+  return hit ? { pais: hit[0], num: d.slice(hit[1].length) } : { pais: 'Brasil', num: d };
+}
+export function parsePhoneInput(raw, pais) {
+  const s = (raw || '').trim(); let d = s.replace(/\D/g, '');
+  if (s.startsWith('+') || s.startsWith('00')) {
+    if (s.startsWith('00')) d = d.slice(2);
+    const hit = Object.entries(DDI).sort((a, b) => b[1].length - a[1].length).find(([, c]) => d.startsWith(c));
+    if (hit) return { pais: hit[0], num: d.slice(hit[1].length) };
+  }
+  return { pais, num: d };
+}
+export function fmtNational(pais, n) {
+  if (!n) return '';
+  if (pais === 'Brasil' && n.length >= 10) { const dd = n.slice(0, 2), r = n.slice(2); return dd + ' ' + (r.length === 9 ? r.slice(0, 5) + '-' + r.slice(5) : r.slice(0, 4) + '-' + r.slice(4)); }
+  if (pais === 'Estados Unidos' && n.length === 10) return n.slice(0, 3) + '-' + n.slice(3, 6) + '-' + n.slice(6);
+  if (pais === 'Colômbia' && n.length === 10) return n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6);
+  if (pais === 'Chile' && n.length === 9) return n.slice(0, 1) + ' ' + n.slice(1, 5) + ' ' + n.slice(5);
+  if (pais === 'México' && n.length === 10) return n.slice(0, 2) + ' ' + n.slice(2, 6) + ' ' + n.slice(6);
+  if (pais === 'Argentina' && n.length >= 10) return n.slice(0, 2) + ' ' + n.slice(2, n.length - 4) + '-' + n.slice(-4);
+  if (pais === 'Peru' && n.length === 9) return n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6);
+  return n;
+}
+export function fmtPhone(e164) { if (!e164) return ''; const { pais, num } = splitE164(e164); return '+' + DDI[pais] + ' ' + fmtNational(pais, num); }
+export function validatePhone(pais, num) {
+  if (!num) return { value: null };
+  const [a, b] = LEN[pais] || [6, 15];
+  if (num.length < a || num.length > b) return { error: 'Telefone inválido: confira o código de área e o número (' + (a === b ? a : a + ' a ' + b) + ' dígitos sem o código do país).' };
+  return { value: '+' + DDI[pais] + num };
+}
+export const ddi = pais => DDI[pais] || '';
+
+// E-mail, nomes, URLs
+export const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((e || '').trim());
+export const domainOf = e => ((e || '').split('@')[1] || '').toLowerCase().trim();
+export const localOf = e => ((e || '').split('@')[0] || '').toLowerCase().trim();
+export function validateName(v, rotulo = 'Nome') {
+  v = (v || '').trim();
+  if (/\d/.test(v)) return rotulo + ' não pode ter números.';
+  if (v.replace(/[\s'’-]/g, '').length < 2) return 'Informe pelo menos 2 letras.';
+  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'’-]+$/.test(v)) return rotulo + ' só aceita letras, espaço, apóstrofo e hífen.';
+  return null;
+}
+export function normLinkedIn(v, kind) {
+  v = (v || '').trim(); if (!v) return { value: '' };
+  const pre = 'linkedin.com/' + kind + '/';
+  let s = v.replace(/^(https?:\/\/)?([a-z]{2,3}\.)?/i, '');
+  if (!s.toLowerCase().startsWith(pre)) return { error: 'LinkedIn inválido: use um endereço com ' + pre + '.' };
+  s = s.split(/[?#]/)[0].replace(/\/+$/, ''); const slug = s.slice(pre.length);
+  if (!slug) return { error: 'LinkedIn inválido: falta o nome do perfil depois de ' + pre + '.' };
+  return { value: 'https://www.' + pre + slug };
+}
+export function normSite(v) {
+  v = (v || '').trim(); if (!v) return { value: '', domain: '' };
+  const url = /^https?:\/\//i.test(v) ? v : 'https://' + v;
+  try { const u = new URL(url); if (!u.hostname.includes('.')) throw 0; return { value: u.origin + (u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '')), domain: u.hostname.replace(/^www\./, '').toLowerCase() }; }
+  catch (e) { return { error: 'Site inválido: confira o endereço, por exemplo https://www.empresa.com.' }; }
+}
+
+// Saúde do registro (7.8)
+export const PROB = {
+  nunca: { label: 'Nunca verificado', level: 'critico', actions: ['confirmar'] },
+  verif4: { label: 'Verificado há mais de 4 anos', level: 'critico', actions: ['confirmar'] },
+  pendente: { label: 'Afiliação Pendente', level: 'critico', actions: ['vincular', 'marcarSem'] },
+  legado: { label: 'Dado legado inválido', level: 'critico', actions: ['editar'] },
+  verif2: { label: 'Verificado há 2 a 4 anos', level: 'atencao', actions: ['confirmar'] },
+  empStatus: { label: 'Empresa do vínculo arquivada ou inativa', level: 'atencao', actions: ['trocar', 'desvincular'] },
+  dominio: { label: 'Domínio do e-mail diferente da empresa', level: 'atencao', actions: ['editar'] },
+  funcao: { label: 'E-mail de função', level: 'atencao', actions: ['editar'] },
+  dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['abrirDup', 'naoDup'] },
+  identND: { label: 'Identificação não disponível', level: 'atencao', actions: ['editar'] },
+  categoria: { label: 'Categoria a revisar', level: 'atencao', actions: ['editar'] },
+  sem: { label: 'Sem empresa', level: 'info', actions: ['vincular'] },
+  pessoal: { label: 'E-mail pessoal autorizado', level: 'info', actions: [] },
+  naoContatar: { label: 'Não contatar', level: 'info', actions: [] },
+  semContatos: { label: 'Sem contatos no Canis', level: 'info', actions: ['addFuncionario'] },
+};
+export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
+export const PROB_EMPRESA = ['nunca', 'verif4', 'legado', 'verif2', 'dup', 'identND', 'categoria', 'semContatos'];
+export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Info', rank: 1 } };
+function summarize(pr) {
+  pr.sort((a, b) => LEVELS[b.level].rank - LEVELS[a.level].rank);
+  return { level: pr.length ? pr[0].level : null, problems: pr };
+}
+const mk = (key, detail, extra) => ({ key, label: PROB[key].label, level: PROB[key].level, actions: PROB[key].actions, detail: detail || '', ...(extra || {}) });
+function verifProblems(rec, lim, pr) {
+  if (!rec.verificadoEm) { pr.push(mk('nunca')); return; }
+  const age = daysBetween(rec.verificadoEm, TODAY);
+  if (age > lim.critico) pr.push(mk('verif4', 'Última verificação em ' + fmtDate(rec.verificadoEm) + ', há ' + fmtInt(age) + ' dias.'));
+  else if (age >= lim.atencao) pr.push(mk('verif2', 'Última verificação em ' + fmtDate(rec.verificadoEm) + ', há ' + fmtInt(age) + ' dias.'));
+}
+export function healthPessoa(p, X) {
+  const pr = []; verifProblems(p, X.lim, pr);
+  if (p.afiliacao === 'pendente') pr.push(mk('pendente', 'A pessoa não tem empresa nem a marcação Sem empresa.'));
+  const bad = validateName(p.nome) ? 'nome' : validateName(p.sobrenome, 'Sobrenome') ? 'sobrenome' : !emailOk(p.email) ? 'e-mail' : null;
+  if (bad) pr.push(mk('legado', 'Campo ' + bad + ' fora das regras, vindo da migração.'));
+  const v = X.vinc(p.id); const e = v && X.emp(v.empresaId);
+  if (e && (e.status === 'Arquivado' || e.status === 'Inativo')) pr.push({ ...mk('empStatus', e.nome + (e.status === 'Arquivado' ? ' está arquivada.' : ' está inativa.')), label: e.status === 'Arquivado' ? 'Empresa do vínculo arquivada' : 'Empresa do vínculo inativa' });
+  const dom = domainOf(p.email), local = localOf(p.email);
+  const pessoal = X.pessoais.has(dom);
+  const autorizado = pessoal && (!!p.emailPessoal || !!(e && (e.dominiosAutorizados || []).some(d => d.dominio === dom)));
+  if (e && dom && !autorizado && (e.dominios || []).length && !(e.dominios || []).includes(dom)) pr.push(mk('dominio', 'A ' + e.nome + ' usa ' + e.dominios.join(', ') + '.'));
+  if (X.funcao.has(local)) pr.push(mk('funcao', local + '@ é um endereço de função.'));
+  const dups = X.dups(p.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' ' + d.sobrenome + ' (' + d.id + ')').join(', '), { outros: dups.map(d => d.id) }));
+  if (p.afiliacao === 'sem') pr.push(mk('sem'));
+  if (autorizado) pr.push(mk('pessoal', p.emailPessoal ? 'Autorizado por ' + p.emailPessoal.por + ' em ' + fmtDate(p.emailPessoal.em) + '.' : 'Domínio aceito pela empresa.'));
+  if (p.naoContatar) pr.push(mk('naoContatar', 'Desde ' + fmtDate(p.naoContatar.data) + '.'));
+  return summarize(pr);
+}
+export function healthEmpresa(e, X) {
+  const pr = []; verifProblems(e, X.lim, pr);
+  if (identInvalid(e)) pr.push(mk('legado', 'Identificação ' + identLabel(e) + ' não passa na validação.'));
+  if (e.identND) pr.push(mk('identND', 'Motivo: ' + e.identND));
+  if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
+  if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
+  return summarize(pr);
+}
+
+// Filtros (6.1)
+export const OPS = {
+  text: [['contains', 'contém'], ['is', 'é'], ['isNot', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
+  list: [['any', 'é qualquer de'], ['not', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
+  date: [['before', 'antes de'], ['after', 'depois de'], ['between', 'entre'], ['last', 'últimos'], ['empty', 'está vazio']],
+  number: [['eq', 'igual'], ['gt', 'maior que'], ['lt', 'menor que'], ['between', 'entre'], ['empty', 'está vazio']],
+};
+export const opLabel = (type, op) => (OPS[type].find(o => o[0] === op) || [, op])[1];
+const isEmpty = v => v == null || v === '' || (Array.isArray(v) && v.length === 0);
+export function matchFilter(val, f, type) {
+  const op = f.op;
+  if (op === 'empty') return isEmpty(val);
+  if (op === 'notEmpty') return !isEmpty(val);
+  if (type === 'text') {
+    const s = norm(val), q = norm(f.value);
+    if (op === 'contains') return s.includes(q); if (op === 'is') return s === q; if (op === 'isNot') return s !== q;
+  }
+  if (type === 'list') {
+    const arr = Array.isArray(val) ? val : (isEmpty(val) ? [] : [val]); const sel = f.values || [];
+    if (op === 'any') return arr.some(x => sel.includes(x)); if (op === 'not') return !arr.some(x => sel.includes(x));
+  }
+  if (type === 'date') {
+    if (isEmpty(val)) return false; const d = String(val).slice(0, 10);
+    if (op === 'before') return d < f.value; if (op === 'after') return d > f.value;
+    if (op === 'between') return d >= f.value && d <= f.value2;
+    if (op === 'last') return d >= addPeriod(TODAY, -Number(f.n || 0), f.unit || 'dias') && d <= TODAY;
+  }
+  if (type === 'number') {
+    if (isEmpty(val)) return false; const n = Number(val), a = Number(f.value), b = Number(f.value2);
+    if (op === 'eq') return n === a; if (op === 'gt') return n > a; if (op === 'lt') return n < a; if (op === 'between') return n >= a && n <= b;
+  }
+  return true;
+}
+export function filterSummary(f, def) {
+  const t = def.type, op = f.op;
+  if (op === 'empty' || op === 'notEmpty') return opLabel(t, op);
+  if (t === 'list') { const labs = (f.values || []).map(v => (def.labelOf ? def.labelOf(v) : v)); return (op === 'not' ? 'não é ' : '') + labs.join(', '); }
+  if (t === 'text') return (op === 'contains' ? 'contém' : op === 'is' ? 'é' : 'não é') + ' “' + (f.value || '') + '”';
+  if (t === 'date') { if (op === 'last') return 'últimos ' + f.n + ' ' + (Number(f.n) === 1 ? { dias: 'dia', meses: 'mês', anos: 'ano' }[f.unit] : f.unit); if (op === 'between') return 'entre ' + fmtDate(f.value) + ' e ' + fmtDate(f.value2); return opLabel(t, op) + ' ' + fmtDate(f.value); }
+  if (t === 'number') { if (op === 'between') return 'entre ' + f.value + ' e ' + f.value2; return opLabel(t, op) + ' ' + f.value; }
+  return '';
+}
+
+// Exportação: CSV e XLSX (zip sem compressão)
+export function toCSV(headers, rows, sep) {
+  const q = v => { v = v == null ? '' : String(v); return (v.includes(sep) || /["\n\r]/.test(v)) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return '\uFEFF' + [headers, ...rows].map(r => r.map(q).join(sep)).join('\r\n');
+}
+const crcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(buf) { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files, type) {
+  const enc = new TextEncoder(); const chunks = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data), size = data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true);
+    ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + size;
+  }
+  const cdSize = central.reduce((s, c) => s + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type });
+}
+const xesc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const colL = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+export function toXLSX(headers, rows, sheet) {
+  const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/relationships';
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const cell = (v, r, c, s) => '<c r="' + colL(c) + r + '" t="inlineStr" s="' + s + '"><is><t xml:space="preserve">' + xesc(v) + '</t></is></c>';
+  const all = [headers, ...rows];
+  const data = all.map((row, i) => '<row r="' + (i + 1) + '">' + row.map((v, j) => cell(v, i + 1, j, i === 0 ? 1 : 2)).join('') + '</row>').join('');
+  const widths = headers.map((h, j) => Math.min(60, Math.max(10, ...all.map(r => String(r[j] ?? '').length + 2))));
+  const cols = '<cols>' + widths.map((w, j) => '<col min="' + (j + 1) + '" max="' + (j + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols>';
+  const files = [
+    { name: '[Content_Types].xml', data: H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { name: '_rels/.rels', data: H + '<Relationships xmlns="' + P + '"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: 'xl/workbook.xml', data: H + '<workbook xmlns="' + NS + '" xmlns:r="' + R + '"><sheets><sheet name="' + xesc(sheet).slice(0, 31) + '" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+    { name: 'xl/_rels/workbook.xml.rels', data: H + '<Relationships xmlns="' + P + '"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/styles" Target="styles.xml"/></Relationships>' },
+    { name: 'xl/styles.xml', data: H + '<styleSheet xmlns="' + NS + '"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>' },
+    { name: 'xl/worksheets/sheet1.xml', data: H + '<worksheet xmlns="' + NS + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + cols + '<sheetData>' + data + '</sheetData></worksheet>' },
+  ];
+  return zipStore(files, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+export function download(blob, name) {
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+}
+export async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } ta.remove(); return ok;
+  }
+}
