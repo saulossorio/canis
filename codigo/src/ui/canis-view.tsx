@@ -772,9 +772,9 @@ export function CanisView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
-              <div role={ly?.role} aria-modal={ly?.modal} aria-labelledby={ly?.labelId} data-layer-top={ly?.top} onKeyDown={ly?.onKey} style={sx(ly?.boxStyle)}>
+              <div role={ly?.role} aria-modal={ly?.modal} aria-labelledby={ly?.labelId} data-layer-top={ly?.top} onKeyDown={ly?.onKey} className={ly?.cls} style={sx(ly?.boxStyle)}>
                 {" "}
-                <div style={{"flex": "0 0 auto", "padding": "16px 16px 0 24px", "borderBottom": "1px solid var(--border)", "display": "flex", "flexDirection": "column", "gap": "10px"}}>
+                <div style={sx(ly?.hdStyle)}>
                   {" "}
                   <div style={{"display": "flex", "alignItems": "flex-start", "gap": "14px"}}>
                     {" "}
@@ -801,7 +801,7 @@ export function CanisView({ v }: { v: any }) {
                       {" "}
                       <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "flexWrap": "wrap"}}>
                         {" "}
-                        <h2 id={ly?.labelId} style={{"margin": "0", "fontSize": "1.25rem", "fontWeight": "650", "letterSpacing": "-0.01em"}}>
+                        <h2 id={ly?.labelId} style={sx(ly?.hd?.titleStyle)}>
                           {txt(ly?.hd?.title)}
                         </h2>
                         {" "}
@@ -874,7 +874,11 @@ export function CanisView({ v }: { v: any }) {
                     </div>
                     {" "}
                     <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
-                      {" "}
+                      {arr(ly?.hd?.nav).map((nb, $index: number) => (
+                        <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>
+                          {txt(nb?.icon)}
+                        </button>
+                      ))}
                       {ly?.hd?.expand ? (
                         <>
                           <button type="button" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
@@ -1499,6 +1503,31 @@ export function CanisView({ v }: { v: any }) {
                     {arr(ly?.blocks).map((b, $index: number) => (
                       <Fragment key={$index}>
                         {" "}
+                        {b?.isProbs ? (
+                          <section className="canis-probs-sec">
+                            <h3 className="overline">{txt(b?.title)}</h3>
+                            <ul className="canis-probs card">
+                              {arr(b?.items).map((pb, i2: number) => (
+                                <li key={i2} className="canis-prob">
+                                  <span className="canis-prob-icon" style={{ color: pb?.color }} title={pb?.level}>{txt(pb?.icon)}</span>
+                                  <div style={{ minWidth: 0 }}>
+                                    <b>{txt(pb?.label)}</b>
+                                    {pb?.hasDetail ? <div className="text-secondary">{txt(pb?.detail)}</div> : null}
+                                    {arr(pb?.actions).length ? (
+                                      <div className="canis-prob-acts">
+                                        {arr(pb?.actions).map((a, i3: number) => (
+                                          <button key={i3} type="button" className="btn xs" onClick={a?.onClick} title={a?.title}>
+                                            {txt(a?.icon)}<span>{txt(a?.label)}</span>
+                                          </button>
+                                        ))}
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        ) : null}
                         {b?.isKV ? (
                           <>
                             <section style={{"display": "flex", "flexDirection": "column", "gap": "8px"}}>
@@ -2093,8 +2122,8 @@ export function CanisView({ v }: { v: any }) {
                 {" "}
                 {ly?.ft?.show ? (
                   <>
-                    <div style={{"flex": "0 0 auto", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "12px 24px", "borderTop": "1px solid var(--border)"}}>
-                      <span style={{"fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
+                    <div style={{"flex": "0 0 auto", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "16px 24px", "borderTop": "1px solid var(--border-soft)"}}>
+                      <span style={{"fontSize": "var(--text-sm)", "color": "var(--muted-foreground)", "fontVariantNumeric": "tabular-nums"}}>
                         {txt(ly?.ft?.hint)}
                       </span>
                       <div style={{"display": "flex", "gap": "8px"}}>

@@ -18,3 +18,16 @@ html,body{height:100%}
 @keyframes canis-pulse{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes canis-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* D-59, Canis 0.5.2: página inteira do registro começa onde a barra lateral do Grin termina */
+.canis-page-layer { left: var(--size-sidebar) !important; }
+.app.sidebar-collapsed ~ .canis-page-layer, body:has(.sidebar.collapsed) .canis-page-layer { left: var(--size-sidebar-collapsed) !important; }
+@media (max-width: 760px) { .canis-page-layer { left: 0 !important; } }
+/* Problemas no alto do registro, como na gaveta do Laika */
+.canis-probs-sec { display: flex; flex-direction: column; gap: 8px; }
+.canis-probs { list-style: none; margin: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.canis-prob { display: flex; gap: 10px; align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-ui); }
+.canis-prob-icon { display: inline-flex; margin-top: 2px; }
+.canis-prob-icon svg { width: 16px; height: 16px; }
+.canis-prob-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+body:has(.canis-page-layer) .sidebar { z-index: 25; } /* o botão redondo de recolher a barra fica por cima da página do registro */
