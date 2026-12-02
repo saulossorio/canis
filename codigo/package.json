@@ -1,13 +1,12 @@
 {
   "name": "canis",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "convert:view": "python3 tools/dc-to-tsx.py src/ui/Canis.dc.html src/ui/canis-view.tsx src/ui/canis-hover.css"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lucide": "0.469.0",

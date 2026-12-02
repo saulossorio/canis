@@ -78,8 +78,8 @@ export class App {
   freshDb(filler) { const db = D.seed(); if (filler) D.preenchimento(db, C.cnpjDV); return db; }
   restoreSample() { this.db = this.freshDb(this.prefs.filler); this.ov = []; this.ls = {}; this.save(); this.go('pessoas'); this.toast('Dados de exemplo restaurados.'); }
   applyPrefs() {
-    const el = document.documentElement; const dark = this.prefs.theme === 'dark' || (this.prefs.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    el.setAttribute('data-theme', dark ? 'dark' : 'light'); el.style.fontSize = this.prefs.font + '%'; el.lang = 'pt-BR';
+    // Tema e tamanho da fonte são do painel Aparência do Grin (D-59); aqui fica só o idioma.
+    document.documentElement.lang = 'pt-BR';
   }
   get user() { return D.USUARIO; }
   get can() {
@@ -391,10 +391,6 @@ export class App {
       { label: 'Português', checked: true, keep: true, onClick: () => { } },
       { label: 'English', hint: 'Só no produto final', disabled: true, onClick: () => { } },
       { label: 'Español', hint: 'Só no produto final', disabled: true, onClick: () => { } },
-      { sep: true }, { header: 'Tema' },
-      ...[['light', 'Claro', 'sun'], ['dark', 'Escuro', 'moon'], ['system', 'Seguir o sistema', 'monitor']].map(([v, l, i]) => ({ label: l, icon: i, checked: P.theme === v, keep: true, onClick: set('theme', v) })),
-      { sep: true }, { header: 'Tamanho da fonte' },
-      ...[['100', '100%'], ['112.5', '112,5%'], ['125', '125%']].map(([v, l]) => ({ label: l, icon: 'type', checked: P.font === v, keep: true, onClick: set('font', v) })),
       { sep: true },
       { label: 'Sessões ativas', icon: 'laptop', onClick: () => this.dialog('sessoes', {}) },
       { label: 'Notas do protótipo', icon: 'notebook', onClick: () => this.go('notas') },

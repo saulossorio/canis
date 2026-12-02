@@ -35,12 +35,12 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 | Protótipo (`design/`) | Completo, em roxo, com os dados do Anexo A. Referência; não se edita |
 | Laika (antes Canis Lite) | Projeto à parte desde 29/10/2026 (`Archive/Projects/laika`, repositório próprio). A pasta `lite/` saiu do Canis em 02/12/2026 |
 | Regras (`codigo/src/lib/regras/regras.js`) | Listas, colunas, detecção de problemas, duplicados, gênero pelo nome, CNPJ, NIT, RUT, leitura de valores financeiros. Teste: 77 de 77 em 02/12/2026 (saíram as duas verificações do Lite) |
-| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js, com o Grin 3.10 desde a versão 0.2.0 (D-59, etapa 1: tokens, fontes e temas) (Next.js 16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
+| App do Canis (`codigo/`) | Publicado em https://saulossorio.github.io/canis/ (site estático, a cada push na `main`). Só mostra o protótipo dentro do Next.js, com o Grin 3.10 (D-59): tokens, fontes e temas desde a 0.2.0; barra lateral, Ajuda, Tema e Aparência do Grin desde a 0.3.0 (Next.js 16.4.6 desde 02/12/2026, versão com a correção de segurança). Sem banco, login, papéis, serviços, auditoria, idiomas, importação ou exportação reais. Não usa `regras.js` ainda |
 
 ### Como o app funciona hoje
 - `src/app/page.tsx` carrega `src/ui/canis-client.tsx` só no navegador.
 - `canis-client.tsx` instala os módulos de `src/prototype/` (React sem JSX, estado no navegador) na classe `App` e passa o modelo de tela para `src/ui/canis-view.tsx`.
-- `canis-view.tsx` (186 KB) é gerado de `src/ui/Canis.dc.html` por `tools/dc-to-tsx.py` (`pnpm convert:view`). Não editar à mão. `src/ui/dc.ts` repete os ajudantes do runtime do Claude Design.
+- `canis-view.tsx` (186 KB) nasceu gerado de `src/ui/Canis.dc.html` por `tools/dc-to-tsx.py`; desde a 0.3.0 é editado à mão com as classes do Grin (D-59), sem o conversor. `src/ui/dc.ts` repete os ajudantes do runtime do Claude Design.
 - Diferenças aprovadas em relação a `design/`: cores da marca, identificação da empresa opcional, barra superior recolhível (`src/prototype/README.md`).
 - Os dados do protótipo ainda usam "Evento (CxOs)" e um relacionamento por empresa, e só duas métricas financeiras (16 §10, itens 27 e 30).
 

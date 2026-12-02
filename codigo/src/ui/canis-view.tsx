@@ -1,6 +1,6 @@
 /*
- * Tela do Canis, convertida do protótipo do Claude Design (design/.../Canis.dc.html)
- * por tools/dc-to-tsx.py. Não edite à mão: rode o conversor de novo.
+ * Tela do Canis. Nasceu convertida do protótipo do Claude Design (design/.../Canis.dc.html) por
+ * tools/dc-to-tsx.py e, desde a 0.3.0 (D-59), é editada à mão com as classes do Grin: não rode o conversor de novo.
  *
  * A marcação, os estilos e os textos são os do protótipo. Os valores vêm do
  * modelo de tela (vm) que src/prototype/canis-app.js monta a cada renderização.
@@ -9,6 +9,7 @@
 import { Fragment } from "react";
 import { arr, str, sx, txt } from "./dc";
 import "./canis-hover.css";
+import { CANIS_VERSION, GRIN_VERSION, grinIcon } from "./grin";
 
 export function CanisView({ v }: { v: any }) {
   return (
@@ -69,92 +70,47 @@ export function CanisView({ v }: { v: any }) {
       {v.isShell ? (
         <>
           {" "}
-          <nav aria-label="Navegação principal" style={sx(v.side?.w)}>
-            {" "}
-            <div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "8px", "minHeight": "36px", "marginBottom": "14px", "padding": "0 2px 0 4px"}}>
-              {" "}
-              {v.side?.expanded ? (
-                <>
-                  <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontWeight": "700", "fontSize": "1rem", "letterSpacing": "-0.01em"}}>
-                    <span aria-hidden="true" style={{"width": "24px", "height": "24px", "borderRadius": "7px", "background": "var(--primary)", "color": "var(--primary-foreground)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "fontSize": ".75rem", "fontWeight": "700"}}>
-                      {"C"}
-                    </span>
-                    <span>
-                      {"Canis"}
-                    </span>
-                  </div>
-                </>
-              ) : null}
-              {" "}
-              <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "justifyContent": "center", "gap": "2px"}}>
-                {v.top?.hidden ? (
-                  <>
-                    <button type="button" id="canis-topo-mostrar" onClick={v.top?.toggle} aria-label="Mostrar barra superior" title="Mostrar barra superior" style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                      {txt(v.I?.chevronDown)}
-                    </button>
-                  </>
-                ) : null}
-                <button type="button" onClick={v.side?.toggle} aria-label={v.side?.toggleLabel} title={v.side?.toggleLabel} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                  {txt(v.I?.panelLeft)}
-                </button>
-              </div>
-              {" "}
-            </div>
-            {" "}
+          <div className="app" style={{"flex": "1 1 auto", "minWidth": "0", "minHeight": "0"}}>
+          {/* Barra lateral do Grin (D-59): o sidebar.js do Grin recolhe e expande pelo botão redondo e guarda a escolha. */}
+          <nav className="sidebar" data-sidebar="manual" aria-label="Navegação principal">
+            <a className="app-logo" href="#/pessoas">
+              <svg className="app-logo-mark" viewBox="0 0 100 86.6025" aria-hidden="true" focusable="false"><path d="M0 86.6025 50 0 100 86.6025Z" /></svg>
+              <span>Canis</span>
+              <span className="tag">{CANIS_VERSION}</span>
+            </a>
             {arr(v.side?.items).map((it, $index: number) => (
               <Fragment key={$index}>
-                {" "}
-                <button type="button" onClick={it?.onClick} aria-current={it?.current} title={it?.title} style={sx(it?.style)} className="hv-7133d57f">
-                  <span style={{"display": "inline-flex", "flex": "0 0 auto"}}>
-                    {txt(it?.icon)}
-                  </span>
-                  {it?.showLabel ? (
-                    <>
-                      <span style={{"flex": "1 1 auto", "overflow": "hidden", "textOverflow": "ellipsis", "whiteSpace": "nowrap"}}>
-                        {txt(it?.label)}
-                      </span>
-                    </>
-                  ) : null}
+                <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item"}>
+                  {txt(it?.icon)}
+                  <span className="label">{txt(it?.label)}</span>
+                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : null}
                 </button>
-                {" "}
               </Fragment>
             ))}
-            {" "}
-            <div style={{"flex": "1 1 auto"}} />
-            {" "}
-            <div style={{"display": "flex", "flexDirection": "column", "gap": "2px", "paddingTop": "10px", "borderTop": "1px solid var(--border)"}}>
-              {" "}
+            <div className="sidebar-footer">
               {arr(v.side?.foot).map((it, $index: number) => (
                 <Fragment key={$index}>
-                  {" "}
-                  <button type="button" onClick={it?.onClick} aria-current={it?.current} title={it?.title} style={sx(it?.style)} className="hv-7133d57f">
-                    <span style={{"display": "inline-flex", "flex": "0 0 auto"}}>
-                      {txt(it?.icon)}
-                    </span>
-                    {it?.showLabel ? (
-                      <>
-                        <span style={{"flex": "1 1 auto", "whiteSpace": "nowrap"}}>
-                          {txt(it?.label)}
-                        </span>
-                      </>
-                    ) : null}
-                    {it?.badge ? (
-                      <>
-                        <span aria-label={it?.badgeLabel} title={it?.badgeLabel} style={{"minWidth": "22px", "height": "20px", "padding": "0 6px", "borderRadius": "999px", "background": "var(--crit-solid)", "color": "var(--crit-on)", "fontSize": ".6875rem", "fontWeight": "700", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "fontVariantNumeric": "tabular-nums"}}>
-                          {txt(it?.badge)}
-                        </span>
-                      </>
-                    ) : null}
-                  </button>
-                  {" "}
+                  <button type="button" onClick={it?.onClick} aria-current={it?.current} className={"nav-item small"}>
+                  {txt(it?.icon)}
+                  <span className="label">{txt(it?.label)}</span>
+                  {it?.badge ? <span className="count crit" aria-label={it?.badgeLabel} title={it?.badgeLabel}>{txt(it?.badge)}</span> : null}
+                </button>
                 </Fragment>
               ))}
-              {" "}
+              {v.top?.hidden ? (
+                <button type="button" id="canis-topo-mostrar" className="nav-item small" onClick={v.top?.toggle}>
+                  {txt(v.I?.chevronDown)}
+                  <span className="label">Mostrar barra superior</span>
+                </button>
+              ) : null}
+              {/* O conteúdo destes três botões é do Grin (o tema troca o ícone e o rótulo): o React não o redesenha. */}
+              <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-ajuda" dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
+              <button type="button" className="nav-item small" data-theme-toggle dangerouslySetInnerHTML={{ __html: grinIcon("moon") + '<span class="label">Tema escuro</span>' }} />
+              <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-aparencia" dangerouslySetInnerHTML={{ __html: grinIcon("sliders") + '<span class="label">Aparência</span>' }} />
             </div>
-            {" "}
           </nav>
           {" "}
-          <div style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "height": "100vh"}}>
+          <div className="app-main" style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "height": "100vh"}}>
             {" "}
             {v.top?.shown ? (
               <>
@@ -847,6 +803,12 @@ export function CanisView({ v }: { v: any }) {
             {" "}
           </div>
           {" "}
+          </div>
+          {/* Painéis do Grin: Ajuda (assinatura) e Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
+          <div className="popover help-menu" id="canis-ajuda" role="dialog" aria-label="Ajuda">
+            <div className="help-about"><b>Canis {CANIS_VERSION}</b><span>por Saúl Ossorio</span><span>Feito com <a href="https://saulossorio.github.io/grin/">Grin {GRIN_VERSION}</a></span></div>
+          </div>
+          <div className="popover appearance" id="canis-aparencia" data-appearance />
           {arr(v.layers).map((ly, $index: number) => (
             <Fragment key={$index}>
               {" "}

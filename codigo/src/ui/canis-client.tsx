@@ -17,6 +17,10 @@ import * as R from "../prototype/canis-records.js";
 import { CanisView } from "./canis-view";
 
 let installed = false;
+let grinLoaded: Promise<unknown> | null = null;
+/** O grin.js do Grin (D-59) roda só no navegador e uma vez: tema, painéis, barra lateral, dicas. */
+// @ts-expect-error -- grin.js é um script do Grin, sem export: só o efeito de carregar importa
+const loadGrin = () => (grinLoaded ??= import("../grin/grin.js"));
 
 /** Instala os módulos uma única vez, mesmo quando o React monta a tela duas vezes. */
 function installPrototype() {
@@ -38,17 +42,27 @@ export default function CanisClient() {
   const [error, setError] = React.useState("");
 
   React.useEffect(() => {
-    let created: any = null;
-    try {
+    let created: any = null, cancelled = false;
+    loadGrin().then(() => {
+      if (cancelled) return;
       installPrototype();
       created = new A.App(() => rerender());
       setApp(created);
-    } catch (e: any) {
+    }).catch((e: any) => {
       console.error(e);
       setError("Erro ao carregar: " + (e?.message ?? e));
-    }
-    return () => created?.destroy();
+    });
+    return () => { cancelled = true; created?.destroy(); };
   }, []);
+
+  // A barra lateral e o painel Aparência são desenhados pelo React: o Grin os liga depois que aparecem (data-sidebar="manual").
+  const shell = Boolean(app?.logged);
+  React.useEffect(() => {
+    if (!shell) return;
+    const G = (window as any).Grin;
+    G?.initSidebar?.();
+    G?.mountAppearance?.();
+  }, [shell]);
 
   let v: any = { notReady: true, err: error };
   if (app) {
