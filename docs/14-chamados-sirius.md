@@ -15,7 +15,7 @@ Registro dos 175 chamados de melhoria do Sirius levantados pela equipe de Leads,
 
 Situação declarada no documento, sem validação da equipe: 83 itens marcados como concluídos ou em produção, 3 fechados com ressalva, 50 na fila, 6 priorizados pelo comitê de sistemas, 5 parciais ou em andamento, 1 com cancelamento solicitado e 27 que nunca viraram chamado. Segundo a equipe, nenhum está confirmado como resolvido; para o Canis, todos contam como necessidades em aberto.
 
-Cobertura no Canis: 77 previstos, 46 parciais, 37 lacunas, 10 fora do escopo e 5 que não se aplicam. Validação da equipe e decisão de escopo: pendentes nos 175 itens.
+Cobertura no Canis: 77 previstos, 46 parciais, 37 lacunas, 10 fora do escopo e 5 que não se aplicam. Decisão de escopo tomada em 02/12/2026 para os 175 itens (D-59 item 18): 84 Adotar, 24 Adotar com ajuste, 32 Adiar para release futura, 6 Resolver fora do Canis e 29 Não adotar. A validação da equipe segue pendente.
 
 Leitura rápida:
 
@@ -77,7 +77,7 @@ Leitura rápida:
 
 ## 2. Como ler cada item e como usar na triagem
 
-Cada item traz: título; número no documento original, prioridade dada pela equipe, link do chamado e situação declarada; campos de triagem (validação da equipe, decisão para o Canis e encaminhamento sugerido); **Problema**; **Imagens** (o que as capturas mostram); **Pedido** da equipe; **Histórico declarado** no chamado, quando há testes, respostas ou resultados registrados; **Canis**, com a cobertura e as referências; **Ação para a especificação**, quando há algo a decidir ou acrescentar; **Ver também**.
+Cada item traz: título; número no documento original, prioridade dada pela equipe e situação declarada; a validação da equipe; a linha de decisão (decisão, se já está no Canis hoje e por quê); **Problema**; **Imagens** (o que as capturas mostram); **Pedido** da equipe; **Histórico declarado** no chamado, quando há testes, respostas ou resultados registrados; **Canis**, com a cobertura e as referências; **Ação para a especificação**, quando há algo a decidir ou acrescentar; **Ver também**.
 
 Cobertura no Canis:
 
@@ -97,11 +97,12 @@ Situação declarada no documento, sem validação da equipe:
 * **Cancelamento solicitado:** A equipe pediu o cancelamento do chamado.
 * **Sem chamado aberto:** Pedido registrado no documento, mas nunca enviado à TI.
 
-Cada item tem três campos para a discussão, repetidos no quadro de triagem da seção 7:
+Cada item tem a validação da equipe e a linha de decisão; a decisão se repete no quadro de triagem da seção 7:
 
 * **Validação da equipe:** hoje "Pendente" em todos. Valores sugeridos: Confirmado resolvido no Sirius, Não resolvido, Resolvido em parte, Regrediu, Não se aplica mais. A validação pesa sobretudo na migração, porque correções que não pegaram deixam defeitos nos dados legados, e na prioridade.
-* **Decisão para o Canis:** hoje "A discutir" em todos. Valores sugeridos: Adotar, Adotar com ajuste, Não adotar, Resolver fora do Canis (outro sistema ou processo), Adiar para release futura.
-* **Encaminhamento sugerido:** proposta inicial derivada da cobertura, só para orientar a discussão.
+* **Decisão em 02/12/2026:** Adotar, Adotar com ajuste, Não adotar, Resolver fora do Canis (outro sistema ou processo, como o Vezen ou o EVE) ou Adiar para release futura. Itens PREVISTO ficaram como Adotar; FORA DO ESCOPO e NÃO SE APLICA, como Não adotar; integrações, como Adiar para a R3 (D-03); os demais foram decididos um a um (D-59 item 18).
+* **No Canis hoje:** Sim (já está no protótipo publicado), Em parte, Ainda não (decidido, falta fazer), Previsto (está na especificação), Não se aplica (não vai entrar).
+* **Por quê:** o motivo da decisão, em uma ou duas frases.
 
 A cobertura no Canis foi avaliada pela necessidade por trás de cada chamado, e não pelo status no Sirius. Como o Canis substitui o Sirius, um item declarado como concluído lá continua precisando de cobertura aqui.
 
@@ -266,185 +267,185 @@ Complementam 10 §5 (regras de transformação) e 10 §7 (perfilamento).
 
 ## 7. Quadro de triagem
 
-Uma linha por item, para registrar a validação da equipe e a decisão para o Canis durante a discussão. "Pendente" e "A discutir" são os valores iniciais; os valores sugeridos estão na seção 2.
+Uma linha por item, para registrar a validação da equipe e a decisão para o Canis durante a discussão. A validação começa em "Pendente"; as decisões foram tomadas em 02/12/2026 e o motivo de cada uma está no item, na seção 8.
 
 | SIR | Item | Título | Prioridade | Situação declarada | Cobertura | Lacuna | Validação | Decisão |
 |---|---|---|---|---|---|---|---|---|
-| SIR-001 | 41 | Campos obrigatórios da empresa (país, CNPJ, inscrições estadual e municipal) | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-002 | 40 | Campos obrigatórios com asterisco | Média | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-003 | 89 | Novo layout do cadastro de empresas | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-004 | 42 | CNPJ colado com pontuação perdia os dois últimos dígitos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-005 | 43 | CNPJ: máscara impedia empresa sem CNPJ, duplicidade e rótulo para empresas estrangeiras | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-006 | 44 | CNPJ: máscara não deixava criar empresa sem CNPJ (segundo chamado) | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-007 | 83 | Inscrição estadual e municipal: erro ao salvar | Imediata | Concluído ou em produção | LACUNA |  | Pendente | A discutir |
-| SIR-008 | 97 | Nome fantasia passa a ser "nome crachá empresa" | Imediata | Na fila | PARCIAL |  | Pendente | A discutir |
-| SIR-009 | 96 | Histórico de nomes da empresa | Média | Sem chamado aberto | PARCIAL | L-11 | Pendente | A discutir |
-| SIR-010 | 98 | Padrões de escrita da razão social | Média | Sem chamado aberto | LACUNA |  | Pendente | A discutir |
-| SIR-011 | 137 | Segmentos, segmento pesquisa, setor e estrutura administrativa | Imediata | Sem chamado aberto | LACUNA | L-05 | Pendente | A discutir |
-| SIR-012 | 131 | Setores: corrigir os dados do campo que era texto livre | Imediata | Na fila | PREVISTO | L-05 | Pendente | A discutir |
-| SIR-013 | 104 | Número de funcionários: obrigatório e com definição clara | Imediata | Concluído ou em produção | PARCIAL | L-07 | Pendente | A discutir |
-| SIR-014 | 82 | Novos campos de infraestrutura de TI (notebooks, multifuncionais, servidores virtuais) | Média | Concluído ou em produção | LACUNA | L-07 | Pendente | A discutir |
-| SIR-015 | 100 | Nº de notebooks e nº de servidores virtuais (criar campos) | Imediata | Concluído ou em produção | LACUNA | L-07 | Pendente | A discutir |
-| SIR-016 | 87 | Retirar o campo "Informações extras (descrição)" | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-017 | 88 | Informações extras: opções duplicadas no combo e nas caixas | Imediata | Concluído ou em produção | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-018 | 110 | Opções repetidas nos combos e caixas (optins) | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-019 | 124 | Salvar edição: o sistema não salvava e não dizia o motivo | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-020 | 111 | Empresas patrocinadoras surgindo sozinhas com nome de cota | Imediata | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-021 | 53 | Caixa "indicação de empresa" | Média | Sem chamado aberto | LACUNA | L-17 | Pendente | A discutir |
-| SIR-022 | 126 | Situação "Empresa sem CIO": a automação parou e deixou empresas em falso ativo | Imediata | Concluído ou em produção | LACUNA | L-03 | Pendente | A discutir |
-| SIR-023 | 135 | Empresa ativa sem CIO: o sistema não pode permitir | Imediata | Concluído ou em produção | LACUNA | L-03 | Pendente | A discutir |
-| SIR-024 | 133 | "Sem CIO" em empresas patrocinadoras (relacionamento Comercial Evento) | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-03, L-04 | Pendente | A discutir |
-| SIR-025 | 132 | Empresa aparece "sem CIO" mesmo tendo CIO | Imediata | Na fila | LACUNA | L-03 | Pendente | A discutir |
-| SIR-026 | 134 | Situação da empresa patrocinadora afetava inscrições no EVE | Imediata | Concluído ou em produção | LACUNA | L-01, L-03 | Pendente | A discutir |
-| SIR-027 | 129 | Atualizar as opções de situação da empresa | Longa | Concluído ou em produção | LACUNA | L-03 | Pendente | A discutir |
-| SIR-028 | 127 | Retirar a opção "Selecione" da situação da empresa | Média | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-029 | 128 | Dizer de qual situação se trata | Longa | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-030 | 130 | Retirar a pré-seleção "Ativas" da pesquisa avançada | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-031 | 125 | Empresa inativa aparecia no relatório filtrado por país | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | A discutir |
-| SIR-032 | 56 | Diferenciar por cores empresas patrocinadoras e empresas de CIO | Longa | Sem chamado aberto | PARCIAL | L-03 | Pendente | A discutir |
-| SIR-033 | 3 | Nova seção para desenhar a estrutura da empresa | Imediata | Na fila | LACUNA | L-11 | Pendente | A discutir |
-| SIR-034 | 69 | Guarda-chuva de empresas: grupos, matriz e filiais | Imediata | Sem chamado aberto | LACUNA | L-11 | Pendente | A discutir |
-| SIR-035 | 11 | Campo Institucional: esclarecer ou retirar | Imediata | Na fila | LACUNA | L-02, L-16 | Pendente | A discutir |
-| SIR-036 | 12 | Aba Rankings: manter e reestruturar | Imediata | Na fila | LACUNA | L-12 | Pendente | A discutir |
-| SIR-037 | 15 | Ocultar a aba Comercial | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-038 | 16 | Aba Responsável comercial: reestruturar | Imediata | Na fila | LACUNA | L-13 | Pendente | A discutir |
-| SIR-039 | 17 | Abas Visitas efetuadas e Canais: explicar e manter como histórico | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-040 | 25 | Visitas a empresas na pessoa | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-041 | 115 | País diferente entre os dados gerais e o endereço da empresa | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-042 | 114 | Triangulação entre país, país do endereço e moeda parou | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-043 | 116 | Empresas com país divergente: lista para correção | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-044 | 117 | Estados nulos ou preenchidos incorretamente | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-045 | 118 | Países sem lista de estados | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-046 | 119 | Colômbia sem lista de departamentos na pesquisa do relatório | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-047 | 52 | Combo de estados: seleção múltipla e título | Imediata | Concluído ou em produção | PREVISTO | L-18 | Pendente | A discutir |
-| SIR-048 | 5 | Pesquisa avançada: estado só do Brasil e sem filtro de país | Imediata | Na fila | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-049 | 31 | Chile: a capital não aparece na lista de estados | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-050 | 62 | México: cidades duplicadas no Distrito Federal | Imediata | Na fila | PARCIAL | L-18 | Pendente | A discutir |
-| SIR-051 | 13 | Endereço da empresa e da pessoa: tipos, cópias e home office | Imediata | Na fila | PARCIAL |  | Pendente | A discutir |
-| SIR-052 | 63 | Endereço da empresa: campos obrigatórios | Média | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-053 | 99 | Número do endereço com letras e caracteres especiais | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | A discutir |
-| SIR-054 | 45 | CEP preenche o endereço automaticamente | Longa | Sem chamado aberto | PARCIAL |  | Pendente | A discutir |
-| SIR-055 | 65 | Histórico financeiro: faturamento e investimento em TI por ano | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | A discutir |
-| SIR-056 | 64 | Retirar os campos financeiros em faixa e alinhar a moeda ao país | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | A discutir |
-| SIR-057 | 90 | Moeda alinhada ao país | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-058 | 91 | Moeda: a triangulação com o país parou | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-059 | 92 | Conversão automática de moeda | Longa | Sem chamado aberto | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-060 | 80 | Percentual de investimento em TI (campo calculado) | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | A discutir |
-| SIR-061 | 78 | Percentual de investimento de empresa mista parou de calcular | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | A discutir |
-| SIR-062 | 81 | Maior investimento sempre no topo | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | A discutir |
-| SIR-063 | 70 | Liberar a aba Histórico financeiro para RP | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-064 | 71 | Dado anterior vale como principal quando não há outro | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | A discutir |
-| SIR-065 | 72 | Correções financeiras no relatório Vínculos Empresariais | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | A discutir |
-| SIR-066 | 73 | Histórico financeiro: melhorias da fase 2 | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-06 | Pendente | A discutir |
-| SIR-067 | 74 | Pesquisa própria: quatro valores, Capex e Opex | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | A discutir |
-| SIR-068 | 75 e 76 | Relatório financeiro: percentual desconfigurado e moeda errada | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | A discutir |
-| SIR-069 | 163 | Relatório com moeda errada e percentual com muitas casas | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-070 | 77 | Fontes e links dos dados financeiros somem | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | A discutir |
-| SIR-071 | 79 | Histórico financeiro: melhorias da fase 3 | Média | Sem chamado aberto | PARCIAL | L-06 | Pendente | A discutir |
-| SIR-072 | 159 | Percentual de investimento também para dados antigos | Imediata | Na fila | LACUNA | L-06 | Pendente | A discutir |
-| SIR-073 | 29 | Contatos da empresa, da pessoa e de terceiros | Imediata | Na fila | PARCIAL | L-08 | Pendente | A discutir |
-| SIR-074 | 28 | Contatos da empresa copiados para a pessoa | Imediata | Cancelamento solicitado | PARCIAL | L-08, L-19 | Pendente | A discutir |
-| SIR-075 | 46 | Contato da empresa: título e obrigatórios | Média | Concluído ou em produção | PARCIAL | L-08 | Pendente | A discutir |
-| SIR-076 | 47 | Contato vindo de parceria ou site: levar ao relatório | Imediata | Na fila | LACUNA | L-17 | Pendente | A discutir |
-| SIR-077 | 48 | Incluir mais de um contato já na inserção | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-078 | 32 | Celular do Brasil: copiar e máscara | Imediata | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-079 | 33 | Celular internacional | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-080 | 139 | Telefones dos EUA no formato brasileiro | Não informada | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-081 | 140 | Telefones duplicados ao levar a pessoa para outra empresa | Média | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-082 | 60 | Inativar o e-mail deixava a pessoa sem e-mail | Imediata | Na fila | PREVISTO | L-02 | Pendente | A discutir |
-| SIR-083 | 105 | E-mails marcados com ".old" | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-084 | 57 | Duplicidade de contatos | Imediata | Sem chamado aberto | PREVISTO | L-11 | Pendente | A discutir |
-| SIR-085 | 93 | Mesclar cadastros duplicados | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-086 | 10 | Sugerir pessoas existentes enquanto se digita o nome | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-087 | 19 | Situação da pessoa: só Ativo e Inativo | Imediata | Na fila | PREVISTO | L-14 | Pendente | A discutir |
-| SIR-088 | 136 | Situação da pessoa: ocultar opções em desuso | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-089 | 6 | Exclusão definitiva de pessoa não era definitiva | Imediata | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-090 | 21 | Foto: não é possível excluir | Imediata | Na fila | LACUNA | L-02, L-08, L-16 | Pendente | A discutir |
-| SIR-091 | 67 | Foto: não é possível excluir (segundo chamado) | Imediata | Na fila | LACUNA | L-02, L-16 | Pendente | A discutir |
-| SIR-092 | 18 | Estado civil: retirar | Imediata | Na fila | FORA DO ESCOPO | L-01 | Pendente | A discutir |
-| SIR-093 | 22 | Natural de: retirar | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-094 | 55 | Data de nascimento: permitir digitar | Longa | Sem chamado aberto | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-095 | 120 | Passaporte | Imediata | Na fila | FORA DO ESCOPO | L-01 | Pendente | A discutir |
-| SIR-096 | 123 | Sexo passa a ser Gênero | Imediata | Parcial ou em andamento | PREVISTO |  | Pendente | A discutir |
-| SIR-097 | 27 | Caixa "Receber news": o que faz | Média | Na fila | FORA DO ESCOPO |  | Pendente | A discutir |
-| SIR-098 | 54 | Dados inativos poluem a visualização | Imediata | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-099 | 107 | Observação da pessoa perde o espaçamento | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-100 | 108 | Observação da pessoa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | A discutir |
-| SIR-101 | 109 | Observação da empresa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | A discutir |
-| SIR-102 | 14 | Relacionamento de empresa e pessoa: limpar a lista e criar regras | Imediata | Na fila | PARCIAL | L-04 | Pendente | A discutir |
-| SIR-103 | 30 | Vínculos empresariais da pessoa e cargos | Imediata | Na fila | PARCIAL | L-02, L-04 | Pendente | A discutir |
-| SIR-104 | 68 | Grau de importância e nível do cargo: incluir CMO | Imediata | Parcial ou em andamento | PARCIAL | L-01, L-04, L-15 | Pendente | A discutir |
-| SIR-105 | 101 | Nível de cargo: trocar não exclui o anterior | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-106 | 102 | Nível de cargo: mesmo defeito, novo caso | Imediata | Na fila | PARCIAL |  | Pendente | A discutir |
-| SIR-107 | 85 | Inativações automáticas de empresa e pessoa | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-14 | Pendente | A discutir |
-| SIR-108 | 84 | Inativar a empresa de um CIO deve inativar o e-mail da secretária | Imediata | Na fila | LACUNA | L-01, L-08, L-14 | Pendente | A discutir |
-| SIR-109 | 86 | Inativar pessoa ou empresa inativa o relacionamento | Imediata | Concluído ou em produção | PREVISTO | L-14 | Pendente | A discutir |
-| SIR-110 | 153 | Relacionamento "Portal" reativado sozinho em ex-profissionais | Imediata | Concluído ou em produção | PREVISTO | L-02 | Pendente | A discutir |
-| SIR-111 | 20 | Fidelidade: renomear para pontuação Fraterno e retirar a categoria de premiação | Imediata | Na fila | LACUNA | L-15 | Pendente | A discutir |
-| SIR-112 | 23 | Participações em eventos: inclusão pela pessoa e ordem | Imediata | Na fila | PARCIAL | L-01, L-21 | Pendente | A discutir |
-| SIR-113 | 113 | Participações da empresa em ordem cronológica | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-114 | 24 | Parceiro SAP, informações de eventos e premiações: explicar a origem | Imediata | Na fila | PARCIAL | L-07 | Pendente | A discutir |
-| SIR-115 | 66 | Ficha de inscrição do EVE: levar os dados para o Sirius | Imediata | Na fila | LACUNA | L-01 | Pendente | A discutir |
-| SIR-116 | 112 | Participações em eventos: espelhamento em tempo real entre EVE e Sirius | Imediata | Na fila | LACUNA | L-01 | Pendente | A discutir |
-| SIR-117 | 26 | Usuário do Portal: tipo de usuário e caixa de newsletter | Imediata | Parcial ou em andamento | LACUNA | L-02 | Pendente | A discutir |
-| SIR-118 | 1 | Integração com o Salesforce | Não informada | Parcial ou em andamento | LACUNA | L-13 | Pendente | A discutir |
-| SIR-119 | 2 | Consulta automática de CNPJ (CNPJá) | Não informada | Concluído ou em produção | PARCIAL |  | Pendente | A discutir |
-| SIR-120 | 59 | Aviso automático de alterações de CIOs | Média | Na fila | PARCIAL | L-03, L-20 | Pendente | A discutir |
-| SIR-121 | 58 | Avisos para o e-mail geral de Leads | Longa | Sem chamado aberto | PARCIAL | L-20 | Pendente | A discutir |
-| SIR-122 | 154 | Responsáveis comerciais: dados desatualizados | Imediata | Concluído ou em produção | PARCIAL | L-13 | Pendente | A discutir |
-| SIR-123 | 34 | Catálogo de soluções e catálogo de interesses: a aba certa para cada tipo de empresa | Imediata | Concluído ou em produção | LACUNA | L-04, L-09 | Pendente | A discutir |
-| SIR-124 | 35 | Relatório do catálogo de interesses | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-09 | Pendente | A discutir |
-| SIR-125 | 39 | Script de carga do catálogo de interesses | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-09 | Pendente | A discutir |
-| SIR-126 | 36 | Catálogo de soluções: abas não selecionadas aparecem na tela | Imediata | Concluído ou em produção | NÃO SE APLICA | L-09 | Pendente | A discutir |
-| SIR-127 | 37 | Catálogo de soluções: macro como micro e idioma por país | Imediata | Na fila | PARCIAL | L-09 | Pendente | A discutir |
-| SIR-128 | 38 | Script de carga do catálogo de soluções | Imediata | Parcial ou em andamento | PREVISTO |  | Pendente | A discutir |
-| SIR-129 | 61 | Estados de atuação passa a ser abrangência da atuação | Imediata | Na fila | LACUNA | L-09 | Pendente | A discutir |
-| SIR-130 | 103 | Nichos: retirar da pesquisa avançada e do relatório | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-131 | 141 | Relatório do catálogo: seleção múltipla de serviços | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-132 | 142 | Relatório do catálogo: pessoas da empresa, região e contatos | Média | Na fila | PARCIAL | L-09 | Pendente | A discutir |
-| SIR-133 | 143 | Relatório "catálogo de soluções outros" publicado por engano | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | A discutir |
-| SIR-134 | 144 | Relatório do catálogo: razão social como primeira coluna | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-135 | 145 | Catálogo de soluções: liberar a edição para toda a equipe de Leads | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-136 | 146 | Relatório do catálogo: ajustes iniciais | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-137 | 51 | Comunidades: categorizar pessoas automaticamente | Imediata | Na fila | LACUNA | L-10 | Pendente | A discutir |
-| SIR-138 | 49 | Comunidades: revisar ao alterar dado financeiro | Imediata | Concluído ou em produção | LACUNA | L-10 | Pendente | A discutir |
-| SIR-139 | 50 | Comunidades: edição não funciona na pessoa aberta pela empresa | Imediata | Concluído ou em produção | PREVISTO | L-10 | Pendente | A discutir |
-| SIR-140 | 168 | Relatório Vínculos Empresariais: filtros para trazer menos dados | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-141 | 169 | Relatório Vínculos Empresariais: seleção múltipla, nulos, limite de linhas e títulos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-142 | 160 | Relatório Vínculos Empresariais: dados saem do lugar | Média | Sem chamado aberto | PREVISTO | L-19 | Pendente | A discutir |
-| SIR-143 | 166 | Exportação trazia resultado diferente da tela | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-144 | 174 | Data da última alteração: alteração de quê? | Imediata | Priorizado pelo comitê de sistemas | PREVISTO |  | Pendente | A discutir |
-| SIR-145 | 158 | Filtro por estado trazia empresas de outros estados | Imediata | Concluído ou em produção | PREVISTO | L-11 | Pendente | A discutir |
-| SIR-146 | 157 | Empresas estrangeiras com estado do Brasil no relatório | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-147 | 161 | EUA: número antes da rua | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-148 | 162 | Última participação em evento no relatório | Média | Na fila | PARCIAL | L-19 | Pendente | A discutir |
-| SIR-149 | 167 | Observações e situação da pessoa no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | A discutir |
-| SIR-150 | 156 | Relatório mostrava relacionamento antigo | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-151 | 164 | Descrever o conteúdo do relatório na tela de pesquisa | Imediata | Sem chamado aberto | PARCIAL |  | Pendente | A discutir |
-| SIR-152 | 165 | Seleção múltipla no filtro de cidade | Imediata | Na fila | PARCIAL |  | Pendente | A discutir |
-| SIR-153 | 170 | Relatório do catálogo sem pré-visualização | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-154 | 171 | Relatórios com empresas em ordens diferentes | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-155 | 172 | Razão social antes do nome fantasia no relatório | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-156 | 173 | Relatório não era gerado | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | A discutir |
-| SIR-157 | 175 | Filtrar por uma coluna oculta dava erro | Imediata | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-158 | 176 | Seleção múltipla no tipo de empresa | Imediata | Sem chamado aberto | LACUNA | L-05 | Pendente | A discutir |
-| SIR-159 | 4 | Pesquisa avançada de empresa: retirar opções em desuso | Média | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-160 | 121 | Pesquisa avançada de pessoa: retirar o pré-filtro | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-161 | 122 | Resultados de busca espalhados em muitas páginas | Média | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-162 | 95 | Nível do poder público: filtro trazia opções não pedidas | Imediata | Na fila | PREVISTO | L-05 | Pendente | A discutir |
-| SIR-163 | 147 | Gerador de relatório de participação em eventos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-164 | 148 | Gerador de relatório: desativar se não funciona | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-165 | 149 | Gerador de relatório: erros diversos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-166 | 150 | Importação em lote de dados | Imediata | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-167 | 151 | Log do sistema sem os valores financeiros digitados | Média | Na fila | PREVISTO |  | Pendente | A discutir |
-| SIR-168 | 152 | Relatórios de rankings e de responsáveis comerciais | Imediata | Concluído ou em produção | PARCIAL | L-12 | Pendente | A discutir |
-| SIR-169 | 155 | Barra de rolagem horizontal sumiu nos relatórios | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-170 | 7 | Botão "Remover marcações" não faz nada | Longa | Sem chamado aberto | PARCIAL | L-21 | Pendente | A discutir |
-| SIR-171 | 8 | Botão de chamados de Leads na intranet | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | A discutir |
-| SIR-172 | 9 | Receita líquida exibida como link de telefone | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | A discutir |
-| SIR-173 | 94 | Navegador acusava que a página não respondia | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | A discutir |
-| SIR-174 | 106 | Ordenar os campos por prioridade de uso | Longa | Sem chamado aberto | PREVISTO |  | Pendente | A discutir |
-| SIR-175 | 138 | Tela de visualização incompleta e desordenada | Imediata | Na fila | PREVISTO |  | Pendente | A discutir |
+| SIR-001 | 41 | Campos obrigatórios da empresa (país, CNPJ, inscrições estadual e municipal) | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-002 | 40 | Campos obrigatórios com asterisco | Média | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-003 | 89 | Novo layout do cadastro de empresas | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-004 | 42 | CNPJ colado com pontuação perdia os dois últimos dígitos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-005 | 43 | CNPJ: máscara impedia empresa sem CNPJ, duplicidade e rótulo para empresas estrangeiras | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-006 | 44 | CNPJ: máscara não deixava criar empresa sem CNPJ (segundo chamado) | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-007 | 83 | Inscrição estadual e municipal: erro ao salvar | Imediata | Concluído ou em produção | LACUNA |  | Pendente | Não adotar |
+| SIR-008 | 97 | Nome fantasia passa a ser "nome crachá empresa" | Imediata | Na fila | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-009 | 96 | Histórico de nomes da empresa | Média | Sem chamado aberto | PARCIAL | L-11 | Pendente | Adiar para release futura |
+| SIR-010 | 98 | Padrões de escrita da razão social | Média | Sem chamado aberto | LACUNA |  | Pendente | Não adotar |
+| SIR-011 | 137 | Segmentos, segmento pesquisa, setor e estrutura administrativa | Imediata | Sem chamado aberto | LACUNA | L-05 | Pendente | Adiar para release futura |
+| SIR-012 | 131 | Setores: corrigir os dados do campo que era texto livre | Imediata | Na fila | PREVISTO | L-05 | Pendente | Adotar |
+| SIR-013 | 104 | Número de funcionários: obrigatório e com definição clara | Imediata | Concluído ou em produção | PARCIAL | L-07 | Pendente | Adotar com ajuste |
+| SIR-014 | 82 | Novos campos de infraestrutura de TI (notebooks, multifuncionais, servidores virtuais) | Média | Concluído ou em produção | LACUNA | L-07 | Pendente | Resolver fora do Canis |
+| SIR-015 | 100 | Nº de notebooks e nº de servidores virtuais (criar campos) | Imediata | Concluído ou em produção | LACUNA | L-07 | Pendente | Resolver fora do Canis |
+| SIR-016 | 87 | Retirar o campo "Informações extras (descrição)" | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-017 | 88 | Informações extras: opções duplicadas no combo e nas caixas | Imediata | Concluído ou em produção | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-018 | 110 | Opções repetidas nos combos e caixas (optins) | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-019 | 124 | Salvar edição: o sistema não salvava e não dizia o motivo | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-020 | 111 | Empresas patrocinadoras surgindo sozinhas com nome de cota | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-021 | 53 | Caixa "indicação de empresa" | Média | Sem chamado aberto | LACUNA | L-17 | Pendente | Não adotar |
+| SIR-022 | 126 | Situação "Empresa sem CIO": a automação parou e deixou empresas em falso ativo | Imediata | Concluído ou em produção | LACUNA | L-03 | Pendente | Adotar com ajuste |
+| SIR-023 | 135 | Empresa ativa sem CIO: o sistema não pode permitir | Imediata | Concluído ou em produção | LACUNA | L-03 | Pendente | Adotar com ajuste |
+| SIR-024 | 133 | "Sem CIO" em empresas patrocinadoras (relacionamento Comercial Evento) | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-03, L-04 | Pendente | Adotar com ajuste |
+| SIR-025 | 132 | Empresa aparece "sem CIO" mesmo tendo CIO | Imediata | Na fila | LACUNA | L-03 | Pendente | Adotar com ajuste |
+| SIR-026 | 134 | Situação da empresa patrocinadora afetava inscrições no EVE | Imediata | Concluído ou em produção | LACUNA | L-01, L-03 | Pendente | Adiar para release futura |
+| SIR-027 | 129 | Atualizar as opções de situação da empresa | Longa | Concluído ou em produção | LACUNA | L-03 | Pendente | Adotar com ajuste |
+| SIR-028 | 127 | Retirar a opção "Selecione" da situação da empresa | Média | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-029 | 128 | Dizer de qual situação se trata | Longa | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-030 | 130 | Retirar a pré-seleção "Ativas" da pesquisa avançada | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-031 | 125 | Empresa inativa aparecia no relatório filtrado por país | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | Adotar |
+| SIR-032 | 56 | Diferenciar por cores empresas patrocinadoras e empresas de CIO | Longa | Sem chamado aberto | PARCIAL | L-03 | Pendente | Adotar |
+| SIR-033 | 3 | Nova seção para desenhar a estrutura da empresa | Imediata | Na fila | LACUNA | L-11 | Pendente | Adiar para release futura |
+| SIR-034 | 69 | Guarda-chuva de empresas: grupos, matriz e filiais | Imediata | Sem chamado aberto | LACUNA | L-11 | Pendente | Adiar para release futura |
+| SIR-035 | 11 | Campo Institucional: esclarecer ou retirar | Imediata | Na fila | LACUNA | L-02, L-16 | Pendente | Adiar para release futura |
+| SIR-036 | 12 | Aba Rankings: manter e reestruturar | Imediata | Na fila | LACUNA | L-12 | Pendente | Adiar para release futura |
+| SIR-037 | 15 | Ocultar a aba Comercial | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-038 | 16 | Aba Responsável comercial: reestruturar | Imediata | Na fila | LACUNA | L-13 | Pendente | Adiar para release futura |
+| SIR-039 | 17 | Abas Visitas efetuadas e Canais: explicar e manter como histórico | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-040 | 25 | Visitas a empresas na pessoa | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-041 | 115 | País diferente entre os dados gerais e o endereço da empresa | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-042 | 114 | Triangulação entre país, país do endereço e moeda parou | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-043 | 116 | Empresas com país divergente: lista para correção | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-044 | 117 | Estados nulos ou preenchidos incorretamente | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | Adotar com ajuste |
+| SIR-045 | 118 | Países sem lista de estados | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | Adiar para release futura |
+| SIR-046 | 119 | Colômbia sem lista de departamentos na pesquisa do relatório | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | Adotar com ajuste |
+| SIR-047 | 52 | Combo de estados: seleção múltipla e título | Imediata | Concluído ou em produção | PREVISTO | L-18 | Pendente | Adotar |
+| SIR-048 | 5 | Pesquisa avançada: estado só do Brasil e sem filtro de país | Imediata | Na fila | PARCIAL | L-18 | Pendente | Adiar para release futura |
+| SIR-049 | 31 | Chile: a capital não aparece na lista de estados | Imediata | Concluído ou em produção | PARCIAL | L-18 | Pendente | Adiar para release futura |
+| SIR-050 | 62 | México: cidades duplicadas no Distrito Federal | Imediata | Na fila | PARCIAL | L-18 | Pendente | Adotar com ajuste |
+| SIR-051 | 13 | Endereço da empresa e da pessoa: tipos, cópias e home office | Imediata | Na fila | PARCIAL |  | Pendente | Não adotar |
+| SIR-052 | 63 | Endereço da empresa: campos obrigatórios | Média | Concluído ou em produção | PARCIAL |  | Pendente | Não adotar |
+| SIR-053 | 99 | Número do endereço com letras e caracteres especiais | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | Adotar |
+| SIR-054 | 45 | CEP preenche o endereço automaticamente | Longa | Sem chamado aberto | PARCIAL |  | Pendente | Adiar para release futura |
+| SIR-055 | 65 | Histórico financeiro: faturamento e investimento em TI por ano | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | Adotar com ajuste |
+| SIR-056 | 64 | Retirar os campos financeiros em faixa e alinhar a moeda ao país | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | Adotar |
+| SIR-057 | 90 | Moeda alinhada ao país | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-058 | 91 | Moeda: a triangulação com o país parou | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-059 | 92 | Conversão automática de moeda | Longa | Sem chamado aberto | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-060 | 80 | Percentual de investimento em TI (campo calculado) | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | Resolver fora do Canis |
+| SIR-061 | 78 | Percentual de investimento de empresa mista parou de calcular | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | Resolver fora do Canis |
+| SIR-062 | 81 | Maior investimento sempre no topo | Imediata | Concluído com ressalva | PREVISTO |  | Pendente | Adotar |
+| SIR-063 | 70 | Liberar a aba Histórico financeiro para RP | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-064 | 71 | Dado anterior vale como principal quando não há outro | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | Adotar |
+| SIR-065 | 72 | Correções financeiras no relatório Vínculos Empresariais | Imediata | Concluído ou em produção | PARCIAL | L-06 | Pendente | Não adotar |
+| SIR-066 | 73 | Histórico financeiro: melhorias da fase 2 | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-06 | Pendente | Adotar com ajuste |
+| SIR-067 | 74 | Pesquisa própria: quatro valores, Capex e Opex | Imediata | Concluído ou em produção | LACUNA | L-06 | Pendente | Adotar com ajuste |
+| SIR-068 | 75 e 76 | Relatório financeiro: percentual desconfigurado e moeda errada | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | Adotar |
+| SIR-069 | 163 | Relatório com moeda errada e percentual com muitas casas | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-070 | 77 | Fontes e links dos dados financeiros somem | Imediata | Concluído ou em produção | PREVISTO | L-06 | Pendente | Adotar |
+| SIR-071 | 79 | Histórico financeiro: melhorias da fase 3 | Média | Sem chamado aberto | PARCIAL | L-06 | Pendente | Adotar com ajuste |
+| SIR-072 | 159 | Percentual de investimento também para dados antigos | Imediata | Na fila | LACUNA | L-06 | Pendente | Resolver fora do Canis |
+| SIR-073 | 29 | Contatos da empresa, da pessoa e de terceiros | Imediata | Na fila | PARCIAL | L-08 | Pendente | Adiar para release futura |
+| SIR-074 | 28 | Contatos da empresa copiados para a pessoa | Imediata | Cancelamento solicitado | PARCIAL | L-08, L-19 | Pendente | Adotar |
+| SIR-075 | 46 | Contato da empresa: título e obrigatórios | Média | Concluído ou em produção | PARCIAL | L-08 | Pendente | Não adotar |
+| SIR-076 | 47 | Contato vindo de parceria ou site: levar ao relatório | Imediata | Na fila | LACUNA | L-17 | Pendente | Adiar para release futura |
+| SIR-077 | 48 | Incluir mais de um contato já na inserção | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-078 | 32 | Celular do Brasil: copiar e máscara | Imediata | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-079 | 33 | Celular internacional | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-080 | 139 | Telefones dos EUA no formato brasileiro | Não informada | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-081 | 140 | Telefones duplicados ao levar a pessoa para outra empresa | Média | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-082 | 60 | Inativar o e-mail deixava a pessoa sem e-mail | Imediata | Na fila | PREVISTO | L-02 | Pendente | Adotar |
+| SIR-083 | 105 | E-mails marcados com ".old" | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-084 | 57 | Duplicidade de contatos | Imediata | Sem chamado aberto | PREVISTO | L-11 | Pendente | Adotar |
+| SIR-085 | 93 | Mesclar cadastros duplicados | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-086 | 10 | Sugerir pessoas existentes enquanto se digita o nome | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-087 | 19 | Situação da pessoa: só Ativo e Inativo | Imediata | Na fila | PREVISTO | L-14 | Pendente | Adotar |
+| SIR-088 | 136 | Situação da pessoa: ocultar opções em desuso | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-089 | 6 | Exclusão definitiva de pessoa não era definitiva | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-090 | 21 | Foto: não é possível excluir | Imediata | Na fila | LACUNA | L-02, L-08, L-16 | Pendente | Adiar para release futura |
+| SIR-091 | 67 | Foto: não é possível excluir (segundo chamado) | Imediata | Na fila | LACUNA | L-02, L-16 | Pendente | Adiar para release futura |
+| SIR-092 | 18 | Estado civil: retirar | Imediata | Na fila | FORA DO ESCOPO | L-01 | Pendente | Não adotar |
+| SIR-093 | 22 | Natural de: retirar | Imediata | Na fila | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-094 | 55 | Data de nascimento: permitir digitar | Longa | Sem chamado aberto | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-095 | 120 | Passaporte | Imediata | Na fila | FORA DO ESCOPO | L-01 | Pendente | Não adotar |
+| SIR-096 | 123 | Sexo passa a ser Gênero | Imediata | Parcial ou em andamento | PREVISTO |  | Pendente | Adotar |
+| SIR-097 | 27 | Caixa "Receber news": o que faz | Média | Na fila | FORA DO ESCOPO |  | Pendente | Não adotar |
+| SIR-098 | 54 | Dados inativos poluem a visualização | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-099 | 107 | Observação da pessoa perde o espaçamento | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-100 | 108 | Observação da pessoa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
+| SIR-101 | 109 | Observação da empresa não sai no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
+| SIR-102 | 14 | Relacionamento de empresa e pessoa: limpar a lista e criar regras | Imediata | Na fila | PARCIAL | L-04 | Pendente | Adotar com ajuste |
+| SIR-103 | 30 | Vínculos empresariais da pessoa e cargos | Imediata | Na fila | PARCIAL | L-02, L-04 | Pendente | Adotar com ajuste |
+| SIR-104 | 68 | Grau de importância e nível do cargo: incluir CMO | Imediata | Parcial ou em andamento | PARCIAL | L-01, L-04, L-15 | Pendente | Adotar |
+| SIR-105 | 101 | Nível de cargo: trocar não exclui o anterior | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-106 | 102 | Nível de cargo: mesmo defeito, novo caso | Imediata | Na fila | PARCIAL |  | Pendente | Adotar com ajuste |
+| SIR-107 | 85 | Inativações automáticas de empresa e pessoa | Imediata | Priorizado pelo comitê de sistemas | PARCIAL | L-14 | Pendente | Adotar com ajuste |
+| SIR-108 | 84 | Inativar a empresa de um CIO deve inativar o e-mail da secretária | Imediata | Na fila | LACUNA | L-01, L-08, L-14 | Pendente | Não adotar |
+| SIR-109 | 86 | Inativar pessoa ou empresa inativa o relacionamento | Imediata | Concluído ou em produção | PREVISTO | L-14 | Pendente | Adotar |
+| SIR-110 | 153 | Relacionamento "Portal" reativado sozinho em ex-profissionais | Imediata | Concluído ou em produção | PREVISTO | L-02 | Pendente | Adotar |
+| SIR-111 | 20 | Fidelidade: renomear para pontuação Fraterno e retirar a categoria de premiação | Imediata | Na fila | LACUNA | L-15 | Pendente | Resolver fora do Canis |
+| SIR-112 | 23 | Participações em eventos: inclusão pela pessoa e ordem | Imediata | Na fila | PARCIAL | L-01, L-21 | Pendente | Adotar com ajuste |
+| SIR-113 | 113 | Participações da empresa em ordem cronológica | Imediata | Concluído ou em produção | PARCIAL |  | Pendente | Adotar |
+| SIR-114 | 24 | Parceiro SAP, informações de eventos e premiações: explicar a origem | Imediata | Na fila | PARCIAL | L-07 | Pendente | Adotar com ajuste |
+| SIR-115 | 66 | Ficha de inscrição do EVE: levar os dados para o Sirius | Imediata | Na fila | LACUNA | L-01 | Pendente | Adiar para release futura |
+| SIR-116 | 112 | Participações em eventos: espelhamento em tempo real entre EVE e Sirius | Imediata | Na fila | LACUNA | L-01 | Pendente | Adiar para release futura |
+| SIR-117 | 26 | Usuário do Portal: tipo de usuário e caixa de newsletter | Imediata | Parcial ou em andamento | LACUNA | L-02 | Pendente | Adiar para release futura |
+| SIR-118 | 1 | Integração com o Salesforce | Não informada | Parcial ou em andamento | LACUNA | L-13 | Pendente | Adiar para release futura |
+| SIR-119 | 2 | Consulta automática de CNPJ (CNPJá) | Não informada | Concluído ou em produção | PARCIAL |  | Pendente | Adiar para release futura |
+| SIR-120 | 59 | Aviso automático de alterações de CIOs | Média | Na fila | PARCIAL | L-03, L-20 | Pendente | Adiar para release futura |
+| SIR-121 | 58 | Avisos para o e-mail geral de Leads | Longa | Sem chamado aberto | PARCIAL | L-20 | Pendente | Adiar para release futura |
+| SIR-122 | 154 | Responsáveis comerciais: dados desatualizados | Imediata | Concluído ou em produção | PARCIAL | L-13 | Pendente | Adiar para release futura |
+| SIR-123 | 34 | Catálogo de soluções e catálogo de interesses: a aba certa para cada tipo de empresa | Imediata | Concluído ou em produção | LACUNA | L-04, L-09 | Pendente | Adiar para release futura |
+| SIR-124 | 35 | Relatório do catálogo de interesses | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-09 | Pendente | Adiar para release futura |
+| SIR-125 | 39 | Script de carga do catálogo de interesses | Imediata | Priorizado pelo comitê de sistemas | LACUNA | L-09 | Pendente | Adiar para release futura |
+| SIR-126 | 36 | Catálogo de soluções: abas não selecionadas aparecem na tela | Imediata | Concluído ou em produção | NÃO SE APLICA | L-09 | Pendente | Não adotar |
+| SIR-127 | 37 | Catálogo de soluções: macro como micro e idioma por país | Imediata | Na fila | PARCIAL | L-09 | Pendente | Adiar para release futura |
+| SIR-128 | 38 | Script de carga do catálogo de soluções | Imediata | Parcial ou em andamento | PREVISTO |  | Pendente | Adotar |
+| SIR-129 | 61 | Estados de atuação passa a ser abrangência da atuação | Imediata | Na fila | LACUNA | L-09 | Pendente | Adiar para release futura |
+| SIR-130 | 103 | Nichos: retirar da pesquisa avançada e do relatório | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-131 | 141 | Relatório do catálogo: seleção múltipla de serviços | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-132 | 142 | Relatório do catálogo: pessoas da empresa, região e contatos | Média | Na fila | PARCIAL | L-09 | Pendente | Adotar com ajuste |
+| SIR-133 | 143 | Relatório "catálogo de soluções outros" publicado por engano | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | Não adotar |
+| SIR-134 | 144 | Relatório do catálogo: razão social como primeira coluna | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-135 | 145 | Catálogo de soluções: liberar a edição para toda a equipe de Leads | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-136 | 146 | Relatório do catálogo: ajustes iniciais | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-137 | 51 | Comunidades: categorizar pessoas automaticamente | Imediata | Na fila | LACUNA | L-10 | Pendente | Não adotar |
+| SIR-138 | 49 | Comunidades: revisar ao alterar dado financeiro | Imediata | Concluído ou em produção | LACUNA | L-10 | Pendente | Não adotar |
+| SIR-139 | 50 | Comunidades: edição não funciona na pessoa aberta pela empresa | Imediata | Concluído ou em produção | PREVISTO | L-10 | Pendente | Adotar |
+| SIR-140 | 168 | Relatório Vínculos Empresariais: filtros para trazer menos dados | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-141 | 169 | Relatório Vínculos Empresariais: seleção múltipla, nulos, limite de linhas e títulos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-142 | 160 | Relatório Vínculos Empresariais: dados saem do lugar | Média | Sem chamado aberto | PREVISTO | L-19 | Pendente | Adotar |
+| SIR-143 | 166 | Exportação trazia resultado diferente da tela | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-144 | 174 | Data da última alteração: alteração de quê? | Imediata | Priorizado pelo comitê de sistemas | PREVISTO |  | Pendente | Adotar |
+| SIR-145 | 158 | Filtro por estado trazia empresas de outros estados | Imediata | Concluído ou em produção | PREVISTO | L-11 | Pendente | Adotar |
+| SIR-146 | 157 | Empresas estrangeiras com estado do Brasil no relatório | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-147 | 161 | EUA: número antes da rua | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-148 | 162 | Última participação em evento no relatório | Média | Na fila | PARCIAL | L-19 | Pendente | Adotar |
+| SIR-149 | 167 | Observações e situação da pessoa no relatório | Imediata | Concluído ou em produção | PARCIAL | L-19 | Pendente | Não adotar |
+| SIR-150 | 156 | Relatório mostrava relacionamento antigo | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-151 | 164 | Descrever o conteúdo do relatório na tela de pesquisa | Imediata | Sem chamado aberto | PARCIAL |  | Pendente | Adotar |
+| SIR-152 | 165 | Seleção múltipla no filtro de cidade | Imediata | Na fila | PARCIAL |  | Pendente | Adiar para release futura |
+| SIR-153 | 170 | Relatório do catálogo sem pré-visualização | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-154 | 171 | Relatórios com empresas em ordens diferentes | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-155 | 172 | Razão social antes do nome fantasia no relatório | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-156 | 173 | Relatório não era gerado | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | Não adotar |
+| SIR-157 | 175 | Filtrar por uma coluna oculta dava erro | Imediata | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-158 | 176 | Seleção múltipla no tipo de empresa | Imediata | Sem chamado aberto | LACUNA | L-05 | Pendente | Adiar para release futura |
+| SIR-159 | 4 | Pesquisa avançada de empresa: retirar opções em desuso | Média | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-160 | 121 | Pesquisa avançada de pessoa: retirar o pré-filtro | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-161 | 122 | Resultados de busca espalhados em muitas páginas | Média | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-162 | 95 | Nível do poder público: filtro trazia opções não pedidas | Imediata | Na fila | PREVISTO | L-05 | Pendente | Adotar |
+| SIR-163 | 147 | Gerador de relatório de participação em eventos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-164 | 148 | Gerador de relatório: desativar se não funciona | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-165 | 149 | Gerador de relatório: erros diversos | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-166 | 150 | Importação em lote de dados | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-167 | 151 | Log do sistema sem os valores financeiros digitados | Média | Na fila | PREVISTO |  | Pendente | Adotar |
+| SIR-168 | 152 | Relatórios de rankings e de responsáveis comerciais | Imediata | Concluído ou em produção | PARCIAL | L-12 | Pendente | Adiar para release futura |
+| SIR-169 | 155 | Barra de rolagem horizontal sumiu nos relatórios | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-170 | 7 | Botão "Remover marcações" não faz nada | Longa | Sem chamado aberto | PARCIAL | L-21 | Pendente | Não adotar |
+| SIR-171 | 8 | Botão de chamados de Leads na intranet | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | Não adotar |
+| SIR-172 | 9 | Receita líquida exibida como link de telefone | Imediata | Concluído ou em produção | NÃO SE APLICA |  | Pendente | Não adotar |
+| SIR-173 | 94 | Navegador acusava que a página não respondia | Imediata | Concluído ou em produção | PREVISTO |  | Pendente | Adotar |
+| SIR-174 | 106 | Ordenar os campos por prioridade de uso | Longa | Sem chamado aberto | PREVISTO |  | Pendente | Adotar |
+| SIR-175 | 138 | Tela de visualização incompleta e desordenada | Imediata | Na fila | PREVISTO |  | Pendente | Adotar |
 
 ## 8. Registro detalhado por tema
 
@@ -454,7 +455,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 41 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Os obrigatórios de RN-EMP-001 continuam: nome comercial, país, categoria, tipo de relacionamento e identificação ou "não disponível", com asterisco. Razão social e endereço seguem opcionais, porque o Canis serve ao contato com executivos e não depende deles. Inscrições estadual e municipal não entram (SIR-007).
 
 **Problema:** A tela de cadastro de empresa não mostrava quais campos eram obrigatórios: só se descobria ao salvar. Havia campos obrigatórios escondidos em tabela auxiliar, que travavam os testes do desenvolvedor sem explicação.
 
@@ -472,7 +475,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 40 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Sugestão da equipe: campos obrigatórios devem ter asterisco.
 
@@ -488,7 +493,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 89 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O formulário de empresa era confuso e diferente entre inserção e edição.
 
@@ -504,7 +511,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 42 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ao colar um CNPJ formatado, o campo cortava os dois últimos dígitos, porque o limite de caracteres contava pontos, barra e hífen. Era preciso apagar a pontuação e digitar o final à mão, o que gerava erros de cadastro.
 
@@ -524,7 +533,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 43 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A máscara de CNPJ impedia cadastrar empresa sem CNPJ. O rótulo "CNPJ" não serve para outros países e a mensagem da consulta automática citava CNPJ também para identificadores estrangeiros. O sistema aceitava duas empresas com o mesmo CNPJ ou identificador equivalente, nacionais e estrangeiras. O relatório Vínculos Empresariais e a tela de visualização continuavam com o título CNPJ e aplicavam a máscara de CNPJ em identificadores estrangeiros.
 
@@ -540,7 +551,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 44 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Mesmo problema do item anterior, aberto de novo em outro chamado.
 
@@ -558,7 +571,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 83 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Inscrição estadual e municipal não são usadas para falar com executivos nem para eventos. Ficam fora do modelo e não são migradas.
 
 **Problema:** Empresas que já tinham inscrição estadual ou municipal não salvavam outras alterações, porque o campo aparecia como inválido; foi preciso apagar as inscrições. A inscrição estadual não aceitava letras, mas existe o valor "ISENTA".
 
@@ -578,7 +593,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 97 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** O nome comercial já é o nome curto mostrado em listas, títulos e crachás. A razão social segue opcional (RN-EMP-001).
 
 **Problema:** O campo nome fantasia é aberto, sem padrão, e nem sempre existe nas bases usadas na pesquisa.
 
@@ -596,7 +613,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 96 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-11).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Em parte · **Por quê:** Os nomes anteriores já ficam guardados no Histórico de cada empresa (RN-AUD-001). Buscar pelo nome anterior e o campo de marcas ficam para uma release futura.
 
 **Problema:** Não há histórico de trocas de nome fantasia e razão social; hoje os nomes antigos ficam anotados em observação. O CNPJ correto não muda, só os nomes.
 
@@ -614,7 +633,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 98 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Corrigir a escrita da razão social altera um dado oficial. A razão social vem como a empresa registra.
 
 **Problema:** Razões sociais são digitadas sem padrão.
 
@@ -632,7 +653,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 137 · **Prioridade:** Imediata (pedido da diretoria) · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-05).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Uma taxonomia nova (natureza, esfera, poder, segmento de pesquisa) pede uma decisão própria. Até lá vale a categoria única (RN-EMP-006).
 
 **Problema:** A estrutura administrativa tem quatro campos obrigatórios (tipo, administração da empresa, nível do poder público, administração pelo poder) com listas longas e misturadas, que mais confundem do que classificam. Os segmentos estão em reestruturação e não batem com os do EVE nem com os das premiações. A pesquisa de soluções cita o segmento e ele não é cadastrado.
 
@@ -650,7 +673,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 131 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O setor era digitado livremente e ficou despadronizado.
 
@@ -666,7 +691,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 104 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-07).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** O porte em faixas, com ano de referência e opcional (RN-EMP-009), já está no Canis. Número exato e funcionários de TI não entram.
 
 **Problema:** O "Nº global de funcionários" é essencial: sem dado financeiro, é ele que ranqueia as empresas para eventos e produtos. A palavra "global" confunde. Para listas de convidados vale o tamanho da empresa no local do convite, e não o total mundial.
 
@@ -684,7 +711,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 82 · **Prioridade:** Média (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-07).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** O perfil de TI da empresa (notebooks, servidores, ERP) é dado de pesquisa, não do cadastro de contatos.
 
 **Problema:** A pesquisa pergunta número de notebooks e o Sirius não tinha o campo; impressoras não incluíam multifuncionais; servidores não separavam físicos e virtuais.
 
@@ -702,7 +731,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 100 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-07).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** Mesmo motivo de SIR-014.
 
 **Problema:** Mesmo pedido do item anterior, em outro chamado.
 
@@ -718,7 +749,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 87 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O campo não saía em nenhum relatório e duplicava o papel das observações, em empresa e pessoa. Depois da retirada, ficou a dúvida sobre o destino dos dados que estavam nele. O bloco de observações ficou no meio do formulário.
 
@@ -736,7 +769,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 88 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O combo "Informações extras" (TI terceirizada, CHRO terceirizado, CFO terceirizado, CIO em transição, CHRO em transição, CFO em transição, TI em outro local, CHRO em outro local, CFO em outro local) repetia as caixas do rodapé (empresa com CIO em transição, TI terceirizado, CHRO em transição, CHRO terceirizado, CFO em transição, CFO terceirizado).
 
@@ -754,7 +789,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 110 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Havia opções repetidas entre combos e caixas de seleção.
 
@@ -768,7 +805,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 124 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ao apagar as observações de uma empresa, o sistema não salvava a alteração nem indicava o que estava errado.
 
@@ -782,7 +821,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 111 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Aparecem no Sirius empresas patrocinadoras vazias, com nome composto (duas empresas separadas por barra ou traço vertical), sem saber se foi um usuário ou defeito. Vendas reclamou porque elas aparecem no Serpente ao incluir cotas.
 
@@ -800,7 +841,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 53 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-17).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Quem indicou a empresa fica numa nota da empresa (RN-NOT-001), sem campo próprio.
 
 **Problema:** Empresas muito pequenas acabam inativadas mesmo quando um cliente pediu que estivessem no evento.
 
@@ -820,7 +863,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 126 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra como aviso calculado pelas pessoas com vínculo atual, nunca marcado à mão. Assim não depende de uma automação que pode parar.
 
 **Problema:** A automação que alterna a situação entre "Ativa" e "Empresa sem CIO" parou de funcionar e deixou empresas marcadas como ativas sem ter CIO (caso visto no México). O erro afeta listas de convidados, relatórios e visitas, que usam essa situação para saber se a empresa tem liderança de TI cadastrada.
 
@@ -840,7 +885,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 135 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Faz parte do aviso calculado de SIR-022. CSO não conta como liderança de TI; a pessoa com dois cargos conta pelo cargo de TI.
 
 **Problema:** O sistema deixava empresa "Ativa" sem CIO e empresa com pessoas cadastradas como "sem CIO". Nos testes de março e abril de 2025: incluir um CFO ou CSO ativava a empresa; inativar o CIO com outras pessoas na empresa não mudava a situação; a regra do CSO duplicava o CIO ou agregava CIO nível 1 em vez de nível 2.
 
@@ -860,7 +907,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 133 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03, L-04).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** No aviso calculado de SIR-022, empresas patrocinadoras ficam fora, e o cargo do lado patrocinador não conta como CIO.
 
 **Problema:** A automação de "sem CIO" também agia sobre empresas patrocinadoras, para as quais o conceito não faz sentido.
 
@@ -878,7 +927,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 132 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Vira caso de teste do aviso calculado: quem é CFO e CIO conta como CIO.
 
 **Problema:** Empresa marcada como "sem CIO" apesar de ter CIO ativo. Suspeita da equipe: o primeiro grau de importância da pessoa interfere (pessoa com CFO nível 1 e CIO nível 1).
 
@@ -896,7 +947,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 134 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01, L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Chamado aberto por duas usuárias sobre um possível defeito: empresa patrocinadora marcada como "sem CIO" afetava, no EVE, a inscrição de executivos e staffs e o responsável pela cota. O EVE também não trazia alguns patrocinadores na lista de acompanhantes para o tipo "Staff Marketing Revezamento".
 
@@ -914,7 +967,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 129 · **Prioridade:** Longa (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** Ficam três coisas separadas. O status do registro (Ativo, Inativo, Arquivado) já existe. O aviso de cobertura de CIO é calculado (SIR-022). A situação cadastral oficial depende da consulta de CNPJ (SIR-119).
 
 **Problema:** As opções de situação estavam desatualizadas: "Pré-seleção" sem uso; faltavam situações para empresa em recuperação judicial, inapta, suspensa ou falida e para CIO temporário ou em transição; "TI terceirizada" existia em dois campos e a caixa não saía no relatório.
 
@@ -932,7 +987,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 127 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O campo situação é obrigatório e ainda oferece "Selecione" como opção.
 
@@ -948,7 +1005,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 128 · **Prioridade:** Longa (incluído por ser simples) · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Há vários campos chamados "Situação" (relacionamento, empresa, endereço) e não se sabe a qual cada um se refere.
 
@@ -964,7 +1023,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 130 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A pesquisa avançada vinha sempre com Situação = Ativo, e a usuária não percebia o filtro aplicado.
 
@@ -982,7 +1043,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 125 · **Prioridade:** Imediata · **Situação declarada:** Concluído, com questionamento adicional ao desenvolvedor
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Empresa inativa e sem endereço aparecia no relatório de ativas. Depois da correção restou uma diferença: inativas sem endereço não aparecem por região, estado ou cidade, só por país, porque no Sirius o país vem do cadastro da empresa e o estado vem do endereço (questionamento de 24/9/26).
 
@@ -1000,7 +1063,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 56 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-03).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** Os selos de patrocinador ("Patrocinador 2025") já aparecem nas listas e no cabeçalho, com texto além da cor (D-18).
 
 **Problema:** Não se identifica de imediato se a empresa é patrocinadora ou do público-alvo.
 
@@ -1020,7 +1085,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 3 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-11).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Ligar empresas em grupo (controladora, filiais) é uma mudança grande no modelo. Até lá, a estrutura fica numa nota da empresa.
 
 **Problema:** Não há como registrar a estrutura organizacional ou societária da empresa, por exemplo um órgão público com organizações subordinadas, cada uma com CNPJ próprio.
 
@@ -1038,7 +1105,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 69 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-11).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Mesmo motivo de SIR-033. O faturamento do grupo só faz sentido com a ligação entre empresas.
 
 **Problema:** Não há visão de grupos para entender organogramas nem de empresas relacionadas.
 
@@ -1056,7 +1125,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 11 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-16).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Ninguém sabe de onde vem nem para que serve o campo Institucional (texto e imagem de 250x250).
 
@@ -1074,7 +1145,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 12 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-12).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Rankings de empresas ainda são usados por RP, mas não fazem parte do cadastro básico. Ficam para uma release futura.
 
 **Problema:** A aba Rankings estava abandonada, com colunas sem uso e tipos de ranking desatualizados.
 
@@ -1092,7 +1165,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 15 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** A aba Comercial (Empresas parceiras, Eventos de interesse, Participações em eventos concorrentes) está desatualizada e sem uso.
 
@@ -1110,7 +1185,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 16 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-13).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** O responsável comercial depende da integração com o Salesforce, que ficou para a R3.
 
 **Problema:** Ninguém usa a aba; a lista de responsáveis está desatualizada (há registros de 2014) e a aba aparece para empresas convidadas, quando só faz sentido para patrocinadoras.
 
@@ -1128,7 +1205,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 17 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** As abas não são preenchidas por Leads e não dizem quem é o responsável.
 
@@ -1146,7 +1225,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 25 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** A pessoa tem uma aba de visitas a empresas, possivelmente replicada da empresa.
 
@@ -1166,7 +1247,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 115 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A empresa podia ter um país nos dados gerais e outro no endereço. Estados digitados livremente agravavam as divergências.
 
@@ -1186,7 +1269,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 114 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Regressão: escolher o país deixou de preencher a moeda e o país do endereço.
 
@@ -1204,7 +1289,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 116 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** O Canis já não deixa a empresa ter dois países. O que está errado no Sirius é corrigido no perfilamento da migração (10 §7).
 
 **Problema:** Havia empresas com país diferente entre o cadastro e o endereço.
 
@@ -1222,7 +1309,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 117 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Os estados errados do Sirius são corrigidos na migração, com tabela de-para.
 
 **Problema:** Há estados vazios ou com valores errados.
 
@@ -1240,7 +1329,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 118 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Fora do Brasil, o estado segue como texto. Uma lista oficial por país fica para uma release futura.
 
 **Problema:** Sem lista de estados, os usuários digitam errado. O volume é relevante: Colômbia 1.015, Argentina 693, Chile 686, Peru 523 e EUA 308 cadastros.
 
@@ -1260,7 +1351,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 119 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Os departamentos digitados de formas diferentes são corrigidos na migração. A lista por país segue SIR-045.
 
 **Problema:** Faltava o combo de departamentos da Colômbia na pesquisa avançada do relatório. O combo montado a partir de valores digitados trouxe opções erradas: códigos, siglas, cidades e variações de grafia da capital e do departamento dela.
 
@@ -1280,7 +1373,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 52 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** No relatório Vínculos Empresariais só se escolhia um estado, e o título "Estado" não serve para países com departamentos, como a Colômbia.
 
@@ -1298,7 +1393,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 5 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Em parte · **Por quê:** O filtro por país já existe. O filtro por estado fora do Brasil segue SIR-045.
 
 **Problema:** O combo Estado da pesquisa avançada só tem estados brasileiros (e "BRA Nacional"), enquanto a cidade é texto e funciona para todos os países.
 
@@ -1316,7 +1413,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 31 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Segue SIR-045.
 
 **Problema:** Ao gerar o relatório do Chile, a lista não oferecia "Santiago", só "Santiago del Estero" (província da Argentina). O título do chamado fala em celular, mas o conteúdo trata de estado e região.
 
@@ -1334,7 +1433,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 62 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-18).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** A cidade segue como texto. As cidades duplicadas são corrigidas na migração.
 
 **Problema:** Para o Distrito Federal, o combo de cidades lista a Ciudad de México e as 16 alcaldías como cidades separadas, o que distorce filtros, segmentação, relatórios e a seleção de empresas para eventos.
 
@@ -1352,7 +1453,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 13 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** O endereço fica só na empresa, e a pessoa usa o da empresa do vínculo atual (RN-GER-001). Endereço residencial não é guardado (RN-LGP-003). Cada CNPJ já é uma empresa.
 
 **Problema:** Empresa: o relatório não mostra o tipo de endereço; o mesmo endereço pode ser vinculado várias vezes; o tipo só aparece na edição. Pessoa: vincular o endereço da empresa usa um ícone de lápis, que sugere edição; há endereço residencial e botão "+" de endereço próprio. A lista de convidados é puxada por pessoa, então o endereço precisa estar certo.
 
@@ -1370,7 +1473,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 63 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** O endereço segue opcional (RN-EMP-001): o contato com executivos não depende dele.
 
 **Problema:** O número do endereço não conseguia ser obrigatório e só aceitava dígitos; o CEP devia ser obrigatório só no Brasil.
 
@@ -1388,7 +1493,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 99 · **Prioridade:** Imediata · **Situação declarada:** Concluído com ressalva: não foi possível resolver
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O número do endereço só aceitava dígitos, mas há números com letras e símbolos.
 
@@ -1406,7 +1513,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 45 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Sim · **Por quê:** O CEP brasileiro já preenche o endereço. Outros países ficam para uma release futura.
 
 **Problema:** O endereço é digitado inteiro à mão.
 
@@ -1426,7 +1535,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 65 · **Prioridade:** Imediata · **Situação declarada:** Versão 1.0 em produção desde 11/2025; versão 2.0 priorizada pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Um valor por ano e métrica, com moeda, fonte e confiança, sem apagar anos anteriores, já está no Canis. As métricas foram reduzidas ao essencial em 02/12/2026 (D-59 item 17), e os cálculos financeiros ficam no Vezen.
 
 **Problema:** Chamado aberto desde agosto de 2023. Os dados financeiros eram um valor único, sem ano nem fonte, e as fontes ficavam anotadas em observações.
 
@@ -1446,7 +1557,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 64 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Faturamento anual e gasto anual com TI tinham campos em faixa (por exemplo, "menos de 10 milhões"), obsoletos, ao lado dos valores. A moeda não acompanhava o país.
 
@@ -1464,7 +1577,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 90 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Mesmo pedido de SIR-056: a moeda não aparecia automaticamente conforme o país.
 
@@ -1480,7 +1595,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 91 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Regressão: o país deixou de preencher a moeda, e o país do endereço preenchido continuava marcado em vermelho.
 
@@ -1500,7 +1617,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 92 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Não há como comparar valores em moedas diferentes.
 
@@ -1518,7 +1637,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 80 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** O percentual de investimento em TI é um cálculo financeiro, e quem calcula dados financeiros é o Vezen (D-59 item 17).
 
 **Problema:** Não havia o percentual de investimento em TI sobre o faturamento.
 
@@ -1538,7 +1659,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 78 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** Mesmo motivo de SIR-060.
 
 **Problema:** Regressão: o cálculo parou só para empresas mistas no Brasil; estatais e privadas funcionavam.
 
@@ -1556,7 +1679,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 81 · **Prioridade:** Imediata · **Situação declarada:** Concluído com ressalva: o desenvolvedor informou que não é possível
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A coluna de investimento não vinha ordenada do maior para o menor.
 
@@ -1574,7 +1699,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 70 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Só algumas pessoas tinham acesso à aba de histórico financeiro.
 
@@ -1592,7 +1719,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 71 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** A aba Dados financeiros mostra o valor mais recente de cada métrica, com o ano visível.
 
 **Problema:** Sem dado principal escolhido, os valores de "Dados anteriores" não apareciam na tela principal, e quem não acessa a aba não via nenhum valor.
 
@@ -1610,7 +1739,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 72 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** A exportação mantém uma linha por valor (08 §2); quem precisa só do mais recente filtra pelo ano na planilha.
 
 **Problema:** O relatório mostrava faturamento e investimento zerados quando só havia dado antigo; a coluna "Não divulga" marcava X sem a caixa estar marcada; "não datado" não aparecia; o valor da pesquisa saía zerado.
 
@@ -1628,7 +1759,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 73 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Em parte · **Por quê:** Fonte e ano de cada valor já existem, e o valor principal é o mais recente (SIR-064). O "não divulga dados financeiros" entra como campo da empresa (D-17).
 
 **Problema:** Pendências da versão 1.0 do histórico financeiro.
 
@@ -1646,7 +1779,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 74 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** CAPEX de TI entra como métrica (D-59 item 17). OPEX sozinho e os valores da pesquisa não entram, e não há carga automática.
 
 **Problema:** A pesquisa própria traz quatro valores (investimento em TI, faturamento, Capex e Opex), base para estimar o investimento em TI, e o Sirius só guardava parte deles.
 
@@ -1666,7 +1801,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** itens 75 e 76 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O percentual de investimento saía desconfigurado no relatório (valores como 30129862153935,0%). A moeda do relatório diferia do cadastro em uma minoria de casos, em todos os países: empresas argentinas com Real no relatório e Peso argentino no Sirius; empresas dos EUA com R$ no relatório e dólar no cadastro. O título deste chamado aparece dividido em duas entradas no índice do documento original.
 
@@ -1684,7 +1821,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 163 · **Prioridade:** Média · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Mesmo conteúdo de SIR-068, registrado em outro chamado.
 
@@ -1700,7 +1839,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 77 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ao escolher as fontes, o sistema apagava uma sozinho, e a visualização mostrava só uma.
 
@@ -1718,7 +1859,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 79 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Receita líquida separada do faturamento bruto e CAPEX de TI entraram na 0.7.1 (D-59 item 17). Regime tributário e estimativas ficam no Vezen.
 
 **Problema:** Pendências levantadas depois da fase 2.
 
@@ -1736,7 +1879,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 159 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-06).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** Mesmo motivo de SIR-060.
 
 **Problema:** O relatório não mostra o percentual de investimento para dados anteriores.
 
@@ -1754,7 +1899,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 29 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Contatos de terceiros (secretária, assessor) pedem análise de LGPD antes. Ficam para uma release futura.
 
 **Problema:** A aba Contatos mistura contatos da empresa, da pessoa e de terceiros ligados à pessoa, com títulos repetidos e tipos obsoletos.
 
@@ -1772,7 +1919,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 28 · **Prioridade:** Imediata · **Situação declarada:** Cancelamento do chamado solicitado ao desenvolvedor
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08, L-19).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** Nada é copiado entre registros (RN-GER-001). A lista de Pessoas já tem a coluna "Telefone da empresa", tirada do vínculo atual.
 
 **Problema:** Caixas pré-marcadas copiam os contatos da empresa para as pessoas vinculadas ("Exportar contato às pessoas vinculadas" e "Importar os telefones da empresa"). Os testes mostraram que funciona como desenhado.
 
@@ -1790,7 +1939,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 46 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-08).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Um telefone por empresa basta. E-mails de função já geram aviso (RN-PES-004).
 
 **Problema:** O bloco de contato da empresa não tinha título claro nem campos obrigatórios.
 
@@ -1808,7 +1959,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 47 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-17).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** A origem de negócio do contato (parceria, site, indicação) fica para uma release futura.
 
 **Problema:** O campo "Contato vindo de parceria/site" (sim ou não, com fonte) não sai no relatório Vínculos Empresariais.
 
@@ -1826,7 +1979,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 48 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Só se inclui um contato ao cadastrar, e depois ninguém volta para completar.
 
@@ -1842,7 +1997,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 32 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Copiar um celular do Sirius não funciona (só com celular), pior com o código do país, e a máscara desloca o hífen.
 
@@ -1860,7 +2017,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 33 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Não havia opção de celular estrangeiro.
 
@@ -1876,7 +2035,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 139 · **Prioridade:** Não informada · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O formato brasileiro, com DDD entre parênteses, é fixo em todo o sistema; números dos EUA seguem outro padrão.
 
@@ -1894,7 +2055,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 140 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ao importar uma pessoa para uma nova empresa, o sistema copia telefones repetidos.
 
@@ -1910,7 +2073,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 60 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ao inativar o e-mail na edição, a pessoa ficava ativa sem e-mail. O usuário do Portal é ligado pelo e-mail, e o sistema inativava o e-mail sem inativar esse usuário.
 
@@ -1928,7 +2093,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 105 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** E-mails antigos eram guardados com o sufixo ".old" para não conflitar com o atual (interpretação com confiança média).
 
@@ -1946,7 +2113,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 57 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Não se sabia se o sistema deixava duplicar pessoas. Em produção não duplicou (o mesmo patrocinador em várias empresas de um grupo); em desenvolvimento duplicou a pessoa, mas não o usuário do Portal.
 
@@ -1964,7 +2133,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 93 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Mesclar duplicados à mão é demorado.
 
@@ -1982,7 +2153,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 10 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A duplicidade só aparece ao salvar.
 
@@ -2000,7 +2173,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 19 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A situação da pessoa tem opções que misturam motivo e estado (Falecido, Aposentado, Ex-CIO).
 
@@ -2018,7 +2193,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 136 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O combo tinha opções sem uso.
 
@@ -2036,7 +2213,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 6 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Ex-funcionários da própria organizadora ficam inativos, e por LGPD pedem exclusão definitiva. O botão Excluir avisa que a perda é irreversível, mas a pessoa volta a aparecer. Dúvida da equipe: depois da exclusão, o dado fica no log?
 
@@ -2054,7 +2233,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 21 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-08, L-16).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Não é possível excluir a foto de um cadastro, o que a LGPD exige a pedido. Clientes trocam a foto pelo Portal ou pelo Exclusive Lounge; RP às vezes troca pelo Sirius e a foto vai automaticamente ao Portal. Leads não adiciona foto.
 
@@ -2072,7 +2253,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 67 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02, L-16).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Duplicado de SIR-090.
 
@@ -2088,7 +2271,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 18 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Campo sem uso.
 
@@ -2106,7 +2291,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 22 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Campo sem uso. Para convidar por nacionalidade, usa-se o país do endereço da empresa.
 
@@ -2124,7 +2311,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 55 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** A data de nascimento não aceitava digitação.
 
@@ -2142,7 +2331,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 120 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O EVE tem passaporte, usado pela agência de viagens para passagens e seguro, preenchido pela inscrição e não editável. Estrangeiros inscritos por formulário externo precisam de registro manual, e não há campo no EVE nem no Sirius.
 
@@ -2160,7 +2351,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 123 · **Prioridade:** Imediata · **Situação declarada:** Em produção, mas questionado porque a alteração não apareceu no Sirius
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O título "Sexo" não corresponde ao uso.
 
@@ -2176,7 +2369,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 27 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que não entra no Canis e decidir o destino dos dados.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Fora do escopo do Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Não se sabe o que acontece ao marcar "Receber news". Conversas: o campo não é usado; quando chega descadastro de newsletter, a comunicação desmarca a caixa; a lista de envio é gerada ao agendar, provavelmente a partir das listas de convidados; Leads não marca porque não sabe se o cliente aceita.
 
@@ -2194,7 +2389,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 54 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** E-mails, telefones e vínculos inativos aparecem misturados com os ativos.
 
@@ -2210,7 +2407,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 107 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Parágrafos existem na edição e somem na visualização.
 
@@ -2228,7 +2427,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 108 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** As notas não saem na exportação, porque podem ter informação interna. O resumo da pessoa já sai e serve para o que precisa ir ao relatório.
 
 **Problema:** A observação da pessoa não aparecia no relatório Vínculos Empresariais.
 
@@ -2246,7 +2447,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 109 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** Mesmo motivo de SIR-100, para a empresa.
 
 **Problema:** Mesmo tema de SIR-100, para empresa.
 
@@ -2264,7 +2467,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 14 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-04).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Vale um tipo de relacionamento por empresa, mais os selos tirados dos eventos (RN-EMP-007, D-18). O relacionamento múltiplo do EVE entra com a integração, na R3.
 
 **Problema:** A lista de relacionamentos tem valores obsoletos, e nenhuma regra liga o relacionamento da empresa ao tipo de pessoa cadastrada nela.
 
@@ -2282,7 +2487,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 30 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-02, L-04).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Cargo em texto, com tipo e nível em listas (RN-VIN-005), já está no Canis. O lado patrocinador e a tabela dos níveis antigos são tratados na migração.
 
 **Problema:** Seis problemas: (1) criar vínculo na pessoa aberta pela empresa dava erro técnico exposto ao usuário, um erro do banco PostgreSQL na tabela de vínculos; (2) a caixa "Atualizar dados no Portal" vem marcada, e muitos dados atualizados no Sirius não chegavam ao Exclusive Lounge; (3) o nível do cargo só aparece no vínculo, não sai no relatório e tem uma lista única para todos os casos; (4) o grau de importância não tem explicação; (5) o cargo é texto no vínculo, mas lista fechada enorme no contato de terceiros; (6) o formulário de pessoa muda conforme o caminho (pela empresa ou por Pessoas).
 
@@ -2300,7 +2507,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 68 · **Prioridade:** Imediata · **Situação declarada:** Em produção no Sirius; demais sistemas aguardando
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-01, L-04, L-15).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** CMO já está na lista de tipos de cargo. A correspondência com os tipos de convidado do EVE fica para a integração, na R3.
 
 **Problema:** Pedido urgente da diretoria para montar uma base de CMOs até setembro.
 
@@ -2318,7 +2527,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 101 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Tipo e nível são únicos em cada vínculo, o que evita o defeito. Na migração vale o grau de CIO, não o de patrocinador.
 
 **Problema:** Trocar CIO nível 2 por CSO nível 2 mantinha os dois.
 
@@ -2336,7 +2547,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 102 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Mesmo motivo de SIR-105.
 
 **Problema:** Mudar o nível de um CSO acrescenta um nível de CIO (fica CIO nível 2 e CSO nível 2).
 
@@ -2352,7 +2565,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 85 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-14).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Empresa inativa ou arquivada mantém os vínculos, com aviso na pessoa (RN-VIN-006). Nada é inativado em cascata sem alguém ver.
 
 **Problema:** Situação 1: inativar endereço ou contato da empresa não inativa as cópias na pessoa. Situação 2: inativar a empresa deixava contatos, endereços e pessoas ativos. Situação 3: inativar a pessoa precisa inativar os contatos e endereços dela.
 
@@ -2372,7 +2587,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 84 · **Prioridade:** Imediata · **Situação declarada:** Chamado aberto, sem status informado
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01, L-08, L-14).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** O Canis não guarda contatos de terceiros (SIR-073).
 
 **Problema:** Quando a empresa de um CIO é inativada, o e-mail da secretária continua ativo, e o EVE pode disparar convites para o endereço errado.
 
@@ -2390,7 +2607,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 86 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relacionamento continuava ativo depois de inativar a pessoa ou a empresa.
 
@@ -2406,7 +2625,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 153 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Depois de inativar cadastros de ex-funcionários da organizadora e da agência de viagens, o sistema criava sozinho, no dia seguinte, um relacionamento "Portal" ativo. A equipe tratou como problema de segurança de dados.
 
@@ -2426,7 +2647,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 20 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-15).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Resolver fora do Canis · **No Canis hoje:** Não se aplica · **Por quê:** O Fraterno vive no EVE.
 
 **Problema:** Os campos de fidelidade têm nomes confusos, e um deles está em desuso.
 
@@ -2444,7 +2667,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 23 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-01, L-21).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** As participações já aparecem da mais recente para a mais antiga. A inclusão continua pela página da edição.
 
 **Problema:** Pelo caminho Pessoas, Participações em eventos, "+", nada acontecia (agosto de 2024); pela empresa funcionava. Corrigido no teste de 17/3/26. Depois: a ordem das participações na pessoa está bagunçada.
 
@@ -2462,7 +2687,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 113 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** A aba Eventos da empresa já mostra da mais recente para a mais antiga.
 
 **Problema:** A aba de participações da empresa estava em ordem alfabética, difícil de consultar em empresas com muitas participações.
 
@@ -2480,7 +2707,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 24 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-07).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Prêmios são cadastrados à mão (D-22). A origem automática entra com a integração, na R3. Parceiro SAP fica fora (SIR-014).
 
 **Problema:** Três campos sem explicação de quem preenche. Antes era possível incluir premiações manualmente, o que ajudava a unificar duplicados; hoje só se inclui "Laureado" ou "Pico da Neblina".
 
@@ -2500,7 +2729,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 66 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Não se sabe quais campos da inscrição no EVE chegam ao Sirius. Os telefones não estão chegando: a data de atualização no Sirius fica antiga enquanto a ficha tem data nova.
 
@@ -2518,7 +2749,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 112 · **Prioridade:** Imediata · **Situação declarada:** Na fila; o teste de 25/9/26 falhou
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-01).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** A participação só aparece no Sirius depois do evento, e a equipe quer vê-la assim que a pessoa é convidada, para pessoas e empresas. O teste de 25/9/26 falhou: o convite de um evento nos EUA não apareceu na pessoa nem na empresa.
 
@@ -2538,7 +2771,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 26 · **Prioridade:** Imediata · **Situação declarada:** Na fila, parcialmente concluído
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-02).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O Sirius cria usuários do Portal para os contatos, pelo diálogo "Integração Sirius/Portal", com tipos confusos e uma caixa sem uso.
 
@@ -2558,7 +2793,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 1 · **Prioridade:** Não informada · **Situação declarada:** Em desenvolvimento pelo projeto de API
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-13).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O sistema comercial (Salesforce) e o Sirius não conversam; houve caso de contato com e-mail e telefone desatualizados no Salesforce enquanto o Sirius estava correto.
 
@@ -2576,7 +2813,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 2 · **Prioridade:** Não informada · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** A consulta automática de CNPJ é opcional (D-10) e entra com as integrações, na R3.
 
 **Problema:** Preencher dados cadastrais à mão gera erros.
 
@@ -2594,7 +2833,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 59 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-03, L-20).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Os avisos de alteração vêm na R2, seguindo registros escolhidos (D-52). Seguir por filtro e mandar para uma caixa compartilhada pedem revisar a regra de LGPD (RN-LGP-011).
 
 **Problema:** Hoje a equipe avisa as alterações à mão.
 
@@ -2612,7 +2853,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 58 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-20).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Mesmo motivo de SIR-120.
 
 **Problema:** Habilitar pessoas uma a uma para receber avisos (fechamento de cotas, atualizações de fabricantes) é trabalhoso.
 
@@ -2630,7 +2873,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 154 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-13).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O relatório de responsáveis comerciais tinha atualizações só até 2022.
 
@@ -2652,7 +2897,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 34 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-04, L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** O catálogo de interesses (o que a empresa quer comprar) fica para uma release futura. O catálogo de soluções já existe.
 
 **Problema:** O catálogo de soluções aparecia tanto para patrocinadores quanto para empresas de CIOs.
 
@@ -2670,7 +2917,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 35 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Segue SIR-123.
 
 **Problema:** Não há relatório do catálogo de interesses.
 
@@ -2686,7 +2935,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 39 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Segue SIR-123.
 
 **Problema:** Os interesses vêm da pesquisa e não há carga automática.
 
@@ -2702,7 +2953,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 36 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O conteúdo de outras abas aparecia embaixo de qualquer aba selecionada.
 
@@ -2720,7 +2973,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 37 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Categorias com níveis (macro e micro) dependem da lista de categorias de solução (Q-32).
 
 **Problema:** Não é possível marcar a categoria macro (por exemplo, Cloud Computing) como solução, só as micro. O catálogo existe só em português.
 
@@ -2738,7 +2993,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 38 · **Prioridade:** Imediata · **Situação declarada:** Em pausa
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** As soluções vêm da pesquisa, em planilhas, e eram digitadas à mão.
 
@@ -2754,7 +3011,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 61 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Onde a empresa atua (países e estados) fica para uma release futura, junto com SIR-123.
 
 **Problema:** Os estados de atuação são digitados sem combo e com erros, e não há relatório da aba. CIOs procuram fornecedores pela solução e descobrem que eles não atendem a sua região.
 
@@ -2772,7 +3031,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 103 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório tinha "Nicho da empresa" e "Possui nicho cadastrado" sem lugar para cadastrar, e nicho pertence ao catálogo de soluções. Filtros pré-selecionados no relatório (País, Receber news) induziam a erro.
 
@@ -2788,7 +3049,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 141 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A pesquisa do relatório aceitava um só serviço.
 
@@ -2804,7 +3067,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 142 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-09).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra o filtro por país da empresa no catálogo. As pessoas da empresa não saem na exportação do catálogo.
 
 **Problema:** O relatório não traz as pessoas da empresa nem permite filtrar por região.
 
@@ -2822,7 +3087,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 143 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Uma opção de relatório publicada por engano aparecia para muitos usuários, zerada.
 
@@ -2838,7 +3105,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 144 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Faltava o nome fantasia no relatório.
 
@@ -2856,7 +3125,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 145 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Só uma pessoa podia editar e salvar soluções.
 
@@ -2874,7 +3145,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 146 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório baixava direto, sem visualização; o CNPJ saía desconfigurado no Excel; faltavam filtros; vinha só uma solução por empresa.
 
@@ -2894,7 +3167,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 51 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-10).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Comunidade é um grupo com membros escolhidos à mão (D-21). Não há entrada automática.
 
 **Problema:** As pessoas são colocadas nas comunidades à mão, embora cada comunidade tenha critérios descritos.
 
@@ -2912,7 +3187,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 49 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-10).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Mesmo motivo de SIR-137.
 
 **Problema:** Mudanças de faturamento ou investimento podem tirar a empresa dos critérios de uma comunidade sem que ninguém revise.
 
@@ -2930,7 +3207,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 50 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Pelo caminho Empresa, pessoa, aba Comunidades, o lápis não funciona; por outro caminho funciona.
 
@@ -2950,7 +3229,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 168 · **Prioridade:** Imediata · **Situação declarada:** Concluído no que foi possível implementar
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório é lento e trava; há células mescladas; nomes e telefones saem fora da coluna no Excel; campos saem no relatório sem aparecer na pesquisa; o filtro por segmento sai zerado; os títulos diferem entre pesquisa e relatório; "Somente resultados com campos vazios" ignora campos preenchidos com ".", ".." ou "X".
 
@@ -2968,7 +3249,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 169 · **Prioridade:** Imediata · **Situação declarada:** Concluído no que foi possível implementar
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Faltava seleção múltipla na situação da empresa; não havia como buscar empresas sem CIO (grau de importância vazio); os arquivos ficavam grandes demais; observações longas e linhas vazias causavam células mescladas; os títulos diferiam entre cadastro e relatório.
 
@@ -2984,7 +3267,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 160 · **Prioridade:** Média · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Os dados continuam mudando de coluna na exportação, e mesmo com muitos filtros o tempo de resposta trava.
 
@@ -3002,7 +3287,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 166 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A tela mostrava 103 resultados e o Excel 2.368; em teste, 1.234 na tela e 9.159 no arquivo, com exportação muito lenta e arquivo .xls de 52 MB.
 
@@ -3020,7 +3307,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 174 · **Prioridade:** Imediata · **Situação declarada:** Priorizado pelo comitê de sistemas
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório tem uma só coluna de "última atualização", sem dizer de quê; o desenvolvedor explicou que ela considera alterações na empresa e na pessoa vinculada. Os testes mostraram datas diferentes entre dados da empresa, endereços, contatos, relacionamentos, pessoa e vínculo. O sistema não indica qual dado mudou. O filtro "Data inicial / final de alteração" é genérico e não é usado.
 
@@ -3038,7 +3327,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 158 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O filtro "São Paulo" trazia empresas com endereço em outro estado quando a empresa tinha dois endereços, e o relatório mostrava só um. Caso extremo: matriz no Peru e filiais na Colômbia e na Espanha no mesmo cadastro.
 
@@ -3058,7 +3349,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 157 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Empresas estrangeiras apareciam com estado brasileiro ou em branco, porque alguns países não tinham combo de estados. Outros casos: relatórios da Colômbia e do Chile trazendo endereço de São Paulo.
 
@@ -3078,7 +3371,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 161 · **Prioridade:** Média · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório junta rua e número em um campo, e nos EUA o número vem antes.
 
@@ -3098,7 +3393,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 162 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** A lista de Pessoas já tem a coluna "Última participação".
 
 **Problema:** O relatório não traz a última participação em evento da empresa e da pessoa.
 
@@ -3116,7 +3413,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 167 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-19).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Sim · **Por quê:** Situação e resumo já saem na exportação; as notas não (SIR-100).
 
 **Problema:** Observações da empresa e da pessoa e a situação da pessoa não saíam no relatório.
 
@@ -3136,7 +3435,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 156 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório mostrava "Comercial evento" depois de a empresa passar para "Evento".
 
@@ -3152,7 +3453,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 164 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim · **Por quê:** A tela de exportação já lista as colunas que vão sair, com uma descrição curta de cada uma.
 
 **Problema:** O usuário não sabe o que o relatório vai trazer antes de gerá-lo.
 
@@ -3170,7 +3473,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 165 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** A cidade segue como texto. A seleção de várias cidades vem quando a cidade virar lista.
 
 **Problema:** O filtro de cidade aceita um só valor.
 
@@ -3188,7 +3493,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 170 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório do catálogo baixava direto em Excel, sem visualizar no sistema.
 
@@ -3204,7 +3511,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 171 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Vínculos Empresariais e Catálogo de soluções não trazem as empresas na mesma ordem.
 
@@ -3220,7 +3529,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 172 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A ordem das colunas de nome não seguia o uso da equipe.
 
@@ -3236,7 +3547,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 173 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** O relatório Vínculos Empresariais não gerava arquivo.
 
@@ -3254,7 +3567,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 175 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório dava erro quando se filtrava por um campo e se ocultava a mesma coluna (por exemplo, país Brasil com a coluna país oculta).
 
@@ -3272,7 +3587,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 176 · **Prioridade:** Imediata · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir viabilidade e conveniência antes de especificar (L-05).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende da taxonomia de SIR-011.
 
 **Problema:** Não se consegue selecionar privada e mista juntas, para bases em que o evento não separa por tipo.
 
@@ -3290,7 +3607,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 4 · **Prioridade:** Média · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** A busca avançada de empresas tem filtros sem uso.
 
@@ -3308,7 +3627,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 121 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O pré-filtro Situação = Ativo induz a erro. Talvez seja preciso exigir algum critério para não trazer resultados demais.
 
@@ -3326,7 +3647,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 122 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Os resultados ficam em várias páginas (por exemplo, 5 páginas para um nome).
 
@@ -3340,7 +3663,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 95 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** No gerador de relatórios, o filtro "Estadual/Municipal" trazia empresas estaduais e municipais, e o filtro de ativas trouxe empresa inativa.
 
@@ -3358,7 +3683,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 147 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório não funcionava e mostrava um erro técnico de PHP na tela.
 
@@ -3374,7 +3701,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 148 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O gerador trazia dados incorretos e nunca foi concluído.
 
@@ -3392,7 +3721,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 149 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório "fabricantes sem país" trazia empresas inativas e empresas com país.
 
@@ -3410,7 +3741,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 150 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Não há importação de arquivos: tudo é digitado ou depende de script do desenvolvedor.
 
@@ -3428,7 +3761,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 151 · **Prioridade:** Média · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O relatório de log não traz faturamento e investimento digitados, só o campo em faixa, que já foi pedido para retirar.
 
@@ -3444,7 +3779,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 152 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-12).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adiar para release futura · **No Canis hoje:** Ainda não · **Por quê:** Depende de SIR-036 e SIR-038.
 
 **Problema:** Os relatórios de rankings e de responsáveis comerciais não funcionam, mas continuam no menu.
 
@@ -3462,7 +3799,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 155 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Sem a barra de rolagem horizontal, as colunas à direita ficam inacessíveis.
 
@@ -3478,7 +3817,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 7 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Discutir o complemento indicado na ação (L-21).
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** O Canis não marca campos alterados. "Limpar tudo" nos filtros e desmarcar a seleção já cobrem o resto.
 
 **Problema:** O botão "Remover marcações" não tem efeito.
 
@@ -3496,7 +3837,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 8 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** Não havia atalho na intranet para abrir chamados de Leads.
 
@@ -3510,7 +3853,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 9 · **Prioridade:** Imediata · **Situação declarada:** Concluído, em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Sem ação na especificação; confirmar.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Não adotar · **No Canis hoje:** Não se aplica · **Por quê:** Não se aplica ao Canis; o campo "Canis" abaixo explica.
 
 **Problema:** A receita líquida aparecia como link de ligação telefônica na tela da empresa e no histórico financeiro. A causa era uma extensão do navegador (click to call), e a solução foi desativá-la.
 
@@ -3526,7 +3871,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 94 · **Prioridade:** Imediata · **Situação declarada:** Em produção
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** O navegador mostrava "Esta página não está respondendo" com o Sirius; a TI local disse que o sistema consumia muitos recursos. Parou de ocorrer.
 
@@ -3542,7 +3889,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 106 · **Prioridade:** Longa · **Situação declarada:** Sem chamado aberto
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Campos pouco usados aparecem antes dos mais usados.
 
@@ -3558,7 +3907,9 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Original:** item 138 · **Prioridade:** Imediata · **Situação declarada:** Na fila
 
-**Validação da equipe:** Pendente · **Decisão para o Canis:** A discutir · **Encaminhamento sugerido:** Confirmar que a especificação atende e manter.
+**Validação da equipe:** Pendente
+
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Previsto · **Por quê:** Já está na especificação do Canis; o campo "Canis" abaixo diz em qual regra.
 
 **Problema:** Depois das mudanças, a visualização da empresa não mostra itens que existem na edição (por exemplo, administração da empresa) e está desordenada: funcionários no meio dos dados financeiros, percentual duplicado, setor longe dos segmentos. O campo "Última atualização TMK" não tem explicação.
 

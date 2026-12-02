@@ -103,7 +103,7 @@ Presentes em Pessoa, Empresa, Série, Edição e Comunidade.
 | `confidence` | enum: high, medium, low | Sim | Alta, Média, Baixa |
 | `notes` | texto | Não | |
 
-Único por (`company_id`, `metric`, `year`). RN-EMP-008. A porcentagem de investimento em TI não é guardada: é calculada pelo investimento em TI dividido pela receita líquida do mesmo ano, ou pelo faturamento bruto quando não houver receita líquida (D-17, D-59 item 17).
+Único por (`company_id`, `metric`, `year`). RN-EMP-008. A porcentagem de investimento em TI não é guardada nem calculada no Canis: o cálculo fica no Vezen, que é quem calcula dados financeiros (D-59 item 18, que substitui essa parte de D-17).
 
 ### Pessoa (`Person`)
 | Campo | Tipo | Obrig. | Observação |

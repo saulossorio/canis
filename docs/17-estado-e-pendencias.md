@@ -22,7 +22,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 | Fatias S0 a S11, definição de pronto, revisão humana | 11 (§6, §7, §8) |
 | Decisões e o status de cada uma | 12 (painel no topo) |
 | Perguntas abertas | 13 |
-| Chamados do Sirius e lacunas L-01 a L-21 | 14 (não ler inteiro: §1, §3, §4 e §6 bastam; o resto por ID) |
+| Chamados do Sirius e lacunas L-01 a L-21 | 14 (não ler inteiro: §1, §3, §4 e §6 bastam; o resto por ID). Os 175 têm decisão desde 02/12/2026 (D-59 item 18), com o motivo em cada item |
 | Telas, campos, mensagens e dados fictícios do protótipo | 15 (telas em §6, campos e mensagens em §7, dados no Anexo A) |
 | Plano do MVP, lotes de pendências, inconsistências | 16 (§2 fases, §9 lotes, §10 inconsistências, §14 método de porte) |
 | Resumo para o dono do produto, sem siglas | `briefing/canis.md` |
