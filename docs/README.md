@@ -118,3 +118,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.24 | 02/12/2026 | Grin, etapa 3 (D-59): telas de lista com as medidas do Grin, sem barra superior (busca e conta na barra lateral), Revisão e Arquivo no grupo Gestão, Exportar no cabeçalho; app na versão 0.4.0. |
 | v0.3.25 | 02/12/2026 | Logo do Canis: marca Sirius (três triângulos equiláteros em volta do centro), escolhida por enquanto pelo dono do produto (D-59); app na versão 0.4.1. |
 | v0.3.26 | 02/12/2026 | Busca fora da barra lateral, para a barra não rolar; paleta de comandos no atalho ⌘K (D-59); app na versão 0.4.2. |
+| v0.3.27 | 02/12/2026 | Marca do Canis com a regra do Grin (24 × 24 px, viewBox do desenho) também na entrada e no carregamento; app na versão 0.4.3. |

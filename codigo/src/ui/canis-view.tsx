@@ -12,9 +12,10 @@ import "./canis-hover.css";
 import { CANIS_VERSION, GRIN_VERSION, grinIcon } from "./grin";
 
 /** Marca do Canis (Sirius, escolhida em 02/12/2026): três triângulos equiláteros de um hexágono, em volta do centro. */
-function CanisMark({ size }: { size?: number }) {
+// Regra do Grin: o desenho cabe num quadrado de 24 × 24 px (.app-logo-mark), centralizado e sem distorcer, com o viewBox do próprio desenho.
+function CanisMark() {
   return (
-    <svg className={size ? undefined : "app-logo-mark"} width={size} height={size} viewBox="0 0 100 100" fill="var(--primary)" aria-hidden="true" focusable="false">
+    <svg className="app-logo-mark" viewBox="6.7 0 86.6 100" aria-hidden="true" focusable="false">
       <polygon points="50,50 50,0 93.3,25" /><polygon points="50,50 93.3,75 50,100" /><polygon points="50,50 6.7,75 6.7,25" />
     </svg>
   );
@@ -28,7 +29,7 @@ export function CanisView({ v }: { v: any }) {
           {" "}
           <div style={{"flex": "1", "display": "flex", "flexDirection": "column", "alignItems": "center", "justifyContent": "center", "gap": "10px", "color": "var(--muted-foreground)"}}>
             {" "}
-            <CanisMark size={28} />
+            <CanisMark />
             {" "}
             <span>
               {"Carregando o Canis…"}
@@ -48,7 +49,7 @@ export function CanisView({ v }: { v: any }) {
             <div style={{"width": "min(400px, 100%)", "background": "var(--background)", "border": "1px solid var(--border)", "borderRadius": "var(--radius-lg)", "padding": "28px", "display": "flex", "flexDirection": "column", "gap": "16px", "boxShadow": "var(--shadow-sm)"}}>
               {" "}
               <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontWeight": "700", "fontSize": "1.125rem"}}>
-                <CanisMark size={28} />
+                <CanisMark />
                 {"Canis"}
               </div>
               {" "}
