@@ -457,7 +457,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-09, RN-EMP-001): nome comercial, razão social, país e relacionamento são obrigatórios; a identificação é opcional, com aviso. O Laika já marca empresa sem razão social e sem relacionamento como Crítico. O formulário do protótipo ainda pede categoria e não pede razão social: falta alinhar. Inscrições estadual e municipal não entram (SIR-007).
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-09, RN-EMP-001): nome comercial, razão social, país e relacionamento são obrigatórios; a identificação é opcional, com aviso. O Laika já marca empresa sem razão social e sem relacionamento como Crítico. O protótipo segue a regra desde a 0.7.5. Inscrições estadual e municipal não entram (SIR-007).
 
 **Problema:** A tela de cadastro de empresa não mostrava quais campos eram obrigatórios: só se descobria ao salvar. Havia campos obrigatórios escondidos em tabela auxiliar, que travavam os testes do desenvolvedor sem explicação.
 
@@ -2469,7 +2469,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-28, Q-21): Evento, Patrocinador, Fornecedor e Parceiro, um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012), e cada relacionamento da pessoa precisa existir na empresa. O Laika já aplica. O protótipo do Canis ainda tem um só por empresa: falta alinhar.
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-28, Q-21): Evento, Patrocinador, Fornecedor e Parceiro, um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012), e cada relacionamento da pessoa precisa existir na empresa. O Laika já aplica. O protótipo tem vários por empresa desde a 0.7.5; o relacionamento da pessoa ainda falta nele.
 
 **Problema:** A lista de relacionamentos tem valores obsoletos, e nenhuma regra liga o relacionamento da empresa ao tipo de pessoa cadastrada nela.
 

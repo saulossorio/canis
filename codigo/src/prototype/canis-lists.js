@@ -12,7 +12,8 @@ export function install(App, K) {
   const rank = h => h && h.level ? C.LEVELS[h.level].rank : 0;
   P.lv = function (k) { return (this.db.config.listas[k] || { valores: [] }).valores.filter(v => v.ativo).map(v => v.pt); };
   P.badge = function (label, tone, icon, extra) { return { label, icon: icon ? this.Is[icon] : null, style: st.badge(tone, extra), tab: undefined }; };
-  P.relBadge = function (rel) { const ic = { 'Evento (CxOs)': 'usersRound', Patrocinador: 'award', Fornecedor: 'briefcase', Parceiro: 'handshake' }[rel]; return rel ? this.badge(rel, rel === 'Patrocinador' ? 'brand' : 'neutral', ic) : null; };
+  P.relBadges = function (rels) { return [].concat(rels || []).map(r => this.relBadge(r)).filter(Boolean); };
+  P.relBadge = function (rel) { const ic = { Evento: 'usersRound', Patrocinador: 'award', Fornecedor: 'briefcase', Parceiro: 'handshake' }[rel]; return rel ? this.badge(rel, rel === 'Patrocinador' ? 'brand' : 'neutral', ic) : null; };
   P.selos = function (eid, max) {
     const m = this.X.selos.get(eid); if (!m) return [];
     const arr = [...m.values()].sort((a, b) => b.year.localeCompare(a.year) || a.label.localeCompare(b.label));
@@ -51,7 +52,7 @@ export function install(App, K) {
         { key: 'linkedin', label: 'LinkedIn', w: 240, get: p => p.linkedin || '~', cell: p => T(p.linkedin.replace('https://www.', '')), exp: p => p.linkedin, desc: 'Endereço do perfil, normalizado.' },
         { key: 'catEmp', label: 'Categoria da empresa', w: 170, get: p => exE(p, e => e.categoria) || '~', cell: p => T(exE(p, e => e.categoria)), exp: p => exE(p, e => e.categoria), desc: 'Categoria da empresa atual, lida da empresa.' },
         { key: 'paisEmp', label: 'País da empresa', w: 140, get: p => exE(p, e => e.pais) || '~', cell: p => T(exE(p, e => e.pais)), exp: p => exE(p, e => e.pais), desc: 'País da empresa atual.' },
-        { key: 'relEmp', label: 'Relacionamento da empresa', w: 190, get: p => exE(p, e => e.relacionamento) || '~', cell: p => ({ badges: em(p) ? [this.relBadge(em(p).relacionamento)] : [] }), exp: p => exE(p, e => e.relacionamento), desc: 'Relacionamento da empresa atual com a organizadora.' },
+        { key: 'relEmp', label: 'Relacionamento da empresa', w: 190, get: p => exE(p, e => (e.relacionamento || []).join(', ')) || '~', cell: p => ({ badges: em(p) ? this.relBadges(em(p).relacionamento) : [] }), exp: p => exE(p, e => (e.relacionamento || []).join('; ')), desc: 'Relacionamento da empresa atual com a organizadora.' },
         { key: 'idioma', label: 'Idioma', w: 110, get: p => p.idioma || '~', cell: p => T(p.idioma), exp: p => p.idioma || '', desc: 'Idioma de contato.' },
         { key: 'alcance', label: 'Alcance', w: 120, get: p => p.alcance || '~', cell: p => T(p.alcance), exp: p => p.alcance || '', desc: 'Nacional ou Internacional.' },
         { key: 'genero', label: 'Gênero', w: 150, get: p => p.genero || '~', cell: p => T(p.genero), exp: p => p.genero || '', desc: 'Gênero informado (opcional).' },
@@ -148,7 +149,7 @@ export function install(App, K) {
         { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
         { key: 'ident', label: 'Identificação', w: 200, def: true, prob: ['identND', 'semIdent'], get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
         { key: 'categoria', label: 'Categoria', w: 160, def: true, prob: ['categoria'], get: e => C.norm(e.categoria), cell: e => ({ ...T(e.categoria), warn: e.categoriaRevisar ? 'A revisar' : '' }), exp: e => e.categoria, desc: 'Categoria da empresa (lista de 24 valores).' },
-        { key: 'rel', label: 'Relacionamento', w: 170, def: true, get: e => e.relacionamento, cell: e => ({ badges: [this.relBadge(e.relacionamento)] }), exp: e => e.relacionamento, desc: 'Relação com a organizadora fora dos eventos.' },
+        { key: 'rel', label: 'Relacionamento', w: 170, def: true, get: e => (e.relacionamento || []).join(', '), cell: e => ({ badges: this.relBadges(e.relacionamento) }), exp: e => (e.relacionamento || []).join('; '), desc: 'Relação com a organizadora fora dos eventos.' },
         { key: 'selos', label: 'Selos', w: 260, def: true, get: e => selos(e).join(',') || '~', cell: e => ({ badges: this.selos(e.id, 2) }), exp: e => selos(e).join(', '), desc: 'Selos derivados dos eventos, um por papel e ano.' },
         { key: 'contatos', label: 'Contatos no Canis', w: 140, def: true, num: true, get: e => cont(e), cell: e => NUM(cont(e)), exp: e => String(cont(e)), desc: 'Pessoas ativas com vínculo atual nesta empresa. Calculado.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: e => e.verificadoEm || '0', cell: e => DT(e.verificadoEm, 'Nunca verificada'), exp: e => e.verificadoEm ? C.fmtDate(e.verificadoEm) : 'Nunca verificada', desc: 'Última vez que alguém confirmou os dados principais.' },
