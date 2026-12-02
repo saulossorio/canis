@@ -33,7 +33,7 @@ html,body{height:100%}
 body:has(.canis-page-layer) .sidebar { z-index: 25; } /* o botão redondo de recolher a barra fica por cima da página do registro */
 /* D-59 item 14: ponto vermelho da Revisão (há críticos). Com a barra recolhida, vai para o canto do ícone */
 .sidebar.collapsed .nav-item > .canis-nav-dot { display: block; position: absolute; top: 8px; left: calc(50% + 4px); box-shadow: 0 0 0 2px var(--sidebar); }
-.table td[data-num] > div { justify-content: flex-end; } /* números à direita, alinhados com o cabeçalho */
+td[data-num] > div { justify-content: flex-end; } /* números à direita, alinhados com o cabeçalho */
 
 /* Duplicados (D-59, como no Laika): filtros e grupos alinhados às margens do page-header do Grin (56 px, até --size-content) */
 .canis-dups-filtros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

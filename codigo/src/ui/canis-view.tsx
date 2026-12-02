@@ -1820,7 +1820,7 @@ export function CanisView({ v }: { v: any }) {
                                               <tr onClick={tr?.onClick} style={sx(tr?.trStyle)}>
                                                 {arr(tr?.cells).map((c, $index: number) => (
                                                   <Fragment key={$index}>
-                                                    <td style={sx(c?.tdStyle)}>
+                                                    <td data-num={c?.num} style={sx(c?.tdStyle)}>
                                                       {" "}
                                                       <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "flexWrap": "wrap", "minWidth": "0"}}>
                                                         {" "}

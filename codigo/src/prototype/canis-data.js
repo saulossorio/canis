@@ -1,4 +1,7 @@
 // Canis — dados fictícios do Anexo A (doc. 15) e listas controladas (7.7)
+// Métricas financeiras (D-59 item 17, 02/12/2026): só o essencial, com os nomes explícitos do Vezen
+export const METRICAS = ['Receita líquida', 'Faturamento bruto', 'Investimento em TI (CAPEX e OPEX)', 'CAPEX de TI'];
+export const METRICA_ANTIGA = { Faturamento: 'Faturamento bruto', 'Investimento em TI': 'Investimento em TI (CAPEX e OPEX)', CAPEX: 'CAPEX de TI' };
 export const HOJE = '2026-10-08';
 export const MIGRACAO = '2025-01-06T03:12';
 export const USUARIO = 'Lia Campos';
@@ -126,18 +129,21 @@ const ENCERRADOS = [
 ];
 
 const FIN = [
-  ['EMP-000045', 'Faturamento', 2022, 8400000000, 'BRL', 'Relatório publicado', 'Alta'],
-  ['EMP-000045', 'Faturamento', 2023, 9100000000, 'BRL', 'Relatório publicado', 'Alta'],
-  ['EMP-000045', 'Faturamento', 2024, 9750000000, 'BRL', 'Relatório publicado', 'Alta'],
-  ['EMP-000045', 'Faturamento', 2025, 10200000000, 'BRL', 'Relatório publicado', 'Alta'],
-  ['EMP-000045', 'Investimento em TI', 2023, 182000000, 'BRL', 'Informado pela empresa', 'Média'],
-  ['EMP-000045', 'Investimento em TI', 2024, 201500000, 'BRL', 'Informado pela empresa', 'Média'],
-  ['EMP-000045', 'Investimento em TI', 2025, 214000000, 'BRL', 'Estimativa interna', 'Baixa'],
-  ['EMP-000056', 'Faturamento', 2025, 1850000000000, 'COP', 'Fonte de mercado', 'Média'],
-  ['EMP-000054', 'Faturamento', 2019, 320000000, 'BRL', 'Migração Sirius', 'Baixa'],
-  ['EMP-000054', 'Investimento em TI', 1985, 4100000, 'BRL', 'Migração Sirius', 'Baixa'],
-  ['EMP-000048', 'Faturamento', 2024, 52000000, 'USD', 'Migração Sirius', 'Baixa'],
-  ['EMP-000048', 'Faturamento', 2023, 238000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Receita líquida', 2024, 8650000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Receita líquida', 2025, 9050000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'CAPEX de TI', 2025, 96000000, 'BRL', 'Informado pela empresa', 'Média'],
+  ['EMP-000045', 'Faturamento bruto', 2022, 8400000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Faturamento bruto', 2023, 9100000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Faturamento bruto', 2024, 9750000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Faturamento bruto', 2025, 10200000000, 'BRL', 'Relatório publicado', 'Alta'],
+  ['EMP-000045', 'Investimento em TI (CAPEX e OPEX)', 2023, 182000000, 'BRL', 'Informado pela empresa', 'Média'],
+  ['EMP-000045', 'Investimento em TI (CAPEX e OPEX)', 2024, 201500000, 'BRL', 'Informado pela empresa', 'Média'],
+  ['EMP-000045', 'Investimento em TI (CAPEX e OPEX)', 2025, 214000000, 'BRL', 'Estimativa interna', 'Baixa'],
+  ['EMP-000056', 'Faturamento bruto', 2025, 1850000000000, 'COP', 'Fonte de mercado', 'Média'],
+  ['EMP-000054', 'Faturamento bruto', 2019, 320000000, 'BRL', 'Migração Sirius', 'Baixa'],
+  ['EMP-000054', 'Investimento em TI (CAPEX e OPEX)', 1985, 4100000, 'BRL', 'Migração Sirius', 'Baixa'],
+  ['EMP-000048', 'Faturamento bruto', 2024, 52000000, 'USD', 'Migração Sirius', 'Baixa'],
+  ['EMP-000048', 'Faturamento bruto', 2023, 238000000, 'BRL', 'Relatório publicado', 'Alta'],
 ];
 
 const EDICOES = [

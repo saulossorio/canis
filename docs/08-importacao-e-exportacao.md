@@ -55,7 +55,7 @@ Um valor por empresa, métrica e ano (RN-EMP-008, D-17).
 | Coluna | Observação |
 |---|---|
 | `empresa_codigo`, `empresa_pais`, `empresa_identificacao_tipo`, `empresa_identificacao`, `empresa_nome` | A empresa do valor, como nas pessoas: pelo código; sem ele, por país, tipo e identificação; sem identificação, pelo nome |
-| `metrica` | Faturamento, Investimento em TI, Receita líquida, Valor empenhado, Valor orçado, Valor licitado, Faturamento (pesquisa), Investimento em TI (pesquisa), OPEX, CAPEX |
+| `metrica` | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), CAPEX de TI |
 | `ano`, `valor` | Ano com 4 dígitos. Valor no formato brasileiro, por exemplo 1.200.000,00; a leitura usa as regras compartilhadas, que também aceitam ponto decimal, moeda antes do número e "mil", "mi" e "bi" |
 | `moeda` | Código, por exemplo BRL. Vazia, a do país da empresa (Q-20) |
 | `fonte`, `confianca` | Obrigatórias (D-17). Do Sirius: "Migração Sirius" e Baixa (10) |

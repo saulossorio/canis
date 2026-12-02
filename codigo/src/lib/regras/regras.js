@@ -40,7 +40,7 @@ const LISTAS = {
   status: ['Ativo', 'Inativo', 'Arquivado'],
   motivo: ['Duplicado', 'Empresa encerrada', 'Empresa adquirida ou incorporada', 'Saiu do mercado', 'Pedido do titular (LGPD)', 'Dado inválido', 'Falecido', 'Aposentado', 'Outro'],
   porte: ['1 a 49', '50 a 249', '250 a 999', '1.000 a 4.999', '5.000 ou mais'],
-  metrica: ['Faturamento', 'Investimento em TI', 'Receita líquida', 'Valor empenhado', 'Valor orçado', 'Valor licitado', 'Faturamento (pesquisa)', 'Investimento em TI (pesquisa)', 'OPEX', 'CAPEX'],
+  metrica: ['Receita líquida', 'Faturamento bruto', 'Investimento em TI (CAPEX e OPEX)', 'CAPEX de TI'],
   moeda: ['BRL', 'ARS', 'CLP', 'COP', 'MXN', 'PEN', 'USD'],
   fonte: ['Relatório publicado', 'Informado pela empresa', 'Estimativa interna', 'Fonte de mercado', 'Migração Sirius'],
   confianca: ['Alta', 'Média', 'Baixa'],
@@ -400,7 +400,7 @@ const GENERO_DE = { F: 'Feminino', M: 'Masculino' };
    Leitura dos valores como o Sirius escreve ("R$ 1.200.000,00", "1,2 bi", vários anos na mesma célula, um por linha)
    e problemas de cada valor. Vale para o Canis e para o Laika. */
 /* Nomes das colunas do relatório do Sirius para cada métrica, sem o "(Ano)" e o "(Valor)" (D-17) */
-const SIRIUS_FINANCEIRO = { 'Investimento em TI': ['investimento em ti anual'], 'Faturamento (pesquisa)': ['pesquisa valor faturamento'], 'Investimento em TI (pesquisa)': ['pesquisa valor investimento ti'], OPEX: ['pesquisa valor opex'], CAPEX: ['pesquisa valor capex'] };
+const SIRIUS_FINANCEIRO = { 'Investimento em TI (CAPEX e OPEX)': ['investimento em ti anual'], 'CAPEX de TI': ['pesquisa valor capex'] }; // só o essencial desde 02/12/2026 (D-59 item 17)
 const MOEDA_DO_PAIS = { argentina: 'ARS', brasil: 'BRL', chile: 'CLP', colombia: 'COP', 'estados unidos': 'USD', mexico: 'MXN', peru: 'PEN' };
 /* Moeda padrão é a do país da empresa (Q-20); país vazio conta como Brasil */
 const moedaDoPais = p => ehPaisBrasil(p) ? 'BRL' : MOEDA_DO_PAIS[norm(String(p ?? '').trim())] || '';

@@ -115,7 +115,7 @@ export function install(App, K) {
   // Dado financeiro (7.4)
   P.init_financeiro = function ({ eid, id, metrica }) { const e = this.rec(eid); const f = id ? this.db.financeiro.find(x => x.id === id) : null; return this.newF('financeiro', f ? { metrica: f.metrica, ano: String(f.ano), valor: C.fmtNum(f.valor), moeda: f.moeda, fonte: f.fonte, confianca: f.confianca, obs: f.obs || '' } : { metrica: metrica || '', ano: '', valor: '', moeda: e.moeda || 'BRL', fonte: '', confianca: '', obs: '' }, { eid, id: id || null }); };
   P.view_financeiro = function (F) { const e = this.rec(F.eid); const fontes = this.lv('fonte'); if (F.v.fonte === 'Migração Sirius') fontes.push('Migração Sirius'); return { title: F.id ? 'Editar valor' : 'Adicionar valor', sub: e.nome + '. Adicionar um ano nunca altera outro.', width: 600, sections: [{ fields: [
-    { key: 'metrica', label: 'Métrica', req: true, kind: 'select', w: 'md', placeholder: 'Escolha a métrica', options: opts(['Faturamento', 'Investimento em TI']) },
+    { key: 'metrica', label: 'Métrica', req: true, kind: 'select', w: 'md', placeholder: 'Escolha a métrica', options: opts(D.METRICAS) },
     { key: 'ano', label: 'Ano', req: true, w: 'sm', max: 4, inputMode: 'numeric', mono: true, autofocus: true },
     { key: 'valor', label: 'Valor', req: true, w: 'md', max: 30, inputMode: 'decimal', mono: true, placeholder: '0,00', onBlur: () => { const n = C.parseMoney(F.v.valor); if (n != null && !isNaN(n)) F.v.valor = C.fmtNum(n); } },
     { key: 'moeda', label: 'Moeda', req: true, kind: 'select', w: 'xs', options: opts(D.MOEDAS), hint: 'Preenchida pelo país da empresa. Sem conversão.' },

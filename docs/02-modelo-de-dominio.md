@@ -95,7 +95,7 @@ Presentes em Pessoa, Empresa, Série, Edição e Comunidade.
 | Campo | Tipo | Obrig. | Observação |
 |---|---|---|---|
 | `company_id` | referência | Sim | |
-| `metric` | enum: revenue, it_investment, net_revenue, committed_amount, budgeted_amount, tendered_amount, research_revenue, research_it_investment, opex, capex | Sim | Faturamento, Investimento em TI, Receita líquida, Valor empenhado, Valor orçado, Valor licitado, Faturamento (pesquisa), Investimento em TI (pesquisa), OPEX, CAPEX. As oito últimas vêm do Sirius; as da pesquisa são métricas próprias (D-17, 21 e 22/10/2026) |
+| `metric` | enum: net_revenue, gross_revenue, it_investment, it_capex | Sim | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), CAPEX de TI. Só o essencial, com os nomes explícitos do Vezen (D-59 item 17, 02/12/2026); o Vezen faz os cálculos financeiros. Substitui a lista de dez métricas de 21 e 22/10/2026 (D-17) |
 | `year` | inteiro | Sim | Entre 1990 e o ano atual |
 | `amount` | decimal (18,2) | Sim | Nunca ponto flutuante |
 | `currency` | ISO 4217 | Sim | Padrão: moeda do país da empresa (Q-20). Sem conversão no R1 |
@@ -103,7 +103,7 @@ Presentes em Pessoa, Empresa, Série, Edição e Comunidade.
 | `confidence` | enum: high, medium, low | Sim | Alta, Média, Baixa |
 | `notes` | texto | Não | |
 
-Único por (`company_id`, `metric`, `year`). RN-EMP-008. A porcentagem de investimento em TI não é guardada: é calculada pelo investimento em TI dividido pelo faturamento do mesmo ano (D-17).
+Único por (`company_id`, `metric`, `year`). RN-EMP-008. A porcentagem de investimento em TI não é guardada: é calculada pelo investimento em TI dividido pela receita líquida do mesmo ano, ou pelo faturamento bruto quando não houver receita líquida (D-17, D-59 item 17).
 
 ### Pessoa (`Person`)
 | Campo | Tipo | Obrig. | Observação |
@@ -272,7 +272,7 @@ Os valores desta tabela também estão em `src/lib/regras/regras.js` (LISTAS), a
 | Cota de patrocínio | A definir | ABERTO (Q-21) |
 | Motivo de status | Duplicado, Empresa encerrada, Empresa adquirida ou incorporada, Saiu do mercado, Pedido do titular (LGPD), Dado inválido, Falecido, Aposentado, Outro | PROPOSTO. Falecido e Aposentado vêm do protótipo (D-58) |
 | Faixa de porte | 1 a 49, 50 a 249, 250 a 999, 1.000 a 4.999, 5.000 ou mais | PROPOSTO |
-| Métrica financeira | Faturamento, Investimento em TI, Receita líquida, Valor empenhado, Valor orçado, Valor licitado, Faturamento (pesquisa), Investimento em TI (pesquisa), OPEX, CAPEX | DECIDIDO em 21 e 22/10/2026 (D-17): as oito últimas vêm do Sirius |
+| Métrica financeira | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), CAPEX de TI | DECIDIDO em 02/12/2026 (D-59 item 17): só o essencial, nomes como no Vezen. Substitui a lista de 21 e 22/10/2026 (D-17) |
 | Moeda | BRL, ARS, CLP, COP, MXN, PEN, USD | PROPOSTO. As do protótipo; padrão: a do país da empresa (Q-20) |
 | Fonte do dado financeiro | Relatório publicado, Informado pela empresa, Estimativa interna, Fonte de mercado, Migração Sirius | PROPOSTO. Migração Sirius só em dados migrados (10) |
 | Confiança do dado financeiro | Alta, Média, Baixa | PROPOSTO (D-17) |

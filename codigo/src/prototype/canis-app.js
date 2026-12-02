@@ -62,6 +62,7 @@ export class App {
     this.rr = rerender;
     this.prefs = Object.assign({ role: 'Gestor', editorExport: true, theme: 'light', font: '100', collapsed: false, cols: {}, density: {}, filler: false, simErro: false }, readLS(LS_PREF) || {});
     this.db = readLS(LS_DB) || this.freshDb(this.prefs.filler);
+    for (const f of this.db.financeiro || []) if (D.METRICA_ANTIGA[f.metrica]) f.metrica = D.METRICA_ANTIGA[f.metrica]; // nomes de antes da 0.7.1
     this.ls = {}; this.r = { mod: 'pessoas', code: null, tab: null, sheet: null, sheetTab: null };
     this.ov = []; this.pop = null; this.cal = null; this.pal = null; this.toasts = []; this.hover = null; this.focusRow = null;
     this.loadingUntil = Date.now() + 450; this.lastAuth = Date.now() - 75 * 60000; this.uid = 0; this.live = '';
