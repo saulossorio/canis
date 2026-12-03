@@ -14,6 +14,8 @@ import * as L from "../prototype/canis-lists.js";
 import * as F from "../prototype/canis-forms.js";
 import * as G from "../prototype/canis-dialogs.js";
 import * as R from "../prototype/canis-records.js";
+// regras.js: a mesma fonte de regras do Laika (D-58), em CommonJS
+import Regras from "../lib/regras/regras.js";
 import { CanisView } from "./canis-view";
 
 let installed = false;
@@ -27,6 +29,7 @@ function installPrototype() {
   if (installed) return;
   // O protótipo desenha os ícones a partir do Lucide global.
   (window as any).lucide = lucide;
+  C.setRegras(Regras);
   A.init(D, C, React);
   const K = { D, C, st: A.st, MOD_OF: A.MOD_OF, RANK: A.RANK, ROLES: A.ROLES, LEVEL_ICON: A.LEVEL_ICON };
   L.install(A.App, K);

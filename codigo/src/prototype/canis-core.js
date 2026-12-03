@@ -163,6 +163,8 @@ export const PROB = {
   empStatus: { label: 'Empresa do vínculo arquivada ou inativa', level: 'atencao', actions: ['trocar', 'desvincular'] },
   dominio: { label: 'Domínio do e-mail diferente da empresa', level: 'atencao', actions: ['editar'] },
   funcao: { label: 'E-mail de função', level: 'atencao', actions: ['editar'] },
+  generoNome: { label: 'Gênero diferente do nome', level: 'atencao', actions: ['editar', 'generoCerto'] },
+  caixa: { label: 'Nome em maiúsculas', level: 'info', actions: ['editar'] },
   relEmp: { label: 'Relacionamento que a empresa não tem', level: 'critico', actions: ['editar'] },
   dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['abrirDup', 'naoDup'] },
   identND: { label: 'Identificação não disponível', level: 'atencao', actions: ['editar'] },
@@ -176,8 +178,8 @@ export const PROB = {
   finAno: { label: 'Ano inválido', level: 'critico', actions: ['editarFin'] },
   finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
-export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
-export const PROB_EMPRESA = ['nunca', 'verif4', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semContatos'];
+export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
+export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semContatos'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Info', rank: 1 } };
 function summarize(pr) {
@@ -192,6 +194,16 @@ function verifProblems(rec, lim, pr) {
   else if (age >= lim.atencao) pr.push(mk('verif2', 'Última verificação em ' + fmtDate(rec.verificadoEm) + ', há ' + fmtInt(age) + ' dias.'));
 }
 /* RN-PES-012: relacionamentos da pessoa que a empresa do vínculo atual não tem. Sem acentos nem maiúsculas */
+// Regras compartilhadas com o Laika (src/lib/regras/regras.js), ligadas por canis-client
+let R = null; export const setRegras = r => { R = r; };
+/* RN-PES-011: gênero oposto ao sexo de 95% ou mais das pessoas com o mesmo primeiro nome no Censo 2010. Gênero marcado como certo não avisa */
+export function generoDiferente(p) {
+  if (!R || p.generoConferido) return null; const gen = R.sexoDoGenero(p.genero); if (!gen) return null;
+  const n = R.sexoDoNome(p.nome); if (!n || n.sexo === gen) return null;
+  return 'No Censo 2010 do IBGE, ' + (n.pct >= 99 ? '99% ou mais' : n.pct + '%') + ' das pessoas com o nome ' + n.nome + ' são do sexo ' + (n.sexo === 'F' ? 'feminino' : 'masculino') + ', e o gênero aqui está ' + p.genero + '.';
+}
+/* Nota do Laika: nome válido escrito todo em maiúsculas */
+export const emMaiusculas = v => !!v && v === v.toLocaleUpperCase('pt-BR') && /\p{L}{2}/u.test(v);
 export function relFaltando(rels, e) { const tem = new Set((e.relacionamento || []).map(norm)); return (rels || []).filter(r => !tem.has(norm(r))); }
 export function healthPessoa(p, X) {
   const pr = []; verifProblems(p, X.lim, pr);
@@ -201,6 +213,8 @@ export function healthPessoa(p, X) {
   const v = X.vinc(p.id); const e = v && X.emp(v.empresaId);
   if (e && (e.status === 'Arquivado' || e.status === 'Inativo')) pr.push({ ...mk('empStatus', e.nome + (e.status === 'Arquivado' ? ' está arquivada.' : ' está inativa.')), label: e.status === 'Arquivado' ? 'Empresa do vínculo arquivada' : 'Empresa do vínculo inativa' });
   { const falta = e ? relFaltando(p.relacionamento, e) : []; if (falta.length) pr.push(mk('relEmp', 'A ' + e.nome + ' não tem ' + falta.join(', ') + '. Tire da pessoa ou acrescente na empresa.')); } // RN-PES-012
+  { const g = generoDiferente(p); if (g) pr.push(mk('generoNome', g)); } // RN-PES-011
+  if (!bad && (emMaiusculas(p.nome) || emMaiusculas(p.sobrenome))) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + p.nome + ' ' + p.sobrenome + '.'));
   const dom = domainOf(p.email), local = localOf(p.email);
   const pessoal = X.pessoais.has(dom);
   const autorizado = pessoal && (!!p.emailPessoal || !!(e && (e.dominiosAutorizados || []).some(d => d.dominio === dom)));
@@ -224,6 +238,7 @@ export function healthEmpresa(e, X) {
   if (e.identND) pr.push(mk('identND', 'Motivo: ' + e.identND));
   else if (!e.ident) pr.push(mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.')); // RN-EMP-001, 21/10/2026
   const dups = X.dups(e.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' (' + d.id + ')').join(', '), { outros: dups.map(d => d.id) }));
+  if (emMaiusculas(e.nome)) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + e.nome + '.'));
   if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
   return summarize(pr);

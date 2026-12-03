@@ -90,7 +90,7 @@ const EMP = [
 // code, nome, sobrenome, e-mail, empresa ('sem' | 'pend'), cargo, tipo, nível, verificado, extra
 const PES = [
   ['PES-000123', 'Ana', 'Souza', 'ana.souza@acmeenergia.example', 'EMP-000045', 'Diretora de Tecnologia', 'CIO', '1', '2026-08-12T14:32', { relacionamento: ['Evento'], inicio: '2021-01-04', linkedin: 'https://www.linkedin.com/in/ana-souza-exemplo', siriusId: '10482', verificadoPor: 'Lia Campos', atualizadoEm: '2026-08-12T14:32', atualizadoPor: 'Lia Campos', emailsAnteriores: [{ email: 'ana.souza@gamaseguros.example', ate: '2020-12-18' }] }],
-  ['PES-000124', 'Bruno', 'Lima', 'bruno.lima@acmeenergia.example', 'EMP-000045', 'Diretor Financeiro', 'CFO', '1', '2025-02-03', { relacionamento: ['Evento', 'Patrocinador'], inicio: '2019-03-01' }],
+  ['PES-000124', 'Bruno', 'Lima', 'bruno.lima@acmeenergia.example', 'EMP-000045', 'Diretor Financeiro', 'CFO', '1', '2025-02-03', { relacionamento: ['Evento', 'Patrocinador'], genero: 'Feminino', inicio: '2019-03-01' }],
   ['PES-000125', 'Carla', 'Mendes', 'carla.mendes@acmeenergia.example', 'EMP-000045', 'Gerente de Infraestrutura', 'Gerente', '3', '2024-03-15'],
   ['PES-000126', 'Diego', 'Rocha', 'diego.rocha@acmeenergia.example', 'EMP-000045', 'Coordenador de Dados', 'Coordenador', null, null, { siriusId: '20417' }],
   ['PES-000130', 'Ricardo', 'Barros', 'ricardo.barros@betacloud.example', 'EMP-000046', 'Diretor Comercial', 'Diretor', '2', '2026-09-05', { origem: 'Manual', criadoEm: '2026-03-12T10:40' }],
@@ -227,7 +227,7 @@ export function seed() {
     const manual = x.origem === 'Manual';
     const e = empById[emp];
     const dd = e && e.pais === 'Brasil' ? DDD[e.cidade] : null;
-    const genero = SEM_GENERO.includes(code) ? null : (FEM.includes(nome) ? 'Feminino' : 'Masculino');
+    const genero = x.genero || (SEM_GENERO.includes(code) ? null : (FEM.includes(nome) ? 'Feminino' : 'Masculino')); // x.genero: exemplo do aviso de RN-PES-011
     const p = {
       id: code, nome, sobrenome, genero, saudacao: genero === 'Feminino' ? 'Prezada' : genero === 'Masculino' ? 'Prezado' : 'Prezado(a)',
       idioma: x.idioma || 'Português', alcance: x.alcance || 'Nacional', email, emailsAnteriores: x.emailsAnteriores || [],
