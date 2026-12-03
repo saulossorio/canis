@@ -322,6 +322,12 @@ export class App {
     this.mutate(() => { r.status = r.statusAnterior || 'Ativo'; r.statusAnterior = null; r.arquivadoEm = null; r.arquivadoPor = null; r.statusMotivo = r.status === 'Ativo' ? null : r.statusMotivo; this.touch(r, false); this.log(code, 'Restaurou', 'Voltou ao status ' + r.status, 'Status', 'Arquivado', r.status); });
     this.toast(this.title(code) + ' foi restaurad' + (this.fem(code) ? 'a' : 'o') + ' e voltou ao status ' + r.status + '.', { action: { label: 'Abrir', run: () => this.open(code) } });
   }
+  restaurarVarios(codes) { // ação em lote do Arquivo
+    if (!this.can.restore) return; const list = codes.map(c => this.rec(c)).filter(r => r && r.status === 'Arquivado'); if (!list.length) return;
+    const undo = this.mutate(() => { for (const r of list) { r.status = r.statusAnterior || 'Ativo'; r.statusAnterior = null; r.arquivadoEm = null; r.arquivadoPor = null; if (r.status === 'Ativo') r.statusMotivo = null; this.touch(r, false); this.log(r.id, 'Restaurou', 'Voltou ao status ' + r.status, 'Status', 'Arquivado', r.status); } });
+    const s = this.ls_('arquivo'); s.sel = new Set(); s.selAll = false;
+    this.toast(list.length === 1 ? this.title(list[0].id) + ' foi restaurad' + (this.fem(list[0].id) ? 'a.' : 'o.') : list.length + ' registros foram restaurados.', { undo });
+  }
   excluir(code) {
     const mod = MOD_OF(code), r = this.rec(code), nome = this.title(code);
     this.mutate(() => {

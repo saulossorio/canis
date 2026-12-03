@@ -258,7 +258,7 @@ export function install(App, K) {
         { key: 'tempo', label: 'Tempo arquivado', type: 'list', options: ['Até 30 dias', 'De 1 a 12 meses', 'Mais de 12 meses'], get: faixa },
       ],
       rowStyle: r => r.dias > 365 ? { boxShadow: 'inset 3px 0 0 var(--warn-solid)' } : null,
-      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [],
+      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [can.restore && { label: 'Restaurar', icon: 'restore', onClick: ids => this.restaurarVarios(ids) }].filter(Boolean),
       empty: { module: 'O Arquivo está vazio.', filter: 'Nenhum registro arquivado corresponde aos filtros.' },
     };
   };
@@ -290,7 +290,7 @@ export function install(App, K) {
         { key: 'formato', label: 'Formato', type: 'list', options: () => this.lv('formato'), get: x => x.formato },
         { key: 'status', label: 'Status da edição', type: 'list', options: () => this.lv('statusEdicao'), get: x => x.status },
       ],
-      views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.dialog('edicaoForm', {}) } : null, open: x => this.open(x.id), rowActions: null, bulk: [],
+      views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.dialog('edicaoForm', {}) } : null, open: x => this.open(x.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'edicoes', ids }) }].filter(Boolean),
       empty: { module: 'Ainda não há edições cadastradas.', filter: 'Nenhuma edição corresponde aos filtros.' },
     };
   };
@@ -305,7 +305,7 @@ export function install(App, K) {
         { key: 'n', label: 'Edições', w: 110, def: true, num: true, get: s => eds(s).length, cell: s => NUM(eds(s).length), exp: s => String(eds(s).length), desc: 'Número de edições.' },
         { key: 'ultima', label: 'Última edição', w: 280, def: true, get: s => (eds(s)[0] || {}).inicio || '', cell: s => eds(s)[0] ? { ...T(eds(s)[0].nome), sub: C.fmtDate(eds(s)[0].inicio) + ' · ' + eds(s)[0].status } : T(''), exp: s => (eds(s)[0] || {}).nome || '', desc: 'Edição mais recente.' },
       ],
-      filters: [], views: null, create: can.edit ? { label: 'Nova série', onClick: () => this.dialog('serieForm', {}) } : null, open: s => this.open(s.id), rowActions: null, bulk: [],
+      filters: [], views: null, create: can.edit ? { label: 'Nova série', onClick: () => this.dialog('serieForm', {}) } : null, open: s => this.open(s.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'series', ids }) }].filter(Boolean),
       empty: { module: 'Ainda não há séries.', filter: 'Nenhuma série corresponde aos filtros.' },
     };
   };
@@ -324,7 +324,7 @@ export function install(App, K) {
       ],
       filters: [{ key: 'ano', label: 'Ano', type: 'list', options: () => [...new Set(db.premios.map(p => String(p.ano)))].sort().reverse(), get: p => String(p.ano) }],
       views: null, create: can.edit ? { label: 'Novo prêmio', onClick: () => this.dialog('premioForm', {}) } : null,
-      open: p => can.edit ? this.dialog('premioForm', { id: p.id }) : (p.premiados[0] && this.open(p.premiados[0].id)), rowActions: null, bulk: [],
+      open: p => can.edit ? this.dialog('premioForm', { id: p.id }) : (p.premiados[0] && this.open(p.premiados[0].id)), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'premios', ids }) }].filter(Boolean),
       empty: { module: 'Ainda não há prêmios.', filter: 'Nenhum prêmio corresponde aos filtros.' },
     };
   };
@@ -341,7 +341,7 @@ export function install(App, K) {
         { key: 'status', label: 'Status', w: 110, def: true, get: c => c.status, cell: c => T(c.status === 'Ativo' ? 'Ativa' : 'Inativa'), exp: c => c.status === 'Ativo' ? 'Ativa' : 'Inativa', desc: 'Status.' },
       ],
       filters: [{ key: 'resp', label: 'Responsável', type: 'list', options: () => [...new Set(db.comunidades.map(c => c.responsavel))], get: c => c.responsavel }],
-      views: null, create: can.edit ? { label: 'Nova comunidade', onClick: () => this.dialog('comunidadeForm', {}) } : null, open: c => this.open(c.id), rowActions: null, bulk: [],
+      views: null, create: can.edit ? { label: 'Nova comunidade', onClick: () => this.dialog('comunidadeForm', {}) } : null, open: c => this.open(c.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'comunidades', ids }) }].filter(Boolean),
       empty: { module: 'Ainda não há comunidades.', filter: 'Nenhuma comunidade corresponde aos filtros.' },
     };
   };
@@ -385,12 +385,12 @@ export function install(App, K) {
       ],
       create: null, open: f => this.open(f.empresaId, { tab: 'financeiro' }),
       rowActions: f => [{ label: 'Ver empresa', icon: 'eye', onClick: () => this.open(f.empresaId, { tab: 'financeiro' }) }, can.edit && { label: 'Editar valor', icon: 'pencil', onClick: () => this.dialog('financeiro', { eid: f.empresaId, id: f.id }) }].filter(Boolean),
-      bulk: [],
+      bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'financeiro', ids }) }].filter(Boolean),
       empty: { module: 'Ainda não há dados financeiros. Cadastre na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
     };
   };
   P.cfg_solucoes = function () {
-    const db = this.db, X = this.X; const e = s => X.emp.get(s.empresaId) || {};
+    const db = this.db, X = this.X, can = this.can; const e = s => X.emp.get(s.empresaId) || {};
     return {
       key: 'solucoes', title: 'Soluções', file: 'solucoes', sing: 'solução', plur: 'soluções', scope: false,
       rows: () => db.solucoes.filter(s => s.status === 'Ativo' && e(s).status === 'Ativo'), search: s => [s.nome], defaultSort: [{ key: 'nome', dir: 'asc' }],
@@ -406,7 +406,7 @@ export function install(App, K) {
         { key: 'empresa', label: 'Empresa', type: 'list', options: () => [...new Set(db.solucoes.map(s => e(s).nome).filter(Boolean))].sort(), get: s => e(s).nome },
         { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: s => e(s).pais },
       ],
-      views: null, create: null, open: s => this.open(s.empresaId, { tab: 'solucoes' }), rowActions: null, bulk: [],
+      views: null, create: null, open: s => this.open(s.empresaId, { tab: 'solucoes' }), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'solucoes', ids }) }, can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }].filter(Boolean),
       empty: { module: 'Ainda não há soluções. Cadastre na aba Soluções da empresa.', filter: 'Nenhuma solução corresponde aos filtros.' },
     };
   };
