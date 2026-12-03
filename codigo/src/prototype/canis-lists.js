@@ -202,7 +202,7 @@ export function install(App, K) {
 
   // ---------- Revisão (6.10) ----------
   P.cfg_revisao = function () {
-    const X = this.X, db = this.db;
+    const X = this.X, db = this.db, can = this.can;
     const rows = [...db.pessoas.map(p => ({ id: p.id, rec: p, mod: 'Pessoas', name: this.pname(p) })), ...db.empresas.map(e => ({ id: e.id, rec: e, mod: 'Empresas', name: e.nome }))]
       .filter(r => r.rec.status === 'Ativo' && ['critico', 'atencao'].includes((X.h.get(r.id) || {}).level)).map(r => ({ ...r, status: 'Ativo', h: X.h.get(r.id) }));
     const probs = r => r.h.problems.filter(p => p.level !== 'info');
@@ -215,14 +215,14 @@ export function install(App, K) {
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
         { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
-        { key: 'acoes', label: 'Ações rápidas', w: 330, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
+        { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
       ],
       filters: [
         { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas'], get: r => r.mod },
         { key: 'nivel', label: 'Nível', type: 'list', options: ['Crítico', 'Atenção'], get: r => lvlLabel(r.h) },
         { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].filter(k => C.PROB[k].level !== 'info').map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
       ],
-      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: [],
+      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: can.edit ? [{ label: 'Confirmar dados', icon: 'circleCheck', onClick: ids => this.confirmarVarios(ids) }, { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }] : [], // seleção como no Laika
       probMenu: true,
       // Como no Laika (D-59): abas por módulo, com a quantidade, no lugar da coluna Módulo e dos botões por nível e por tipo
       summary: () => {

@@ -296,6 +296,12 @@ export class App {
     this.mutate(() => { r.verificadoEm = C.nowISO(); r.verificadoPor = this.user; this.log(code, 'Confirmou dados', 'Verificado em atualizado, sem alterar dados'); });
     this.toast('Dados confirmados.'); this.closePop();
   }
+  confirmarVarios(codes) { // ação em lote da Revisão: atualiza a verificação, sem alterar dados
+    const list = codes.map(c => this.rec(c)).filter(Boolean); if (!list.length) return; const now = C.nowISO();
+    const undo = this.mutate(() => { for (const r of list) { r.verificadoEm = now; r.verificadoPor = this.user; this.log(r.id, 'Confirmou dados', 'Verificado em atualizado, sem alterar dados'); } });
+    for (const m of ['revisao', 'pessoas', 'empresas']) { const s = this.ls_(m); s.sel = new Set(); s.selAll = false; }
+    this.toast(list.length === 1 ? 'Dados confirmados.' : 'Dados de ' + list.length + ' registros confirmados.', { undo });
+  }
   setStatus(codes, to, motivo) {
     const list = codes.map(c => this.rec(c)).filter(Boolean); if (!list.length) return;
     const undo = this.mutate(() => {
