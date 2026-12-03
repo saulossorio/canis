@@ -163,6 +163,7 @@ export const PROB = {
   empStatus: { label: 'Empresa do vínculo arquivada ou inativa', level: 'atencao', actions: ['trocar', 'desvincular'] },
   dominio: { label: 'Domínio do e-mail diferente da empresa', level: 'atencao', actions: ['editar'] },
   funcao: { label: 'E-mail de função', level: 'atencao', actions: ['editar'] },
+  relEmp: { label: 'Relacionamento que a empresa não tem', level: 'critico', actions: ['editar'] },
   dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['abrirDup', 'naoDup'] },
   identND: { label: 'Identificação não disponível', level: 'atencao', actions: ['editar'] },
   semIdent: { label: 'Sem identificação', level: 'atencao', actions: ['editar'] },
@@ -175,7 +176,7 @@ export const PROB = {
   finAno: { label: 'Ano inválido', level: 'critico', actions: ['editarFin'] },
   finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
-export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
+export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
 export const PROB_EMPRESA = ['nunca', 'verif4', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semContatos'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Info', rank: 1 } };
@@ -190,6 +191,8 @@ function verifProblems(rec, lim, pr) {
   if (age > lim.critico) pr.push(mk('verif4', 'Última verificação em ' + fmtDate(rec.verificadoEm) + ', há ' + fmtInt(age) + ' dias.'));
   else if (age >= lim.atencao) pr.push(mk('verif2', 'Última verificação em ' + fmtDate(rec.verificadoEm) + ', há ' + fmtInt(age) + ' dias.'));
 }
+/* RN-PES-012: relacionamentos da pessoa que a empresa do vínculo atual não tem. Sem acentos nem maiúsculas */
+export function relFaltando(rels, e) { const tem = new Set((e.relacionamento || []).map(norm)); return (rels || []).filter(r => !tem.has(norm(r))); }
 export function healthPessoa(p, X) {
   const pr = []; verifProblems(p, X.lim, pr);
   if (p.afiliacao === 'pendente') pr.push(mk('pendente', 'A pessoa não tem empresa nem a marcação Sem empresa.'));
@@ -197,6 +200,7 @@ export function healthPessoa(p, X) {
   if (bad) pr.push(mk('legado', 'Campo ' + bad + ' fora das regras, vindo da migração.'));
   const v = X.vinc(p.id); const e = v && X.emp(v.empresaId);
   if (e && (e.status === 'Arquivado' || e.status === 'Inativo')) pr.push({ ...mk('empStatus', e.nome + (e.status === 'Arquivado' ? ' está arquivada.' : ' está inativa.')), label: e.status === 'Arquivado' ? 'Empresa do vínculo arquivada' : 'Empresa do vínculo inativa' });
+  { const falta = e ? relFaltando(p.relacionamento, e) : []; if (falta.length) pr.push(mk('relEmp', 'A ' + e.nome + ' não tem ' + falta.join(', ') + '. Tire da pessoa ou acrescente na empresa.')); } // RN-PES-012
   const dom = domainOf(p.email), local = localOf(p.email);
   const pessoal = X.pessoais.has(dom);
   const autorizado = pessoal && (!!p.emailPessoal || !!(e && (e.dominiosAutorizados || []).some(d => d.dominio === dom)));

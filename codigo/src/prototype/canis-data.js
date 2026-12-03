@@ -89,13 +89,13 @@ const EMP = [
 
 // code, nome, sobrenome, e-mail, empresa ('sem' | 'pend'), cargo, tipo, nível, verificado, extra
 const PES = [
-  ['PES-000123', 'Ana', 'Souza', 'ana.souza@acmeenergia.example', 'EMP-000045', 'Diretora de Tecnologia', 'CIO', '1', '2026-08-12T14:32', { inicio: '2021-01-04', linkedin: 'https://www.linkedin.com/in/ana-souza-exemplo', siriusId: '10482', verificadoPor: 'Lia Campos', atualizadoEm: '2026-08-12T14:32', atualizadoPor: 'Lia Campos', emailsAnteriores: [{ email: 'ana.souza@gamaseguros.example', ate: '2020-12-18' }] }],
-  ['PES-000124', 'Bruno', 'Lima', 'bruno.lima@acmeenergia.example', 'EMP-000045', 'Diretor Financeiro', 'CFO', '1', '2025-02-03', { inicio: '2019-03-01' }],
+  ['PES-000123', 'Ana', 'Souza', 'ana.souza@acmeenergia.example', 'EMP-000045', 'Diretora de Tecnologia', 'CIO', '1', '2026-08-12T14:32', { relacionamento: ['Evento'], inicio: '2021-01-04', linkedin: 'https://www.linkedin.com/in/ana-souza-exemplo', siriusId: '10482', verificadoPor: 'Lia Campos', atualizadoEm: '2026-08-12T14:32', atualizadoPor: 'Lia Campos', emailsAnteriores: [{ email: 'ana.souza@gamaseguros.example', ate: '2020-12-18' }] }],
+  ['PES-000124', 'Bruno', 'Lima', 'bruno.lima@acmeenergia.example', 'EMP-000045', 'Diretor Financeiro', 'CFO', '1', '2025-02-03', { relacionamento: ['Evento', 'Patrocinador'], inicio: '2019-03-01' }],
   ['PES-000125', 'Carla', 'Mendes', 'carla.mendes@acmeenergia.example', 'EMP-000045', 'Gerente de Infraestrutura', 'Gerente', '3', '2024-03-15'],
   ['PES-000126', 'Diego', 'Rocha', 'diego.rocha@acmeenergia.example', 'EMP-000045', 'Coordenador de Dados', 'Coordenador', null, null, { siriusId: '20417' }],
   ['PES-000130', 'Ricardo', 'Barros', 'ricardo.barros@betacloud.example', 'EMP-000046', 'Diretor Comercial', 'Diretor', '2', '2026-09-05', { origem: 'Manual', criadoEm: '2026-03-12T10:40' }],
   ['PES-000131', 'Marina', 'Alves', 'contato@betacloud.example', 'EMP-000046', 'Analista de Marketing', 'Outro', null, '2026-01-10'],
-  ['PES-000140', 'Carlos', 'Dias', 'carlos.dias@gamaseguros.example', 'EMP-000047', 'Superintendente de TI', 'CIO', '1', '2026-07-22'],
+  ['PES-000140', 'Carlos', 'Dias', 'carlos.dias@gamaseguros.example', 'EMP-000047', 'Superintendente de TI', 'CIO', '1', '2026-07-22', { relacionamento: ['Evento', 'Patrocinador'] }],
   ['PES-000141', 'Carlos', 'Dias', 'cdias@gamaseguros.example', 'EMP-000047', 'Gerente de Sistemas', 'Gerente', '3', '2026-07-22'],
   ['PES-000150', 'Felipe', 'Araújo', 'felipe.araujo@deltasaude.example', 'EMP-000048', 'CTO', 'CTO', '1', '2026-05-18', { inicio: '2020-08-03' }],
   ['PES-000160', 'Pedro', 'Santos', 'pedro.santos@fenixgrupo.example', 'EMP-000049', 'Diretor de TI', 'Diretor', '2', '2026-04-30'],
@@ -233,7 +233,7 @@ export function seed() {
       idioma: x.idioma || 'Português', alcance: x.alcance || 'Nacional', email, emailsAnteriores: x.emailsAnteriores || [],
       telefone: 'telefone' in x ? x.telefone : (dd ? '+55' + dd + '30000' + code.slice(-3) : null),
       celular: 'celular' in x ? x.celular : (dd ? '+55' + dd + '990000' + code.slice(-3) : null),
-      linkedin: x.linkedin || '', afiliacao: emp === 'sem' ? 'sem' : emp === 'pend' ? 'pendente' : 'empresa',
+      relacionamento: x.relacionamento || [], linkedin: x.linkedin || '', afiliacao: emp === 'sem' ? 'sem' : emp === 'pend' ? 'pendente' : 'empresa',
       naoContatar: x.naoContatar || null, emailPessoal: x.emailPessoal || null, resumo: '',
       status: x.status || 'Ativo', statusMotivo: x.statusMotivo || null, statusAnterior: x.statusAnterior || null,
       arquivadoEm: x.arquivadoEm || null, arquivadoPor: x.arquivadoPor || null,

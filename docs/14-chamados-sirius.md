@@ -2469,7 +2469,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-28, Q-21): Evento, Patrocinador, Fornecedor e Parceiro, um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012), e cada relacionamento da pessoa precisa existir na empresa. O Laika já aplica. O protótipo tem vários por empresa desde a 0.7.5; o relacionamento da pessoa ainda falta nele.
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, no Laika · **Por quê:** Decidido em 20/10/2026 (D-28, Q-21): Evento, Patrocinador, Fornecedor e Parceiro, um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012), e cada relacionamento da pessoa precisa existir na empresa. O Laika já aplica. O protótipo tem vários por empresa desde a 0.7.5 e o relacionamento da pessoa, conferido com a empresa, desde a 0.7.9.
 
 **Problema:** A lista de relacionamentos tem valores obsoletos, e nenhuma regra liga o relacionamento da empresa ao tipo de pessoa cadastrada nela.
 

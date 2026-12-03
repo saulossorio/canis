@@ -103,14 +103,14 @@ export function install(App, K) {
   };
 
   // ---------- Pessoa: formulário (6.4) ----------
-  const blankP = () => ({ nome: '', sobrenome: '', genero: '', saudacao: 'Prezado(a)', saudAuto: true, idioma: '', alcance: '', email: '', telPais: 'Brasil', tel: '', celPais: 'Brasil', cel: '', linkedin: '', afiliacao: null, empresaId: null, empresaQ: '', cargo: '', tipo: '', nivel: '', inicio: '', fimAnterior: today(), nc: false, ncData: today(), ncOrigem: '', ncMotivo: '', autorizar: false, justificativa: '', resumo: '' });
+  const blankP = () => ({ relacionamento: [], nome: '', sobrenome: '', genero: '', saudacao: 'Prezado(a)', saudAuto: true, idioma: '', alcance: '', email: '', telPais: 'Brasil', tel: '', celPais: 'Brasil', cel: '', linkedin: '', afiliacao: null, empresaId: null, empresaQ: '', cargo: '', tipo: '', nivel: '', inicio: '', fimAnterior: today(), nc: false, ncData: today(), ncOrigem: '', ncMotivo: '', autorizar: false, justificativa: '', resumo: '' });
   P.newPessoa = function (pre = {}) {
     const v = blankP(); if (pre.empresaId) { v.afiliacao = 'empresa'; v.empresaId = pre.empresaId; v.empresaQ = this.X.emp.get(pre.empresaId).nome; }
     this.pushForm('pessoa', this.newF('pessoa', v, { mode: 'create' }), 'nome');
   };
   P.editPessoa = function (pid) {
     const p = this.rec(pid), vin = this.X.vinc.get(pid), v = blankP(); const tel = C.splitE164(p.telefone), cel = C.splitE164(p.celular);
-    Object.assign(v, { nome: p.nome, sobrenome: p.sobrenome, genero: p.genero || '', saudacao: p.saudacao || 'Prezado(a)', saudAuto: false, idioma: p.idioma || '', alcance: p.alcance || '', email: p.email, telPais: tel.pais, tel: C.fmtNational(tel.pais, tel.num), celPais: cel.pais, cel: C.fmtNational(cel.pais, cel.num), linkedin: p.linkedin || '', afiliacao: p.afiliacao === 'pendente' ? null : p.afiliacao, resumo: p.resumo || '', nc: !!p.naoContatar });
+    Object.assign(v, { relacionamento: (p.relacionamento || []).slice(), nome: p.nome, sobrenome: p.sobrenome, genero: p.genero || '', saudacao: p.saudacao || 'Prezado(a)', saudAuto: false, idioma: p.idioma || '', alcance: p.alcance || '', email: p.email, telPais: tel.pais, tel: C.fmtNational(tel.pais, tel.num), celPais: cel.pais, cel: C.fmtNational(cel.pais, cel.num), linkedin: p.linkedin || '', afiliacao: p.afiliacao === 'pendente' ? null : p.afiliacao, resumo: p.resumo || '', nc: !!p.naoContatar });
     if (p.naoContatar) Object.assign(v, { ncData: C.fmtDate(p.naoContatar.data), ncOrigem: p.naoContatar.origem, ncMotivo: p.naoContatar.motivo });
     if (vin) Object.assign(v, { empresaId: vin.empresaId, empresaQ: this.X.emp.get(vin.empresaId).nome, cargo: vin.cargo || '', tipo: vin.tipo || '', nivel: vin.nivel || '', inicio: vin.inicio ? C.fmtDate(vin.inicio) : '' });
     this.pushForm('pessoa', this.newF('pessoa', v, { mode: 'edit', id: pid, oldEmp: vin ? vin.empresaId : null, oldVinc: vin ? vin.id : null }), 'nome');
@@ -118,6 +118,7 @@ export function install(App, K) {
   P.val_pessoa = function (F) {
     const v = F.v, errs = {}, warns = {}, X = this.X, can = this.can, others = this.db.pessoas.filter(p => p.id !== F.id), p0 = F.id ? this.rec(F.id) : null;
     const e1 = C.validateName(v.nome, 'Nome'); if (e1) errs.nome = { text: e1 };
+    { const em_ = v.afiliacao === 'empresa' && v.empresaId ? X.emp.get(v.empresaId) : null, falta = em_ ? C.relFaltando(v.relacionamento, em_) : []; if (falta.length) errs.relacionamento = { text: (em_.relacionamento || []).length ? 'A ' + em_.nome + ' não tem o relacionamento ' + falta.join(', ') + '. Tire da pessoa ou acrescente na empresa.' : 'A ' + em_.nome + ' ainda não tem relacionamento. Acrescente na empresa antes.' }; } // RN-PES-012
     const e2 = C.validateName(v.sobrenome, 'Sobrenome'); if (e2) errs.sobrenome = { text: e2 };
     const em = v.email.trim().toLowerCase(), dom = C.domainOf(em), local = C.localOf(em);
     const emp = v.afiliacao === 'empresa' && v.empresaId ? X.emp.get(v.empresaId) : null;
@@ -179,6 +180,7 @@ export function install(App, K) {
           isE && { key: 'empresa', label: 'Empresa', req: true, kind: 'combo', qKey: 'empresaQ', w: 'lg', ...this.empresaCombo(F, 'empresa', 'empresaQ') },
           isE && { key: 'cargo', label: 'Cargo', req: true, w: 'lg', max: 120, help: 'O cargo como a pessoa o descreve.' },
           isE && { key: 'tipo', label: 'Tipo de cargo', kind: 'select', w: 'md', options: opts(this.lv('tipoCargo'), '—'), help: 'Função padronizada, usada em filtros e listas.' },
+          isE && { key: 'relacionamento', label: 'Relacionamento', kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Opcional. Cada relacionamento da pessoa precisa existir na empresa dela: numa empresa só de Evento, a pessoa não pode ser Patrocinador.' },
           isE && { key: 'nivel', label: 'Nível', kind: 'select', w: 'md', options: opts(['1', '2', '3'].map(x => ({ value: x, label: D.NIVEL_LABEL[x] })), '—'), help: 'Hierarquia: 1 C-level, 2 Diretoria, 3 Gerência.' },
           isE && { key: 'inicio', label: 'Início do vínculo', kind: 'date', w: 'md' },
           changed && { key: 'fimAnterior', label: v.afiliacao === 'empresa' ? 'Fim do vínculo anterior' : 'Fim do vínculo', req: true, kind: 'date', w: 'md' },
@@ -200,7 +202,7 @@ export function install(App, K) {
   P.save_pessoa = function (F, o) {
     const v = F.v, now = C.nowISO(), u = this.user; const lnk = v.linkedin.trim() ? C.normLinkedIn(v.linkedin, 'in').value : '';
     const nc = v.nc ? { data: C.parseBR(v.ncData), origem: v.ncOrigem.trim(), motivo: v.ncMotivo.trim(), por: u } : null;
-    const dados = { nome: v.nome.trim(), sobrenome: v.sobrenome.trim(), genero: v.genero || null, saudacao: v.saudacao, idioma: v.idioma || null, alcance: v.alcance || null, email: v.email.trim(), telefone: phoneOf(v.telPais, v.tel), celular: phoneOf(v.celPais, v.cel), linkedin: lnk, resumo: v.resumo.trim() };
+    const dados = { nome: v.nome.trim(), sobrenome: v.sobrenome.trim(), genero: v.genero || null, saudacao: v.saudacao, idioma: v.idioma || null, alcance: v.alcance || null, email: v.email.trim(), telefone: phoneOf(v.telPais, v.tel), celular: phoneOf(v.celPais, v.cel), linkedin: lnk, resumo: v.resumo.trim(), relacionamento: v.afiliacao === 'empresa' ? v.relacionamento.slice() : [] };
     const vinc = v.afiliacao === 'empresa' ? { empresaId: v.empresaId, cargo: v.cargo.trim(), tipo: v.tipo || null, nivel: v.nivel || null, inicio: C.parseBR(v.inicio) || null } : null;
     if (F.mode === 'create') {
       const pid = this.code('PES');
@@ -214,11 +216,11 @@ export function install(App, K) {
       return;
     }
     const p = this.rec(F.id), X = this.X; const oldV = F.oldVinc ? this.db.vinculos.find(x => x.id === F.oldVinc) : null;
-    const LBL = { nome: 'Nome', sobrenome: 'Sobrenome', genero: 'Gênero', saudacao: 'Saudação', idioma: 'Idioma', alcance: 'Alcance', email: 'E-mail', telefone: 'Telefone comercial', celular: 'Celular', linkedin: 'LinkedIn', resumo: 'Resumo' };
+    const LBL = { relacionamento: 'Relacionamento', nome: 'Nome', sobrenome: 'Sobrenome', genero: 'Gênero', saudacao: 'Saudação', idioma: 'Idioma', alcance: 'Alcance', email: 'E-mail', telefone: 'Telefone comercial', celular: 'Celular', linkedin: 'LinkedIn', resumo: 'Resumo' };
     const PRINC = ['nome', 'sobrenome', 'email', 'telefone', 'celular', 'linkedin'];
     let any = false, principal = false;
     this.mutate(() => {
-      for (const k of Object.keys(dados)) { const a = p[k] ?? null, b = dados[k] ?? null; if ((a || null) !== (b || null)) { any = true; if (PRINC.includes(k)) principal = true; const fmt = x => (k === 'telefone' || k === 'celular') ? C.fmtPhone(x) : (x || ''); this.log(p.id, 'Editou', '', LBL[k], fmt(a), fmt(b)); if (k === 'email') p.emailsAnteriores = [...(p.emailsAnteriores || []), { email: a, ate: C.todayISO() }]; p[k] = b; } }
+      for (const k of Object.keys(dados)) { const arrK = Array.isArray(dados[k]), a = arrK ? ((p[k] || []).join(', ') || null) : (p[k] ?? null), b = arrK ? (dados[k].join(', ') || null) : (dados[k] ?? null); if ((a || null) !== (b || null)) { any = true; if (PRINC.includes(k)) principal = true; const fmt = x => (k === 'telefone' || k === 'celular') ? C.fmtPhone(x) : (x || ''); this.log(p.id, 'Editou', '', LBL[k], fmt(a), fmt(b)); if (k === 'email') p.emailsAnteriores = [...(p.emailsAnteriores || []), { email: a, ate: C.todayISO() }]; p[k] = arrK ? dados[k].slice() : b; } }
       const fimAnt = C.parseBR(v.fimAnterior) || C.todayISO();
       if (oldV) {
         if (vinc && vinc.empresaId === oldV.empresaId) { for (const [k, l] of [['cargo', 'Cargo'], ['tipo', 'Tipo de cargo'], ['nivel', 'Nível'], ['inicio', 'Início do vínculo']]) if ((oldV[k] || null) !== (vinc[k] || null)) { any = true; if (k === 'cargo') principal = true; this.log(p.id, 'Editou o vínculo', '', l, k === 'inicio' ? C.fmtDate(oldV[k]) : oldV[k] || '', k === 'inicio' ? C.fmtDate(vinc[k]) : vinc[k] || ''); oldV[k] = vinc[k]; } }
