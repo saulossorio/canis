@@ -525,7 +525,7 @@ export function CanisView({ v }: { v: any }) {
                                           {" "}
                                           {c?.sub ? (
                                             <>
-                                              <div style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "marginTop": "1px", "overflow": "hidden", "textOverflow": "ellipsis", "whiteSpace": "nowrap"}}>
+                                              <div className="canis-sub" style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "marginTop": "1px", "overflow": "hidden", "textOverflow": "ellipsis", "whiteSpace": "nowrap"}}>
                                                 {txt(c?.sub)}
                                               </div>
                                             </>
@@ -1899,7 +1899,7 @@ export function CanisView({ v }: { v: any }) {
                                                       {" "}
                                                       {c?.sub ? (
                                                         <>
-                                                          <div style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "marginTop": "1px"}}>
+                                                          <div className="canis-sub" style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "marginTop": "1px"}}>
                                                             {txt(c?.sub)}
                                                           </div>
                                                         </>

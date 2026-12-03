@@ -45,3 +45,7 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-dcard-b .table td { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .canis-dups-pager { width: 100%; max-width: calc(var(--size-content) + 112px); margin-inline: auto; padding: 8px 56px; border-top: 1px solid var(--border-soft); }
 @media (max-width: 760px) { .canis-dups { padding-left: 16px; padding-right: 16px; } .canis-dups-pager { padding-left: 16px; padding-right: 16px; } }
+
+/* Célula com duas linhas (nome e código, data e motivo): a linha cresce com 8 px em cima e embaixo, como .cell-main no Grin */
+.table td:has(.canis-sub), td:has(> .canis-sub) { padding-top: 8px; padding-bottom: 8px; }
+.canis-sub { margin-top: 2px !important; line-height: var(--leading-tight); }
