@@ -136,6 +136,8 @@ Só no Claude Code, nesta pasta. Desde 23/10/2026, por decisão do dono do produ
 
 ## 7. Próximos passos
 
+Decisão do dono do produto em 04/12/2026: o Canis segue em fase de teste, só no GitHub (código e Pages), com dados fictícios. Servidor e banco ficam para depois; se um dia precisar, o dono do produto tem hospedagem na Hostinger (plano a confirmar).
+
 0. Grin (D-59): etapas seguintes, tela por tela, separando o que o Grin já tem, o que pode ir para o Grin e o que fica só no Canis, discutido antes com o dono do produto.
    Chamados decididos que faltavam no protótipo (03/12/2026): "é qualquer de" no filtro de texto e país da empresa no catálogo de soluções entraram na 0.8.1, e o aviso "Empresa sem CIO" (RN-EMP-012, só o tipo de cargo CIO conta) na 0.8.2. Seguem abertos: formulários e diálogos no estilo do Grin, os 8 recursos do Canis que podem ir para o Grin, e na lacuna L-03 o CIO temporário, a TI terceirizada e a recuperação judicial.
    Formulários no Grin (04/12/2026, versão 0.8.3): Pessoa e Empresa na gaveta do Grin (480 px) e campos de formulários e diálogos com as classes do Grin (D-59 item 23). Diálogos com as medidas do Grin (480 px) na 0.8.4 (D-59 item 24). Próximo: a conversa sobre os 8 recursos do Canis que podem ir para o Grin.
