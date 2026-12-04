@@ -37,6 +37,7 @@ export const st = {
   tone: t => TONES[t],
   disabled: { opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' },
 };
+export const TONE = { critico: 'crit', atencao: 'warn', info: 'info' };
 export const LEVEL_ICON = { critico: 'circleAlert', atencao: 'triangleAlert', info: 'info' };
 
 // ---------- ícones Lucide ----------
@@ -233,7 +234,7 @@ export class App {
   healthPop(e, code, pin) { if (e && e.stopPropagation) e.stopPropagation(); clearTimeout(this._tipT); this.pop = { kind: 'health', style: this.anchor(e, 340), code, hover: !pin }; this.render(); if (pin) setTimeout(() => { const b = document.querySelector('[data-pop-first]'); if (b) b.focus(); }, 30); }
 
   // ---------- calendário ----------
-  openCal(e, iso, onPick) { if (e && e.stopPropagation) e.stopPropagation(); const d = iso || C.todayISO(); this.cal = { style: this.anchor(e, 280, true), y: +d.slice(0, 4), m: +d.slice(5, 7) - 1, value: iso, onPick }; this.render(); }
+  openCal(e, iso, onPick) { if (e && e.stopPropagation) e.stopPropagation(); const d = iso || C.todayISO(); this.cal = { style: this.anchor(e, 320, true), y: +d.slice(0, 4), m: +d.slice(5, 7) - 1, value: iso, onPick }; this.render(); }
   calVM() {
     if (!this.cal) return { show: false };
     const c = this.cal, MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -241,7 +242,7 @@ export class App {
     for (let i = 0; i < first; i++) wk.push({ label: '', blank: true, style: { width: '32px', height: '32px' } });
     for (let d = 1; d <= days; d++) {
       const iso = c.y + '-' + C.pad(c.m + 1) + '-' + C.pad(d), selected = iso === c.value, today = iso === C.todayISO();
-      wk.push({ label: String(d), aria: C.fmtDate(iso), onClick: () => { const fn = c.onPick; this.cal = null; fn(iso); }, style: { ...st.btn(selected ? 'primary' : 'ghost', 'iconSm'), width: '32px', height: '32px', fontWeight: today ? 700 : 400, textDecoration: today && !selected ? 'underline' : 'none' } });
+      wk.push({ label: String(d), aria: C.fmtDate(iso), today, selected, onClick: () => { const fn = c.onPick; this.cal = null; fn(iso); } }); // Grin (D-59): .calendar-day, hoje com aria-current e escolhido com aria-selected
       if (wk.length === 7) { weeks.push({ days: wk }); wk = []; }
     }
     if (wk.length) weeks.push({ days: wk });
@@ -388,20 +389,21 @@ export class App {
     if (!L) return null; if (key !== 'abrirDup' && !this.can.edit) return null;
     return { label: L[0], icon: this.Is[L[1]], style: st.btn('outline', 'xs'), onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); this.pop = null; L[2](); }, title: L[0] + ': ' + name };
   }
+  // Grin (D-59, versão 0.8.6): indicador de saúde do Grin (.health e .health-list); nível do Canis → tom do Grin
   healthVM(code, opts = {}) {
     const h = this.X.h.get(code); if (!h || !h.level) return null;
-    const [fg, bg, bd] = st.tone(h.level);
     return { label: C.LEVELS[h.level].label, icon: this.Is[LEVEL_ICON[h.level]], aria: 'Saúde: ' + C.LEVELS[h.level].label + '. ' + h.problems.length + (h.problems.length === 1 ? ' problema' : ' problemas') + '. Pressione Enter para ver.', // Grin (D-59), como no Laika: na tabela, o nível é só ícone e texto na cor dele; no cabeçalho do registro (big), selo com fundo
-      style: opts.big ? { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '24px', padding: '0 10px', borderRadius: 'var(--radius-pill)', border: '1px solid ' + bd, background: bg, color: fg, fontSize: 'var(--text-sm)', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' } : { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '24px', padding: 0, border: 0, background: 'transparent', color: fg, fontSize: 'var(--text-sm)', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }, onEnter: e => this.healthPop(e, code), onLeave: () => this.untip(), onClick: e => this.healthPop(e, code, true) };
+      cls: opts.big ? 'badge ' + TONE[h.level] : 'health ' + TONE[h.level], onEnter: e => this.healthPop(e, code), onLeave: () => this.untip(), onClick: e => this.healthPop(e, code, true) };
   }
   popVM() {
     const p = this.pop; if (!p) return { show: false };
     const base = { show: true, style: { ...p.style, zIndex: 90 }, catcher: !p.hover, onCatch: () => this.closePop(), onEnter: () => { clearTimeout(this._tipT); if (this.pop) this.pop.inside = true; }, onLeave: () => { if (this.pop) this.pop.inside = false; this.untip(); } };
     if (p.kind === 'tip') return { ...base, isTip: true, lines: p.lines };
+    if (p.kind === 'health') base.style = { ...base.style, padding: '8px', width: 'min(360px, calc(100vw - 24px))' };
     if (p.kind === 'health') {
       const h = this.X.h.get(p.code); if (!h || !h.level) return { show: false };
       let first = true;
-      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code) + ' · ' + p.code, problems: h.problems.map(pr => { const [fg] = st.tone(pr.level); return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, icon: this.Is[LEVEL_ICON[pr.level]], iconStyle: { color: fg, display: 'inline-flex', marginTop: '2px' }, actions: pr.actions.map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
+      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code) + ' · ' + p.code, problems: h.problems.map(pr => { return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, tone: TONE[pr.level], icon: this.Is[LEVEL_ICON[pr.level]], actions: pr.actions.map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
     }
     if (p.kind === 'menu') {
       let first = true;

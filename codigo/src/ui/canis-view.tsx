@@ -379,7 +379,7 @@ export function CanisView({ v }: { v: any }) {
                                       </span>
                                       {col?.sortN ? (
                                         <>
-                                          <span style={{"fontSize": ".625rem", "fontWeight": "700"}}>
+                                          <span className="sort-order">
                                             {txt(col?.sortN)}
                                           </span>
                                         </>
@@ -419,9 +419,9 @@ export function CanisView({ v }: { v: any }) {
                             <>
                               {arr(v.L?.skel).map((sk, $index: number) => (
                                 <Fragment key={$index}>
-                                  <tr>
-                                    <td colSpan={99} style={{"padding": "13px 16px", "borderBottom": "1px solid var(--border-soft)"}}>
-                                      <div style={sx(`height: 12px; width: ${str(sk?.w)}; border-radius: 6px; background: var(--muted); animation: canis-pulse 1.2s ease-in-out infinite`)} />
+                                  <tr className="skeleton" aria-hidden="true">
+                                    <td colSpan={99}>
+                                      <span className="skeleton" style={{ width: str(sk?.w) }} />
                                     </td>
                                   </tr>
                                 </Fragment>
@@ -452,7 +452,7 @@ export function CanisView({ v }: { v: any }) {
                                             {" "}
                                             {c?.health ? (
                                               <>
-                                                <button type="button" aria-label={c?.health?.aria} onMouseEnter={c?.health?.onEnter} onMouseLeave={c?.health?.onLeave} onFocus={c?.health?.onEnter} onBlur={c?.health?.onLeave} onClick={c?.health?.onClick} style={sx(c?.health?.style)}>
+                                                <button type="button" aria-label={c?.health?.aria} onMouseEnter={c?.health?.onEnter} onMouseLeave={c?.health?.onLeave} onFocus={c?.health?.onEnter} onBlur={c?.health?.onLeave} onClick={c?.health?.onClick} className={c?.health?.cls}>
                                                   {txt(c?.health?.icon)}
                                                   <span>
                                                     {txt(c?.health?.label)}
@@ -894,7 +894,7 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {ly?.hd?.health ? (
                           <>
-                            <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} style={sx(ly?.hd?.health?.style)}>
+                            <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} className={ly?.hd?.health?.cls} style={{"cursor": "pointer"}}>
                               {txt(ly?.hd?.health?.icon)}
                               <span>
                                 {txt(ly?.hd?.health?.label)}
@@ -1244,7 +1244,7 @@ export function CanisView({ v }: { v: any }) {
                                                 <div id={fd?.listId} role="listbox" className="combobox-list">
                                                   {arr(fd?.options).map((op, $index: number) => (
                                                     <Fragment key={$index}>
-                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={op?.active ? "combobox-option active" : "combobox-option"} style={sx(op?.style)}>
+                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={`combobox-option${op?.active ? " active" : ""}${op?.create ? " combobox-create" : ""}`}>
                                                         {op?.icon ? (
                                                           <>
                                                             <span style={{"display": "inline-flex", "marginTop": "2px"}}>
@@ -1283,8 +1283,8 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isPhone ? (
                                         <>
-                                          <div style={{"display": "flex", "gap": "8px"}}>
-                                            <select aria-label={fd?.paisLabel} value={fd?.pais ?? ""} onChange={fd?.onPais} className="select" style={sx(fd?.selStyle)}>
+                                          <div className="phone-field">
+                                            <select aria-label={fd?.paisLabel} value={fd?.pais ?? ""} onChange={fd?.onPais} className="select">
                                               {arr(fd?.paises).map((o, $index: number) => (
                                                 <Fragment key={$index}>
                                                   <option value={o?.value ?? ""} label={o?.label} />
@@ -1478,7 +1478,7 @@ export function CanisView({ v }: { v: any }) {
                                                 <div id={fd?.listId} role="listbox" className="combobox-list">
                                                   {arr(fd?.options).map((op, $index: number) => (
                                                     <Fragment key={$index}>
-                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={op?.active ? "combobox-option active" : "combobox-option"} style={sx(op?.style)}>
+                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={`combobox-option${op?.active ? " active" : ""}${op?.create ? " combobox-create" : ""}`}>
                                                         <div style={{"minWidth": "0"}}>
                                                           <div>
                                                             {txt(op?.label)}
@@ -1825,7 +1825,7 @@ export function CanisView({ v }: { v: any }) {
                                                         {" "}
                                                         {c?.health ? (
                                                           <>
-                                                            <button type="button" aria-label={c?.health?.aria} onMouseEnter={c?.health?.onEnter} onMouseLeave={c?.health?.onLeave} onFocus={c?.health?.onEnter} onBlur={c?.health?.onLeave} onClick={c?.health?.onClick} style={sx(c?.health?.style)}>
+                                                            <button type="button" aria-label={c?.health?.aria} onMouseEnter={c?.health?.onEnter} onMouseLeave={c?.health?.onLeave} onFocus={c?.health?.onEnter} onBlur={c?.health?.onLeave} onClick={c?.health?.onClick} className={c?.health?.cls}>
                                                               {txt(c?.health?.icon)}
                                                               <span>
                                                                 {txt(c?.health?.label)}
@@ -2247,61 +2247,28 @@ export function CanisView({ v }: { v: any }) {
                   ) : null}
                   {" "}
                   {v.pop?.isHealth ? (
-                    <>
-                      <div style={{"padding": "6px", "display": "flex", "flexDirection": "column", "gap": "10px"}}>
-                        <div>
-                          <div style={{"fontWeight": "600"}}>
-                            {txt(v.pop?.title)}
-                          </div>
-                          <div style={{"fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
-                            {txt(v.pop?.sub)}
-                          </div>
-                        </div>
-                        <ul style={{"listStyle": "none", "margin": "0", "padding": "0", "display": "flex", "flexDirection": "column", "gap": "10px"}}>
-                          {arr(v.pop?.problems).map((pr, $index: number) => (
-                            <Fragment key={$index}>
-                              <li style={{"display": "flex", "gap": "8px", "paddingTop": "8px", "borderTop": "1px solid var(--border-soft)"}}>
-                                <span style={sx(pr?.iconStyle)}>
-                                  {txt(pr?.icon)}
-                                </span>
-                                <div style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "4px"}}>
-                                  <div>
-                                    <strong style={{"fontWeight": "600"}}>
-                                      {txt(pr?.label)}
-                                    </strong>
-                                    <span style={{"fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
-                                      {" · "}
-                                      {txt(pr?.level)}
-                                    </span>
-                                  </div>
-                                  {pr?.detail ? (
-                                    <>
-                                      <span style={{"color": "var(--muted-foreground)"}}>
-                                        {txt(pr?.detail)}
-                                      </span>
-                                    </>
-                                  ) : null}
-                                  <div style={{"display": "flex", "gap": "6px", "flexWrap": "wrap"}}>
-                                    {arr(pr?.actions).map((a, $index: number) => (
-                                      <Fragment key={$index}>
-                                        <button type="button" data-pop-first={a?.first} onClick={a?.onClick} title={a?.title} style={sx(a?.style)} className="hv-7133d57f">
-                                          {txt(a?.icon)}
-                                          <span>
-                                            {txt(a?.label)}
-                                          </span>
-                                        </button>
-                                      </Fragment>
-                                    ))}
-                                  </div>
-                                </div>
-                              </li>
-                            </Fragment>
-                          ))}
-                        </ul>
-                      </div>
-                    </>
+                    <div className="health-list" role="dialog" aria-label={v.pop?.title} style={{"padding": "0", "width": "auto"}}>
+                      <ul>
+                        {arr(v.pop?.problems).map((pr, $index: number) => (
+                          <li key={$index} className={`health-item ${str(pr?.tone)}`}>
+                            {txt(pr?.icon)}
+                            <b>{txt(pr?.label)}</b>
+                            {pr?.detail ? <small>{txt(pr?.detail)}</small> : null}
+                            {arr(pr?.actions).length ? (
+                              <div className="health-actions">
+                                {arr(pr?.actions).map((a, i2: number) => (
+                                  <button key={i2} type="button" className="btn xs" data-pop-first={a?.first} onClick={a?.onClick} title={a?.title}>
+                                    {txt(a?.icon)}
+                                    <span>{txt(a?.label)}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : null}
-                  {" "}
                   {v.pop?.isMenu ? (
                     <>
                       <div role="menu" style={{"display": "flex", "flexDirection": "column", "gap": "1px"}}>
@@ -2354,24 +2321,21 @@ export function CanisView({ v }: { v: any }) {
                   {" "}
                   {v.pop?.isFilter ? (
                     <>
-                      <div onKeyDown={v.pop?.fl?.onKey} style={{"padding": "6px", "display": "flex", "flexDirection": "column", "gap": "10px"}}>
+                      <div onKeyDown={v.pop?.fl?.onKey} className="field-filter-panel" style={{"position": "static", "width": "auto", "padding": "6px", "display": "flex", "flexDirection": "column", "gap": "12px", "border": "0", "boxShadow": "none", "background": "transparent"}}>
                         {" "}
                         {v.pop?.fl?.isField ? (
                           <>
-                            <input id="canis-filter-q" aria-label="Buscar campo para filtrar" placeholder="Filtrar por…" value={v.pop?.fl?.q ?? ""} onChange={v.pop?.fl?.onQ} autoComplete="off" style={{"width": "100%", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}} />
-                            <div style={{"display": "flex", "flexDirection": "column", "gap": "1px", "maxHeight": "320px", "overflow": "auto"}}>
+                            <input id="canis-filter-q" aria-label="Buscar campo para filtrar" placeholder="Filtrar por…" value={v.pop?.fl?.q ?? ""} onChange={v.pop?.fl?.onQ} autoComplete="off" className="input sm" />
+                            <div className="field-filter-fields">
                               {arr(v.pop?.fl?.fields).map((ff, $index: number) => (
                                 <Fragment key={$index}>
-                                  <button type="button" onClick={ff?.onClick} style={{"display": "flex", "alignItems": "center", "gap": "8px", "width": "100%", "minHeight": "32px", "padding": "6px 8px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "cursor": "pointer", "textAlign": "left", "fontSize": ".8125rem"}} className="hv-2da4ded6">
+                                  <button type="button" onClick={ff?.onClick} className="menu-item">
                                     <span style={{"flex": "1"}}>
                                       {txt(ff?.label)}
                                     </span>
-                                    <span style={{"fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                                      {txt(ff?.hint)}
-                                    </span>
-                                    <span style={{"fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                                      {txt(ff?.type)}
-                                    </span>
+                                    <small className="field-filter-type">
+                                      {ff?.hint ? `${str(ff?.hint)} · ` : ""}{txt(ff?.type)}
+                                    </small>
                                   </button>
                                 </Fragment>
                               ))}
@@ -2382,20 +2346,20 @@ export function CanisView({ v }: { v: any }) {
                         {v.pop?.fl?.isValue ? (
                           <>
                             {" "}
-                            <div style={{"display": "flex", "alignItems": "center", "gap": "6px"}}>
+                            <div className="field-filter-head">
                               {v.pop?.fl?.back ? (
                                 <>
-                                  <button type="button" aria-label="Voltar aos campos" onClick={v.pop?.fl?.back} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "cursor": "pointer"}} className="hv-2da4ded6">
+                                  <button type="button" aria-label="Voltar aos campos" onClick={v.pop?.fl?.back} className="btn ghost icon sm">
                                     {txt(v.Is?.chevronLeft)}
                                   </button>
                                 </>
                               ) : null}
-                              <strong style={{"fontWeight": "600"}}>
+                              <b>
                                 {txt(v.pop?.fl?.title)}
-                              </strong>
+                              </b>
                             </div>
                             {" "}
-                            <select aria-label="Operador" data-pop-first="true" value={v.pop?.fl?.op ?? ""} onChange={v.pop?.fl?.onOp} style={{"width": "100%", "height": "32px", "padding": "0 6px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}}>
+                            <select aria-label="Operador" data-pop-first="true" value={v.pop?.fl?.op ?? ""} onChange={v.pop?.fl?.onOp} className="select sm">
                               {arr(v.pop?.fl?.ops).map((o, $index: number) => (
                                 <Fragment key={$index}>
                                   <option value={o?.value ?? ""} label={o?.label} />
@@ -2407,14 +2371,14 @@ export function CanisView({ v }: { v: any }) {
                               <>
                                 {v.pop?.fl?.many ? (
                                   <>
-                                    <input aria-label="Buscar opção" placeholder="Buscar opção…" value={v.pop?.fl?.q2 ?? ""} onChange={v.pop?.fl?.onQ2} autoComplete="off" style={{"width": "100%", "height": "30px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}} />
+                                    <input aria-label="Buscar opção" placeholder="Buscar opção…" value={v.pop?.fl?.q2 ?? ""} onChange={v.pop?.fl?.onQ2} autoComplete="off" className="input sm" />
                                   </>
                                 ) : null}
-                                <div role="group" aria-label="Valores" style={{"maxHeight": "230px", "overflow": "auto", "display": "flex", "flexDirection": "column"}}>
+                                <div role="group" aria-label="Valores" className="field-filter-options">
                                   {arr(v.pop?.fl?.opts).map((o, $index: number) => (
                                     <Fragment key={$index}>
-                                      <label style={{"display": "flex", "alignItems": "center", "gap": "8px", "minHeight": "30px", "padding": "4px 6px", "borderRadius": "6px", "cursor": "pointer"}} className="hv-2da4ded6">
-                                        <input type="checkbox" checked={o?.checked ?? false} onChange={o?.onChange} style={{"width": "16px", "height": "16px", "margin": "0", "accentColor": "var(--primary)"}} />
+                                      <label className="filter-option">
+                                        <input type="checkbox" checked={o?.checked ?? false} onChange={o?.onChange} />
                                         <span>
                                           {txt(o?.label)}
                                         </span>
@@ -2427,16 +2391,16 @@ export function CanisView({ v }: { v: any }) {
                             {" "}
                             {v.pop?.fl?.isText ? (
                               <>
-                                <input aria-label="Valor" value={v.pop?.fl?.text ?? ""} onChange={v.pop?.fl?.onText} autoComplete="off" style={{"width": "100%", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}} />
+                                <input aria-label="Valor" value={v.pop?.fl?.text ?? ""} onChange={v.pop?.fl?.onText} autoComplete="off" className="input" />
                                 {v.pop?.fl?.textHint ? <div className="field-hint">{v.pop?.fl?.textHint}</div> : null}
                               </>
                             ) : null}
                             {" "}
                             {v.pop?.fl?.isDate1 ? (
                               <>
-                                <div style={{"position": "relative"}}>
-                                  <input aria-label="Data" placeholder="dd/mm/aaaa" inputMode="numeric" maxLength={10} value={v.pop?.fl?.d1?.value ?? ""} onChange={v.pop?.fl?.d1?.onChange} style={{"width": "100%", "height": "32px", "padding": "0 36px 0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontVariantNumeric": "tabular-nums"}} />
-                                  <button type="button" aria-label="Abrir calendário" onClick={v.pop?.fl?.d1?.onCal} style={{"position": "absolute", "right": "2px", "top": "50%", "transform": "translateY(-50%)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}}>
+                                <div className="date-field" style={{"maxWidth": "none"}}>
+                                  <input aria-label="Data" placeholder="dd/mm/aaaa" inputMode="numeric" maxLength={10} value={v.pop?.fl?.d1?.value ?? ""} onChange={v.pop?.fl?.d1?.onChange} className="input" />
+                                  <button type="button" aria-label="Abrir calendário" onClick={v.pop?.fl?.d1?.onCal} className="btn ghost icon sm">
                                     {txt(v.Is?.calendarDay)}
                                   </button>
                                 </div>
@@ -2448,9 +2412,9 @@ export function CanisView({ v }: { v: any }) {
                                 <span style={{"color": "var(--muted-foreground)"}}>
                                   {"e"}
                                 </span>
-                                <div style={{"position": "relative"}}>
-                                  <input aria-label="Data final" placeholder="dd/mm/aaaa" inputMode="numeric" maxLength={10} value={v.pop?.fl?.d2?.value ?? ""} onChange={v.pop?.fl?.d2?.onChange} style={{"width": "100%", "height": "32px", "padding": "0 36px 0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontVariantNumeric": "tabular-nums"}} />
-                                  <button type="button" aria-label="Abrir calendário da data final" onClick={v.pop?.fl?.d2?.onCal} style={{"position": "absolute", "right": "2px", "top": "50%", "transform": "translateY(-50%)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}}>
+                                <div className="date-field" style={{"maxWidth": "none"}}>
+                                  <input aria-label="Data final" placeholder="dd/mm/aaaa" inputMode="numeric" maxLength={10} value={v.pop?.fl?.d2?.value ?? ""} onChange={v.pop?.fl?.d2?.onChange} className="input" />
+                                  <button type="button" aria-label="Abrir calendário da data final" onClick={v.pop?.fl?.d2?.onCal} className="btn ghost icon sm">
                                     {txt(v.Is?.calendarDay)}
                                   </button>
                                 </div>
@@ -2459,9 +2423,9 @@ export function CanisView({ v }: { v: any }) {
                             {" "}
                             {v.pop?.fl?.isLast ? (
                               <>
-                                <div style={{"display": "flex", "gap": "6px"}}>
-                                  <input aria-label="Quantidade" inputMode="numeric" value={v.pop?.fl?.n ?? ""} onChange={v.pop?.fl?.onN} style={{"width": "72px", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontVariantNumeric": "tabular-nums"}} />
-                                  <select aria-label="Unidade" value={v.pop?.fl?.unit ?? ""} onChange={v.pop?.fl?.onUnit} style={{"flex": "1", "height": "32px", "padding": "0 6px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}}>
+                                <div className="field-filter-row">
+                                  <input aria-label="Quantidade" inputMode="numeric" value={v.pop?.fl?.n ?? ""} onChange={v.pop?.fl?.onN} className="input" style={{"width": "88px", "flex": "0 0 auto"}} />
+                                  <select aria-label="Unidade" value={v.pop?.fl?.unit ?? ""} onChange={v.pop?.fl?.onUnit} className="select">
                                     {arr(v.pop?.fl?.units).map((o, $index: number) => (
                                       <Fragment key={$index}>
                                         <option value={o?.value ?? ""} label={o?.label} />
@@ -2474,26 +2438,26 @@ export function CanisView({ v }: { v: any }) {
                             {" "}
                             {v.pop?.fl?.isNum ? (
                               <>
-                                <input aria-label="Valor" inputMode="decimal" value={v.pop?.fl?.num1 ?? ""} onChange={v.pop?.fl?.onNum1} style={{"width": "100%", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontVariantNumeric": "tabular-nums"}} />
+                                <input aria-label="Valor" inputMode="decimal" value={v.pop?.fl?.num1 ?? ""} onChange={v.pop?.fl?.onNum1} className="input" />
                               </>
                             ) : null}
                             {" "}
                             {v.pop?.fl?.isNum2 ? (
                               <>
-                                <input aria-label="Valor final" inputMode="decimal" value={v.pop?.fl?.num2 ?? ""} onChange={v.pop?.fl?.onNum2} style={{"width": "100%", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)", "fontVariantNumeric": "tabular-nums"}} />
+                                <input aria-label="Valor final" inputMode="decimal" value={v.pop?.fl?.num2 ?? ""} onChange={v.pop?.fl?.onNum2} className="input" />
                               </>
                             ) : null}
                             {" "}
-                            <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "paddingTop": "8px", "borderTop": "1px solid var(--border)"}}>
+                            <div className="popover-footer" style={{"justifyContent": "flex-end", "marginTop": "0"}}>
                               {v.pop?.fl?.remove ? (
                                 <>
-                                  <button type="button" onClick={v.pop?.fl?.remove} style={{"height": "30px", "padding": "0 8px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--crit-fg)", "cursor": "pointer", "fontWeight": "500"}} className="hv-2da4ded6">
+                                  <button type="button" onClick={v.pop?.fl?.remove} className="btn sm ghost" style={{"color": "var(--crit-fg)"}}>
                                     {"Remover filtro"}
                                   </button>
                                 </>
                               ) : null}
                               <span style={{"flex": "1"}} />
-                              <button type="button" onClick={v.pop?.fl?.apply} style={sx(v.pop?.fl?.applyStyle)} className="hv-7133d57f">
+                              <button type="button" onClick={v.pop?.fl?.apply} disabled={v.pop?.fl?.disabled} className="btn sm primary">
                                 {txt(v.pop?.fl?.applyLabel)}
                               </button>
                             </div>
@@ -2559,63 +2523,39 @@ export function CanisView({ v }: { v: any }) {
               <div aria-hidden="true" onClick={v.cal?.close} style={{"position": "fixed", "inset": "0", "zIndex": "94"}} />
               {" "}
               <div role="dialog" aria-label="Calendário" style={sx(v.cal?.style)}>
-                <div style={{"background": "var(--popover)", "border": "1px solid var(--border)", "borderRadius": "var(--radius)", "boxShadow": "var(--shadow-lg)", "padding": "10px", "display": "flex", "flexDirection": "column", "gap": "6px"}}>
-                  {" "}
-                  <div style={{"display": "flex", "alignItems": "center", "gap": "2px"}}>
-                    <button type="button" aria-label="Ano anterior" onClick={v.cal?.prevY} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "cursor": "pointer"}} className="hv-2da4ded6">
-                      {txt(v.Is?.chevronsLeft)}
-                    </button>
-                    <button type="button" aria-label="Mês anterior" onClick={v.cal?.prev} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "cursor": "pointer"}} className="hv-2da4ded6">
-                      {txt(v.Is?.chevronLeft)}
-                    </button>
-                    <strong aria-live="polite" style={{"flex": "1", "textAlign": "center", "fontWeight": "600"}}>
-                      {txt(v.cal?.title)}
-                    </strong>
-                    <button type="button" aria-label="Próximo mês" onClick={v.cal?.next} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "cursor": "pointer"}} className="hv-2da4ded6">
-                      {txt(v.Is?.chevronRight)}
-                    </button>
-                    <button type="button" aria-label="Próximo ano" onClick={v.cal?.nextY} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "28px", "height": "28px", "border": "0", "borderRadius": "6px", "background": "transparent", "cursor": "pointer"}} className="hv-2da4ded6">
-                      {txt(v.Is?.chevronsRight)}
-                    </button>
+                <div className="calendar" style={{"position": "static", "animation": "none", "width": "320px"}}>
+                  <div className="calendar-head">
+                    <span style={{"display": "flex", "gap": "2px"}}>
+                      <button type="button" className="btn ghost icon sm" aria-label="Ano anterior" onClick={v.cal?.prevY}>{txt(v.Is?.chevronsLeft)}</button>
+                      <button type="button" className="btn ghost icon sm" aria-label="Mês anterior" onClick={v.cal?.prev}>{txt(v.Is?.chevronLeft)}</button>
+                    </span>
+                    <b aria-live="polite" style={{"whiteSpace": "nowrap"}}>{txt(v.cal?.title)}</b>
+                    <span style={{"display": "flex", "gap": "2px"}}>
+                      <button type="button" className="btn ghost icon sm" aria-label="Próximo mês" onClick={v.cal?.next}>{txt(v.Is?.chevronRight)}</button>
+                      <button type="button" className="btn ghost icon sm" aria-label="Próximo ano" onClick={v.cal?.nextY}>{txt(v.Is?.chevronsRight)}</button>
+                    </span>
                   </div>
-                  {" "}
-                  <div aria-hidden="true" style={{"display": "grid", "gridTemplateColumns": "repeat(7, 32px)", "gap": "2px", "justifyContent": "center"}}>
-                    {arr(v.cal?.wd).map((w, $index: number) => (
-                      <Fragment key={$index}>
-                        <span style={{"textAlign": "center", "fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                          {txt(w)}
-                        </span>
-                      </Fragment>
-                    ))}
-                  </div>
-                  {" "}
-                  {arr(v.cal?.weeks).map((wk, $index: number) => (
-                    <Fragment key={$index}>
-                      <div style={{"display": "grid", "gridTemplateColumns": "repeat(7, 32px)", "gap": "2px", "justifyContent": "center"}}>
-                        {arr(wk?.days).map((dd, $index: number) => (
-                          <Fragment key={$index}>
-                            {dd?.blank ? (
-                              <>
-                                <span />
-                              </>
-                            ) : null}
-                            {dd?.label ? (
-                              <>
-                                <button type="button" aria-label={dd?.aria} onClick={dd?.onClick} style={sx(dd?.style)} className="hv-7133d57f">
+                  <table className="calendar-grid">
+                    <thead>
+                      <tr>{arr(v.cal?.wd).map((w, i: number) => <th key={i} scope="col">{txt(w)}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {arr(v.cal?.weeks).map((wk, i: number) => (
+                        <tr key={i}>
+                          {arr(wk?.days).map((dd, j: number) => (
+                            <td key={j}>
+                              {dd?.blank ? null : (
+                                <button type="button" className="calendar-day" aria-label={dd?.aria} aria-current={dd?.today ? "date" : undefined} aria-selected={dd?.selected ? "true" : undefined} onClick={dd?.onClick}>
                                   {txt(dd?.label)}
                                 </button>
-                              </>
-                            ) : null}
-                          </Fragment>
-                        ))}
-                      </div>
-                    </Fragment>
-                  ))}
-                  {" "}
-                  <button type="button" onClick={v.cal?.today} style={{"height": "30px", "border": "1px solid var(--border-strong)", "borderRadius": "var(--radius-sm)", "background": "var(--background)", "cursor": "pointer", "fontWeight": "500"}} className="hv-2da4ded6">
-                    {"Hoje"}
-                  </button>
-                  {" "}
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <button type="button" className="btn sm" onClick={v.cal?.today}>{"Hoje"}</button>
                 </div>
               </div>
               {" "}

@@ -49,7 +49,7 @@ export function install(App, K) {
         onFocus: () => { if (F.combo !== key) { F.combo = key; F.comboIdx = 0; this.render(); } },
         onBlur: () => setTimeout(() => { if (F.combo === key) { F.combo = null; F.touched[key] = true; this.render(); } }, 160),
         onKeyDown: e => { if (e.key === 'ArrowDown') { e.preventDefault(); F.combo = key; F.comboIdx = Math.min(idx + 1, items.length - 1); this.render(); } else if (e.key === 'ArrowUp') { e.preventDefault(); F.comboIdx = Math.max(idx - 1, 0); this.render(); } else if (e.key === 'Enter') { if (open && items[idx]) { e.preventDefault(); pick(items[idx]); } } else if (e.key === 'Escape' && open) { e.preventDefault(); F.combo = null; this.render(); } },
-        options: items.map((it, i) => ({ id: id + '-opt-' + i, label: it.label, sub: it.sub || '', hasSub: !!it.sub, icon: it.isCreate ? Is.plus : (it.icon || null), selected: i === idx ? 'true' : 'false', onMouseDown: e => { e.preventDefault(); pick(it); }, active: i === idx, style: it.isCreate ? { color: 'var(--link)', fontWeight: 600 } : undefined })),
+        options: items.map((it, i) => ({ id: id + '-opt-' + i, label: it.label, sub: it.sub || '', hasSub: !!it.sub, icon: it.isCreate ? null : (it.icon || null), selected: i === idx ? 'true' : 'false', onMouseDown: e => { e.preventDefault(); pick(it); }, active: i === idx, create: !!it.isCreate })),
         selHint: F.v[key] && d.selHint ? d.selHint(F.v[key]) : '' };
     }
     if (k === 'phone') {

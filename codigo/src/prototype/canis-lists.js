@@ -572,7 +572,7 @@ export function install(App, K) {
       isDate1: needVal && type === 'date' && fs.op !== 'last', d1: dIn('value'), isDate2: needVal && type === 'date' && fs.op === 'between', d2: dIn('value2'),
       isLast: needVal && type === 'date' && fs.op === 'last', n: fs.n, onN: e => { fs.n = e.target.value.replace(/\D/g, '').slice(0, 4); this.render(); }, unit: fs.unit, units: [{ value: 'dias', label: 'dias' }, { value: 'meses', label: 'meses' }, { value: 'anos', label: 'anos' }], onUnit: e => { fs.unit = e.target.value; this.render(); },
       isNum: needVal && type === 'number', num1: fs.value, onNum1: e => { fs.value = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); }, isNum2: needVal && type === 'number' && fs.op === 'between', num2: fs.value2, onNum2: e => { fs.value2 = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); },
-      apply, applyStyle: st.btn('primary', 'sm', valid ? {} : st.disabled), applyLabel: idx != null ? 'Atualizar filtro' : 'Aplicar filtro',
+      apply, disabled: !valid, applyLabel: idx != null ? 'Atualizar filtro' : 'Aplicar filtro',
       back: idx == null ? () => { fs.step = 'field'; this.render(); } : null, remove: idx != null ? () => { s.f.splice(idx, 1); this.pop = null; this.startLoad(); this.sync(false); this.render(); } : null,
       onKey: e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); apply(); } },
     };
