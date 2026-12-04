@@ -8,7 +8,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 
 | Assunto | Onde |
 |---|---|
-| Visão, usuários, escopo, volume | 00 |
+| Visão, usuários, escopo, volume; papel do Canis e do novo EVE | 00 (seção "Canis e o EVE") |
 | Nomes no código | 01 |
 | Entidades, campos, listas controladas, restrições do banco | 02 |
 | Regras de negócio (RN) e nível de cada problema de saúde | 03 (saúde em RN-SAU-002) |
@@ -102,7 +102,7 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 ## 5. Outras pendências
 
 ### Inconsistências abertas de 16 §10
-Abertas: 1 a 13, 15, 17 a 23, 27 e 30. Fechadas: 14, 16, 24, 25, 26, 28, 29 e 31.
+Abertas: 1 a 5, 7 a 13, 15, 17 a 23, 27 e 30. Fechadas: 6, 14, 16, 24, 25, 26, 28, 29 e 31.
 - 27: o protótipo usa "Evento (CxOs)" e um relacionamento por empresa. Ao portar, usar as listas de `regras.js`.
 - 30: aba Dados financeiros e diálogo de valor com só duas métricas. Ajustar com plano aprovado.
 - 12: Q-37 a Q-51, propostas em 14 §4, ainda não estão em 13 (Lote 8).

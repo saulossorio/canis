@@ -957,7 +957,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Pedido:** Corrigir.
 
-**Canis:** **LACUNA** · Depende da integração com o EVE, que o Canis não prevê (Q-24 trata o EVE como provável resto de funções antigas), e da regra de cobertura (SIR-024).
+**Canis:** **LACUNA** · Depende da integração com o EVE, prevista para o R3 pela API do Canis (00, seção "Canis e o EVE"), e da regra de cobertura (SIR-024).
 
 **Ação para a especificação:** Registrar na especificação da integração com o EVE que a situação da empresa e o lado patrocinador condicionam as inscrições. Ver a lacuna L-01.
 
@@ -2739,7 +2739,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Pedido:** Fazer funcionar a carga, só para CIOs (não para patrocinadores), de: nome crachá, data de nascimento, RG, CPF ou passaporte (cuidando de valores inválidos como 11111111), cargo do crachá, sexo, gênero ou forma de tratamento, e-mail e telefone.
 
-**Canis:** **LACUNA** · O Canis trata o EVE como provável resto de funções antigas (Q-24), mas o material mostra que ele é o sistema de inscrição de eventos, ativo, que alimenta o Sirius. Q-14, aberta, pergunta justamente por integrações com plataformas de inscrição. Documentos, data de nascimento e dados de saúde não são guardados, e RN-LGP-003 prevê que fiquem na ferramenta de inscrição, o que é coerente. Nome crachá e cargo do crachá não existem no modelo.
+**Canis:** **LACUNA** · O material mostra que o EVE antigo é o sistema de inscrição de eventos, ativo, que alimenta o Sirius (Q-24 corrigida em 04/12/2026; papel de cada sistema em 00, seção "Canis e o EVE"). Q-14, aberta, pergunta justamente por integrações com plataformas de inscrição. Documentos, data de nascimento e dados de saúde não são guardados, e RN-LGP-003 prevê que fiquem na ferramenta de inscrição, o que é coerente. Nome crachá e cargo do crachá não existem no modelo.
 
 **Ação para a especificação:** Especificar a integração com o EVE: campos, direção, frequência, chave de correspondência (e-mail), regra de atualização por data (o telefone mais recente vence) e o que o Canis descarta por LGPD. D-03 põe no R1 o substituto das integrações com Portal e Serpente, mas não cita o EVE. Ver a lacuna L-01.
 

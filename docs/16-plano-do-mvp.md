@@ -267,7 +267,7 @@ Inconsistências conhecidas nos arquivos do projeto. A maioria se resolve com as
 | 3 | 05 §14 | A tarefa de teste "Encontre os CIOs sem empresa" é impossível no modelo, porque o tipo de cargo fica no vínculo | Trocar pela tarefa 1 de 15 §8 |
 | 4 | 00, releases | Cita só "duplicidade exata" no R1; D-14, RN-DUP-002 e RF-DUP-001 põem os avisos por semelhança no R1 | Alinhar 00 |
 | 5 | 12 (fatos registrados), 06 §3 e 13 (Q-18, Q-30, Q-35) | Dizem que no Sirius todos têm o mesmo acesso; os chamados mostram permissões por usuário (14, achado 3) | Corrigir o fato e as respostas |
-| 6 | 13, Q-24 | Trata o EVE como resto de funções antigas; ele é um sistema ativo, integrado ao Sirius (14, achado 1) | Corrigir a resposta; o tema segue em L-01 |
+| 6 | 13, Q-24 | Trata o EVE como resto de funções antigas; ele é um sistema ativo, integrado ao Sirius (14, achado 1) | Fechada em 04/12/2026: Q-24 corrigida e papel do Canis e do EVE em 00; o tema segue em L-01 |
 | 7 | 13 (Q-17) e 10 §12 | Banco "desconhecido" e PHP com certeza média; os chamados mostram PostgreSQL e PHP (14, achado 4) | Atualizar |
 | 8 | 10 §12 | Tabelas de menu e de telas põem comunidades e eventos no R2 | Atualizar para MVP e R1 |
 | 9 | 12, D-03 | O R1 prevê substitutos para Portal e Serpente, mas não para o EVE | Decidir em L-01, depois das entrevistas (Lote 9) |

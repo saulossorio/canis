@@ -10,6 +10,22 @@ O Canis gerencia empresas, pessoas, vínculos entre elas, soluções das empresa
 - A equipe precisa saber quem é quem em cada empresa, quem participou de quais eventos e em qual papel, quais empresas patrocinaram quais edições e quão confiáveis e atuais são esses dados.
 - Na v1, todo o conteúdo é tratado como dado de relacionamento (leads e contatos) organizado em Empresas, Pessoas, Eventos e Comunidades.
 
+## Canis e o EVE
+Contexto dado pelo dono do produto em 04/12/2026. Em dúvida sobre o papel de cada sistema, vale esta seção.
+
+| | Canis | Novo EVE |
+|---|---|---|
+| O que é | Substituto do Sirius, focado nele | Ferramenta nova, separada do Canis, em construção por outra equipe. Diretório escalável de eventos, agenda e empresas |
+| Estrutura | Um só espaço de dados, com campos e regras fixos, definidos nesta especificação | Vários espaços de dados ("containers"), cada um com campos personalizáveis |
+| Quem usa | Só a equipe interna (D-04) | Uso interno e externo |
+| Peso | Completo para o cadastro do Sirius: qualidade, histórico, revisão e migração | Mais leve e configurável |
+| Papel entre os sistemas | Uma das ferramentas que alimentam o EVE | Junta funções úteis do Sirius e do EVE antigo e integra as ferramentas (Sirius, hoje; Serpente; EVE antigo) |
+
+- **EVE antigo:** o sistema de inscrição em eventos, ativo e integrado ao Sirius (14, achado 1). O novo EVE é outra ferramenta.
+- **O Canis não é cópia do EVE** nem concorre com ele. O Canis não terá containers, campos personalizáveis nem acesso externo.
+- **Integração (R3, D-03):** o Canis oferece uma API própria, documentada e estável (empresas, pessoas, vínculos, relacionamentos e participações), e o EVE a consome, como fará com as outras ferramentas. Se o EVE tiver um formato padrão para as ferramentas que integra, o Canis o segue. O formato e os dados trocados se definem com a equipe do EVE (Q-14, L-01).
+- **Tecnologia:** o novo EVE usa Vue.js, Vuetify, Tailwind CSS e Nginx (visto no ambiente de testes em 03/12/2026). Isso não define a tecnologia do Canis: a integração é por API, e a stack do Canis segue D-45, com o visual do Grin (D-59). Só muda se a TI exigir outra (Q-53).
+
 ## Objetivos
 1. Unificar dados de empresas e pessoas em um cadastro coeso, com uma única fonte de verdade por tipo de dado.
 2. Garantir qualidade: campos obrigatórios claros, validação antes de salvar, detecção de duplicados e sinalização de dados desatualizados.

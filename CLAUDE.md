@@ -23,6 +23,9 @@ O dono do produto escreve em espanhol: responda em espanhol, curto (conclusão e
 - Esta pasta é a única fonte de verdade, e o trabalho é feito só no Claude Code. Desde 23/10/2026, por decisão do dono do produto, não se mantém cópia no projeto do claude.ai.
 - Regras do Canis e Laika (D-58): veja a seção Regras e Laika.
 
+## Canis e o EVE
+O Canis é o substituto do Sirius: interno, um só espaço de dados, campos fixos. O novo EVE é outra ferramenta (diretório de eventos, agenda e empresas, com containers e campos personalizáveis, uso interno e externo) que integra as demais. O Canis não copia o EVE nem segue a tecnologia dele; na integração (R3), oferece uma API própria que o EVE consome. Detalhe em `docs/00`, seção "Canis e o EVE".
+
 ## Fonte de verdade
 - `docs/README.md` tem o mapa dos arquivos e as convenções. Carregue só os arquivos do tema da tarefa.
 - `briefing/canis.md` é o resumo da especificação para o dono do produto, em linguagem simples, sem siglas nem códigos de regra, decisão, pergunta ou chamado. Em divergência, valem os docs.

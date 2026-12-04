@@ -89,6 +89,7 @@ Também em aberto: grupo empresarial, matriz e filial; rankings; responsável co
 - **Prêmios:** nome, categoria, ano e edição opcional; o premiado é pessoa ou empresa. O programa Fraterno é lacuna.
 - **Ligações formais:** eventos e comunidades se ligam por registro, nunca por texto livre.
 - **O que veio dos chamados:** o EVE é o sistema de inscrição em uso e envia participações ao Sirius com regras próprias. A integração com ele é lacuna.
+- **Canis e o novo EVE:** são ferramentas diferentes. O Canis substitui o Sirius: é interno, tem um só espaço de dados e campos fixos. O novo EVE é um diretório de eventos, agenda e empresas, mais leve, com vários espaços e campos personalizáveis, para uso interno e externo, e integra as outras ferramentas. Na entrega 3, o EVE lê os dados do Canis por uma API do Canis. A tecnologia do EVE (Vue) não muda a do Canis.
 
 ## 6. Qualidade e atualidade dos dados
 - **Detecção de problemas:** as regras ficam num arquivo só. No Canis, o que é crítico impede salvar e importar; o resto é aviso.
