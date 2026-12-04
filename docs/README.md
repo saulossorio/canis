@@ -128,3 +128,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.34 | 04/12/2026 | Formulários de Pessoa e Empresa na gaveta do Grin (480 px) e campos de formulários e diálogos com as classes do Grin (D-59 item 23); app na versão 0.8.3. |
 | v0.3.35 | 04/12/2026 | Diálogos com as medidas do Grin: 480 px, cabeçalho, corpo e rodapé do `.dialog` (D-59 item 24); app na versão 0.8.4. |
 | v0.3.36 | 04/12/2026 | Recursos do Canis aprovados para o Grin (D-59 item 25); a paleta de comandos fica só no Canis. 17 atualizado. |
+| v0.3.37 | 04/12/2026 | 17 atualizado: recursos aprovados já publicados no Grin 3.12 e 3.13; falta a busca avançada E/OU. |
