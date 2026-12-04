@@ -49,3 +49,7 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Célula com duas linhas (nome e código, data e motivo): a linha cresce com 8 px em cima e embaixo, como .cell-main no Grin */
 .table td:has(.canis-sub), td:has(> .canis-sub) { padding-top: 8px; padding-bottom: 8px; }
 .canis-sub { margin-top: 2px !important; line-height: var(--leading-tight); }
+
+/* Formulários com as classes do Grin (D-59, versão 0.8.3): campo de vários valores digitados usa o contorno do combobox, sem a seta */
+.canis-chips::after { display: none; }
+.canis-chips:focus-within { border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }

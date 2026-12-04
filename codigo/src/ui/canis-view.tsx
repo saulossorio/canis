@@ -1036,7 +1036,7 @@ export function CanisView({ v }: { v: any }) {
                     </>
                   ) : null}
                   {" "}
-                  {ly?.isForm ? (
+                  {ly?.isForm && ly?.isDialog ? (
                     <>
                       <div style={{"height": "2px"}} />
                     </>
@@ -1091,8 +1091,8 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {ly?.form?.legend ? (
                           <>
-                            <p style={{"margin": "0", "fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
-                              {"* obrigatório"}
+                            <p className="field-hint" style={{"margin": "0"}}>
+                              <span className="required" style={{"marginLeft": "0"}}>{"*"}</span>{" obrigatório"}
                             </p>
                           </>
                         ) : null}
@@ -1143,7 +1143,7 @@ export function CanisView({ v }: { v: any }) {
                               {" "}
                               {sec?.hasTitle ? (
                                 <>
-                                  <legend style={{"padding": "0", "marginBottom": "12px", "fontSize": ".75rem", "fontWeight": "600", "letterSpacing": ".04em", "textTransform": "uppercase", "color": "var(--muted-foreground)"}}>
+                                  <legend className="overline" style={{"padding": "0", "marginBottom": "12px"}}>
                                     {txt(sec?.title)}
                                   </legend>
                                 </>
@@ -1151,28 +1151,28 @@ export function CanisView({ v }: { v: any }) {
                               {" "}
                               {sec?.hasDesc ? (
                                 <>
-                                  <p style={{"margin": "0 0 12px", "fontSize": ".8125rem", "color": "var(--muted-foreground)"}}>
+                                  <p className="field-hint" style={{"margin": "0 0 12px"}}>
                                     {txt(sec?.desc)}
                                   </p>
                                 </>
                               ) : null}
                               {" "}
-                              <div style={{"display": "flex", "flexWrap": "wrap", "gap": "16px", "alignItems": "flex-start"}}>
+                              <div style={{"display": "flex", "flexWrap": "wrap", "gap": "var(--space-5)", "alignItems": "flex-start"}}>
                                 {" "}
                                 {arr(sec?.fields).map((fd, $index: number) => (
                                   <Fragment key={$index}>
                                     {" "}
-                                    <div style={sx(fd?.wrapStyle)}>
+                                    <div className="field" style={sx(fd?.wrapStyle)}>
                                       {" "}
                                       {fd?.hasLabel ? (
                                         <>
-                                          <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "minHeight": "24px", "marginBottom": "4px"}}>
-                                            <label htmlFor={fd?.id} style={{"fontSize": ".8125rem", "fontWeight": "500"}}>
+                                          <div className="field-label" style={{"display": "flex", "alignItems": "center", "gap": "2px"}}>
+                                            <label htmlFor={fd?.id}>
                                               {txt(fd?.label)}
                                               {fd?.req ? (
                                                 <>
-                                                  <span aria-hidden="true" style={{"color": "var(--muted-foreground)"}}>
-                                                    {" *"}
+                                                  <span className="required" aria-hidden="true">
+                                                    {"*"}
                                                   </span>
                                                 </>
                                               ) : null}
@@ -1190,13 +1190,13 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isText ? (
                                         <>
-                                          <input id={fd?.id} type={fd?.type} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} onPaste={fd?.onPaste} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} maxLength={fd?.maxLength} inputMode={fd?.inputMode} autoComplete="off" spellCheck="false" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} style={sx(fd?.inputStyle)} />
+                                          <input id={fd?.id} type={fd?.type} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} onPaste={fd?.onPaste} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} maxLength={fd?.maxLength} inputMode={fd?.inputMode} autoComplete="off" spellCheck="false" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} className="input" style={sx(fd?.inputStyle)} />
                                         </>
                                       ) : null}
                                       {" "}
                                       {fd?.isTextarea ? (
                                         <>
-                                          <textarea id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} rows={fd?.rows} maxLength={fd?.maxLength} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} style={sx(fd?.inputStyle)} />
+                                          <textarea id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} rows={fd?.rows} maxLength={fd?.maxLength} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} className="textarea" style={sx(fd?.inputStyle)} />
                                           <div style={{"textAlign": "right", "fontSize": ".6875rem", "color": "var(--muted-foreground)", "fontVariantNumeric": "tabular-nums"}}>
                                             {txt(fd?.counter)}
                                           </div>
@@ -1205,7 +1205,7 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isSelect ? (
                                         <>
-                                          <select id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} style={sx(fd?.inputStyle)}>
+                                          <select id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} className="select" style={sx(fd?.inputStyle)}>
                                             {arr(fd?.options).map((o, $index: number) => (
                                               <Fragment key={$index}>
                                                 <option value={o?.value ?? ""} label={o?.label} disabled={o?.disabled} />
@@ -1217,31 +1217,38 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isSeg ? (
                                         <>
-                                          <div id={fd?.id} role="group" tabIndex={-1} aria-describedby={fd?.describedBy} style={sx(fd?.segWrap)}>
-                                            {arr(fd?.segs).map((sg, $index: number) => (
-                                              <Fragment key={$index}>
-                                                <button type="button" aria-pressed={sg?.pressed} onClick={sg?.onClick} style={sx(sg?.style)}>
+                                          {fd?.multi ? (
+                                            <div id={fd?.id} role="group" tabIndex={-1} aria-describedby={fd?.describedBy} aria-invalid={fd?.invalid} style={{"display": "flex", "flexWrap": "wrap", "gap": "8px"}}>
+                                              {arr(fd?.segs).map((sg, $index: number) => (
+                                                <button key={$index} type="button" className="btn sm" aria-pressed={sg?.pressed} onClick={sg?.onClick}>
                                                   {txt(sg?.icon)}
-                                                  <span>
-                                                    {txt(sg?.label)}
-                                                  </span>
+                                                  <span>{txt(sg?.label)}</span>
                                                 </button>
-                                              </Fragment>
-                                            ))}
-                                          </div>
+                                              ))}
+                                            </div>
+                                          ) : (
+                                            <div id={fd?.id} role="radiogroup" tabIndex={-1} aria-describedby={fd?.describedBy} className="segmented">
+                                              {arr(fd?.segs).map((sg, $index: number) => (
+                                                <label key={$index}>
+                                                  <input type="radio" name={fd?.id} checked={sg?.pressed === "true"} onChange={sg?.onClick} />
+                                                  <span>{txt(sg?.icon)}{txt(sg?.label)}</span>
+                                                </label>
+                                              ))}
+                                            </div>
+                                          )}
                                         </>
                                       ) : null}
                                       {" "}
                                       {fd?.isCombo ? (
                                         <>
-                                          <div style={{"position": "relative"}}>
-                                            <input id={fd?.id} role="combobox" aria-expanded={fd?.expanded} aria-controls={fd?.listId} aria-activedescendant={fd?.activeId} aria-autocomplete="list" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} value={fd?.value ?? ""} onChange={fd?.onChange} onFocus={fd?.onFocus} onBlur={fd?.onBlur} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} autoComplete="off" style={sx(fd?.inputStyle)} />
+                                          <div className={fd?.open ? "combobox open" : "combobox"}>
+                                            <input id={fd?.id} role="combobox" aria-expanded={fd?.expanded} aria-controls={fd?.listId} aria-activedescendant={fd?.activeId} aria-autocomplete="list" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} data-autofocus={fd?.autofocus} value={fd?.value ?? ""} onChange={fd?.onChange} onFocus={fd?.onFocus} onBlur={fd?.onBlur} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} autoComplete="off" className="input" style={sx(fd?.inputStyle)} />
                                             {fd?.open ? (
                                               <>
-                                                <div id={fd?.listId} role="listbox" style={{"position": "absolute", "left": "0", "right": "0", "top": "calc(100% + 4px)", "zIndex": "30", "background": "var(--popover)", "border": "1px solid var(--border)", "borderRadius": "var(--radius)", "boxShadow": "var(--shadow-lg)", "padding": "4px", "maxHeight": "288px", "overflow": "auto"}}>
+                                                <div id={fd?.listId} role="listbox" className="combobox-list">
                                                   {arr(fd?.options).map((op, $index: number) => (
                                                     <Fragment key={$index}>
-                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} style={sx(op?.style)}>
+                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={op?.active ? "combobox-option active" : "combobox-option"} style={sx(op?.style)}>
                                                         {op?.icon ? (
                                                           <>
                                                             <span style={{"display": "inline-flex", "marginTop": "2px"}}>
@@ -1270,7 +1277,7 @@ export function CanisView({ v }: { v: any }) {
                                           </div>
                                           {fd?.selHint ? (
                                             <>
-                                              <div style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "marginTop": "4px"}}>
+                                              <div className="field-hint">
                                                 {txt(fd?.selHint)}
                                               </div>
                                             </>
@@ -1280,15 +1287,15 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isPhone ? (
                                         <>
-                                          <div style={{"display": "flex", "gap": "6px"}}>
-                                            <select aria-label={fd?.paisLabel} value={fd?.pais ?? ""} onChange={fd?.onPais} style={sx(fd?.selStyle)}>
+                                          <div style={{"display": "flex", "gap": "8px"}}>
+                                            <select aria-label={fd?.paisLabel} value={fd?.pais ?? ""} onChange={fd?.onPais} className="select" style={sx(fd?.selStyle)}>
                                               {arr(fd?.paises).map((o, $index: number) => (
                                                 <Fragment key={$index}>
                                                   <option value={o?.value ?? ""} label={o?.label} />
                                                 </Fragment>
                                               ))}
                                             </select>
-                                            <input id={fd?.id} type="tel" inputMode="tel" value={fd?.value ?? ""} onChange={fd?.onChange} onPaste={fd?.onPaste} onBlur={fd?.onBlur} placeholder={fd?.placeholder} autoComplete="off" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} style={sx(fd?.inputStyle)} />
+                                            <input id={fd?.id} type="tel" inputMode="tel" value={fd?.value ?? ""} onChange={fd?.onChange} onPaste={fd?.onPaste} onBlur={fd?.onBlur} placeholder={fd?.placeholder} autoComplete="off" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} className="input" style={sx(fd?.inputStyle)} />
                                           </div>
                                         </>
                                       ) : null}
@@ -1296,7 +1303,7 @@ export function CanisView({ v }: { v: any }) {
                                       {fd?.isDate ? (
                                         <>
                                           <div style={{"position": "relative"}}>
-                                            <input id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} placeholder={fd?.placeholder} inputMode="numeric" maxLength={10} autoComplete="off" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} style={sx(fd?.inputStyle)} />
+                                            <input id={fd?.id} value={fd?.value ?? ""} onChange={fd?.onChange} onBlur={fd?.onBlur} placeholder={fd?.placeholder} inputMode="numeric" maxLength={10} autoComplete="off" aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} aria-required={fd?.req} className="input" style={sx(fd?.inputStyle)} />
                                             <button type="button" aria-label={fd?.calLabel} title={fd?.calLabel} onClick={fd?.onCal} style={{"position": "absolute", "right": "3px", "top": "50%", "transform": "translateY(-50%)", "display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "30px", "height": "30px", "border": "0", "borderRadius": "6px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
                                               {txt(v.Is?.calendarDay)}
                                             </button>
@@ -1306,21 +1313,17 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isSwitch ? (
                                         <>
-                                          <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "minHeight": "36px"}}>
-                                            <button id={fd?.id} type="button" role="switch" aria-checked={fd?.checked} onClick={fd?.onToggle} style={sx(fd?.swStyle)}>
-                                              <span style={sx(fd?.knobStyle)} />
-                                            </button>
-                                            <span>
-                                              {txt(fd?.text)}
-                                            </span>
-                                          </div>
+                                          <label className="switch">
+                                            <input id={fd?.id} type="checkbox" role="switch" checked={fd?.checked === "true"} onChange={fd?.onToggle} />
+                                            {txt(fd?.text)}
+                                          </label>
                                         </>
                                       ) : null}
                                       {" "}
                                       {fd?.isCheck ? (
                                         <>
-                                          <label style={{"display": "flex", "alignItems": "center", "gap": "8px", "minHeight": "32px", "cursor": "pointer", "fontSize": ".875rem"}}>
-                                            <input id={fd?.id} type="checkbox" checked={fd?.checked ?? false} onChange={fd?.onToggle} style={{"width": "16px", "height": "16px", "margin": "0", "accentColor": "var(--primary)"}} />
+                                          <label className="checkbox">
+                                            <input id={fd?.id} type="checkbox" checked={fd?.checked ?? false} onChange={fd?.onToggle} />
                                             <span>
                                               {txt(fd?.text)}
                                             </span>
@@ -1330,11 +1333,11 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isRadio ? (
                                         <>
-                                          <div id={fd?.id} role="radiogroup" tabIndex={-1} aria-describedby={fd?.describedBy} style={sx(fd?.radioStyle)}>
+                                          <div role="radiogroup" tabIndex={-1} aria-describedby={fd?.describedBy} style={sx(fd?.radioStyle)}>
                                             {arr(fd?.radios).map((ra, $index: number) => (
                                               <Fragment key={$index}>
-                                                <button type="button" role="radio" aria-checked={ra?.checked} onClick={ra?.onClick} style={sx(ra?.style)}>
-                                                  <span style={sx(ra?.dot)} />
+                                                <label style={sx(ra?.style)}>
+                                                  <input type="radio" name={fd?.id} checked={ra?.checked === "true"} onChange={ra?.onClick} style={{"marginTop": "1px"}} />
                                                   <span style={{"display": "flex", "flexDirection": "column", "gap": "2px"}}>
                                                     <span style={{"fontWeight": "500"}}>
                                                       {txt(ra?.label)}
@@ -1347,7 +1350,7 @@ export function CanisView({ v }: { v: any }) {
                                                       </>
                                                     ) : null}
                                                   </span>
-                                                </button>
+                                                </label>
                                               </Fragment>
                                             ))}
                                           </div>
@@ -1356,18 +1359,18 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isChips ? (
                                         <>
-                                          <div style={sx(fd?.chipWrap)}>
+                                          <div className="combobox-control canis-chips" style={sx(fd?.chipWrap)}>
                                             {arr(fd?.chips).map((cp, $index: number) => (
                                               <Fragment key={$index}>
-                                                <span style={{"display": "inline-flex", "alignItems": "center", "gap": "2px", "height": "26px", "padding": "0 2px 0 8px", "borderRadius": "6px", "background": "var(--muted)", "border": "1px solid var(--border)", "fontSize": ".8125rem"}}>
+                                                <span className="combobox-tag">
                                                   {txt(cp?.label)}
-                                                  <button type="button" aria-label={cp?.removeLabel} onClick={cp?.onRemove} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "22px", "height": "22px", "border": "0", "borderRadius": "4px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}}>
+                                                  <button type="button" aria-label={cp?.removeLabel} onClick={cp?.onRemove}>
                                                     {txt(v.Is?.x)}
                                                   </button>
                                                 </span>
                                               </Fragment>
                                             ))}
-                                            <input id={fd?.id} value={fd?.chipValue ?? ""} onChange={fd?.onChipChange} onKeyDown={fd?.onChipKey} onBlur={fd?.onChipBlur} placeholder={fd?.placeholder} autoComplete="off" style={{"flex": "1 1 140px", "minWidth": "120px", "height": "26px", "border": "0", "background": "transparent", "fontSize": ".875rem"}} />
+                                            <input id={fd?.id} value={fd?.chipValue ?? ""} onChange={fd?.onChipChange} onKeyDown={fd?.onChipKey} onBlur={fd?.onChipBlur} placeholder={fd?.placeholder} autoComplete="off" className="combobox-input" />
                                           </div>
                                         </>
                                       ) : null}
@@ -1463,23 +1466,23 @@ export function CanisView({ v }: { v: any }) {
                                           <div style={{"display": "flex", "flexWrap": "wrap", "gap": "6px", "marginBottom": "6px"}}>
                                             {arr(fd?.chips).map((cp, $index: number) => (
                                               <Fragment key={$index}>
-                                                <span style={{"display": "inline-flex", "alignItems": "center", "gap": "2px", "height": "26px", "padding": "0 2px 0 8px", "borderRadius": "6px", "background": "var(--brand-bg)", "border": "1px solid var(--brand-bd)", "color": "var(--brand-fg)", "fontSize": ".8125rem"}}>
+                                                <span className="combobox-tag">
                                                   {txt(cp?.label)}
-                                                  <button type="button" aria-label={cp?.removeLabel} onClick={cp?.onRemove} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "22px", "height": "22px", "border": "0", "borderRadius": "4px", "background": "transparent", "color": "inherit", "cursor": "pointer"}}>
+                                                  <button type="button" aria-label={cp?.removeLabel} onClick={cp?.onRemove}>
                                                     {txt(v.Is?.x)}
                                                   </button>
                                                 </span>
                                               </Fragment>
                                             ))}
                                           </div>
-                                          <div style={{"position": "relative"}}>
-                                            <input id={fd?.id} role="combobox" aria-expanded={fd?.expanded} aria-controls={fd?.listId} aria-activedescendant={fd?.activeId} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} value={fd?.value ?? ""} onChange={fd?.onChange} onFocus={fd?.onFocus} onBlur={fd?.onBlur} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} autoComplete="off" style={sx(fd?.inputStyle)} />
+                                          <div className={fd?.open ? "combobox open" : "combobox"}>
+                                            <input id={fd?.id} role="combobox" aria-expanded={fd?.expanded} aria-controls={fd?.listId} aria-activedescendant={fd?.activeId} aria-invalid={fd?.invalid} aria-describedby={fd?.describedBy} value={fd?.value ?? ""} onChange={fd?.onChange} onFocus={fd?.onFocus} onBlur={fd?.onBlur} onKeyDown={fd?.onKeyDown} placeholder={fd?.placeholder} autoComplete="off" className="input" style={sx(fd?.inputStyle)} />
                                             {fd?.open ? (
                                               <>
-                                                <div id={fd?.listId} role="listbox" style={{"position": "absolute", "left": "0", "right": "0", "top": "calc(100% + 4px)", "zIndex": "30", "background": "var(--popover)", "border": "1px solid var(--border)", "borderRadius": "var(--radius)", "boxShadow": "var(--shadow-lg)", "padding": "4px", "maxHeight": "260px", "overflow": "auto"}}>
+                                                <div id={fd?.listId} role="listbox" className="combobox-list">
                                                   {arr(fd?.options).map((op, $index: number) => (
                                                     <Fragment key={$index}>
-                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} style={sx(op?.style)}>
+                                                      <div id={op?.id} role="option" aria-selected={op?.selected} onMouseDown={op?.onMouseDown} className={op?.active ? "combobox-option active" : "combobox-option"} style={sx(op?.style)}>
                                                         <div style={{"minWidth": "0"}}>
                                                           <div>
                                                             {txt(op?.label)}
@@ -1504,7 +1507,7 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.error ? (
                                         <>
-                                          <div id={`${str(fd?.id)}-err`} role="alert" style={{"display": "flex", "alignItems": "flex-start", "gap": "6px", "marginTop": "6px", "fontSize": ".8125rem", "color": "var(--crit-fg)"}}>
+                                          <div id={`${str(fd?.id)}-err`} role="alert" className="field-message">
                                             <span style={{"display": "inline-flex", "marginTop": "2px"}}>
                                               {txt(v.Is?.circleAlert)}
                                             </span>
@@ -1525,7 +1528,7 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.warn ? (
                                         <>
-                                          <div id={`${str(fd?.id)}-warn`} style={{"display": "flex", "alignItems": "flex-start", "gap": "6px", "marginTop": "6px", "fontSize": ".8125rem", "color": "var(--warn-fg)"}}>
+                                          <div id={`${str(fd?.id)}-warn`} className="field-message warn">
                                             <span style={{"display": "inline-flex", "marginTop": "2px"}}>
                                               {txt(v.Is?.triangleAlert)}
                                             </span>
@@ -1546,7 +1549,7 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.hint ? (
                                         <>
-                                          <div id={`${str(fd?.id)}-hint`} style={{"marginTop": "4px", "fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
+                                          <div id={`${str(fd?.id)}-hint`} className="field-hint">
                                             {txt(fd?.hint)}
                                           </div>
                                         </>
@@ -2190,10 +2193,10 @@ export function CanisView({ v }: { v: any }) {
                 {ly?.ft?.show ? (
                   <>
                     <div style={{"flex": "0 0 auto", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "16px 24px", "borderTop": "1px solid var(--border-soft)"}}>
-                      <span style={{"fontSize": "var(--text-sm)", "color": "var(--muted-foreground)", "fontVariantNumeric": "tabular-nums"}}>
+                      <span style={{"fontSize": "var(--text-sm)", "color": "var(--muted-foreground)", "fontVariantNumeric": "tabular-nums", "flex": "1 1 auto", "minWidth": "0", "whiteSpace": "nowrap", "overflow": "hidden", "textOverflow": "ellipsis"}} title={ly?.ft?.hint}>
                         {txt(ly?.ft?.hint)}
                       </span>
-                      <div style={{"display": "flex", "gap": "8px"}}>
+                      <div style={{"display": "flex", "gap": "12px"}}>
                         {arr(ly?.ft?.right).map((a, $index: number) => (
                           <Fragment key={$index}>
                             <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} style={sx(a?.style)} className="hv-7133d57f">
