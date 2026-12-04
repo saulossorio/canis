@@ -117,12 +117,12 @@ export class App {
     const db = this.db, X = {};
     X.emp = new Map(db.empresas.map(e => [e.id, e])); X.pes = new Map(db.pessoas.map(p => [p.id, p]));
     X.vinc = new Map(); for (const v of db.vinculos) if (!v.fim) X.vinc.set(v.pessoaId, v);
-    X.cont = new Map(); for (const [pid, v] of X.vinc) { const p = X.pes.get(pid); if (p && p.status === 'Ativo') X.cont.set(v.empresaId, (X.cont.get(v.empresaId) || 0) + 1); }
+    X.cont = new Map(); X.cio = new Set(); for (const [pid, v] of X.vinc) { const p = X.pes.get(pid); if (p && p.status === 'Ativo') { X.cont.set(v.empresaId, (X.cont.get(v.empresaId) || 0) + 1); if (v.tipo === 'CIO') X.cio.add(v.empresaId); } }
     // Duplicados calculados pelos critérios de RN-DUP-001 e RN-DUP-002; os pares marcados como Não é duplicado ficam de fora (RN-DUP-003)
     X.pares = C.dupPares(db.pessoas, db.empresas, pid => X.vinc.get(pid), new Set((db.naoDuplicados || []).map(d => d.id)), db.config.limites.similaridade || 0.6);
     X.grupos = C.dupGrupos(X.pares);
     X.dup = new Map(); for (const pr of X.pares.values()) for (const [a, b] of [[pr.a, pr.b], [pr.b, pr.a]]) { if (!X.dup.has(a)) X.dup.set(a, []); X.dup.get(a).push(X.pes.get(b) || X.emp.get(b)); }
-    const ctx = { lim: db.config.limites, emp: id => X.emp.get(id), vinc: pid => X.vinc.get(pid), contatos: id => X.cont.get(id) || 0, pessoais: new Set(db.config.dominiosPessoais.map(d => d.dominio)), funcao: new Set(db.config.emailsFuncao), dups: id => X.dup.get(id) || [] };
+    const ctx = { lim: db.config.limites, emp: id => X.emp.get(id), vinc: pid => X.vinc.get(pid), contatos: id => X.cont.get(id) || 0, temCio: id => X.cio.has(id), pessoais: new Set(db.config.dominiosPessoais.map(d => d.dominio)), funcao: new Set(db.config.emailsFuncao), dups: id => X.dup.get(id) || [] };
     X.ctx = ctx; X.h = new Map();
     for (const p of db.pessoas) X.h.set(p.id, C.healthPessoa(p, ctx));
     for (const e of db.empresas) X.h.set(e.id, C.healthEmpresa(e, ctx));

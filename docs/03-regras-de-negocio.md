@@ -91,6 +91,8 @@ Efeito: Bloqueia. Status: PROPOSTO (D-10).
 
 **RN-EMP-011 Nomes da empresa.** A busca considera nome comercial e razão social. Listas e títulos exibem o nome comercial. Status: PROPOSTO.
 
+**RN-EMP-012 Empresa sem CIO.** Empresa ativa com o relacionamento Evento recebe o aviso "Empresa sem CIO" (Atenção) quando nenhuma pessoa ativa tem o tipo de cargo CIO no vínculo atual com ela. Só o tipo de cargo CIO conta como liderança de TI; CTO, CISO, CDO e CSO não contam. O aviso é calculado, nunca marcado à mão. Empresas só de Patrocinador, Fornecedor ou Parceiro ficam fora. Fecha a lacuna L-03 na parte "empresa sem CIO" (SIR-022 a SIR-025). Status: DECIDIDO em 03/12/2026 (D-59 item 22).
+
 ## Duplicidade (DUP)
 
 **RN-DUP-001 Bloqueios rígidos.** Impedem salvar: e-mail de pessoa (atual ou histórico, RN-PES-002) e identificação de empresa (RN-EMP-003). Status: DECIDIDO na v0.1. Inclusão do histórico PROPOSTA (D-12).
@@ -161,6 +163,7 @@ Status: limites DECIDIDOS na v0.1. Contagem em dias e configuração PROPOSTAS.
 | Sem empresa (intencional) | ✓ | | Informativo |
 | E-mail pessoal autorizado (RN-PES-003) | ✓ | | Informativo |
 | Não contatar | ✓ | | Informativo |
+| Empresa sem CIO (RN-EMP-012) | | ✓ | Atenção |
 | Sem contatos no Canis | | ✓ | Informativo |
 
 Status: PROPOSTO (D-27).

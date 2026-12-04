@@ -174,12 +174,13 @@ export const PROB = {
   pessoal: { label: 'E-mail pessoal autorizado', level: 'info', actions: [] },
   naoContatar: { label: 'Não contatar', level: 'info', actions: [] },
   semContatos: { label: 'Sem contatos no Canis', level: 'info', actions: ['addFuncionario'] },
+  semCio: { label: 'Empresa sem CIO', level: 'atencao', actions: ['addFuncionario'] },
   // Dados financeiros: as mesmas regras do Laika (problemasDoFinanceiro, D-17 e Q-20)
   finAno: { label: 'Ano inválido', level: 'critico', actions: ['editarFin'] },
   finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
 export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
-export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semContatos'];
+export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semCio', 'semContatos'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Info', rank: 1 } };
 function summarize(pr) {
@@ -241,6 +242,9 @@ export function healthEmpresa(e, X) {
   if (emMaiusculas(e.nome)) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + e.nome + '.'));
   if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
+  // RN-EMP-012 (L-03): empresa ativa com relacionamento Evento precisa de uma pessoa ativa com tipo de cargo CIO no vínculo atual.
+  // Calculado, nunca marcado à mão; empresas só de Patrocinador, Fornecedor ou Parceiro ficam fora
+  if (e.status === 'Ativo' && (e.relacionamento || []).includes('Evento') && !X.temCio(e.id)) pr.push(mk('semCio', 'Nenhuma pessoa ativa tem o tipo de cargo CIO no vínculo atual com a empresa.'));
   return summarize(pr);
 }
 

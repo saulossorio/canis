@@ -122,3 +122,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.28 | 02/12/2026 | Revisão e listas com o que o Laika já tinha melhorado (D-59): tipos de problema agrupados por nível, abas por módulo, Saúde mais leve, células com problema marcadas e contagem no cabeçalho; app na versão 0.5.0. |
 | v0.3.29 | 02/12/2026 | Sem o botão de tema na barra lateral: o tema fica no painel Aparência (Grin 3.11, botão opcional); app na versão 0.5.1. |
 | v0.3.30 | 03/12/2026 | Filtro de texto com "é qualquer de" (cidade, RF-GER-005, SIR-152) e filtro "País da empresa" no catálogo de soluções (SIR-132); D-59 item 21, 14 e 17 atualizados; app na versão 0.8.1. |
+| v0.3.31 | 03/12/2026 | Aviso "Empresa sem CIO" (RN-EMP-012, D-59 item 22): só o tipo de cargo CIO conta; empresas ativas com relacionamento Evento; calculado pelos vínculos atuais. 03, 12, 14 e 17 atualizados; app na versão 0.8.2. |

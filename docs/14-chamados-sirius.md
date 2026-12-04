@@ -865,7 +865,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Entra como aviso calculado pelas pessoas com vínculo atual, nunca marcado à mão, usando as condições pela empresa das pessoas (RF-GER-005, D-56). A definição de quem conta como CIO fecha a lacuna L-03.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, desde 03/12/2026 (versão 0.8.2, RN-EMP-012; só o tipo de cargo CIO conta) · **Por quê:** Entra como aviso calculado pelas pessoas com vínculo atual, nunca marcado à mão, usando as condições pela empresa das pessoas (RF-GER-005, D-56). A definição de quem conta como CIO fecha a lacuna L-03.
 
 **Problema:** A automação que alterna a situação entre "Ativa" e "Empresa sem CIO" parou de funcionar e deixou empresas marcadas como ativas sem ter CIO (caso visto no México). O erro afeta listas de convidados, relatórios e visitas, que usam essa situação para saber se a empresa tem liderança de TI cadastrada.
 
@@ -887,7 +887,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Faz parte do aviso calculado de SIR-022. CSO não conta como liderança de TI; a pessoa com dois cargos conta pelo cargo de TI.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, desde 03/12/2026 (versão 0.8.2, RN-EMP-012; só o tipo de cargo CIO conta) · **Por quê:** Faz parte do aviso calculado de SIR-022. CSO não conta como liderança de TI; a pessoa com dois cargos conta pelo cargo de TI.
 
 **Problema:** O sistema deixava empresa "Ativa" sem CIO e empresa com pessoas cadastradas como "sem CIO". Nos testes de março e abril de 2025: incluir um CFO ou CSO ativava a empresa; inativar o CIO com outras pessoas na empresa não mudava a situação; a regra do CSO duplicava o CIO ou agregava CIO nível 1 em vez de nível 2.
 
@@ -909,7 +909,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** No aviso calculado de SIR-022, empresas patrocinadoras ficam fora, e o cargo do lado patrocinador não conta como CIO.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, desde 03/12/2026 (versão 0.8.2, RN-EMP-012; só o tipo de cargo CIO conta) · **Por quê:** No aviso calculado de SIR-022, empresas patrocinadoras ficam fora, e o cargo do lado patrocinador não conta como CIO.
 
 **Problema:** A automação de "sem CIO" também agia sobre empresas patrocinadoras, para as quais o conceito não faz sentido.
 
@@ -929,7 +929,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Vira caso de teste do aviso calculado: quem é CFO e CIO conta como CIO.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim, desde 03/12/2026 (versão 0.8.2, RN-EMP-012; só o tipo de cargo CIO conta) · **Por quê:** Vira caso de teste do aviso calculado: quem é CFO e CIO conta como CIO.
 
 **Problema:** Empresa marcada como "sem CIO" apesar de ter CIO ativo. Suspeita da equipe: o primeiro grau de importância da pessoa interfere (pessoa com CFO nível 1 e CIO nível 1).
 
