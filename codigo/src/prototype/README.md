@@ -29,3 +29,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 | 03/12/2026 | `canis-core.js`, `canis-app.js` | Aviso "Empresa sem CIO" (RN-EMP-012, versão 0.8.2): nível Atenção, calculado pelas pessoas ativas com vínculo atual de tipo CIO, só em empresas ativas com relacionamento Evento |
 | 04/12/2026 | `canis-forms.js`, `canis-records.js` | Grin (D-59 item 23, versão 0.8.3): formulário no painel lateral com a largura da gaveta do Grin (480 px) e cabeçalho 20/24 px; campos sem estilo próprio (as classes do Grin dão a aparência); escolha de vários valores marcada como `multi` |
 | 04/12/2026 | `canis-records.js` | Grin (D-59 item 24, versão 0.8.4): diálogos com 480 px, cantos `--radius-xl`, cabeçalho 24/20/4/24 px sem linha, corpo 8/24/24 px e rodapé só com botões |
+| 04/12/2026 | (nenhum) | Grin 3.14 copiado para `src/grin/` (versão 0.8.5); os módulos do protótipo não mudam |
