@@ -2429,6 +2429,7 @@ export function CanisView({ v }: { v: any }) {
                             {v.pop?.fl?.isText ? (
                               <>
                                 <input aria-label="Valor" value={v.pop?.fl?.text ?? ""} onChange={v.pop?.fl?.onText} autoComplete="off" style={{"width": "100%", "height": "32px", "padding": "0 10px", "border": "1px solid var(--input)", "borderRadius": "var(--radius-sm)", "background": "var(--field)"}} />
+                                {v.pop?.fl?.textHint ? <div className="field-hint">{v.pop?.fl?.textHint}</div> : null}
                               </>
                             ) : null}
                             {" "}

@@ -285,12 +285,14 @@ export function dupGrupos(pares) {
 
 // Filtros (6.1)
 export const OPS = {
-  text: [['contains', 'contém'], ['is', 'é'], ['isNot', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
+  text: [['contains', 'contém'], ['is', 'é'], ['anyOf', 'é qualquer de'], ['isNot', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
   list: [['any', 'é qualquer de'], ['not', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
   date: [['before', 'antes de'], ['after', 'depois de'], ['between', 'entre'], ['last', 'últimos'], ['empty', 'está vazio']],
   number: [['eq', 'igual'], ['gt', 'maior que'], ['lt', 'menor que'], ['between', 'entre'], ['empty', 'está vazio']],
 };
 export const opLabel = (type, op) => (OPS[type].find(o => o[0] === op) || [, op])[1];
+// Vários valores num filtro de texto (RF-GER-005): vírgula, ponto e vírgula ou quebra de linha separam.
+export const splitValues = v => String(v || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
 const isEmpty = v => v == null || v === '' || (Array.isArray(v) && v.length === 0);
 export function matchFilter(val, f, type) {
   const op = f.op;
@@ -299,6 +301,7 @@ export function matchFilter(val, f, type) {
   if (type === 'text') {
     const s = norm(val), q = norm(f.value);
     if (op === 'contains') return s.includes(q); if (op === 'is') return s === q; if (op === 'isNot') return s !== q;
+    if (op === 'anyOf') return splitValues(f.value).some(x => norm(x) === s);
   }
   if (type === 'list') {
     const arr = Array.isArray(val) ? val : (isEmpty(val) ? [] : [val]); const sel = f.values || [];
@@ -320,7 +323,7 @@ export function filterSummary(f, def) {
   const t = def.type, op = f.op;
   if (op === 'empty' || op === 'notEmpty') return opLabel(t, op);
   if (t === 'list') { const labs = (f.values || []).map(v => (def.labelOf ? def.labelOf(v) : v)); return (op === 'not' ? 'não é ' : '') + labs.join(', '); }
-  if (t === 'text') return (op === 'contains' ? 'contém' : op === 'is' ? 'é' : 'não é') + ' “' + (f.value || '') + '”';
+  if (t === 'text') { if (op === 'anyOf') return 'é qualquer de ' + splitValues(f.value).map(x => '“' + x + '”').join(', '); return (op === 'contains' ? 'contém' : op === 'is' ? 'é' : 'não é') + ' “' + (f.value || '') + '”'; }
   if (t === 'date') { if (op === 'last') return 'últimos ' + f.n + ' ' + (Number(f.n) === 1 ? { dias: 'dia', meses: 'mês', anos: 'ano' }[f.unit] : f.unit); if (op === 'between') return 'entre ' + fmtDate(f.value) + ' e ' + fmtDate(f.value2); return opLabel(t, op) + ' ' + fmtDate(f.value); }
   if (t === 'number') { if (op === 'between') return 'entre ' + f.value + ' e ' + f.value2; return opLabel(t, op) + ' ' + f.value; }
   return '';

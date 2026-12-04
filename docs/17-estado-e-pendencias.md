@@ -137,6 +137,7 @@ Só no Claude Code, nesta pasta. Desde 23/10/2026, por decisão do dono do produ
 ## 7. Próximos passos
 
 0. Grin (D-59): etapas seguintes, tela por tela, separando o que o Grin já tem, o que pode ir para o Grin e o que fica só no Canis, discutido antes com o dono do produto.
+   Chamados decididos que faltavam no protótipo (03/12/2026): "é qualquer de" no filtro de texto e país da empresa no catálogo de soluções entraram na 0.8.1. Falta o aviso "empresa sem CIO", que depende de definir quais tipos de cargo contam como liderança de TI e quais empresas ficam fora (lacuna L-03).
    Melhorias trazidas do Laika, na ordem combinada: Revisão (0.5.0), painel do registro (0.5.2) e tela Dados financeiros (0.6.0) e Duplicados (0.7.0) feitos; quantidades na barra lateral testadas na 0.5.3 e retiradas na 0.5.4 (D-59 item 13). A lista combinada está completa.
 
 1. Receber as respostas da seção 6 (2 a 4).

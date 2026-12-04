@@ -406,6 +406,7 @@ export function install(App, K) {
       filters: [
         { key: 'categoria', label: 'Categoria', type: 'list', options: () => this.lv('categoriaSolucao'), get: s => s.categoria || null },
         { key: 'empresa', label: 'Empresa', type: 'list', options: () => [...new Set(db.solucoes.map(s => e(s).nome).filter(Boolean))].sort(), get: s => e(s).nome },
+        { key: 'pais', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: s => e(s).pais || null },
         { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: s => e(s).pais },
       ],
       views: null, create: null, open: s => this.open(s.empresaId, { tab: 'solucoes' }), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'solucoes', ids }) }, can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }].filter(Boolean),
@@ -567,7 +568,7 @@ export function install(App, K) {
       isValue: true, title: def.label, ops: C.OPS[type].map(([v, l]) => ({ value: v, label: l })), op: fs.op, onOp: e => { fs.op = e.target.value; this.render(); },
       isList: needVal && type === 'list', many: opts.length > 8, q2: fs.q2 || '', onQ2: e => { fs.q2 = e.target.value; this.render(); },
       opts: opts.filter(o => !t2 || C.norm(def.labelOf ? def.labelOf(o) : o).includes(t2)).map(o => ({ label: def.labelOf ? def.labelOf(o) : o, checked: fs.values.includes(o), onChange: () => { fs.values = fs.values.includes(o) ? fs.values.filter(x => x !== o) : [...fs.values, o]; this.render(); } })),
-      isText: needVal && type === 'text', text: fs.value, onText: e => { fs.value = e.target.value; this.render(); },
+      isText: needVal && type === 'text', textHint: fs.op === 'anyOf' ? 'Separe os valores com vírgula ou ponto e vírgula.' : '', text: fs.value, onText: e => { fs.value = e.target.value; this.render(); },
       isDate1: needVal && type === 'date' && fs.op !== 'last', d1: dIn('value'), isDate2: needVal && type === 'date' && fs.op === 'between', d2: dIn('value2'),
       isLast: needVal && type === 'date' && fs.op === 'last', n: fs.n, onN: e => { fs.n = e.target.value.replace(/\D/g, '').slice(0, 4); this.render(); }, unit: fs.unit, units: [{ value: 'dias', label: 'dias' }, { value: 'meses', label: 'meses' }, { value: 'anos', label: 'anos' }], onUnit: e => { fs.unit = e.target.value; this.render(); },
       isNum: needVal && type === 'number', num1: fs.value, onNum1: e => { fs.value = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); }, isNum2: needVal && type === 'number' && fs.op === 'between', num2: fs.value2, onNum2: e => { fs.value2 = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); },

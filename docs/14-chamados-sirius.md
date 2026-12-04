@@ -3069,7 +3069,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Decidido em 13/10/2026 (D-56): condições pela empresa das pessoas (RF-GER-005) e contagem agrupada, como patrocinadoras com soluções por estado (RF-GER-006). Falta o filtro por país da empresa no catálogo do protótipo.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Ainda não · **Por quê:** Decidido em 13/10/2026 (D-56): condições pela empresa das pessoas (RF-GER-005) e contagem agrupada, como patrocinadoras com soluções por estado (RF-GER-006). O filtro por país da empresa entrou no catálogo em 03/12/2026 (versão 0.8.1); as condições pelas pessoas e a contagem agrupada dependem da busca avançada.
 
 **Problema:** O relatório não traz as pessoas da empresa nem permite filtrar por região.
 
@@ -3475,7 +3475,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Ainda não · **Por quê:** Decidido em 13/10/2026 (D-56): o operador "é qualquer de" vale também para texto, como cidade (RF-GER-005). Falta no protótipo.
+**Decisão em 02/12/2026:** Adotar · **No Canis hoje:** Sim, desde 03/12/2026 (versão 0.8.1) · **Por quê:** Decidido em 13/10/2026 (D-56): o operador "é qualquer de" vale também para texto, como cidade (RF-GER-005).
 
 **Problema:** O filtro de cidade aceita um só valor.
 
