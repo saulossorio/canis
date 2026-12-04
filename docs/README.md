@@ -126,3 +126,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.32 | 03/12/2026 | 17 atualizado: formulários e diálogos no Grin pausados com a proposta registrada, à espera da escolha do dono do produto. |
 | v0.3.33 | 04/12/2026 | Papel do Canis e do novo EVE registrado pelo dono do produto: 00 ganha a seção "Canis e o EVE" (substituto do Sirius com um só espaço de dados; EVE como diretório configurável que integra as ferramentas e consome a API do Canis; tecnologia do EVE não muda a do Canis). Q-24 corrigida, Q-14 parcial, 14, 16 §10 item 6 fechado, `canis.md`, `CLAUDE.md` e 17 atualizados. |
 | v0.3.34 | 04/12/2026 | Formulários de Pessoa e Empresa na gaveta do Grin (480 px) e campos de formulários e diálogos com as classes do Grin (D-59 item 23); app na versão 0.8.3. |
+| v0.3.35 | 04/12/2026 | Diálogos com as medidas do Grin: 480 px, cabeçalho, corpo e rodapé do `.dialog` (D-59 item 24); app na versão 0.8.4. |

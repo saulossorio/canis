@@ -1036,11 +1036,7 @@ export function CanisView({ v }: { v: any }) {
                     </>
                   ) : null}
                   {" "}
-                  {ly?.isForm && ly?.isDialog ? (
-                    <>
-                      <div style={{"height": "2px"}} />
-                    </>
-                  ) : null}
+
                   {" "}
                 </div>
                 {" "}
