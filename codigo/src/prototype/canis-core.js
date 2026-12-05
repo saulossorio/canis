@@ -3,7 +3,7 @@ export const pad = n => String(n).padStart(2, '0');
 export const norm = s => (s ?? '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export const tokens = q => norm(q).trim().split(/\s+/).filter(Boolean);
 
-let TODAY = '2026-10-08';
+let TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(); // data real do navegador (antes fixa em 08/10/2026)
 export const setToday = d => { TODAY = d; };
 export const todayISO = () => TODAY;
 export function nowISO() { const d = new Date(); return TODAY + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }

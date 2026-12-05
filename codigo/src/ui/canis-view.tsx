@@ -889,6 +889,9 @@ export function CanisView({ v }: { v: any }) {
                     </div>
                     {" "}
                     <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
+                      {ly?.hd?.more ? (
+                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
+                      ) : null}
                       {arr(ly?.hd?.nav).map((nb, $index: number) => (
                         <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>
                           {txt(nb?.icon)}
@@ -914,9 +917,25 @@ export function CanisView({ v }: { v: any }) {
                     {" "}
                   </div>
                   {" "}
-                  {ly?.hd?.hasMeta ? (
-                    <>
-                      <div style={{"display": "flex", "flexWrap": "wrap", "gap": "4px 20px", "fontSize": ".8125rem", "color": "var(--muted-foreground)"}}>
+                  {ly?.hd?.hasMeta || ly?.hasActions ? (
+                    <div className="canis-rec-bar">
+                      <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
+                        {arr(ly?.hd?.actions).map((a, $index: number) => (
+                          <Fragment key={$index}>
+                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                              {txt(a?.icon)}
+                              {a?.label ? (
+                                <>
+                                  <span>
+                                    {txt(a?.label)}
+                                  </span>
+                                </>
+                              ) : null}
+                            </button>
+                          </Fragment>
+                        ))}
+                      </div>
+                      <div className="canis-rec-meta">
                         {arr(ly?.hd?.meta).map((mt, $index: number) => (
                           <Fragment key={$index}>
                             <span style={{"display": "inline-flex", "alignItems": "center", "gap": "4px"}}>
@@ -937,28 +956,7 @@ export function CanisView({ v }: { v: any }) {
                           </Fragment>
                         ))}
                       </div>
-                    </>
-                  ) : null}
-                  {" "}
-                  {ly?.hasActions ? (
-                    <>
-                      <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
-                        {arr(ly?.hd?.actions).map((a, $index: number) => (
-                          <Fragment key={$index}>
-                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
-                              {txt(a?.icon)}
-                              {a?.label ? (
-                                <>
-                                  <span>
-                                    {txt(a?.label)}
-                                  </span>
-                                </>
-                              ) : null}
-                            </button>
-                          </Fragment>
-                        ))}
-                      </div>
-                    </>
+                    </div>
                   ) : null}
                   {" "}
                   {ly?.hasTabs ? (

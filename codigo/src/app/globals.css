@@ -68,3 +68,7 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Verificar: pulso verde logo depois do clique (D-59 item 36) */
 @keyframes canis-verified{0%{transform:scale(1);box-shadow:0 0 0 0 var(--ok-border)}40%{transform:scale(1.18)}100%{transform:scale(1);box-shadow:0 0 0 8px transparent}}
 @media (prefers-reduced-motion:reduce){[style*="canis-verified"]{animation:none!important}}
+
+/* Cabeçalho do registro: Verificar à esquerda, datas e dados do registro à direita, na mesma linha (D-59 item 37) */
+.canis-rec-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.canis-rec-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-size:.8125rem;color:var(--muted-foreground)}
