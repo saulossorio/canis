@@ -11,12 +11,12 @@ import { arr, str, sx, txt } from "./dc";
 import "./canis-hover.css";
 import { CANIS_VERSION, GRIN_VERSION, grinIcon } from "./grin";
 
-/** Marca do Canis (Sirius, escolhida em 02/12/2026): três triângulos equiláteros nas posições do hexágono original, cada um girado no próprio centro com a ponta para cima (05/12/2026). */
+/** Marca do Canis (Sirius, escolhida em 02/12/2026): três triângulos equiláteros de um hexágono, em volta do centro; o desenho inteiro girado um quarto de volta, com as pontas para cima (05/12/2026). */
 // Regra do Grin: o desenho cabe num quadrado de 24 × 24 px (.app-logo-mark), centralizado e sem distorcer, com o viewBox do próprio desenho.
 function CanisMark() {
   return (
-    <svg className="app-logo-mark" viewBox="-3.87 -3.87 93.3 93.3" aria-hidden="true" focusable="false">
-      <polygon points="64.43,-3.87 89.43,39.43 39.43,39.43" /><polygon points="64.43,46.13 89.43,89.43 39.43,89.43" /><polygon points="21.13,21.13 46.13,64.43 -3.87,64.43" />
+    <svg className="app-logo-mark" viewBox="0 6.7 100 86.6" aria-hidden="true" focusable="false">
+      <polygon points="50,50 0,50 25,6.7" /><polygon points="50,50 75,6.7 100,50" /><polygon points="50,50 75,93.3 25,93.3" />
     </svg>
   );
 }
