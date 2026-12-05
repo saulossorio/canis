@@ -136,7 +136,7 @@ Painel lateral em vez de janela modal: mantém o contexto visível e evita perda
 |---|---|---|---|
 | Crítico | Vermelho | Círculo com exclamação | Crítico |
 | Atenção | Âmbar | Triângulo com exclamação | Atenção |
-| Informativo | Neutro ou azul | Círculo com "i" | Info |
+| Informativo | Neutro ou azul | Círculo com "i" | Obs (D-59 item 30) |
 
 - Nunca só cor: sempre ícone e texto (WCAG 1.4.1).
 - Ao passar o mouse ou focar, mostra a lista de problemas, cada um com ação direta quando possível ("Vincular empresa", "Confirmar dados").

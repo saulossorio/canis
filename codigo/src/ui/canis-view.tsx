@@ -414,6 +414,7 @@ export function CanisView({ v }: { v: any }) {
                                                 </span>
                                               </>
                                             ) : null}
+                                            {arr(c?.leads).map((ld, li: number) => <span key={li} role="img" aria-label={ld?.title} title={ld?.title} style={sx(ld?.style)}>{txt(ld?.icon)}</span>)}
                                             {" "}
                                             {c?.isLink ? (
                                               <>
@@ -1766,6 +1767,7 @@ export function CanisView({ v }: { v: any }) {
                                                             </span>
                                                           </>
                                                         ) : null}
+                                                        {arr(c?.leads).map((ld, li: number) => <span key={li} role="img" aria-label={ld?.title} title={ld?.title} style={sx(ld?.style)}>{txt(ld?.icon)}</span>)}
                                                         {" "}
                                                         {c?.isLink ? (
                                                           <>

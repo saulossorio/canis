@@ -22,7 +22,9 @@ export function install(App, K) {
     if (max && arr.length > max) out.push({ label: '+' + (arr.length - max), icon: null, style: st.badge('neutral'), tab: 0, onEnter: e => this.tip(e, arr.slice(max).map(s => s.label + ': ' + s.eds.join(', '))), onLeave: () => this.untip() });
     return out;
   };
-  P.statusBadge = function (r, fem) { if (!r || r.status === 'Ativo') return null; const lab = r.status === 'Inativo' ? (fem ? 'Inativa' : 'Inativo') : (fem ? 'Arquivada' : 'Arquivado'); return this.badge(lab, r.status === 'Inativo' ? 'neutral' : 'atencao', r.status === 'Inativo' ? 'power' : 'archive'); };
+  // Grin 3.16: indicadores do registro à esquerda do nome, só com ícone (inativo primeiro, cinza; não contatar, vermelho)
+  P.rowLeads = function (r, inativoLabel) { const Is = this.Is, out = []; if (r.status === 'Inativo') out.push({ icon: Is.inativo, title: inativoLabel, style: { display: 'inline-flex', color: 'var(--muted-foreground)' } }); if (r.naoContatar) out.push({ icon: Is.ban, title: 'Não contatar', style: { display: 'inline-flex', color: 'var(--crit-fg)' } }); return out; };
+  P.statusBadge = function (r, fem) { if (!r || r.status === 'Ativo') return null; const lab = r.status === 'Inativo' ? (fem ? 'Inativa' : 'Inativo') : (fem ? 'Arquivada' : 'Arquivado'); return this.badge(lab, r.status === 'Inativo' ? 'neutral' : 'atencao', r.status === 'Inativo' ? 'inativo' : 'archive'); };
 
   // ---------- Pessoas (6.2) ----------
   P.cfg_pessoas = function () {
@@ -39,7 +41,7 @@ export function install(App, K) {
       defaultSort: [{ key: 'nome', dir: 'asc' }],
       cols: [
         { key: 'saude', label: 'Saúde', w: 104, def: true, get: p => -rank(X.h.get(p.id)), cell: p => ({ health: this.healthVM(p.id) }), exp: p => lvlLabel(X.h.get(p.id)), desc: 'Nível mais grave dos problemas do registro (Crítico, Atenção ou Info). Vazio quando não há problemas.' },
-        { key: 'nome', label: 'Nome', w: 220, def: true, primary: true, get: p => C.norm(this.pname(p)), cell: (p, t) => ({ ...T(this.pname(p), t, { fontWeight: 500 }), lead: p.naoContatar ? Is.ban : null, leadTitle: 'Não contatar', leadStyle: { display: 'inline-flex', color: 'var(--crit-fg)' }, badges: p.status === 'Inativo' ? [this.badge('Inativo', 'neutral', 'power')] : [] }), exp: p => this.pname(p), desc: 'Nome e sobrenome da pessoa.' },
+        { key: 'nome', label: 'Nome', w: 220, def: true, primary: true, get: p => C.norm(this.pname(p)), cell: (p, t) => ({ ...T(this.pname(p), t, { fontWeight: 500 }), leads: this.rowLeads(p, 'Inativo') }), exp: p => this.pname(p), desc: 'Nome e sobrenome da pessoa.' },
         { key: 'empresa', label: 'Empresa', w: 190, def: true, prob: ['pendente', 'empStatus'], get: p => em(p) ? C.norm(em(p).nome) : p.afiliacao === 'sem' ? '~1' : '~2', cell: (p, t) => { const e = em(p); if (e) return { isLink: true, parts: parts(e.nome, t), onClick: ev => { ev.stopPropagation(); this.open(e.id); } }; if (p.afiliacao === 'sem') return M('Sem empresa'); return { ...T('Pendente', null, { color: 'var(--warn-fg)', fontWeight: 500 }), lead: Is.triangleAlert, leadTitle: 'Vínculo pendente', leadStyle: { display: 'inline-flex', color: 'var(--warn-fg)' } }; }, exp: p => em(p) ? em(p).nome : afl(p), desc: 'Nome comercial da empresa do vínculo atual, ou Sem empresa, ou Pendente.' },
         { key: 'cargo', label: 'Cargo', w: 210, def: true, get: p => C.norm(vin(p) && vin(p).cargo), cell: p => T(vin(p) && vin(p).cargo), exp: p => (vin(p) && vin(p).cargo) || '', desc: 'Cargo no vínculo atual, como a pessoa o descreve.' },
         { key: 'tipo', label: 'Tipo de cargo', w: 124, def: true, get: p => (vin(p) && vin(p).tipo) || '~', cell: p => T(vin(p) && vin(p).tipo), exp: p => (vin(p) && vin(p).tipo) || '', desc: 'Função padronizada do vínculo atual.' },
@@ -76,7 +78,7 @@ export function install(App, K) {
         { key: 'alcance', label: 'Alcance', type: 'list', options: () => this.lv('alcance'), get: p => p.alcance || null },
         { key: 'idioma', label: 'Idioma', type: 'list', options: () => this.lv('idioma'), get: p => p.idioma || null },
         { key: 'genero', label: 'Gênero', type: 'list', options: () => this.lv('genero'), get: p => p.genero || null },
-        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Info'], get: p => lvlLabel(X.h.get(p.id)) || null },
+        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Obs'], get: p => lvlLabel(X.h.get(p.id)) || null },
         { key: 'problema', label: 'Saúde: tipo de problema', type: 'list', options: C.PROB_PESSOA.map(k => C.PROB[k].label), get: p => X.h.get(p.id).problems.map(x => C.PROB[x.key].label) },
         { key: 'verificado', label: 'Verificado em', type: 'date', get: p => p.verificadoEm },
         { key: 'atualizado', label: 'Atualizado em', type: 'date', get: p => p.atualizadoEm },
@@ -145,7 +147,7 @@ export function install(App, K) {
       defaultSort: [{ key: 'nome', dir: 'asc' }],
       cols: [
         { key: 'saude', label: 'Saúde', w: 104, def: true, get: e => -rank(X.h.get(e.id)), cell: e => ({ health: this.healthVM(e.id) }), exp: e => lvlLabel(X.h.get(e.id)), desc: 'Nível mais grave dos problemas do registro.' },
-        { key: 'nome', label: 'Nome comercial', w: 200, def: true, primary: true, get: e => C.norm(e.nome), cell: (e, t) => ({ ...T(e.nome, t, { fontWeight: 500 }), badges: e.status === 'Inativo' ? [this.badge('Inativa', 'neutral', 'power')] : [] }), exp: e => e.nome, desc: 'Nome curto pelo qual a empresa é conhecida.' },
+        { key: 'nome', label: 'Nome comercial', w: 200, def: true, primary: true, get: e => C.norm(e.nome), cell: (e, t) => ({ ...T(e.nome, t, { fontWeight: 500 }), leads: this.rowLeads(e, 'Inativa') }), exp: e => e.nome, desc: 'Nome curto pelo qual a empresa é conhecida.' },
         { key: 'razao', label: 'Razão social', w: 240, def: true, get: e => C.norm(e.razao), cell: (e, t) => T(e.razao, t), exp: e => e.razao || '', desc: 'Nome jurídico registrado.' },
         { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
         { key: 'ident', label: 'Identificação', w: 200, def: true, prob: ['identND', 'semIdent'], get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
@@ -175,7 +177,7 @@ export function install(App, K) {
         { key: 'contatos', label: 'Contatos no Canis', type: 'number', get: cont },
         { key: 'tipos', label: 'Tipos de cargo atuais', type: 'list', options: () => this.lv('tipoCargo'), get: tipos },
         { key: 'identSit', label: 'Situação da identificação', type: 'list', options: ['Informada', 'Sem identificação', 'Não disponível', 'Inválida (migração)'], get: identSit },
-        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Info'], get: e => lvlLabel(X.h.get(e.id)) || null },
+        { key: 'saude', label: 'Saúde: nível', type: 'list', options: ['Crítico', 'Atenção', 'Obs'], get: e => lvlLabel(X.h.get(e.id)) || null },
         { key: 'problema', label: 'Saúde: tipo de problema', type: 'list', options: C.PROB_EMPRESA.map(k => C.PROB[k].label), get: e => X.h.get(e.id).problems.map(x => C.PROB[x.key].label) },
         { key: 'verificado', label: 'Verificado em', type: 'date', get: e => e.verificadoEm },
         { key: 'atualizado', label: 'Atualizado em', type: 'date', get: e => e.atualizadoEm },
