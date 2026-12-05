@@ -140,3 +140,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.46 | 05/12/2026 | Correções do dono do produto no registro da empresa, nos dados financeiros, na Revisão e nas transições; Duplicados fora da barra lateral; verificação por área (RN-ATU-002); Grin 3.18 (D-59 itens 34 e 35); app na versão 0.8.13. |
 | v0.3.47 | 05/12/2026 | Ícone de verificar verde para área em dia; comparação de duplicados dentro da Revisão (D-59 item 36); app na versão 0.8.14. |
 | v0.3.48 | 05/12/2026 | Data real no protótipo e cabeçalho do registro reorganizado (D-59 item 37); app na versão 0.8.15. |
+| v0.3.49 | 05/12/2026 | Editar por área, edição de participações em eventos e comunidades, "Última atualização" ao lado de Verificar, ordem dos ícones (D-59 item 38, RN-ATU-005); app na versão 0.8.16. |

@@ -16,7 +16,12 @@ export function install(App, K) {
     const F = init.call(this, args || {}); if (!F) return; this.pop = null; this.pal = null; this.ov.push({ t: 'dialog', kind, F }); this.render();
     setTimeout(() => { const el = document.querySelector('[data-layer-top="true"] [data-autofocus="true"]') || document.querySelector('[data-layer-top="true"] input:not([type=checkbox]), [data-layer-top="true"] select, [data-layer-top="true"] textarea'); if (el) el.focus(); }, 90);
   };
-  P.validate = function (o) { const fn = this['val_' + o.kind]; return fn ? fn.call(this, o.F, o) : { errs: {}, warns: {} }; };
+  P.validate = function (o) {
+    const fn = this['val_' + o.kind]; const V = fn ? fn.call(this, o.F, o) : { errs: {}, warns: {} };
+    if (!o.F.only) return V; // edição de uma área só: erros e avisos das outras áreas não travam o salvar (D-59 item 38)
+    const spec = this['view_' + o.kind].call(this, o.F, { errs: {}, warns: {} }, o); const keys = new Set((spec.sections || []).filter(x => x.title === o.F.only).flatMap(s => s.fields.filter(Boolean).map(f => f.key)));
+    const pick = m => Object.fromEntries(Object.entries(m || {}).filter(([k]) => keys.has(k))); return { ...V, errs: pick(V.errs), warns: pick(V.warns) };
+  };
   P.submit = function (o) {
     const fn = this['save_' + o.kind]; if (!fn || o.F.saving) return; const V = this.validate(o);
     if (Object.keys(V.errs).length) { o.F.submitted = true; this.render(); this.focus(o.F.uid + '-summary', 40); return; }
@@ -109,12 +114,12 @@ export function install(App, K) {
     const v = blankP(); if (pre.empresaId) { v.afiliacao = 'empresa'; v.empresaId = pre.empresaId; v.empresaQ = this.X.emp.get(pre.empresaId).nome; }
     this.pushForm('pessoa', this.newF('pessoa', v, { mode: 'create' }), 'nome');
   };
-  P.editPessoa = function (pid) {
+  P.editPessoa = function (pid, only) {
     const p = this.rec(pid), vin = this.X.vinc.get(pid), v = blankP(); const tel = C.splitE164(p.telefone), cel = C.splitE164(p.celular);
     Object.assign(v, { relacionamento: (p.relacionamento || []).slice(), nome: p.nome, sobrenome: p.sobrenome, genero: p.genero || '', saudacao: p.saudacao || 'Prezado(a)', saudAuto: false, idioma: p.idioma || '', alcance: p.alcance || '', email: p.email, telPais: tel.pais, tel: C.fmtNational(tel.pais, tel.num), celPais: cel.pais, cel: C.fmtNational(cel.pais, cel.num), linkedin: p.linkedin || '', afiliacao: p.afiliacao === 'pendente' ? null : p.afiliacao, resumo: p.resumo || '', nc: !!p.naoContatar });
     if (p.naoContatar) Object.assign(v, { ncData: C.fmtDate(p.naoContatar.data), ncOrigem: p.naoContatar.origem, ncMotivo: p.naoContatar.motivo });
     if (vin) Object.assign(v, { empresaId: vin.empresaId, empresaQ: this.X.emp.get(vin.empresaId).nome, cargo: vin.cargo || '', tipo: vin.tipo || '', nivel: vin.nivel || '', inicio: vin.inicio ? C.fmtDate(vin.inicio) : '' });
-    this.pushForm('pessoa', this.newF('pessoa', v, { mode: 'edit', id: pid, oldEmp: vin ? vin.empresaId : null, oldVinc: vin ? vin.id : null }), 'nome');
+    this.pushForm('pessoa', this.newF('pessoa', v, { mode: 'edit', id: pid, only: only || null, oldEmp: vin ? vin.empresaId : null, oldVinc: vin ? vin.id : null }), only ? null : 'nome');
   };
   P.val_pessoa = function (F) {
     const v = F.v, errs = {}, warns = {}, X = this.X, can = this.can, others = this.db.pessoas.filter(p => p.id !== F.id), p0 = F.id ? this.rec(F.id) : null;
@@ -159,7 +164,7 @@ export function install(App, K) {
     const dom = C.domainOf(v.email), pessoal = C.emailOk(v.email) && X.ctx.pessoais.has(dom), excecao = emp && (emp.dominiosAutorizados || []).some(x => x.dominio === dom), jaAut = p0 && p0.emailPessoal && p0.email.toLowerCase() === v.email.trim().toLowerCase();
     const isE = v.afiliacao === 'empresa';
     return {
-      title: F.mode === 'create' ? 'Nova pessoa' : 'Editar pessoa', sub: F.mode === 'edit' ? this.pname(p0) : '', width: 720,
+      title: F.mode === 'create' ? 'Nova pessoa' : F.only ? 'Editar ' + F.only.toLowerCase() : 'Editar pessoa', sub: F.mode === 'edit' ? this.pname(p0) : '', width: 720, only: F.only,
       banners: F.mode === 'edit' && p0.afiliacao === 'pendente' && !v.afiliacao ? [this.bn('atencao', 'O vínculo de ' + this.pname(p0) + ' precisa de revisão.', 'Escolha Empresa para vincular ou marque Sem empresa.')] : [],
       sections: [
         { title: 'Identificação', fields: [
@@ -242,10 +247,10 @@ export function install(App, K) {
   const blankE = () => ({ nome: '', razao: '', pais: '', idTipo: '', ident: '', nd: false, ndMotivo: '', categoria: '', relacionamento: [], naoDivulga: false, porte: '', porteAno: '', site: '', dominios: [], domIn: '', telPais: 'Brasil', tel: '', linkedin: '', cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade: '', uf: '', descricao: '', resumo: '', naoDup: [] });
   P.newEmpresa = function () { this.pushForm('empresa', this.newF('empresa', blankE(), { mode: 'create' }), 'nome'); };
   P.quickEmpresa = function (parentF, key, qKey, nome) { const v = blankE(); v.nome = nome; this.pushForm('empresaQuick', this.newF('empresaQuick', v, { mode: 'create', parent: { F: parentF, key, qKey } }), 'pais'); };
-  P.editEmpresa = function (eid) {
+  P.editEmpresa = function (eid, only) {
     const e = this.rec(eid), v = blankE(); const tel = C.splitE164(e.telefone);
     Object.assign(v, { nome: e.nome, razao: e.razao || '', pais: e.pais, idTipo: e.idTipo || '', ident: e.identND ? '' : C.fmtIdent(e.idTipo, e.ident), nd: !!e.identND, ndMotivo: e.identND || '', categoria: e.categoria || '', relacionamento: (e.relacionamento || []).slice(), naoDivulga: !!e.naoDivulga, porte: e.porte || '', porteAno: e.porteAno ? String(e.porteAno) : '', site: e.site || '', dominios: (e.dominios || []).slice(), telPais: e.telefone ? tel.pais : e.pais && C.PHONE_PAISES.includes(e.pais) ? e.pais : 'Brasil', tel: C.fmtNational(tel.pais, tel.num), linkedin: e.linkedin || '', cep: e.cep || '', logradouro: e.logradouro || '', numero: e.numero || '', complemento: e.complemento || '', bairro: e.bairro || '', cidade: e.cidade || '', uf: e.uf || '', descricao: e.descricao || '', resumo: e.resumo || '' });
-    this.pushForm('empresa', this.newF('empresa', v, { mode: 'edit', id: eid }), 'nome');
+    this.pushForm('empresa', this.newF('empresa', v, { mode: 'edit', id: eid, only: only || null }), only ? null : 'nome');
   };
   P.val_empresa = function (F, o) {
     const v = F.v, errs = {}, warns = {}, quick = o && o.kind === 'empresaQuick', others = this.db.empresas.filter(e => e.id !== F.id);
@@ -298,7 +303,7 @@ export function install(App, K) {
       ] },
       { title: 'Descrição', fields: [{ key: 'descricao', label: 'Descrição', kind: 'textarea', w: 'full', max: 2000, rows: 3 }, { key: 'resumo', label: 'Resumo', kind: 'textarea', w: 'full', max: 500, rows: 2, help: 'Contexto curto que precisa estar sempre visível. Fatos com data vão em Notas.' }] },
     ];
-    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : 'Editar empresa', sub: quick ? 'O que você já digitou na pessoa continua lá.' : F.mode === 'edit' ? e0.nome : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
+    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : F.only ? 'Editar ' + F.only.toLowerCase() : 'Editar empresa', sub: quick ? 'O que você já digitou na pessoa continua lá.' : F.mode === 'edit' ? e0.nome : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
   };
   P.view_empresaQuick = function (F, V, o) { return this.view_empresa(F, V, o); };
   P.empresaDados = function (v, quick) {

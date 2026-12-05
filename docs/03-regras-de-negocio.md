@@ -132,7 +132,7 @@ Status: limites DECIDIDOS na v0.1. Contagem em dias e configuração PROPOSTAS.
 
 **RN-ATU-004 Nunca verificado.** Registro sem data de verificação conhecida aparece como "Nunca verificado" e tem saúde Crítica. Registros migrados recebem esse estado, a menos que o Sirius tenha uma data de revisão confiável (Q-17). A data da migração nunca é usada como data de verificação. Status: DECIDIDO em 13/10/2026 (D-26); o tratamento dos registros migrados depende de D-50.
 
-**RN-ATU-005 Exibição.** "Atualizado em" e "Verificado em" aparecem sempre no cabeçalho do registro e podem ser exibidos como colunas nas listas. Status: exibição da última atualização DECIDIDA na v0.1. Segunda data PROPOSTA.
+**RN-ATU-005 Exibição.** O cabeçalho do registro mostra "Última atualização em", a data mais recente entre editar e verificar qualquer área; a dica mostra a verificação de cada área. Cada área mostra a própria data de verificação. "Atualizado em" e "Verificado em" (a área verificada há mais tempo) podem ser exibidos como colunas nas listas. Status: DECIDIDO em 05/12/2026 (D-59 item 38).
 
 **RN-ATU-006 Cálculo.** A idade da verificação é calculada no momento da consulta. Não existe rotina noturna que altera registros. Status: PROPOSTO.
 
