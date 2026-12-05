@@ -234,34 +234,12 @@ export function CanisView({ v }: { v: any }) {
                           {" "}
                         </div>
                         {" "}
-                        {v.L?.scope ? (
-                          <>
-                            <span className="chip">
-                              <span className="chip-label">
-                                {txt(v.L?.scope?.label)}
-                              </span>
-                              {v.L?.scope?.removable ? (
-                                <>
-                                  <button type="button" aria-label="Voltar a só Ativos" onClick={v.L?.scope?.onRemove} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "5px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                                    {txt(v.Is?.x)}
-                                  </button>
-                                </>
-                              ) : null}
-                            </span>
-                          </>
+                        {v.L?.addFilter ? (
+                          <button type="button" className="btn" aria-haspopup="dialog" onClick={v.L?.addFilter}>
+                            {txt(v.Is?.filter)}
+                            <span>{"Filtro"}</span>
+                          </button>
                         ) : null}
-                        {" "}
-                        {v.L?.inativos ? (
-                          <>
-                            <button type="button" aria-pressed={v.L?.inativos?.pressed} onClick={v.L?.inativos?.onClick} style={sx(v.L?.inativos?.style)}>
-                              {txt(v.L?.inativos?.icon)}
-                              <span>
-                                {"Incluir inativos"}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
-                        {" "}
                         {arr(v.L?.chips).map((ch, $index: number) => (
                           <Fragment key={$index}>
                             <span className="chip">
@@ -275,16 +253,6 @@ export function CanisView({ v }: { v: any }) {
                           </Fragment>
                         ))}
                         {" "}
-                        {v.L?.addFilter ? (
-                          <>
-                            <button type="button" className="btn dashed" onClick={v.L?.addFilter}>
-                              {txt(v.Is?.plus)}
-                              <span>
-                                {"Filtro"}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
                         {v.L?.probMenu ? (
                           <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.probMenu?.onClick}>
                             {txt(v.Is?.filter)}
@@ -303,30 +271,8 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         <div style={{"flex": "1"}} />
                         {" "}
-                        {v.L?.views ? (
-                          <>
-                            <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.views?.onClick}>
-                              {txt(v.Is?.layers)}
-                              <span>
-                                {txt(v.L?.views?.label)}
-                              </span>
-                              {txt(v.Is?.chevronDown)}
-                            </button>
-                          </>
-                        ) : null}
-                        {" "}
-                        <button type="button" className="btn" aria-haspopup="dialog" onClick={v.L?.columnsBtn}>
+                        <button type="button" className="btn icon" aria-haspopup="dialog" aria-label="Colunas" title="Colunas" onClick={v.L?.columnsBtn}>
                           {txt(v.Is?.columns)}
-                          <span>
-                            {"Colunas"}
-                          </span>
-                        </button>
-                        {" "}
-                        <button type="button" className="btn" aria-haspopup="menu" onClick={v.L?.density?.onClick}>
-                          {txt(v.Is?.rows)}
-                          <span>
-                            {txt(v.L?.density?.label)}
-                          </span>
                         </button>
                         {" "}
 
@@ -348,7 +294,7 @@ export function CanisView({ v }: { v: any }) {
                       </>
                     ) : null}
                     {" "}
-                    <div data-density={v.L?.densKey} style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
+                    <div style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
                       {" "}
                       <table className="table" style={sx(v.L?.tableStyle)}>
                         {" "}
@@ -709,9 +655,9 @@ export function CanisView({ v }: { v: any }) {
                         </header>
                         <div className="canis-dcard-b">
                           <table className="table compact">
-                            <thead><tr><th>{"Código"}</th>{arr(g?.cols).map((c, $index: number) => <th key={$index}>{txt(c)}</th>)}</tr></thead>
+                            <thead><tr><th><span className="sr-only">{"Abrir"}</span></th>{arr(g?.cols).map((c, $index: number) => <th key={$index}>{txt(c)}</th>)}</tr></thead>
                             <tbody>{arr(g?.rows).map((r) => (
-                              <tr key={r?.code}><td><button type="button" className="link" title={r?.title} onClick={r?.open}>{txt(r?.code)}</button></td>{arr(r?.cells).map((c, $index: number) => <td key={$index} className={c?.cls} title={c?.text}>{txt(c?.text)}</td>)}</tr>
+                              <tr key={r?.code}><td><button type="button" className="link" title={r?.title} onClick={r?.open}>{"Abrir"}</button></td>{arr(r?.cells).map((c, $index: number) => <td key={$index} className={c?.cls} title={c?.text}>{txt(c?.text)}</td>)}</tr>
                             ))}</tbody>
                           </table>
                         </div>
@@ -872,17 +818,6 @@ export function CanisView({ v }: { v: any }) {
                           {txt(ly?.hd?.title)}
                         </h2>
                         {" "}
-                        {ly?.hd?.code ? (
-                          <>
-                            <span style={{"display": "inline-flex", "alignItems": "center", "gap": "2px", "height": "24px", "padding": "0 2px 0 7px", "borderRadius": "6px", "background": "var(--muted)", "fontFamily": "var(--mono)", "fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
-                              {txt(ly?.hd?.code)}
-                              <button type="button" aria-label="Copiar código" title="Copiar código" onClick={ly?.hd?.onCopyCode} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "22px", "border": "0", "borderRadius": "5px", "background": "transparent", "color": "inherit", "cursor": "pointer"}} className="hv-2da4ded6">
-                                {txt(v.Is?.copy)}
-                              </button>
-                            </span>
-                          </>
-                        ) : null}
-                        {" "}
                         {arr(ly?.hd?.badges).map((bd, $index: number) => (
                           <Fragment key={$index}>
                             <span tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
@@ -1015,22 +950,12 @@ export function CanisView({ v }: { v: any }) {
                   {" "}
                   {ly?.hasTabs ? (
                     <>
-                      <div role="tablist" aria-label="Seções do registro" style={{"display": "flex", "overflowX": "auto", "marginTop": "2px"}}>
+                      <div role="tablist" aria-label="Seções do registro" className="tabs canis-rec-tabs">
                         {arr(ly?.tabs).map((tb, $index: number) => (
-                          <Fragment key={$index}>
-                            <button type="button" role="tab" aria-selected={tb?.selected} onClick={tb?.onClick} style={sx(tb?.style)}>
-                              <span>
-                                {txt(tb?.label)}
-                              </span>
-                              {tb?.hasCount ? (
-                                <>
-                                  <span style={sx(tb?.countStyle)}>
-                                    {txt(tb?.count)}
-                                  </span>
-                                </>
-                              ) : null}
-                            </button>
-                          </Fragment>
+                          <button key={$index} type="button" role="tab" className="tab" aria-selected={tb?.selected} tabIndex={tb?.selected ? 0 : -1} onClick={tb?.onClick}>
+                            {txt(tb?.label)}
+                            {tb?.hasCount ? <span className="nav-count">{txt(tb?.count)}</span> : null}
+                          </button>
                         ))}
                       </div>
                     </>
@@ -2606,13 +2531,6 @@ export function CanisView({ v }: { v: any }) {
                                   </>
                                 ) : null}
                               </span>
-                              {it?.code ? (
-                                <>
-                                  <span style={{"fontFamily": "var(--mono)", "fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                                    {txt(it?.code)}
-                                  </span>
-                                </>
-                              ) : null}
                             </div>
                           </Fragment>
                         ))}

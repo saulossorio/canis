@@ -278,7 +278,7 @@ export class App {
     let k = 0; const I = this.Is;
     const run = it => () => { this.pal = null; it.run(); };
     return {
-      open: true, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. Tente o e-mail, o código ou parte do nome.',
+      open: true, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. Tente o e-mail ou parte do nome.',
       onQ: e => { this.pal.q = e.target.value; this.pal.idx = 0; this.render(); },
       onKey: e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); this.pal.idx = Math.min(idx + 1, flat.length - 1); this.render(); }
@@ -403,7 +403,7 @@ export class App {
     if (p.kind === 'health') {
       const h = this.X.h.get(p.code); if (!h || !h.level) return { show: false };
       let first = true;
-      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code) + ' · ' + p.code, problems: h.problems.map(pr => { return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, tone: TONE[pr.level], icon: this.Is[LEVEL_ICON[pr.level]], actions: pr.actions.map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
+      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code), problems: h.problems.map(pr => { return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, tone: TONE[pr.level], icon: this.Is[LEVEL_ICON[pr.level]], actions: pr.actions.map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
     }
     if (p.kind === 'menu') {
       let first = true;

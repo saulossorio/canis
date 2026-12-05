@@ -191,7 +191,7 @@ Status: PROPOSTO (D-25).
 **RN-STA-003 Motivo.** Inativar e arquivar exigem um motivo da lista controlada. "Outro" exige texto. Status: PROPOSTO (D-25).
 
 **RN-STA-004 Visibilidade.**
-- Listas mostram apenas Ativos por padrão, com o atalho "Incluir inativos".
+- Listas mostram Ativos e Inativos; o status se filtra pelo Filtro, como qualquer campo (D-59 item 28, 05/12/2026).
 - Arquivados aparecem apenas na área Arquivo, nunca em buscas, painéis ou visualizações padrão.
 - Painéis e indicadores contam apenas Ativos.
 

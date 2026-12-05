@@ -131,3 +131,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.37 | 04/12/2026 | 17 atualizado: recursos aprovados já publicados no Grin 3.12 e 3.13; falta a busca avançada E/OU. |
 | v0.3.38 | 04/12/2026 | Canis no Grin 3.14, a mesma versão do Laika e do Vezen (D-59 item 26); app na versão 0.8.5. |
 | v0.3.39 | 04/12/2026 | Canis com a aparência dos componentes do Grin 3.14 (saúde, calendário, filtro, ordenação, carregamento, telefone, opção Criar), D-59 item 27; app na versão 0.8.6. |
+| v0.3.40 | 05/12/2026 | Correções do dono do produto na lista e no registro (densidade só em Aparência, Colunas só ícone, Filtro ao lado da busca, sem escopo de status nem visualizações, abas do Grin, Não contatar em vermelho, sem código do registro na interface), D-59 item 28; app na versão 0.8.7. |

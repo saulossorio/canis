@@ -53,3 +53,6 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Formulários com as classes do Grin (D-59, versão 0.8.3): campo de vários valores digitados usa o contorno do combobox, sem a seta */
 .canis-chips::after { display: none; }
 .canis-chips:focus-within { border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
+
+/* Abas do registro: as do Grin (quebram em duas linhas em painel estreito), com folga acima */
+.canis-rec-tabs{margin-top:12px}

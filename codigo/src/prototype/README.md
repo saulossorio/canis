@@ -31,3 +31,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 | 04/12/2026 | `canis-records.js` | Grin (D-59 item 24, versão 0.8.4): diálogos com 480 px, cantos `--radius-xl`, cabeçalho 24/20/4/24 px sem linha, corpo 8/24/24 px e rodapé só com botões |
 | 04/12/2026 | (nenhum) | Grin 3.14 copiado para `src/grin/` (versão 0.8.5); os módulos do protótipo não mudam |
 | 04/12/2026 | `canis-app.js`, `canis-forms.js`, `canis-lists.js` | Grin (D-59 item 27, versão 0.8.6): saúde com `cls` (`.health` + tom) e problemas com `tone`; calendário com `today` e `selected` no lugar de estilo; filtro com `disabled`; opção Criar com `create` e sem ícone |
+| 05/12/2026 | `canis-app.js`, `canis-forms.js`, `canis-lists.js`, `canis-records.js` | D-59 item 28 (0.8.7): sem densidade, escopo de status, visualizações e código do registro na lista; Não contatar em vermelho; abas do Grin |

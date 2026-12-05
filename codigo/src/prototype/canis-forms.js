@@ -44,7 +44,7 @@ export function install(App, K) {
     if (k === 'combo') {
       const open = F.combo === key; const items = d.items(); const idx = Math.min(F.comboIdx || 0, Math.max(0, items.length - 1));
       const pick = it => { if (it.isCreate) { F.combo = null; d.onCreate(it.value); return; } F.v[key] = it.value; F.v[d.qKey] = it.label; F.combo = null; F.touched[key] = true; F.dirty = true; if (d.onPick) d.onPick(it.value); this.render(); };
-      return { ...b, isCombo: true, value: F.v[d.qKey] || '', inputStyle, placeholder: d.placeholder || 'Buscar por nome, razão social, identificação ou código', open: open && items.length > 0, listId: id + '-list', activeId: open && items.length ? id + '-opt-' + idx : undefined, expanded: open ? 'true' : 'false',
+      return { ...b, isCombo: true, value: F.v[d.qKey] || '', inputStyle, placeholder: d.placeholder || 'Buscar por nome, razão social ou identificação', open: open && items.length > 0, listId: id + '-list', activeId: open && items.length ? id + '-opt-' + idx : undefined, expanded: open ? 'true' : 'false',
         onChange: e => { F.v[d.qKey] = e.target.value; F.v[key] = null; F.combo = key; F.comboIdx = 0; F.dirty = true; this.render(); },
         onFocus: () => { if (F.combo !== key) { F.combo = key; F.comboIdx = 0; this.render(); } },
         onBlur: () => setTimeout(() => { if (F.combo === key) { F.combo = null; F.touched[key] = true; this.render(); } }, 160),
