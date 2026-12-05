@@ -134,3 +134,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.40 | 05/12/2026 | Correções do dono do produto na lista e no registro (densidade só em Aparência, Colunas só ícone, Filtro ao lado da busca, sem escopo de status nem visualizações, abas do Grin, Não contatar em vermelho, sem código do registro na interface), D-59 item 28; app na versão 0.8.7. |
 | v0.3.41 | 05/12/2026 | Canis no Grin 3.15, com as regras do item 28 registradas no Grin; Laika e Vezen na mesma versão (D-59 item 29); app na versão 0.8.8. |
 | v0.3.42 | 05/12/2026 | Nível de saúde Obs no lugar de Info e indicadores de inativo e Não contatar à esquerda do nome, só com ícone; Grin 3.16 (D-59 item 30); app na versão 0.8.9. |
+| v0.3.43 | 05/12/2026 | Nível de saúde Observação por extenso, Grin 3.17 (D-59 item 31); app na versão 0.8.10. |

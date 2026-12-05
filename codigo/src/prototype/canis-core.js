@@ -182,7 +182,7 @@ export const PROB = {
 export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
 export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semCio', 'semContatos'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
-export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Obs', rank: 1 } };
+export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Observação', rank: 1 } };
 function summarize(pr) {
   pr.sort((a, b) => LEVELS[b.level].rank - LEVELS[a.level].rank);
   return { level: pr.length ? pr[0].level : null, problems: pr };
