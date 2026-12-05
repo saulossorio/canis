@@ -127,7 +127,7 @@ export function install(App, K) {
     else {
       const dono = others.find(p => p.email.toLowerCase() === em || (p.emailsAnteriores || []).some(x => x.email.toLowerCase() === em));
       const pessoal = X.ctx.pessoais.has(dom), excecao = emp && (emp.dominiosAutorizados || []).some(x => x.dominio === dom), jaAut = p0 && p0.emailPessoal && p0.email.toLowerCase() === em;
-      if (dono) errs.email = { text: 'E-mail já cadastrado: pertence a ' + this.pname(dono) + ' (' + dono.id + '). Abra o registro existente ou use outro e-mail.', links: [{ label: 'Abrir ' + this.pname(dono) + ' (' + dono.id + ')', onClick: () => this.open(dono.id, { peek: true }) }] };
+      if (dono) errs.email = { text: 'E-mail já cadastrado: pertence a ' + this.pname(dono) + '. Abra o registro existente ou use outro e-mail.', links: [{ label: 'Abrir ' + this.pname(dono) + ' (' + dono.id + ')', onClick: () => this.open(dono.id, { peek: true }) }] };
       else if (this.db.supressao.some(s => s.email === em)) errs.email = { text: 'Este contato pediu para não ser cadastrado.' };
       else if (pessoal && !excecao && !jaAut && !(v.autorizar && can.authorize)) errs.email = { text: 'Use o e-mail corporativo. ' + dom + ' é um provedor pessoal.', links: can.authorize ? [{ label: 'Autorizar e-mail pessoal', onClick: () => { v.autorizar = true; F.dirty = true; this.render(); this.focus(F.uid + '-justificativa', 40); } }] : [] };
       else {
@@ -158,7 +158,7 @@ export function install(App, K) {
     const dom = C.domainOf(v.email), pessoal = C.emailOk(v.email) && X.ctx.pessoais.has(dom), excecao = emp && (emp.dominiosAutorizados || []).some(x => x.dominio === dom), jaAut = p0 && p0.emailPessoal && p0.email.toLowerCase() === v.email.trim().toLowerCase();
     const isE = v.afiliacao === 'empresa';
     return {
-      title: F.mode === 'create' ? 'Nova pessoa' : 'Editar pessoa', sub: F.mode === 'edit' ? this.pname(p0) + ' · ' + p0.id : '', width: 720,
+      title: F.mode === 'create' ? 'Nova pessoa' : 'Editar pessoa', sub: F.mode === 'edit' ? this.pname(p0) : '', width: 720,
       banners: F.mode === 'edit' && p0.afiliacao === 'pendente' && !v.afiliacao ? [this.bn('atencao', 'O vínculo de ' + this.pname(p0) + ' precisa de revisão.', 'Escolha Empresa para vincular ou marque Sem empresa.')] : [],
       sections: [
         { title: 'Identificação', fields: [
@@ -234,7 +234,7 @@ export function install(App, K) {
       if (p.emailPessoal && !X.ctx.pessoais.has(C.domainOf(p.email))) p.emailPessoal = null;
       if (any) this.touch(p, principal);
     });
-    this.removeOv(o); this.toast(any ? 'Alterações salvas' + (principal ? '. Verificado em atualizado.' : '.') : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
+    this.removeOv(o); this.toast(any ? 'Alterações salvas. Use o botão de verificar da área quando os dados estiverem conferidos.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
   };
 
   // ---------- Empresa: formulário completo e painel "Criar empresa" (6.5, 6.9) ----------
@@ -281,13 +281,13 @@ export function install(App, K) {
     const identF = !v.pais ? [] : BR ? [{ key: 'ident', label: 'CNPJ', w: 'md', mono: true, max: 24, help: 'CNPJ para empresas do Brasil. Pode colar com pontos, barras e traços. Aceita o formato alfanumérico.', placeholder: '00.000.000/0000-00', onBlur: () => { const r = C.validateIdent('CNPJ', v.ident); if (r.value && !r.error) v.ident = C.fmtIdent('CNPJ', r.value); } }]
       : [{ key: 'idTipo', label: 'Tipo de identificação', kind: 'select', w: 'md', options: opts(this.lv('tipoIdent').filter(t => t !== 'CNPJ')) }, !v.nd && { key: 'ident', label: 'Identificação', w: 'md', mono: true, max: 40, help: 'Para outros países, escolha o tipo de identificador fiscal. Pode colar com pontuação.', onBlur: () => { const r = C.validateIdent(v.idTipo, v.ident); if (r.value && !r.error) v.ident = C.fmtIdent(v.idTipo, r.value); } }, { key: 'nd', kind: 'check', w: 'full', text: 'Não disponível' }, v.nd && { key: 'ndMotivo', label: 'Motivo', req: true, w: 'lg', placeholder: 'Ex.: Empresa não informou o EIN' }];
     const idSec = [{ key: 'nome', label: 'Nome comercial', req: true, w: 'lg', max: 120, autofocus: !quick, help: 'Nome curto pelo qual a empresa é conhecida. Aparece nas listas e nos títulos.' }, { key: 'razao', label: 'Razão social', req: true, w: 'lg', max: 200, help: 'Nome jurídico registrado. A busca também encontra a empresa por ele.' }, { key: 'pais', label: 'País', req: true, kind: 'select', w: 'md', placeholder: 'Escolha o país', options: opts(D.PAISES.map(p => p.nome)), onSet: onPais, autofocus: quick }, ...identF];
-    const clsSec = [{ key: 'categoria', label: 'Categoria', kind: 'select', w: 'md', options: opts(this.lv('categoria'), '—') }, { key: 'relacionamento', label: 'Relacionamento', req: true, kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Relação da empresa com a organizadora fora dos eventos. Os patrocínios de cada ano aparecem como selos, calculados pelos eventos.' }, !quick && { key: 'porte', label: 'Porte', kind: 'select', w: 'md', options: opts(this.lv('porte'), '—'), help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }, !quick && v.porte && { key: 'porteAno', label: 'Ano do porte', req: true, w: 'sm', max: 4, inputMode: 'numeric', mono: true }, !quick && { key: 'naoDivulga', label: 'Não divulga dados financeiros', kind: 'switch', w: 'full', help: 'A empresa não publica faturamento nem investimento. Explica a falta de valores na aba Dados financeiros (D-17).' }];
+    const clsSec = [{ key: 'categoria', label: 'Categoria', kind: 'select', w: 'md', options: opts(this.lv('categoria'), '—') }, { key: 'relacionamento', label: 'Relacionamento', req: true, kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Relação da empresa com a organizadora fora dos eventos. Os patrocínios de cada ano aparecem como selos, calculados pelos eventos.' }, !quick && { key: 'porte', label: 'Porte', kind: 'select', w: 'md', options: opts(this.lv('porte'), '—'), help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }, !quick && v.porte && { key: 'porteAno', label: 'Ano do porte', req: true, w: 'sm', max: 4, inputMode: 'numeric', mono: true }, !quick && { key: 'naoDivulga', label: 'Não divulga dados financeiros', kind: 'switch', w: 'full', help: 'A empresa não publica faturamento nem investimento. Explica a falta de valores na aba Dados financeiros (D-17).' }, { key: 'naoDivulga', label: 'Não divulga dados financeiros', kind: 'switch', w: 'full', help: 'A empresa não publica faturamento nem investimento. Explica a falta de valores na aba Dados financeiros (D-17).' }];
     const cepBlur = () => { const dg = (v.cep || '').replace(/\D/g, ''); F.cepWarn = null; if (BR && dg.length === 8) { v.cep = dg.slice(0, 5) + '-' + dg.slice(5); const c = D.CEPS[dg]; if (c) Object.assign(v, c); else F.cepWarn = 'CEP não encontrado na base de exemplo do protótipo. Preencha o endereço.'; } };
     const sections = quick ? [{ title: '', desc: 'Só os campos obrigatórios. Os demais você completa depois, na empresa.', fields: [...idSec, ...clsSec] }] : [
       { title: 'Identificação', fields: idSec }, { title: 'Classificação', fields: clsSec },
       { title: 'Contato e endereço', fields: [
         { key: 'site', label: 'Site', w: 'full', max: 200, placeholder: 'https://www.empresa.com', onBlur: () => { const r = C.normSite(v.site); if (r.value) { v.site = r.value; if (r.domain && !v.dominios.includes(r.domain)) v.dominios = [...v.dominios, r.domain]; } } },
-        { key: 'dominios', label: 'Domínios de e-mail', kind: 'chips', inKey: 'domIn', w: 'full', placeholder: 'Digite um domínio e Enter', help: 'Domínios usados pelos funcionários. O domínio do site entra sozinho. Servem para avisar quando o e-mail de uma pessoa é de outro domínio.' },
+        { key: 'dominios', label: 'Domínios de e-mail', kind: 'chips', inKey: 'domIn', w: 'full', placeholder: 'Digite um domínio e Enter', help: 'Domínios de e-mail das pessoas da empresa. O domínio do site entra sozinho. Servem para avisar quando o e-mail de uma pessoa é de outro domínio.' },
         { key: 'tel', label: 'Telefone', kind: 'phone', paisKey: 'telPais', w: 'lg' },
         { key: 'linkedin', label: 'LinkedIn', w: 'full', max: 300, placeholder: 'https://www.linkedin.com/company/…', onBlur: () => { const r = C.normLinkedIn(v.linkedin, 'company'); if (r.value) v.linkedin = r.value; } },
         { key: 'cep', label: BR ? 'CEP' : 'Código postal', w: 'sm', max: 12, mono: true, hint: BR ? 'Preenche logradouro, bairro, cidade e UF.' : '', onBlur: cepBlur },
@@ -297,7 +297,7 @@ export function install(App, K) {
       ] },
       { title: 'Descrição', fields: [{ key: 'descricao', label: 'Descrição', kind: 'textarea', w: 'full', max: 2000, rows: 3 }, { key: 'resumo', label: 'Resumo', kind: 'textarea', w: 'full', max: 500, rows: 2, help: 'Contexto curto que precisa estar sempre visível. Fatos com data vão em Notas.' }] },
     ];
-    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : 'Editar empresa', sub: quick ? 'O que você já digitou na pessoa continua lá.' : F.mode === 'edit' ? e0.nome + ' · ' + e0.id : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
+    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : 'Editar empresa', sub: quick ? 'O que você já digitou na pessoa continua lá.' : F.mode === 'edit' ? e0.nome : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
   };
   P.view_empresaQuick = function (F, V, o) { return this.view_empresa(F, V, o); };
   P.empresaDados = function (v, quick) {
@@ -322,7 +322,7 @@ export function install(App, K) {
       if (e.categoriaRevisar) { e.categoriaRevisar = false; any = true; this.log(e.id, 'Revisou a categoria', 'Categoria confirmada: ' + e.categoria); }
       if (any) this.touch(e, principal);
     });
-    this.removeOv(o); this.toast(any ? 'Alterações salvas' + (principal ? '. Verificado em atualizado.' : '.') : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
+    this.removeOv(o); this.toast(any ? 'Alterações salvas. Use o botão de verificar da área quando os dados estiverem conferidos.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
   };
   P.save_empresaQuick = function (F, o) { return this.save_empresa(F, o); };
 }

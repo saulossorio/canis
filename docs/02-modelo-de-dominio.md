@@ -95,7 +95,7 @@ Presentes em Pessoa, Empresa, Série, Edição e Comunidade.
 | Campo | Tipo | Obrig. | Observação |
 |---|---|---|---|
 | `company_id` | referência | Sim | |
-| `metric` | enum: net_revenue, gross_revenue, it_investment, it_capex | Sim | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), CAPEX de TI. Só o essencial, com os nomes explícitos do Vezen (D-59 item 17, 02/12/2026); o Vezen faz os cálculos financeiros. Substitui a lista de dez métricas de 21 e 22/10/2026 (D-17) |
+| `metric` | enum: net_revenue, gross_revenue, it_investment, it_capex | Sim | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), Investimento em TI (CAPEX). Só o essencial, com os nomes explícitos do Vezen (D-59 item 17, 02/12/2026); o Vezen faz os cálculos financeiros. Substitui a lista de dez métricas de 21 e 22/10/2026 (D-17) |
 | `year` | inteiro | Sim | Entre 1990 e o ano atual |
 | `amount` | decimal (18,2) | Sim | Nunca ponto flutuante |
 | `currency` | ISO 4217 | Sim | Padrão: moeda do país da empresa (Q-20). Sem conversão no R1 |
@@ -272,7 +272,7 @@ Os valores desta tabela também estão em `src/lib/regras/regras.js` (LISTAS), a
 | Cota de patrocínio | A definir | ABERTO (Q-21) |
 | Motivo de status | Duplicado, Empresa encerrada, Empresa adquirida ou incorporada, Saiu do mercado, Pedido do titular (LGPD), Dado inválido, Falecido, Aposentado, Outro | PROPOSTO. Falecido e Aposentado vêm do protótipo (D-58) |
 | Faixa de porte | 1 a 49, 50 a 249, 250 a 999, 1.000 a 4.999, 5.000 ou mais | PROPOSTO |
-| Métrica financeira | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), CAPEX de TI | DECIDIDO em 02/12/2026 (D-59 item 17): só o essencial, nomes como no Vezen. Substitui a lista de 21 e 22/10/2026 (D-17) |
+| Métrica financeira | Receita líquida, Faturamento bruto, Investimento em TI (CAPEX e OPEX), Investimento em TI (CAPEX) | DECIDIDO em 02/12/2026 (D-59 item 17): só o essencial, nomes como no Vezen. Substitui a lista de 21 e 22/10/2026 (D-17) |
 | Moeda | BRL, ARS, CLP, COP, MXN, PEN, USD | PROPOSTO. As do protótipo; padrão: a do país da empresa (Q-20) |
 | Fonte do dado financeiro | Relatório publicado, Informado pela empresa, Estimativa interna, Fonte de mercado, Migração Sirius | PROPOSTO. Migração Sirius só em dados migrados (10) |
 | Confiança do dado financeiro | Alta, Média, Baixa | PROPOSTO (D-17) |

@@ -83,7 +83,7 @@ Efeito: Bloqueia. Status: PROPOSTO (D-10).
 
 **RN-EMP-007 Relacionamento.** Um ou mais tipos de relacionamento, manuais e obrigatórios, da lista Evento, Patrocinador, Fornecedor e Parceiro. Relações com eventos aparecem também como selos derivados de Empresa no evento, por exemplo "Patrocinador 2025" e "Expositor 2026", e não são digitados. As pessoas da empresa seguem RN-PES-012. Empresa sem relacionamento é erro que bloqueia, também no Canis Lite, onde os outros campos vazios não viram problema. Status: lista, vários por empresa e empresa sem relacionamento como erro DECIDIDOS em 20/10/2026 (D-28, Q-21, dono do produto); selos derivados PROPOSTOS (D-18).
 
-**RN-EMP-008 Dados financeiros anuais.** Receita líquida, faturamento bruto, investimento em TI (CAPEX e OPEX) e CAPEX de TI são registrados como um valor por ano e métrica, com moeda, fonte e confiança. Em 02/12/2026 o dono do produto reduziu a lista ao essencial, com os nomes explícitos do Vezen, que faz os cálculos financeiros (D-59 item 17); saíram valores empenhado, orçado e licitado, os valores da pesquisa e OPEX sozinho, aprovados em 21 e 22/10/2026 (D-17). Adicionar um ano nunca apaga outro. É possível editar e remover uma linha, sempre com auditoria. A moeda padrão é a do país da empresa (Q-20). Sem conversão de moeda no R1. Status: histórico anual DECIDIDO na v0.1. Moeda, fonte e confiança PROPOSTAS (D-17).
+**RN-EMP-008 Dados financeiros anuais.** Receita líquida, faturamento bruto, investimento em TI (CAPEX e OPEX) e Investimento em TI (CAPEX) são registrados como um valor por ano e métrica, com moeda, fonte e confiança. Em 02/12/2026 o dono do produto reduziu a lista ao essencial, com os nomes explícitos do Vezen, que faz os cálculos financeiros (D-59 item 17); saíram valores empenhado, orçado e licitado, os valores da pesquisa e OPEX sozinho, aprovados em 21 e 22/10/2026 (D-17). Adicionar um ano nunca apaga outro. É possível editar e remover uma linha, sempre com auditoria. A moeda padrão é a do país da empresa (Q-20). Sem conversão de moeda no R1. Status: histórico anual DECIDIDO na v0.1. Moeda, fonte e confiança PROPOSTAS (D-17).
 
 **RN-EMP-009 Porte e contatos.** "Porte" é uma faixa informada manualmente, com ano de referência. "Contatos no Canis" é calculado pelos vínculos atuais. Os dois aparecem separados e com rótulos distintos. Status: PROPOSTO (D-17). Substitui o campo "número de funcionários" da v0.1.
 
@@ -114,13 +114,14 @@ O aviso mostra o candidato com link. Critérios em `src/lib/regras/regras.js` (D
 
 **RN-ATU-001 Data de verificação.** Cada pessoa e empresa tem "Verificado em", a data da última confirmação humana dos dados principais. É a base de todas as regras de dado desatualizado. Status: DECIDIDO em 13/10/2026 (D-26). Substitui o uso de "última atualização" da v0.1.
 
-**RN-ATU-002 O que conta como verificação.**
-- Conta: um usuário editar um campo principal ou clicar em "Confirmar dados".
-- Campos principais da pessoa: nome, sobrenome, e-mail, vínculo atual, cargo, telefone, LinkedIn.
-- Campos principais da empresa: nome comercial, identificação, categoria, site, endereço, telefone.
-- Não conta: importações (exceto quando um Gestor marca "Dados verificados na fonte"), migração, vínculos com eventos e comunidades, notas, mesclas e mudanças de status.
+**RN-ATU-002 O que conta como verificação.** A verificação é por área do registro (D-59 item 35).
+- Áreas da empresa: Identificação, Classificação, Contato e endereço, Descrição, Pessoas, Dados financeiros.
+- Áreas da pessoa: Identificação, Contato, Afiliação, Vínculos, Resumo.
+- Conta: clicar no ícone de verificar de uma área (verifica só ela) ou no ícone do cabeçalho, em "Verificar tudo e ir para o próximo" ou na ação em lote da Revisão (verificam todas).
+- "Verificado em" do registro é a data da área verificada há mais tempo. Área nunca verificada deixa o registro como "Nunca verificado".
+- Não conta: editar dados (desde 05/12/2026), importações (exceto quando um Gestor marca "Dados verificados na fonte"), migração, vínculos com eventos e comunidades, notas, mesclas e mudanças de status.
 
-Status: DECIDIDO em 13/10/2026 (D-26).
+Status: DECIDIDO em 13/10/2026 (D-26); por área desde 05/12/2026 (D-59 item 35).
 
 **RN-ATU-003 Limites.**
 - **Atenção:** verificado há 2 anos ou mais (730 dias ou mais).

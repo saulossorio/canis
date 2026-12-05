@@ -1,5 +1,5 @@
 /*
- * Estilos globais do Canis sobre o Grin 3.17 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
+ * Estilos globais do Canis sobre o Grin 3.18 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
  * As cores, fontes, raios, sombras e temas são os do Grin. A tela ainda usa os nomes de token do protótipo,
  * que aqui apontam para os tokens do Grin; os que têm o mesmo nome nos dois não precisam de linha.
  */
@@ -56,3 +56,11 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 
 /* Abas do registro: as do Grin (quebram em duas linhas em painel estreito), com folga acima */
 .canis-rec-tabs{margin-top:12px}
+
+/* Pessoas que saíram da empresa: details.disclosure do Grin, no fim da aba Pessoas */
+.canis-disclosure{margin-top:8px}
+.canis-disclosure > summary{margin-bottom:10px}
+
+/* Cabeçalho de área do registro: título, data de verificação e ícones de editar e verificar (D-59 item 35) */
+.canis-area-head{display:flex;align-items:center;gap:8px;min-height:28px}
+.canis-area-date{margin-left:auto;font-size:.75rem;white-space:nowrap}

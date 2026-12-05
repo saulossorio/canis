@@ -41,7 +41,7 @@ export const TONE = { critico: 'crit', atencao: 'warn', info: 'info' };
 export const LEVEL_ICON = { critico: 'circleAlert', atencao: 'triangleAlert', info: 'info' };
 
 // ---------- ícones Lucide ----------
-const ICON_NAMES = { users: 'Users', userRound: 'UserRound', building: 'Building2', package: 'Package', calendar: 'CalendarDays', usersRound: 'UsersRound', review: 'ClipboardCheck', archive: 'Archive', settings: 'Settings', panelLeft: 'PanelLeft', search: 'Search', plus: 'Plus', x: 'X', chevronDown: 'ChevronDown', chevronRight: 'ChevronRight', chevronLeft: 'ChevronLeft', chevronUp: 'ChevronUp', chevronsLeft: 'ChevronsLeft', chevronsRight: 'ChevronsRight', arrowUp: 'ArrowUp', arrowDown: 'ArrowDown', arrowUpDown: 'ArrowUpDown', arrowLeft: 'ArrowLeft', maximize: 'Maximize2', minimize: 'Minimize2', more: 'Ellipsis', pencil: 'Pencil', eye: 'Eye', copy: 'Copy', check: 'Check', circleCheck: 'CircleCheck', circleAlert: 'CircleAlert', triangleAlert: 'TriangleAlert', info: 'Info', ban: 'Ban', inativo: 'CirclePause', link: 'Link2', unlink: 'Link2Off', swap: 'ArrowRightLeft', download: 'Download', filter: 'ListFilter', columns: 'Columns3', rows: 'Rows3', grip: 'GripVertical', trash: 'Trash2', undo: 'Undo2', restore: 'ArchiveRestore', lock: 'Lock', key: 'KeyRound', fingerprint: 'Fingerprint', logout: 'LogOut', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', type: 'Type', languages: 'Languages', laptop: 'Laptop', notebook: 'NotebookPen', mail: 'Mail', phone: 'Phone', globe: 'Globe', clock: 'Clock', history: 'History', message: 'MessageSquare', award: 'Award', briefcase: 'Briefcase', power: 'Power', userPlus: 'UserPlus', external: 'ExternalLink', loader: 'LoaderCircle', enter: 'CornerDownLeft', calendarDay: 'Calendar', shield: 'ShieldCheck', handshake: 'Handshake', medal: 'Medal', userCheck: 'UserCheck', eyeOff: 'EyeOff', fileSheet: 'FileSpreadsheet', send: 'Send', layers: 'Layers', trophy: 'Trophy', circleDot: 'CircleDot', listChecks: 'ListChecks', rotate: 'RotateCcw', trendingUp: 'TrendingUp', inbox: 'Inbox', circleSlash: 'CircleSlash' };
+const ICON_NAMES = { users: 'Users', userRound: 'UserRound', building: 'Building2', package: 'Package', calendar: 'CalendarDays', usersRound: 'UsersRound', review: 'ClipboardCheck', archive: 'Archive', settings: 'Settings', panelLeft: 'PanelLeft', search: 'Search', plus: 'Plus', x: 'X', chevronDown: 'ChevronDown', chevronRight: 'ChevronRight', chevronLeft: 'ChevronLeft', chevronUp: 'ChevronUp', chevronsLeft: 'ChevronsLeft', chevronsRight: 'ChevronsRight', arrowUp: 'ArrowUp', arrowDown: 'ArrowDown', arrowUpDown: 'ArrowUpDown', arrowLeft: 'ArrowLeft', maximize: 'Maximize2', minimize: 'Minimize2', more: 'Ellipsis', pencil: 'Pencil', eye: 'Eye', copy: 'Copy', check: 'Check', circleCheck: 'CircleCheck', circleAlert: 'CircleAlert', triangleAlert: 'TriangleAlert', info: 'Info', ban: 'Ban', inativo: 'CirclePause', reativar: 'CirclePlay', link: 'Link2', unlink: 'Link2Off', swap: 'ArrowRightLeft', download: 'Download', filter: 'ListFilter', columns: 'Columns3', rows: 'Rows3', grip: 'GripVertical', trash: 'Trash2', undo: 'Undo2', restore: 'ArchiveRestore', lock: 'Lock', key: 'KeyRound', fingerprint: 'Fingerprint', logout: 'LogOut', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', type: 'Type', languages: 'Languages', laptop: 'Laptop', notebook: 'NotebookPen', mail: 'Mail', phone: 'Phone', globe: 'Globe', clock: 'Clock', history: 'History', message: 'MessageSquare', award: 'Award', briefcase: 'Briefcase', power: 'Power', userPlus: 'UserPlus', external: 'ExternalLink', loader: 'LoaderCircle', enter: 'CornerDownLeft', calendarDay: 'Calendar', shield: 'ShieldCheck', handshake: 'Handshake', medal: 'Medal', userCheck: 'UserCheck', eyeOff: 'EyeOff', fileSheet: 'FileSpreadsheet', send: 'Send', layers: 'Layers', trophy: 'Trophy', circleDot: 'CircleDot', listChecks: 'ListChecks', rotate: 'RotateCcw', trendingUp: 'TrendingUp', inbox: 'Inbox', circleSlash: 'CircleSlash' };
 const ALIAS = { Ellipsis: 'MoreHorizontal', CircleAlert: 'AlertCircle', TriangleAlert: 'AlertTriangle', LoaderCircle: 'Loader2', CircleCheck: 'CheckCircle2', Columns3: 'Columns', ListFilter: 'Filter' };
 export function buildIcons(size) {
   const src = window.lucide && (window.lucide.icons || window.lucide); const out = {};
@@ -96,7 +96,7 @@ export class App {
   nid(p) { return p + '-' + (this.db.seq.n++); }
   code(p) { this.db.seq[p] += 1; return p + '-' + String(this.db.seq[p]).padStart(6, '0'); }
   log(alvo, acao, detalhe, campo, de, para) { this.db.historico.push({ id: this.nid('H'), alvo, em: C.nowISO(), usuario: this.user, acao, detalhe: detalhe || '', campo: campo || null, de: de ?? null, para: para ?? null }); }
-  touch(rec, principal) { rec.atualizadoEm = C.nowISO(); rec.atualizadoPor = this.user; if (principal) { rec.verificadoEm = C.nowISO(); rec.verificadoPor = this.user; } }
+  touch(rec) { rec.atualizadoEm = C.nowISO(); rec.atualizadoPor = this.user; } // editar não verifica: a verificação é só pelo botão de cada área ou de todas (D-59 item 35)
 
   // ---------- desfazer genérico: restaura só as entidades alteradas ----------
   index() { const out = {}; for (const [k, arr] of Object.entries(this.db)) if (Array.isArray(arr)) out[k] = new Map(arr.map(x => [x.id, JSON.stringify(x)])); return out; }
@@ -292,17 +292,27 @@ export class App {
   }
 
   // ---------- ações de registro ----------
-  confirmar(code) {
-    const r = this.rec(code); if (!r) return;
-    this.mutate(() => { r.verificadoEm = C.nowISO(); r.verificadoPor = this.user; this.log(code, 'Confirmou dados', 'Verificado em atualizado, sem alterar dados'); });
-    this.toast('Dados confirmados.'); this.closePop();
+  areasOf(code) { const m = MOD_OF(code); return C.AREAS[m] || []; }
+  // Data de cada área; registros sem dados por área herdam a verificação geral de antes
+  verifOf(rec, area) { return (rec.verif && rec.verif[area]) || (rec.verificadoEm ? { em: rec.verificadoEm, por: rec.verificadoPor } : null); }
+  verificar(code, area) {
+    const r = this.rec(code); if (!r) return; const areas = this.areasOf(code); const now = C.nowISO(); const alvo = area ? areas.filter(a => a[0] === area) : areas;
+    const undo = this.mutate(() => {
+      const v = {}; for (const [k] of areas) v[k] = this.verifOf(r, k); for (const [k] of alvo) v[k] = { em: now, por: this.user }; r.verif = v;
+      const vals = areas.map(([k]) => v[k]); const old = vals.some(x => !x) ? null : vals.reduce((a, b) => (a.em <= b.em ? a : b));
+      r.verificadoEm = old ? old.em : null; r.verificadoPor = old ? old.por : null;
+      this.log(code, area ? 'Verificou ' + alvo[0][1] : 'Verificou todas as áreas', 'Sem alterar dados');
+    });
+    this.toast(area ? alvo[0][1] + ' verificad' + (/ção$|ões$|Afiliação|Identificação|Classificação|Descrição/.test(alvo[0][1]) ? 'a' : 'o') + '.' : 'Todas as áreas verificadas.', { undo }); this.closePop();
   }
-  confirmarVarios(codes) { // ação em lote da Revisão: atualiza a verificação, sem alterar dados
+  confirmar(code) { this.verificar(code, null); }
+  confirmarVarios(codes) { // ação em lote da Revisão: verifica todas as áreas, sem alterar dados
     const list = codes.map(c => this.rec(c)).filter(Boolean); if (!list.length) return; const now = C.nowISO();
-    const undo = this.mutate(() => { for (const r of list) { r.verificadoEm = now; r.verificadoPor = this.user; this.log(r.id, 'Confirmou dados', 'Verificado em atualizado, sem alterar dados'); } });
+    const undo = this.mutate(() => { for (const r of list) { const v = {}; for (const [k] of this.areasOf(r.id)) v[k] = { em: now, por: this.user }; r.verif = v; r.verificadoEm = now; r.verificadoPor = this.user; this.log(r.id, 'Verificou todas as áreas', 'Sem alterar dados'); } });
     for (const m of ['revisao', 'pessoas', 'empresas']) { const s = this.ls_(m); s.sel = new Set(); s.selAll = false; }
-    this.toast(list.length === 1 ? 'Dados confirmados.' : 'Dados de ' + list.length + ' registros confirmados.', { undo });
+    this.toast(list.length === 1 ? 'Todas as áreas verificadas.' : list.length + ' registros verificados em todas as áreas.', { undo });
   }
+
   setStatus(codes, to, motivo) {
     const list = codes.map(c => this.rec(c)).filter(Boolean); if (!list.length) return;
     const undo = this.mutate(() => {
@@ -385,7 +395,7 @@ export class App {
   // Ação direta de um problema de saúde (7.8)
   probAction(key, code, prob) {
     const mod = MOD_OF(code), p = this.rec(code), name = this.title(code);
-    const L = { confirmar: ['Confirmar dados', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code)], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar funcionário', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }[key];
+    const L = { confirmar: ['Verificar tudo', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code)], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar pessoa', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }[key];
     if (!L) return null; if (key !== 'abrirDup' && !this.can.edit) return null;
     return { label: L[0], icon: this.Is[L[1]], style: st.btn('outline', 'xs'), onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); this.pop = null; L[2](); }, title: L[0] + ': ' + name };
   }
@@ -397,7 +407,7 @@ export class App {
   }
   popVM() {
     const p = this.pop; if (!p) return { show: false };
-    const base = { show: true, style: { ...p.style, zIndex: 90 }, catcher: !p.hover, onCatch: () => this.closePop(), onEnter: () => { clearTimeout(this._tipT); if (this.pop) this.pop.inside = true; }, onLeave: () => { if (this.pop) this.pop.inside = false; this.untip(); } };
+    const base = { show: true, key: p._k || (p._k = ++this._popSeq || (this._popSeq = 1)), style: { ...p.style, zIndex: 90 }, catcher: !p.hover, onCatch: () => this.closePop(), onEnter: () => { clearTimeout(this._tipT); if (this.pop) this.pop.inside = true; }, onLeave: () => { if (this.pop) this.pop.inside = false; this.untip(); } };
     if (p.kind === 'tip') return { ...base, isTip: true, lines: p.lines };
     if (p.kind === 'health') base.style = { ...base.style, padding: '8px', width: 'min(360px, calc(100vw - 24px))' };
     if (p.kind === 'health') {

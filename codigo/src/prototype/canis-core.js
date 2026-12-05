@@ -221,7 +221,7 @@ export function healthPessoa(p, X) {
   const autorizado = pessoal && (!!p.emailPessoal || !!(e && (e.dominiosAutorizados || []).some(d => d.dominio === dom)));
   if (e && dom && !autorizado && (e.dominios || []).length && !(e.dominios || []).includes(dom)) pr.push(mk('dominio', 'A ' + e.nome + ' usa ' + e.dominios.join(', ') + '.'));
   if (X.funcao.has(local)) pr.push(mk('funcao', local + '@ é um endereço de função.'));
-  const dups = X.dups(p.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' ' + d.sobrenome + ' (' + d.id + ')').join(', '), { outros: dups.map(d => d.id) }));
+  const dups = X.dups(p.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' ' + d.sobrenome).join(', '), { outros: dups.map(d => d.id) }));
   if (p.afiliacao === 'sem') pr.push(mk('sem'));
   if (autorizado) pr.push(mk('pessoal', p.emailPessoal ? 'Autorizado por ' + p.emailPessoal.por + ' em ' + fmtDate(p.emailPessoal.em) + '.' : 'Domínio aceito pela empresa.'));
   if (p.naoContatar) pr.push(mk('naoContatar', 'Desde ' + fmtDate(p.naoContatar.data) + '.'));
@@ -238,7 +238,7 @@ export function healthEmpresa(e, X) {
   if (identInvalid(e)) pr.push(mk('legado', 'Identificação ' + identLabel(e) + ' não passa na validação.'));
   if (e.identND) pr.push(mk('identND', 'Motivo: ' + e.identND));
   else if (!e.ident) pr.push(mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.')); // RN-EMP-001, 21/10/2026
-  const dups = X.dups(e.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' (' + d.id + ')').join(', '), { outros: dups.map(d => d.id) }));
+  const dups = X.dups(e.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome).join(', '), { outros: dups.map(d => d.id) }));
   if (emMaiusculas(e.nome)) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + e.nome + '.'));
   if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
@@ -391,3 +391,9 @@ export async function copyText(t) {
     let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } ta.remove(); return ok;
   }
 }
+
+// Áreas de verificação (D-59 item 35): cada área tem a própria data; "Verificado em" do registro é a mais antiga
+export const AREAS = {
+  pessoas: [['identificacao', 'Identificação'], ['contato', 'Contato'], ['afiliacao', 'Afiliação'], ['vinculos', 'Vínculos'], ['resumo', 'Resumo']],
+  empresas: [['identificacao', 'Identificação'], ['classificacao', 'Classificação'], ['contato', 'Contato e endereço'], ['descricao', 'Descrição'], ['pessoas', 'Pessoas'], ['financeiro', 'Dados financeiros']],
+};

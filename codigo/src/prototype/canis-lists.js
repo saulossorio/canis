@@ -116,16 +116,16 @@ export function install(App, K) {
     const mod = MOD_OF(code), r = this.rec(code), can = this.can, items = [];
     if (!r) return items;
     if (can.edit && r.status !== 'Arquivado') {
-      if (inList) items.push({ label: 'Confirmar dados', icon: 'circleCheck', onClick: () => this.confirmar(code) });
+      if (inList) items.push({ label: 'Verificar todas as áreas', icon: 'circleCheck', onClick: () => this.confirmar(code) });
       if (mod === 'pessoas' && !inList) {
         const v = this.X.vinc.get(code);
         if (v) items.push({ label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: code }) }, { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: code }) });
         else items.push({ label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: code }) });
         items.push(r.naoContatar ? { label: 'Remover Não contatar', icon: 'ban', onClick: () => this.desmarcarNC(code) } : { label: 'Marcar Não contatar', icon: 'ban', onClick: () => this.dialog('naoContatar', { pid: code }) });
       }
-      if (mod === 'empresas' && inList) items.push({ label: 'Adicionar funcionário', icon: 'userPlus', onClick: () => this.dialog('funcionario', { eid: code }) });
+      if (mod === 'empresas' && inList) items.push({ label: 'Adicionar pessoa', icon: 'userPlus', onClick: () => this.dialog('funcionario', { eid: code }) });
       items.push({ sep: true });
-      items.push(r.status === 'Inativo' ? { label: 'Reativar', icon: 'power', onClick: () => this.setStatus([code], 'Ativo') } : { label: 'Inativar', icon: 'power', onClick: () => this.dialog('status', { codes: [code], to: 'Inativo' }) });
+      items.push(r.status === 'Inativo' ? { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([code], 'Ativo') } : { label: 'Inativar', icon: 'inativo', onClick: () => this.dialog('status', { codes: [code], to: 'Inativo' }) });
       items.push({ label: 'Arquivar', icon: 'archive', danger: true, onClick: () => this.dialog('status', { codes: [code], to: 'Arquivado' }) });
     }
     if (!inList) { if (items.length) items.push({ sep: true }); items.push({ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(code), 'Link') }); }
@@ -205,31 +205,33 @@ export function install(App, K) {
   // ---------- Revisão (6.10) ----------
   P.cfg_revisao = function () {
     const X = this.X, db = this.db, can = this.can;
+    { const s0 = this.ls_('revisao'); if (!s0.f.some(f => f.key === 'modulo')) s0.f.unshift({ key: 'modulo', op: 'any', values: ['Pessoas'] }); } // um módulo sempre escolhido no alto
     const rows = [...db.pessoas.map(p => ({ id: p.id, rec: p, mod: 'Pessoas', name: this.pname(p) })), ...db.empresas.map(e => ({ id: e.id, rec: e, mod: 'Empresas', name: e.nome }))]
       .filter(r => r.rec.status === 'Ativo' && ['critico', 'atencao'].includes((X.h.get(r.id) || {}).level)).map(r => ({ ...r, status: 'Ativo', h: X.h.get(r.id) }));
     const probs = r => r.h.problems.filter(p => p.level !== 'info');
     return {
       key: 'revisao', title: 'Revisão', file: 'revisao', sing: 'registro', plur: 'registros', scope: false, noCreate: true,
-      rows: () => rows, search: r => [r.name, r.id], defaultSort: [{ key: 'saude', dir: 'asc' }, { key: 'registro', dir: 'asc' }],
+      rows: () => rows, search: r => [r.name], defaultSort: [{ key: 'saude', dir: 'asc' }, { key: 'registro', dir: 'asc' }],
       cols: [
         { key: 'saude', label: 'Saúde', w: 132, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
-        { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); }, sub: r.id }), exp: r => r.name + ' (' + r.id + ')', desc: 'Nome e código.' },
+        { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); } }), exp: r => r.name, desc: 'Nome do registro.' },
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
         { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
         { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
       ],
+      // O Filtro mostra os mesmos campos da lista do módulo escolhido no alto (Pessoas ou Empresas); Módulo fica oculto, é o próprio seletor
       filters: [
-        { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas'], get: r => r.mod },
-        { key: 'nivel', label: 'Nível', type: 'list', options: ['Crítico', 'Atenção'], get: r => lvlLabel(r.h) },
+        { key: 'modulo', label: 'Módulo', type: 'list', hidden: true, options: ['Pessoas', 'Empresas'], get: r => r.mod },
+        ...['pessoas', 'empresas'].flatMap(m => { const lab = m === 'pessoas' ? 'Pessoas' : 'Empresas'; return this.cfg(m).filters.filter(f => !['problema', 'saude'].includes(f.key)).map(f => ({ ...f, key: m + ':' + f.key, show: () => ((this.ls_('revisao').f.find(x => x.key === 'modulo') || { values: ['Pessoas'] }).values[0] === lab), get: r => r.mod === lab ? f.get(r.rec) : null })); }),
         { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].filter(k => C.PROB[k].level !== 'info').map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
       ],
-      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: can.edit ? [{ label: 'Confirmar dados', icon: 'circleCheck', onClick: ids => this.confirmarVarios(ids) }, { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }] : [], // seleção como no Laika
+      views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: can.edit ? [{ label: 'Verificar tudo', icon: 'circleCheck', onClick: ids => this.confirmarVarios(ids) }, { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }] : [], // seleção como no Laika
       probMenu: true,
       // Como no Laika (D-59): abas por módulo, com a quantidade, no lugar da coluna Módulo e dos botões por nível e por tipo
       summary: () => {
         const s = this.ls_('revisao'); const md = s.f.find(f => f.key === 'modulo');
-        const ents = [['Pessoas', 'userRound'], ['Empresas', 'building']].map(([lab, ic]) => { const n = rows.filter(r => r.mod === lab).length; const on = !!(md && md.values.length === 1 && md.values[0] === lab); return { label: lab, count: C.fmtInt(n), icon: this.Is[ic], pressed: on ? 'true' : 'false', onClick: () => { const i = s.f.findIndex(f => f.key === 'modulo'); if (i >= 0) s.f.splice(i, 1); if (!on) s.f.push({ key: 'modulo', op: 'any', values: [lab] }); s.page = 1; this.sync(false); this.render(); } }; });
+        const ents = [['Pessoas', 'userRound'], ['Empresas', 'building']].map(([lab, ic]) => { const n = rows.filter(r => r.mod === lab).length; const on = !!(md && md.values[0] === lab); return { label: lab, count: C.fmtInt(n), icon: this.Is[ic], pressed: on ? 'true' : 'false', onClick: () => { if (on) return; const pre = lab === 'Pessoas' ? 'pessoas:' : 'empresas:'; s.f = s.f.filter(f => f.key !== 'modulo' && (!f.key.includes(':') || f.key.startsWith(pre))); s.f.unshift({ key: 'modulo', op: 'any', values: [lab] }); s.page = 1; this.sync(false); this.render(); } }; });
         return { ents };
       },
       empty: { module: 'Nenhum registro precisa de revisão.', filter: 'Nenhum registro corresponde aos filtros.' },
@@ -244,9 +246,9 @@ export function install(App, K) {
     return {
       key: 'arquivo', title: 'Arquivo', file: 'arquivo', sing: 'registro arquivado', plur: 'registros arquivados', scope: false, noCreate: true,
       notice: can.restore ? null : 'Para restaurar um registro, peça a um Gestor.',
-      rows: () => rows, search: r => [r.name, r.id], defaultSort: [{ key: 'em', dir: 'desc' }],
+      rows: () => rows, search: r => [r.name], defaultSort: [{ key: 'em', dir: 'desc' }],
       cols: [
-        { key: 'registro', label: 'Registro', w: 240, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); }, sub: r.id }), exp: r => r.name + ' (' + r.id + ')', desc: 'Nome e código.' },
+        { key: 'registro', label: 'Registro', w: 240, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); } }), exp: r => r.name, desc: 'Nome do registro.' },
         { key: 'modulo', label: 'Módulo', w: 110, def: true, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Módulo do registro.' },
         { key: 'motivo', label: 'Motivo', w: 200, def: true, get: r => r.rec.statusMotivo || '', cell: r => T(r.rec.statusMotivo), exp: r => r.rec.statusMotivo || '', desc: 'Motivo do arquivamento.' },
         { key: 'em', label: 'Arquivado em', w: 150, def: true, get: r => r.rec.arquivadoEm || '', cell: r => T(C.fmtDateTime(r.rec.arquivadoEm), null, { fontVariantNumeric: 'tabular-nums' }), exp: r => C.fmtDateTime(r.rec.arquivadoEm), desc: 'Data e hora do arquivamento.' },
@@ -488,8 +490,10 @@ export function install(App, K) {
     const pageAll = pageRows.length > 0 && pageRows.every(r => s.selAll || sel.has(r.id));
     const nSel = s.selAll ? total : sel.size;
     const hasStatus = s.f.some(f => f.key === 'status');
-    const chips = s.f.map((f, i) => { const def = cfg.filters.find(d => d.key === f.key); if (!def) return null; return { label: def.label + ': ' + C.filterSummary(f, def), onEdit: e => this.filterPop(e, mod, i), onRemove: e => { e.stopPropagation(); s.f.splice(i, 1); s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); }, removeLabel: 'Remover filtro ' + def.label }; }).filter(Boolean);
-    const nConds = s.f.length + (s.q ? 1 : 0);
+    const chipOf = (f, i) => { const def = cfg.filters.find(d => d.key === f.key); if (!def || def.hidden) return null; return { label: def.label + ': ' + C.filterSummary(f, def), onEdit: e => this.filterPop(e, mod, i), onRemove: e => { e.stopPropagation(); s.f.splice(i, 1); s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); }, removeLabel: 'Remover filtro ' + def.label }; };
+    const chips = s.f.map((f, i) => cfg.probMenu && f.key === 'problema' ? null : chipOf(f, i)).filter(Boolean);
+    const probChips = cfg.probMenu ? s.f.map((f, i) => f.key === 'problema' ? chipOf(f, i) : null).filter(Boolean) : [];
+    const nConds = s.f.filter(f => !(cfg.filters.find(d => d.key === f.key) || {}).hidden).length + (s.q ? 1 : 0);
     const bulk = (cfg.bulk || []).map(b => ({ label: b.label, icon: Is[b.icon], style: st.btn('outline', 'sm'), onClick: () => { const ids = s.selAll ? rows.map(x => x.id) : [...sel]; b.onClick(ids); } }));
     const curView = cfg.views ? (cfg.views.find(v => JSON.stringify(v.f) === JSON.stringify(s.f)) || null) : null;
     const emptyKind = total ? null : (!cfg.rows().length ? 'module' : (s.q ? 'search' : 'filter'));
@@ -507,7 +511,7 @@ export function install(App, K) {
         const items = () => ['critico', 'atencao'].flatMap(lv => { const ks = [...cnt.keys()].filter(k => C.PROB[k].level === lv).sort((a, b) => cnt.get(b) - cnt.get(a)); return ks.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ks.map(k => ({ label: C.PROB[k].label, hint: C.fmtInt(cnt.get(k)), checked: curVals().includes(C.PROB[k].label), keep: true, onClick: toggle(C.PROB[k].label) }))] : []; });
         const toggle = lab => () => { const i = s.f.findIndex(f => f.key === 'problema'); const vals = i >= 0 ? s.f[i].values.slice() : []; const j = vals.indexOf(lab); if (j >= 0) vals.splice(j, 1); else vals.push(lab); if (i >= 0) s.f.splice(i, 1); if (vals.length) s.f.push({ key: 'problema', op: 'any', values: vals }); s.page = 1; this.startLoad(); this.sync(false); this.pop.items = items(); };
         const n = curVals().length; return { label: 'Tipos de problema', n: n ? String(n) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
-      chips, clearAll: nConds >= 2 ? () => { s.f = []; s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
+      chips, probChips, clearAll: nConds >= 2 ? () => { s.f = s.f.filter(f => (cfg.filters.find(d => d.key === f.key) || {}).hidden); s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
       exportBtn: can.export && !['revisao', 'arquivo'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
       selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: !!cfg.rowActions,
@@ -538,7 +542,7 @@ export function install(App, K) {
     const { mod, idx, fs } = this.pop; const cfg = this.cfg(mod); const s = this.ls_(mod); const Is = this.Is;
     if (fs.step === 'field') {
       const used = new Set(s.f.map(f => f.key)); const t = C.norm(fs.q || '');
-      return { isField: true, q: fs.q, onQ: e => { fs.q = e.target.value; this.render(); }, fields: cfg.filters.filter(d => !t || C.norm(d.label).includes(t)).map(d => ({ label: d.label, hint: used.has(d.key) ? 'em uso' : '', type: { text: 'Texto', list: 'Lista', date: 'Data', number: 'Número' }[d.type], onClick: () => { fs.step = 'value'; fs.key = d.key; fs.op = d.type === 'list' ? 'any' : d.type === 'text' ? 'contains' : d.type === 'date' ? 'last' : 'eq'; fs.values = []; fs.value = ''; fs.value2 = ''; fs.n = '2'; fs.unit = 'anos'; fs.q2 = ''; this.render(); } })) };
+      return { isField: true, q: fs.q, onQ: e => { fs.q = e.target.value; this.render(); }, fields: cfg.filters.filter(d => !d.hidden && (!d.show || d.show()) && (!t || C.norm(d.label).includes(t))).map(d => ({ label: d.label, hint: used.has(d.key) ? 'em uso' : '', type: { text: 'Texto', list: 'Lista', date: 'Data', number: 'Número' }[d.type], onClick: () => { fs.step = 'value'; fs.key = d.key; fs.op = d.type === 'list' ? 'any' : d.type === 'text' ? 'contains' : d.type === 'date' ? 'last' : 'eq'; fs.values = []; fs.value = ''; fs.value2 = ''; fs.n = '2'; fs.unit = 'anos'; fs.q2 = ''; this.render(); } })) };
     }
     const def = cfg.filters.find(d => d.key === fs.key); const type = def.type;
     const opts = (typeof def.options === 'function' ? def.options() : (def.options || []));

@@ -1781,7 +1781,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** CAPEX de TI entra como métrica (D-59 item 17). OPEX sozinho e os valores da pesquisa não entram, e não há carga automática.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Investimento em TI (CAPEX) entra como métrica (D-59 item 17). OPEX sozinho e os valores da pesquisa não entram, e não há carga automática.
 
 **Problema:** A pesquisa própria traz quatro valores (investimento em TI, faturamento, Capex e Opex), base para estimar o investimento em TI, e o Sirius só guardava parte deles.
 
@@ -1861,7 +1861,7 @@ Uma linha por item, para registrar a validação da equipe e a decisão para o C
 
 **Validação da equipe:** Pendente
 
-**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Receita líquida separada do faturamento bruto e CAPEX de TI entraram na 0.7.1 (D-59 item 17). Regime tributário e estimativas ficam no Vezen.
+**Decisão em 02/12/2026:** Adotar com ajuste · **No Canis hoje:** Sim · **Por quê:** Receita líquida separada do faturamento bruto e Investimento em TI (CAPEX) entraram na 0.7.1 (D-59 item 17). Regime tributário e estimativas ficam no Vezen.
 
 **Problema:** Pendências levantadas depois da fase 2.
 

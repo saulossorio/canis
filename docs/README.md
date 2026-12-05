@@ -137,3 +137,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.43 | 05/12/2026 | Nível de saúde Observação por extenso, Grin 3.17 (D-59 item 31); app na versão 0.8.10. |
 | v0.3.44 | 05/12/2026 | Marca do Canis com os três triângulos de ponta para cima (D-59 item 32); app na versão 0.8.11. |
 | v0.3.45 | 05/12/2026 | Marca do Canis: o desenho inteiro girado, com as pontas para cima (D-59 item 33, corrige o item 32); app na versão 0.8.12. |
+| v0.3.46 | 05/12/2026 | Correções do dono do produto no registro da empresa, nos dados financeiros, na Revisão e nas transições; Duplicados fora da barra lateral; verificação por área (RN-ATU-002); Grin 3.18 (D-59 itens 34 e 35); app na versão 0.8.13. |
