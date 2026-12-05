@@ -64,3 +64,7 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Cabeçalho de área do registro: título, data de verificação e ícones de editar e verificar (D-59 item 35) */
 .canis-area-head{display:flex;align-items:center;gap:8px;min-height:28px}
 .canis-area-date{margin-left:auto;font-size:.75rem;white-space:nowrap}
+
+/* Verificar: pulso verde logo depois do clique (D-59 item 36) */
+@keyframes canis-verified{0%{transform:scale(1);box-shadow:0 0 0 0 var(--ok-border)}40%{transform:scale(1.18)}100%{transform:scale(1);box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){[style*="canis-verified"]{animation:none!important}}

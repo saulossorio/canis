@@ -192,4 +192,16 @@ export function install(App, K) {
   P.init_restaurarDados = function () { return this.newF('restaurarDados', {}, {}); };
   P.view_restaurarDados = function () { return { title: 'Restaurar dados de exemplo?', sub: 'Todas as alterações feitas no protótipo serão perdidas e os dados voltam ao Anexo A. Use entre uma sessão de teste e outra.', width: 500, sections: [], primary: 'Restaurar dados', primaryVariant: 'destructive' }; };
   P.save_restaurarDados = function (F, o) { this.removeOv(o); this.restoreSample(); };
+
+  // Comparar possíveis duplicados, a partir da Revisão (D-59 item 36): o que a tela Duplicados fazia, agora no próprio problema
+  P.init_dupCompare = function ({ code }) { return this.newF('dupCompare', {}, { code }); };
+  P.view_dupCompare = function (F) {
+    const g = this.X.grupos.find(x => x.ids.includes(F.code));
+    if (!g) return { title: 'Possível duplicado', width: 540, sections: [{ fields: [{ key: 'ok', kind: 'read', w: 'full', text: 'O aviso de duplicado deste registro já foi resolvido.' }] }], footer: 'close' };
+    const d = this.dupCompareData(g);
+    return { title: 'Comparar possíveis duplicados', sub: 'Motivo: ' + d.motivos.join(', ') + '. As diferenças ficam marcadas. Quando não são ' + (d.pes ? 'a mesma pessoa' : 'a mesma empresa') + ', “Não são duplicados” tira o aviso de todos de uma vez.', width: 900,
+      sections: [{ fields: [{ key: 'cmp', kind: 'table', w: 'full', cols: d.cols, rows: d.rows }] }], ...(this.can.edit ? { primary: 'Não são duplicados' } : { footer: 'close' }) };
+  };
+  P.val_dupCompare = function () { return { errs: {}, warns: {} }; };
+  P.save_dupCompare = function (F, o) { const g = this.X.grupos.find(x => x.ids.includes(F.code)); this.removeOv(o); if (g) this.naoDup(null, g.pares); };
 }

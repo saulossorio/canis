@@ -1362,6 +1362,16 @@ export function CanisView({ v }: { v: any }) {
                                         </>
                                       ) : null}
                                       {" "}
+                                      {fd?.isTableField ? (
+                                        <div className="table-wrap">
+                                          <table className="table compact">
+                                            <thead><tr><th><span className="sr-only">{"Abrir"}</span></th>{arr(fd?.cols).map((c, i: number) => <th key={i} scope="col">{txt(c)}</th>)}</tr></thead>
+                                            <tbody>{arr(fd?.rows).map((r: any) => (
+                                              <tr key={r?.code}><td><button type="button" className="link" title={r?.title} onClick={r?.open}>{"Abrir"}</button></td>{arr(r?.cells).map((c: any, i: number) => <td key={i} className={c?.cls} title={c?.text}>{txt(c?.text)}</td>)}</tr>
+                                            ))}</tbody>
+                                          </table>
+                                        </div>
+                                      ) : null}
                                       {fd?.isRead ? (
                                         <>
                                           <div id={fd?.id} style={{"fontSize": ".875rem"}}>

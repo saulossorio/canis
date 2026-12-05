@@ -11,9 +11,13 @@ export function install(App, K) {
   P.vf = function (code, area, label, onEdit) {
     const r = this.rec(code), x = this.verifOf(r, area), ok = this.can.edit && r.status !== 'Arquivado';
     const old = !x || C.daysBetween(x.em, C.todayISO()) >= 730;
-    return { text: x ? 'Verificado em ' + C.fmtDate(x.em) : 'Nunca verificado', textStyle: { color: old ? 'var(--warn-fg)' : 'var(--muted-foreground)' },
-      btns: ok ? [onEdit && this.B('', 'ghost', 'iconSm', onEdit, 'pencil', { title: 'Editar ' + label }), this.B('', 'ghost', 'iconSm', () => this.verificar(code, area), 'circleCheck', { title: 'Verificar ' + label })].filter(Boolean) : [] };
+    const recent = !!x && C.daysBetween(x.em, C.todayISO()) <= 30, J = this._justVerified, just = !!J && J.code === code && (J.area === area || J.area === null) && Date.now() - J.t < 900;
+    return { text: x ? 'Verificado em ' + C.fmtDate(x.em) : 'Nunca verificado', textStyle: { color: recent ? 'var(--brand-fg)' : old ? 'var(--warn-fg)' : 'var(--muted-foreground)', ...(just ? { animation: 'canis-fade var(--dur-slow) var(--ease)' } : {}) },
+      btns: ok ? [onEdit && this.B('', 'ghost', 'iconSm', onEdit, 'pencil', { title: 'Editar ' + label }), this.B('', 'ghost', 'iconSm', () => this.verificar(code, area), 'circleCheck', { title: recent ? label + ': verificado em ' + C.fmtDate(x.em) + '. Verificar de novo' : 'Verificar ' + label, style: this.vfStyle(recent, just) })].filter(Boolean) : [] };
   };
+  // Verificado há até 30 dias: ícone verde; logo depois do clique, um pulso (D-59 item 36)
+  P.vfStyle = function (recent, just) { return recent ? { color: 'var(--brand-fg)', background: 'var(--brand-bg)', boxShadow: 'inset 0 0 0 1px var(--brand-bd)', ...(just ? { animation: 'canis-verified 600ms var(--ease-spring)' } : {}) } : {}; };
+  P.vfAll = function (code) { const r = this.rec(code), areas = this.areasOf(code); const all = areas.every(([k]) => { const x = this.verifOf(r, k); return x && C.daysBetween(x.em, C.todayISO()) <= 30; }); const J = this._justVerified, just = !!J && J.code === code && J.area === null && Date.now() - J.t < 900; return { all, style: this.vfStyle(all, just), title: all ? 'Todas as áreas verificadas nos últimos 30 dias. Verificar de novo' : 'Verificar todas as áreas' }; };
   P.vfHelp = function (code) { const r = this.rec(code); return 'Data da área verificada há mais tempo. ' + this.areasOf(code).map(([k, l]) => { const x = this.verifOf(r, k); return l + ': ' + (x ? C.fmtDate(x.em) : 'nunca'); }).join(' · ') + '.'; };
   P.kv = function (title, rows, extra = {}) { return { isKV: true, title: title || '', hasTitle: !!title, rows: rows.filter(Boolean), ...extra }; };
   P.kr = function (label, value, o = {}) {
@@ -75,7 +79,7 @@ export function install(App, K) {
     const line = e ? [{ text: (v.cargo || '') + ' · ', isLink: false }, { text: e.nome, isLink: true, onClick: () => this.open(e.id) }] : [{ text: p.afiliacao === 'sem' ? 'Sem empresa' : 'Vínculo pendente', isLink: false }];
     const hd = { title: nome, avatar: initials(nome), code: p.id, badges: [this.statusBadge(p, p.genero === 'Feminino')].filter(Boolean), health: this.healthVM(p.id, { big: true }), line,
       meta: [{ label: 'Atualizado em', value: C.fmtDateTime(p.atualizadoEm), help: 'Última alteração de qualquer tipo.' }, { label: 'Verificado em', value: p.verificadoEm ? C.fmtDateTime(p.verificadoEm) : 'Nunca verificado', help: this.vfHelp(p.id) }],
-      actions: [ed && this.B('', 'outline', 'icon', () => this.verificar(p.id, null), 'circleCheck', { title: 'Verificar todas as áreas' }), this.B(ed ? 'Mais ações' : 'Mais', 'outline', 'sm', ev => this.menu(ev, this.moreItems(p.id, false), 240, true), 'more')] };
+      actions: [ed && this.B('', 'outline', 'icon', () => this.verificar(p.id, null), 'circleCheck', { title: this.vfAll(p.id).title, style: this.vfAll(p.id).style }), this.B(ed ? 'Mais ações' : 'Mais', 'outline', 'sm', ev => this.menu(ev, this.moreItems(p.id, false), 240, true), 'more')] };
     let blocks = [];
     const tel = e && e.telefone;
     if (cur === 'dados') blocks = [
@@ -124,7 +128,7 @@ export function install(App, K) {
     const hd = { title: e.nome, sub: e.razao || '', avatar: initials(e.nome), square: true, code: e.id, badges: [this.statusBadge(e, true), ...this.relBadges(e.relacionamento), ...this.selos(e.id)].filter(Boolean), health: this.healthVM(e.id, { big: true }),
       line: [{ text: [e.pais, C.identLabel(e)].filter(Boolean).join(' · '), isLink: false }],
       meta: [{ label: 'Porte', value: e.porte ? e.porte + ' · ' + e.porteAno : '—', help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }, { label: 'Contatos no Canis', value: cont === 1 ? '1 pessoa' : cont + ' pessoas', help: 'Pessoas com vínculo atual nesta empresa. Calculado.' }, { label: 'Atualizado em', value: C.fmtDateTime(e.atualizadoEm), help: 'Última alteração de qualquer tipo.' }, { label: 'Verificado em', value: e.verificadoEm ? C.fmtDateTime(e.verificadoEm) : 'Nunca verificada', help: this.vfHelp(e.id) }],
-      actions: [ed && this.B('', 'outline', 'icon', () => this.verificar(e.id, null), 'circleCheck', { title: 'Verificar todas as áreas' }), this.B(ed ? 'Mais ações' : 'Mais', 'outline', 'sm', ev => this.menu(ev, this.moreItems(e.id, false), 260, true), 'more')] };
+      actions: [ed && this.B('', 'outline', 'icon', () => this.verificar(e.id, null), 'circleCheck', { title: this.vfAll(e.id).title, style: this.vfAll(e.id).style }), this.B(ed ? 'Mais ações' : 'Mais', 'outline', 'sm', ev => this.menu(ev, this.moreItems(e.id, false), 260, true), 'more')] };
     let blocks = [];
     const BR = e.pais === 'Brasil';
     if (cur === 'dados') blocks = [
@@ -214,7 +218,7 @@ export function install(App, K) {
     const sections = (spec.sections || []).map(s => ({ title: s.title || '', hasTitle: !!s.title, desc: s.desc || '', hasDesc: !!s.desc, fields: s.fields.filter(Boolean).map(f => this.fv(F, V, f.key, f)) }));
     const errFields = sections.flatMap(s => s.fields).filter(f => f.error);
     const close = () => { if (F.dirty && !['discard', 'restaurarDados', 'sessoes', 'excluir', 'exportar'].includes(o.kind)) this.dialog('discard', { target: o }); else this.removeOv(o); };
-    const bs = this.boxStyle(isDialog ? 'dialog' : 'sheet', i + 1, 480); // Grin (D-59): formulário na gaveta (--size-drawer) e diálogo com 480 px; nenhum diálogo do Canis tem tabela, então nenhum usa o largo (880 px)
+    const bs = this.boxStyle(isDialog ? 'dialog' : 'sheet', i + 1, isDialog && spec.width >= 800 ? 880 : 480); // Grin (D-59): formulário na gaveta (--size-drawer) e diálogo com 480 px; o diálogo com tabela (Comparar duplicados) usa o largo do Grin (880 px)
     const right = spec.footer === 'close' ? [this.B('Fechar', 'outline', 'md', () => this.removeOv(o))] : [this.B(spec.cancel || 'Cancelar', 'outline', 'md', close), this.B(F.saving ? 'Salvando…' : spec.primary, spec.primaryVariant || 'primary', 'md', () => this.submit(o), null, { loading: F.saving, disabled: spec.disabled })];
     return this.layer({ key: F.uid, mode: isDialog ? 'dialog' : 'sheet', z: bs.z, box: bs.box, onBackdrop: isDialog ? () => { } : close,
       hd: { title: spec.title, sub: spec.sub || '', close },
@@ -233,6 +237,17 @@ export function install(App, K) {
 
   // ---------- estrutura: barra lateral, topo, avisos ----------
   // ---------- Duplicados (como no Laika): grupos de registros parecidos, lado a lado, com as diferenças marcadas ----------
+  // Comparação lado a lado de um grupo de possíveis duplicados (Revisão → Comparar, e a antiga tela Duplicados)
+  P.dupCompareData = function (g) {
+    const X = this.X, v = x => x == null ? '' : String(x), pes = g.ids[0].startsWith('PES-');
+    const empDe = pid => { const vn = X.vinc.get(pid); return vn ? { e: X.emp.get(vn.empresaId), cargo: vn.cargo } : null; };
+    const COLS = pes
+      ? [['Nome', p => p.nome], ['Sobrenome', p => p.sobrenome], ['E-mail', p => p.email], ['Celular', p => C.fmtPhone(p.celular)], ['LinkedIn', p => p.linkedin], ['Empresa', p => { const x = empDe(p.id); return x && x.e ? x.e.nome : p.afiliacao === 'sem' ? 'Sem empresa' : ''; }], ['Cargo', p => { const x = empDe(p.id); return x ? x.cargo : ''; }], ['Status', p => p.status], ['Verificado em', p => C.fmtDate(p.verificadoEm)]]
+      : [['Nome', e => e.nome], ['Razão social', e => e.razao], ['País', e => e.pais], ['Identificação', e => C.identLabel(e)], ['Site', e => e.site], ['LinkedIn', e => e.linkedin], ['Status', e => e.status], ['Verificado em', e => C.fmtDate(e.verificadoEm)]];
+    const regs = g.ids.map(id => X.pes.get(id) || X.emp.get(id)).filter(Boolean), cols = COLS.filter(([, f]) => regs.some(r => v(f(r)).trim()));
+    const dif = cols.map(([, f]) => new Set(regs.map(r => C.norm(v(f(r)).trim()))).size > 1);
+    return { pes, motivos: [...g.motivos.keys()], cols: cols.map(([l]) => l), rows: regs.map(r => ({ code: r.id, title: 'Abrir registro', open: () => this.open(r.id, { peek: true }), cells: cols.map(([, f], i) => ({ text: v(f(r)), cls: dif[i] ? 'cell-diff' : undefined })) })) };
+  };
   P.dupsVM = function () {
     const U = this.dupUi || (this.dupUi = { ent: null, motivo: null, page: 1 }), X = this.X, Is = this.Is;
     const ehPes = id => id.startsWith('PES-'), todos = X.grupos;

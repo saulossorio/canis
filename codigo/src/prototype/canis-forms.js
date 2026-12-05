@@ -67,6 +67,7 @@ export function install(App, K) {
       return { ...b, isChips: true, chips: arr.map((c, i) => ({ label: c, removeLabel: 'Remover ' + c, onRemove: () => { F.v[key] = arr.filter((_, j) => j !== i); F.dirty = true; this.render(); } })), chipValue: F.v[d.inKey] || '', onChipChange: e => { F.v[d.inKey] = e.target.value; this.render(); }, onChipKey: e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); } else if (e.key === 'Backspace' && !F.v[d.inKey] && arr.length) { F.v[key] = arr.slice(0, -1); this.render(); } }, onChipBlur: add, chipWrap: { position: 'relative', padding: '4px 10px' }, placeholder: d.placeholder || '' };
     }
     if (k === 'notice') return { ...b, isNotice: true, nt: this.bn(d.tone || 'info', d.title, d.text, d.actions), items: (d.items || []).map(it => ({ text: it.text || '', title: it.title || '', hasTitle: !!it.title, actions: (it.actions || []).map(a => ({ label: a.label, icon: null, style: st.btn('outline', 'xs'), onClick: a.onClick, title: a.label })) })) };
+    if (k === 'table') return { ...b, isTableField: true, cols: d.cols || [], rows: d.rows || [] };
     if (k === 'read') return { ...b, isRead: true, text: d.text || '—', sub: d.sub || '', hasSub: !!d.sub };
     if (k === 'button') return { ...b, hasLabel: false, isButton: true, btn: { label: d.text, icon: d.icon ? Is[d.icon] : null, style: st.btn(d.variant || 'primary', 'md', d.loading ? st.disabled : {}), onClick: d.onClick, loading: !!d.loading, disabled: d.loading ? true : undefined, title: d.text } };
     if (k === 'people') {

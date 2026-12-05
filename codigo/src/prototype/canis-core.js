@@ -166,7 +166,7 @@ export const PROB = {
   generoNome: { label: 'Gênero diferente do nome', level: 'atencao', actions: ['editar', 'generoCerto'] },
   caixa: { label: 'Nome em maiúsculas', level: 'info', actions: ['editar'] },
   relEmp: { label: 'Relacionamento que a empresa não tem', level: 'critico', actions: ['editar'] },
-  dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['abrirDup', 'naoDup'] },
+  dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['comparar', 'naoDup'] },
   identND: { label: 'Identificação não disponível', level: 'atencao', actions: ['editar'] },
   semIdent: { label: 'Sem identificação', level: 'atencao', actions: ['editar'] },
   categoria: { label: 'Categoria a revisar', level: 'atencao', actions: ['editar'] },
