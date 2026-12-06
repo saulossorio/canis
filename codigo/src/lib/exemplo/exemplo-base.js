@@ -26,7 +26,7 @@ function gerarBaseExemplo() {
   const vistos = ['Acme Energia', 'Beta Cloud', 'Gama Seguros', 'Delta Saúde', 'Fênix Telecom', 'Kappa Segurança', 'Lumen Dados', 'Vale Solar Energia', 'Íris Educação', 'Cometa Alimentos', 'Ômega Têxtil', 'Andes Retail', 'Pacífico Logística', 'Lakeview Analytics', 'Rede Gestores TI', 'Zeta Construções', 'Nova Fintech'].map(tri);
   const nomesOk = [];
   for (const c of combos) { if (nomesOk.length === 400) break; const g = tri(c[0] + ' ' + c[1][0]); if (vistos.some(v => parece(g, v))) continue; vistos.push(g); nomesOk.push(c); }
-  const empresas = [], pessoas = [], linkedins = new Set();
+  const empresas = [], pessoas = [], linkedins = new Set(), nomesUsados = new Set(); // nome completo único na base: senão a regra de duplicados acusa homônimos
   for (let i = 0; i < nomesOk.length; i++) {
     const [pre, [suf, seg]] = nomesOk[i], nome = pre + ' ' + suf, x = rnd();
     const pais = x < 0.92 ? 'Brasil' : x < 0.96 ? 'Colômbia' : 'Estados Unidos';
@@ -46,8 +46,9 @@ function gerarBaseExemplo() {
     const usados = new Set();
     for (let k = 0; k < nPes; k++) {
       const fem = rnd() < 0.42, nm = pega(fem ? FEM : MAS); let sb = pega(SOB); if (rnd() < 0.18) sb = sb + ' ' + pega(SOB);
-      while (usados.has(nm + ' ' + sb.split(' ').slice(-1)[0])) sb = pega(SOB);
-      usados.add(nm + ' ' + sb.split(' ').slice(-1)[0]);
+      const chave = x => nm + ' ' + x.split(' ').slice(-1)[0];
+      while (nomesUsados.has(chave(sb)) || nomesUsados.has(nm + ' ' + sb.split(' ')[0])) { sb = pega(SOB); if (rnd() < 0.18) sb = sb + ' ' + pega(SOB); }
+      nomesUsados.add(chave(sb)); nomesUsados.add(nm + ' ' + sb.split(' ')[0]);
       let base = semAcento(nm + '.' + sb.split(' ').slice(-1)[0]).toLowerCase(); while (usados.has(base)) base += Math.floor(rnd() * 9);
       usados.add(base);
       const c = k === 0 && rnd() < 0.72 ? ['CIO', 'CIO', '1', 'CIO'] : pega(CARGOS), cargo = fem && c[3] ? c[3] : c[0];

@@ -153,3 +153,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.59 | 06/12/2026 | Grin 3.20: barras de rolagem finas, em cinza de baixo contraste e sem trilho; app na versão 0.8.27. |
 | v0.3.60 | 06/12/2026 | Canis no Grin 3.21 (logo clicável, cards sem tremer, padrões de página inicial e de movimento); app na versão 0.8.28. |
 | v0.3.61 | 06/12/2026 | App 0.8.29 no Grin 3.22: base de exemplo compartilhada com o Laika (cerca de 400 empresas e 2.200 pessoas a mais), guardada no navegador só como diferença; Limpar cache devolve o exemplo ao estado inicial (D-59 item 48). |
+| v0.3.62 | 06/12/2026 | App 0.8.30: na base de exemplo, cada nome completo aparece uma vez só (sem homônimos que a regra de duplicados acusaria); o item Limpar cache da Ajuda diz que os dados de exemplo voltam ao estado inicial. |

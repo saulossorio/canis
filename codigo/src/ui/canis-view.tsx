@@ -828,7 +828,7 @@ export function CanisView({ v }: { v: any }) {
           </div>
           {/* Painéis do Grin: Ajuda (assinatura) e Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
           <div className="popover help-menu" id="canis-ajuda" role="dialog" aria-label="Ajuda">
-            <button type="button" className="menu-item" data-clear-cache dangerouslySetInnerHTML={{ __html: grinIcon("brush-cleaning") + '<span class="menu-label">Limpar cache<small>Apaga a cópia da página guardada pelo navegador e recarrega; os dados salvos ficam</small></span>' }} />
+            <button type="button" className="menu-item" data-clear-cache dangerouslySetInnerHTML={{ __html: grinIcon("brush-cleaning") + '<span class="menu-label">Limpar cache<small>Apaga a cópia da página guardada pelo navegador e recarrega; os dados de exemplo voltam ao estado inicial</small></span>' }} />
             <div className="help-about"><b>Canis {CANIS_VERSION}</b><span>por Saúl Ossorio</span><span>Feito com <a href="https://saulossorio.github.io/grin/">Grin {GRIN_VERSION}</a></span></div>
           </div>
           <div className="popover appearance" id="canis-aparencia" data-appearance />
