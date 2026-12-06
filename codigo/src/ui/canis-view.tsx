@@ -373,7 +373,6 @@ export function CanisView({ v }: { v: any }) {
                         </thead>
                         {" "}
                         <tbody>
-                          {" "}
                           {v.L?.loading ? (
                             <>
                               {arr(v.L?.skel).map((sk, $index: number) => (

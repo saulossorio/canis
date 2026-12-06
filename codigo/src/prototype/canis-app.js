@@ -2,7 +2,7 @@
 export let D, C, H;
 export function init(data, core, React) { D = data; C = core; H = React.createElement; }
 
-const LS_DB = 'canis-prototipo-db-v1', LS_PREF = 'canis-prototipo-prefs-v1';
+const LS_DB = 'canis-prototipo-db-v2', LS_DB_V1 = 'canis-prototipo-db-v1', LS_PREF = 'canis-prototipo-prefs-v1';
 export const RANK = { Leitor: 1, Editor: 2, Gestor: 3, Administrador: 4 };
 export const ROLES = ['Leitor', 'Editor', 'Gestor', 'Administrador'];
 const readLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -62,7 +62,13 @@ export class App {
   constructor(rerender) {
     this.rr = rerender;
     this.prefs = Object.assign({ role: 'Gestor', editorExport: true, theme: 'light', font: '100', collapsed: false, cols: {}, density: {}, filler: false, simErro: false }, readLS(LS_PREF) || {});
-    this.db = readLS(LS_DB) || this.freshDb(this.prefs.filler);
+    // Os dados ficam guardados como diferença em relação aos dados de exemplo (06/12/2026): a base de exemplo passa de 2,7 MB,
+    // e o localStorage do github.io é dividido entre as ferramentas. Limpar cache (Grin, evento grin:clear-cache) apaga a diferença.
+    try { localStorage.removeItem(LS_DB_V1); } catch (e) { }
+    const st = readLS(LS_DB);
+    this.dbFiller = st && st.v === 2 ? !!st.filler : this.prefs.filler;
+    this.db = st && st.v === 2 ? this.unpackDb(st) : this.freshDb(this.dbFiller);
+    if (typeof document !== 'undefined') document.addEventListener('grin:clear-cache', () => { this.cleared = true; try { localStorage.removeItem(LS_DB); } catch (e) { } });
     for (const f of this.db.financeiro || []) if (D.METRICA_ANTIGA[f.metrica]) f.metrica = D.METRICA_ANTIGA[f.metrica]; // nomes de antes da 0.7.1
     { const rel = r => r === 'Evento (CxOs)' ? 'Evento' : r; // antes da 0.7.5: um relacionamento por empresa e "Evento (CxOs)" (D-28)
       for (const e of this.db.empresas) e.relacionamento = [].concat(e.relacionamento || []).map(rel);
@@ -80,10 +86,39 @@ export class App {
   destroy() { window.removeEventListener('hashchange', this._onHash); window.removeEventListener('keydown', this._onKey); }
   iconsReady() { this.I = buildIcons(16); this.Is = buildIcons(14); this.Il = buildIcons(20); this.render(); }
   render() { this.rr(); }
-  save() { writeLS(LS_DB, this.db); }
+  save() { if (!this.cleared) writeLS(LS_DB, this.packDb()); }
+  baseDb(filler) {
+    this._base = this._base || {};
+    if (!this._base[filler]) { const db = this.freshDb(filler), json = {}; for (const k of Object.keys(db)) if (Array.isArray(db[k]) && db[k].every(x => x && x.id != null)) json[k] = new Map(db[k].map(x => [x.id, JSON.stringify(x)])); this._base[filler] = { db, json }; }
+    return this._base[filler];
+  }
+  // Coleções com id: só os itens novos ou alterados (set), os apagados (del) e a ordem, se mudou. O resto vai inteiro quando difere.
+  packDb() {
+    const B = this.baseDb(this.dbFiller), out = { v: 2, filler: !!this.dbFiller, cols: {}, rest: {} };
+    for (const k of Object.keys(this.db)) {
+      const a = this.db[k], bj = B.json[k];
+      if (bj && Array.isArray(a) && a.every(x => x && x.id != null)) {
+        const has = new Set(a.map(x => x.id)), set = a.filter(x => bj.get(x.id) !== JSON.stringify(x)), del = B.db[k].filter(x => !has.has(x.id)).map(x => x.id);
+        const kept = B.db[k].filter(x => has.has(x.id)).map(x => x.id), sameOrder = kept.every((id, i) => a[i] && a[i].id === id);
+        if (set.length || del.length || !sameOrder) out.cols[k] = { set, del, order: sameOrder ? undefined : a.map(x => x.id) };
+      } else if (JSON.stringify(a) !== JSON.stringify(B.db[k])) out.rest[k] = a;
+    }
+    return out;
+  }
+  unpackDb(st) {
+    const db = this.freshDb(st.filler);
+    for (const [k, c] of Object.entries(st.cols || {})) {
+      const del = new Set(c.del || []), set = new Map((c.set || []).map(x => [x.id, x]));
+      const base = (db[k] || []).filter(x => !del.has(x.id)).map(x => set.get(x.id) || x), inBase = new Set(base.map(x => x.id));
+      const all = base.concat((c.set || []).filter(x => !inBase.has(x.id)));
+      if (c.order) { const byId = new Map(all.map(x => [x.id, x])); db[k] = c.order.map(id => byId.get(id)).filter(Boolean); } else db[k] = all;
+    }
+    for (const [k, v] of Object.entries(st.rest || {})) db[k] = v;
+    return db;
+  }
   savePrefs() { writeLS(LS_PREF, this.prefs); this.applyPrefs(); }
-  freshDb(filler) { const db = D.seed(); if (filler) D.preenchimento(db, C.cnpjDV); return db; }
-  restoreSample() { this.db = this.freshDb(this.prefs.filler); this.ov = []; this.ls = {}; this.save(); this.go('inicio'); this.toast('Dados de exemplo restaurados.'); }
+  freshDb(filler) { const db = D.seed(C.cnpjDV); if (filler) D.preenchimento(db, C.cnpjDV); return db; }
+  restoreSample() { this.dbFiller = this.prefs.filler; this.db = this.freshDb(this.dbFiller); this.ov = []; this.ls = {}; this.save(); this.go('inicio'); this.toast('Dados de exemplo restaurados.'); }
   applyPrefs() {
     // Tema e tamanho da fonte são do painel Aparência do Grin (D-59); aqui fica só o idioma.
     document.documentElement.lang = 'pt-BR';

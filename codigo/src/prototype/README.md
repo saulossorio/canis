@@ -8,7 +8,7 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 
 | Arquivo | Conteúdo |
 |---|---|
-| `canis-data.js` | Dados fictícios do Anexo A (docs/15) e listas controladas |
+| `canis-data.js` | Dados fictícios do Anexo A (docs/15) e listas controladas; desde a 0.8.29, `seed(cnpjDV)` soma a base de exemplo de `src/lib/exemplo/exemplo-base.js`, compartilhada com o Laika |
 | `canis-core.js` | Regras puras: datas, CNPJ e outras identificações, e-mail, saúde do registro |
 | `canis-app.js` | Estado, rotas, ações, desfazer, avisos e exportação |
 | `canis-lists.js` | Listas, filtros e colunas |

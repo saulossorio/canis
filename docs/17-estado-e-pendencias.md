@@ -42,6 +42,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 - `canis-client.tsx` instala os módulos de `src/prototype/` (React sem JSX, estado no navegador) na classe `App` e passa o modelo de tela para `src/ui/canis-view.tsx`.
 - `canis-view.tsx` (186 KB) nasceu gerado de `src/ui/Canis.dc.html` por `tools/dc-to-tsx.py`; desde a 0.3.0 é editado à mão com as classes do Grin (D-59), sem o conversor. `src/ui/dc.ts` repete os ajudantes do runtime do Claude Design.
 - Diferenças aprovadas em relação a `design/`: cores da marca, identificação da empresa opcional, barra superior recolhível (`src/prototype/README.md`).
+- Dados de exemplo (06/12/2026): os registros do Anexo A mais a base gerada de `src/lib/exemplo/exemplo-base.js`, a mesma do Laika (cerca de 400 empresas e 2.200 pessoas). O navegador guarda só a diferença em relação ao exemplo (`canis-prototipo-db-v2`); Limpar cache a apaga (evento `grin:clear-cache`, Grin 3.22).
 - Os dados do protótipo ainda usam "Evento (CxOs)" e um relacionamento por empresa, e só duas métricas financeiras (16 §10, itens 27 e 30).
 
 ### Ambiente desta máquina (02/12/2026)

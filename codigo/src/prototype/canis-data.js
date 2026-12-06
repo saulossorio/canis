@@ -2,6 +2,7 @@
 // Métricas financeiras (D-59 item 17, 02/12/2026): só o essencial, com os nomes explícitos do Vezen
 export const METRICAS = ['Receita líquida', 'Faturamento bruto', 'Investimento em TI (CAPEX e OPEX)', 'Investimento em TI (CAPEX)'];
 export const METRICA_ANTIGA = { Faturamento: 'Faturamento bruto', 'Investimento em TI': 'Investimento em TI (CAPEX e OPEX)', CAPEX: 'Investimento em TI (CAPEX)', 'CAPEX de TI': 'Investimento em TI (CAPEX)' };
+import { gerarBaseExemplo } from '../lib/exemplo/exemplo-base.js';
 export const HOJE = '2026-10-08';
 export const MIGRACAO = '2025-01-06T03:12';
 export const USUARIO = 'Lia Campos';
@@ -184,9 +185,9 @@ const PART = [
   ['EVT-000013', 'PES-000240', 'Participante', 'Presente'],
 ];
 
-export function seed() {
+export function seed(cnpjDV) {
   const db = { pessoas: [], empresas: [], vinculos: [], financeiro: [], series: [], edicoes: [], participacoes: [], empresasEvento: [], comunidades: [], membros: [], solucoes: [], premios: [], notas: [], historico: [], naoDuplicados: [], duplicados: [{ id: 'PES-000140|PES-000141', a: 'PES-000140', b: 'PES-000141' }], supressao: [], usuarios: JSON.parse(JSON.stringify(USUARIOS)) };
-  db.seq = { PES: 270, EMP: 60, EVT: 13, SER: 2, COM: 3, SOL: 16, n: 1 };
+  db.seq = { PES: 5000, EMP: 1500, EVT: 13, SER: 2, COM: 3, SOL: 16, n: 1 };
   db.config = {
     limites: { atencao: 730, critico: 1461, similaridade: 0.6 },
     dominiosPessoais: DOMINIOS_PESSOAIS.map(d => ({ id: d, dominio: d, origem: 'Lista pública' })),
@@ -300,6 +301,44 @@ export function seed() {
     { id: id('N'), alvo: 'PES-000123', texto: 'Confirmou interesse no Summit 2027.\nPrefere contato por e-mail, não por telefone.', autor: 'Lia Campos', em: '2026-10-02T09:14' },
     { id: id('N'), alvo: 'EMP-000045', texto: 'Nova diretoria de TI desde agosto. Revisar o organograma depois do Summit.', autor: 'Marcelo Tavares', em: '2026-09-20T16:40' },
   );
+  // Base de exemplo compartilhada com o Laika (06/12/2026): cerca de 400 empresas e 2.000 pessoas a mais, todas fictícias.
+  // As datas de verificação se espalham entre nunca, crítico, atenção e em dia, para a Revisão ter volume.
+  const base = gerarBaseExemplo();
+  const dia = (v, de, ate) => { const a = Date.parse(de), b = Date.parse(ate); return new Date(a + Math.floor(v * (b - a) / 864e5) * 864e5).toISOString().slice(0, 10); };
+  const verifDe = v => v < 0.1 ? null : v < 0.24 ? dia((v - 0.1) / 0.14, '2020-03-01', '2022-10-31') : v < 0.42 ? dia((v - 0.24) / 0.18, '2023-01-10', '2024-11-20') : dia((v - 0.42) / 0.58, '2025-01-06', '2026-11-30');
+  const porVerif = d => d ? (d < '2025-01-06' ? 'Sirius (data migrada)' : ['Marcelo Tavares', 'Lia Campos'][d.charCodeAt(9) % 2]) : null;
+  const empCode = b => 'EMP-' + String(1000 + b.i).padStart(6, '0');
+  for (const b of base.empresas) {
+    const code = empCode(b), verif = verifDe((b.i * 0.6180339887) % 1);
+    const ident = b.idTipo === 'CNPJ' && cnpjDV ? b.ident + cnpjDV(b.ident) : b.ident;
+    const e = {
+      id: code, nome: b.nome, razao: b.razao, pais: b.pais, idTipo: b.idTipo, ident, identND: null, categoria: b.segmento, relacionamento: b.relacionamento.slice(), porte: b.porte, porteAno: b.porteAno,
+      naoDivulga: b.naoDivulga, site: 'https://www.' + b.dominio, dominios: [b.dominio], dominiosAutorizados: [],
+      telefone: (b.pais === 'Brasil' ? '+55' : b.pais === 'Colômbia' ? '+57' : '+1') + b.ddd + '3' + String(2000000 + b.i * 173).slice(0, 7),
+      linkedin: '', cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade: b.cidade, uf: b.uf, descricao: '', resumo: '', moeda: b.moeda,
+      categoriaRevisar: false, status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null,
+      origem: 'Migração Sirius', siriusId: String(20000 + b.i), criadoEm: MIGRACAO, criadoPor: 'Migração Sirius', verificadoEm: verif, verificadoPor: porVerif(verif),
+    };
+    e.atualizadoEm = verif && verif > MIGRACAO.slice(0, 10) ? verif : MIGRACAO; e.atualizadoPor = e.atualizadoEm === MIGRACAO ? 'Migração Sirius' : e.verificadoPor;
+    db.empresas.push(e);
+    hist(code, MIGRACAO, 'Migração Sirius', 'Registro migrado', 'ID Sirius ' + e.siriusId);
+    if (b.receita) for (const ano of [2024, 2025]) db.financeiro.push({ id: id('F'), empresaId: code, metrica: 'Receita líquida', ano, valor: b.receita[ano], moeda: b.moeda, fonte: 'Relatório publicado', confianca: 'Alta', obs: '' });
+    if (b.investTI) db.financeiro.push({ id: id('F'), empresaId: code, metrica: 'Investimento em TI (CAPEX e OPEX)', ano: 2025, valor: b.investTI[2025], moeda: b.moeda, fonte: 'Informado pela empresa', confianca: 'Média', obs: '' });
+  }
+  for (const b of base.pessoas) {
+    const code = 'PES-' + String(2000 + b.i).padStart(6, '0'), emp = base.empresas[b.empresa], verif = verifDe(b.verif);
+    const p = {
+      id: code, nome: b.nome, sobrenome: b.sobrenome, genero: b.genero, saudacao: b.genero === 'Feminino' ? 'Prezada' : 'Prezado',
+      idioma: emp.pais === 'Brasil' ? 'Português' : emp.pais === 'Colômbia' ? 'Espanhol' : 'Inglês', alcance: emp.pais === 'Brasil' ? 'Nacional' : 'Internacional',
+      email: b.email, emailsAnteriores: [], telefone: null, celular: b.celular, relacionamento: [], linkedin: b.linkedin, afiliacao: 'empresa',
+      naoContatar: null, emailPessoal: null, resumo: '', status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null,
+      origem: 'Migração Sirius', siriusId: String(40000 + b.i), criadoEm: MIGRACAO, criadoPor: 'Migração Sirius', verificadoEm: verif, verificadoPor: porVerif(verif),
+    };
+    p.atualizadoEm = verif && verif > MIGRACAO.slice(0, 10) ? verif : MIGRACAO; p.atualizadoPor = p.atualizadoEm === MIGRACAO ? 'Migração Sirius' : p.verificadoPor;
+    db.pessoas.push(p);
+    db.vinculos.push({ id: id('V'), pessoaId: code, empresaId: empCode(emp), cargo: b.cargo, tipo: b.tipo, nivel: b.nivel, inicio: null, fim: null });
+    hist(code, MIGRACAO, 'Migração Sirius', 'Registro migrado', 'ID Sirius ' + p.siriusId);
+  }
   db.seq.n = n;
   return db;
 }
