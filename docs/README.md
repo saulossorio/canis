@@ -160,3 +160,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.66 | 06/12/2026 | App 0.8.34: conta do usuário no canto superior direito, fora da barra lateral (D-59 item 51). |
 | v0.3.67 | 06/12/2026 | App 0.8.35: filtros e colunas opcionais de UF, cidade, categoria e porte no Ranking (D-59 item 52). |
 | v0.3.68 | 06/12/2026 | App 0.8.36: conta do usuário como avatar na linha do título, à direita das ações (D-59 item 51). |
+| v0.3.69 | 06/12/2026 | App 0.8.37: conta do usuário com avatar, nome e papel na linha do título; Exportar e ação principal na linha da busca (D-59 item 53). |

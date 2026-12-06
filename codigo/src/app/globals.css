@@ -121,11 +121,16 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-row-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
 .canis-row-acts[data-show="true"]{opacity:1;pointer-events:auto}
 
-/* Conta (06/12/2026): avatar redondo na linha do título, alinhado à margem direita da página; o cabeçalho das listas
-   reserva o espaço dele para as ações não ficarem por baixo */
-.canis-conta { position: absolute; top: 48px; right: 56px; z-index: 30; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.canis-conta .avatar { width: 34px; height: 34px; font-size: 12px; box-shadow: 0 0 0 1px var(--border); transition: box-shadow var(--dur) var(--ease); }
-.canis-conta:hover .avatar { box-shadow: 0 0 0 2px var(--border-strong); }
+/* Conta (06/12/2026, opção C): avatar, nome e papel na linha do título, alinhados à margem direita da página.
+   Exportar e a ação principal desceram para a linha da busca, então a linha do título só tem o título e a conta. */
+.canis-conta { position: absolute; top: 42px; right: 48px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--foreground); font: inherit; cursor: pointer; transition: background-color var(--dur) var(--ease); }
+.canis-conta:hover { background: var(--hover); }
 .canis-conta:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-#canis-main .page-header > :first-child { padding-right: 50px; } /* só a linha do título reserva o lugar do avatar */
-@media (max-width: 720px) { .canis-conta { top: 20px; right: 16px; } #canis-main .page-header > :first-child { padding-right: 46px; } }
+.canis-conta .avatar { width: 36px; height: 36px; }
+.canis-conta-txt { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+.canis-conta-txt b { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.canis-conta-txt small { font-size: 12px; color: var(--muted-foreground); }
+.canis-conta-seta { display: flex; color: var(--muted-foreground); }
+.canis-conta-seta svg { width: 14px; height: 14px; }
+#canis-main .page-header > :first-child { padding-right: 190px; }
+@media (max-width: 720px) { .canis-conta { top: 14px; right: 12px; } .canis-conta-txt, .canis-conta-seta { display: none; } #canis-main .page-header > :first-child { padding-right: 56px; } }

@@ -131,9 +131,11 @@ export function CanisView({ v }: { v: any }) {
 
             {" "}
             <main id="canis-main" style={{"flex": "1 1 auto", "minHeight": "0", "position": "relative"}}>
-              {/* Conta (06/12/2026): só o avatar, na linha do título, à direita das ações; o nome e o papel ficam no menu e no tooltip */}
-              <button type="button" className="canis-conta" onClick={v.top?.onUser} aria-haspopup="menu" aria-label={"Menu do usuário: " + (v.top?.name || "") + ", " + (v.top?.role || "")} title={(v.top?.name || "") + " · " + (v.top?.role || "")}>
+              {/* Conta (06/12/2026, opção C escolhida pelo dono do produto): avatar, nome e papel na linha do título, à direita; abre o menu do usuário */}
+<button type="button" className="canis-conta" onClick={v.top?.onUser} aria-haspopup="menu" aria-label={"Menu do usuário: " + (v.top?.name || "") + ", " + (v.top?.role || "")}>
                 <span className="avatar ok">{txt(v.top?.initials)}</span>
+                <span className="canis-conta-txt"><b>{txt(v.top?.name)}</b><small>{txt(v.top?.role)}</small></span>
+                <span className="canis-conta-seta" dangerouslySetInnerHTML={{ __html: grinIcon("chevron-down") }} />
               </button>
             <div key={v.routeKey} className="canis-route">
               {" "}
@@ -158,28 +160,6 @@ export function CanisView({ v }: { v: any }) {
                           {" "}
                         </div>
                         {" "}
-                        <div className="toolbar">
-                        {v.L?.exportBtn ? (
-                          <>
-                            <button type="button" className="btn" onClick={v.L?.exportBtn}>
-                              {txt(v.Is?.download)}
-                              <span>
-                                {"Exportar"}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
-                        {v.L?.create ? (
-                          <>
-                            <button type="button" className="btn primary" onClick={v.L?.create?.onClick}>
-                              {txt(v.Is?.plus)}
-                              <span>
-                                {txt(v.L?.create?.label)}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
-                        </div>
                         {" "}
                       </div>
                       {" "}
@@ -287,6 +267,27 @@ export function CanisView({ v }: { v: any }) {
                         <button type="button" className="btn icon" aria-haspopup="dialog" aria-label="Colunas" title="Colunas" onClick={v.L?.columnsBtn}>
                           {txt(v.Is?.columns)}
                         </button>
+                        {/* Exportar e a ação principal ficam na linha da busca, depois de Colunas (06/12/2026); a linha do título fica só com o título e a conta */}
+                        {v.L?.exportBtn ? (
+                          <>
+                            <button type="button" className="btn" onClick={v.L?.exportBtn}>
+                              {txt(v.Is?.download)}
+                              <span>
+                                {"Exportar"}
+                              </span>
+                            </button>
+                          </>
+                        ) : null}
+                        {v.L?.create ? (
+                          <>
+                            <button type="button" className="btn primary" onClick={v.L?.create?.onClick}>
+                              {txt(v.Is?.plus)}
+                              <span>
+                                {txt(v.L?.create?.label)}
+                              </span>
+                            </button>
+                          </>
+                        ) : null}
                         {" "}
 
                         {" "}
