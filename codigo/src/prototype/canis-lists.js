@@ -352,18 +352,21 @@ export function install(App, K) {
     const db = this.db, X = this.X, can = this.can; const e = f => X.emp.get(f.empresaId) || {};
     const rank = h => h && h.level ? { critico: 3, atencao: 2, info: 1 }[h.level] : 0, lvlLabel = h => h && h.level ? C.LEVELS[h.level].label : '';
     const confTone = c => c === 'Alta' ? 'success' : c === 'Média' ? 'info' : 'atencao';
+    const pos = new Map(); { const g = new Map(); for (const f of db.financeiro) { if (!e(f).status || e(f).status === 'Arquivado') continue; const k = f.metrica + '|' + f.ano; if (!g.has(k)) g.set(k, []); g.get(k).push(f); } for (const arr of g.values()) arr.sort((a, b) => b.valor - a.valor).forEach((f, i) => pos.set(f.id, i + 1)); }
     return {
-      key: 'financeiro', title: 'Dados financeiros', file: 'dados_financeiros', sing: 'valor', plur: 'valores', scope: false,
+      key: 'financeiro', title: 'Ranking', file: 'ranking', sing: 'valor', plur: 'valores', scope: false,
+      // Ranking (D-59 item 41): posição de cada valor entre as empresas, na mesma métrica e no mesmo ano
       rows: () => db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'),
-      search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'empresa', dir: 'asc' }, { key: 'metrica', dir: 'asc' }, { key: 'ano', dir: 'desc' }],
+      search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'metrica', dir: 'asc' }, { key: 'ano', dir: 'desc' }, { key: 'posicao', dir: 'asc' }],
       cols: [
         { key: 'saude', label: 'Saúde', w: 132, def: true, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
+        { key: 'posicao', label: 'Posição', w: 96, def: true, num: true, get: f => pos.get(f.id) || 999, cell: f => T(pos.get(f.id) ? pos.get(f.id) + 'º' : '—', null, { fontVariantNumeric: 'tabular-nums', fontWeight: 600 }), exp: f => String(pos.get(f.id) || ''), desc: 'Posição da empresa entre as que têm valor na mesma métrica e no mesmo ano, do maior para o menor.' },
         { key: 'empresa', label: 'Empresa', w: 220, def: true, primary: true, get: f => C.norm(e(f).nome), cell: f => ({ isLink: true, parts: parts(e(f).nome, null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(f.empresaId, { tab: 'financeiro' }); } }), exp: f => e(f).nome, desc: 'Empresa do valor. Abre a aba Dados financeiros da empresa.' },
-        { key: 'pais', label: 'País', w: 130, def: true, get: f => C.norm(e(f).pais), cell: f => T(e(f).pais), exp: f => e(f).pais, desc: 'País da empresa. Define a moeda esperada.' },
         { key: 'metrica', label: 'Métrica', w: 180, def: true, get: f => C.norm(f.metrica), cell: f => T(f.metrica), exp: f => f.metrica, desc: 'O que o valor mede.' },
         { key: 'ano', label: 'Ano', w: 90, def: true, num: true, prob: ['finAno'], get: f => f.ano, cell: f => T(String(f.ano), null, { fontVariantNumeric: 'tabular-nums' }), exp: f => String(f.ano), desc: 'Ano do valor. Um valor por empresa, métrica e ano.' },
         { key: 'valor', label: 'Valor', w: 190, def: true, num: true, get: f => f.valor, cell: f => T(C.fmtNum(f.valor), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: f => String(f.valor), desc: 'Valor na moeda da coluna Moeda.' },
         { key: 'moeda', label: 'Moeda', w: 100, def: true, prob: ['finMoeda'], get: f => f.moeda, cell: f => T(f.moeda), exp: f => f.moeda, desc: 'Moeda do valor. O normal é a moeda do país da empresa.' },
+        { key: 'pais', label: 'País', w: 130, def: true, get: f => C.norm(e(f).pais), cell: f => T(e(f).pais), exp: f => e(f).pais, desc: 'País da empresa. Define a moeda esperada.' },
         { key: 'fonte', label: 'Fonte', w: 190, def: true, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
         { key: 'confianca', label: 'Confiança', w: 120, def: true, get: f => ({ Alta: 3, Média: 2, Baixa: 1 })[f.confianca] || 0, cell: f => ({ badges: [this.badge(f.confianca, confTone(f.confianca))] }), exp: f => f.confianca, desc: 'Quanto confiamos no valor.' },
         { key: 'obs', label: 'Observações', w: 240, get: f => f.obs || '~', cell: f => f.obs ? T(f.obs) : M('—'), exp: f => f.obs || '', desc: 'Observações sobre o valor.' },

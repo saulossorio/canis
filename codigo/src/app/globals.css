@@ -102,3 +102,18 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-home-box .canis-home-res{position:absolute;left:0;right:0;top:100%;z-index:5;max-height:min(60vh,520px);overflow:auto}
 .canis-home-search input::-webkit-search-cancel-button{display:none}
 .canis-home-in{min-height:440px}
+
+/* Troca de tela com o movimento do Grin: o conteúdo novo aparece suavemente (D-59 item 41) */
+.canis-route{height:100%;animation:grin-fade var(--dur) var(--ease)}
+.canis-home-in{animation:grin-rise var(--dur-slow) var(--ease)}
+.canis-home-tabs{display:flex;gap:4px;padding:8px 8px 6px;border-bottom:1px solid var(--border-soft)}
+.canis-home-tabs button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;border-radius:15px;background:transparent;color:var(--muted-foreground);font:inherit;font-size:var(--text-sm);font-weight:500;cursor:pointer;transition:background-color var(--dur),color var(--dur)}
+.canis-home-tabs button:hover:not(:disabled){background:var(--hover);color:var(--foreground)}
+.canis-home-tabs button[aria-selected="true"]{background:var(--foreground);color:var(--background)}
+.canis-home-tabs button:disabled{opacity:.45;cursor:default}
+.canis-home-tabs span{font-size:var(--text-xs);opacity:.8}
+.canis-home-sc button{transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.canis-home-sc button:active{transform:scale(.97)}
+.canis-home-chip{transition:border-color var(--dur),color var(--dur)}
+.canis-home-chip:hover{border-color:var(--border-strong);color:var(--foreground)}
+@media (prefers-reduced-motion:reduce){.canis-route,.canis-home-in,.canis-home-res{animation:none}}

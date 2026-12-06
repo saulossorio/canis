@@ -135,6 +135,7 @@ export function CanisView({ v }: { v: any }) {
 
             {" "}
             <main id="canis-main" style={{"flex": "1 1 auto", "minHeight": "0", "position": "relative"}}>
+            <div key={v.routeKey} className="canis-route">
               {" "}
               {v.L?.show ? (
                 <>
@@ -695,11 +696,11 @@ export function CanisView({ v }: { v: any }) {
                     <svg className="canis-home-logo" viewBox="0 6.7 100 86.6" aria-hidden="true" focusable="false"><polygon points="50,50 0,50 25,6.7" /><polygon points="50,50 75,6.7 100,50" /><polygon points="50,50 75,93.3 25,93.3" /></svg>
                     <div className="canis-home-box"><div className="canis-home-search">
                       {txt(v.inicio?.searchIcon)}
-                      <input id="canis-home-q" type="search" role="combobox" aria-expanded={v.inicio?.has ? "true" : "false"} aria-controls="canis-home-res" aria-activedescendant={v.inicio?.pal?.activeId || undefined} aria-label="Buscar no Canis" placeholder="Nome, e-mail, empresa, CNPJ ou cidade" autoComplete="off" value={v.inicio?.q ?? ""} onChange={v.inicio?.onQ} onKeyDown={v.inicio?.pal?.onKey} />
-                      <select className="select sm" aria-label="Tipo de registro" value={v.inicio?.scope} onChange={v.inicio?.onScope}>{arr(v.inicio?.scopes).map((o: any) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+                      <input id="canis-home-q" type="search" autoFocus role="combobox" aria-expanded={v.inicio?.has ? "true" : "false"} aria-controls="canis-home-res" aria-activedescendant={v.inicio?.pal?.activeId || undefined} aria-label="Buscar no Canis" placeholder="Nome, e-mail, empresa, CNPJ ou cidade" autoComplete="off" value={v.inicio?.q ?? ""} onChange={v.inicio?.onQ} onKeyDown={v.inicio?.pal?.onKey} />
                     </div>
                     {v.inicio?.has ? (
                       <div className="canis-home-res" id="canis-home-res" role="listbox" aria-label="Resultados">
+                        <div className="canis-home-tabs" role="tablist" aria-label="Tipo de registro">{arr(v.inicio?.scopes).map((o: any) => <button key={o.value} type="button" role="tab" aria-selected={o.on ? "true" : "false"} disabled={o.disabled} onMouseDown={(e: any) => e.preventDefault()} onClick={o.onClick}>{txt(o.label)}{o.count ? <span>{txt(o.count)}</span> : null}</button>)}</div>
                         {v.inicio?.pal?.empty ? <p className="text-secondary" style={{"margin": "0", "padding": "16px"}}>{txt(v.inicio?.pal?.emptyText)}</p> : null}
                         {arr(v.inicio?.pal?.groups).map((g: any, gi: number) => (
                           <div key={gi} role="group" aria-label={g?.title}>
@@ -817,6 +818,7 @@ export function CanisView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
+            </div>
             </main>
             {" "}
           </div>
