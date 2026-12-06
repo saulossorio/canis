@@ -351,7 +351,7 @@ export function CanisView({ v }: { v: any }) {
                                         {txt(col?.probCount?.n)}
                                       </button>
                                     ) : null}
-                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} style={{"position": "absolute", "right": "0", "top": "6px", "bottom": "6px", "width": "7px", "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
+                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} onDoubleClick={col?.onAutoFit} title="Arraste para mudar a largura; duplo clique ajusta ao conteúdo" style={{"position": "absolute", "right": "-4px", "top": "0", "bottom": "0", "width": "10px", "zIndex": 2, "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
                                     {" "}
                                   </div>
                                   {" "}

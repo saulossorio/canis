@@ -156,3 +156,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.62 | 06/12/2026 | App 0.8.30: na base de exemplo, cada nome completo aparece uma vez só (sem homônimos que a regra de duplicados acusaria); o item Limpar cache da Ajuda diz que os dados de exemplo voltam ao estado inicial. |
 | v0.3.63 | 06/12/2026 | App 0.8.31: tela Histórico (todas as alterações) e botão de tema no rodapé da barra lateral, como no Laika (D-59 item 49). |
 | v0.3.64 | 06/12/2026 | App 0.8.32 no Grin 3.23 (tela de opções); nada muda nas telas do Canis. |
+| v0.3.65 | 06/12/2026 | App 0.8.33: colunas de número sem corte e ajuste por duplo clique; Ranking com filtros e colunas padrão para comparar (D-59 item 50). |

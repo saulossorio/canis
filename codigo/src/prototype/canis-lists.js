@@ -386,18 +386,18 @@ export function install(App, K) {
       key: 'financeiro', title: 'Ranking', file: 'ranking', sing: 'valor', plur: 'valores', scope: false,
       // Ranking (D-59 item 41): posição de cada valor entre as empresas, na mesma métrica e no mesmo ano
       rows: () => db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'),
-      search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'metrica', dir: 'asc' }, { key: 'ano', dir: 'desc' }, { key: 'posicao', dir: 'asc' }],
+      search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'posicao', dir: 'asc' }],
       cols: [
-        { key: 'saude', label: 'Saúde', w: 132, def: true, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
         { key: 'posicao', label: 'Posição', w: 96, def: true, num: true, get: f => pos.get(f.id) || 999, cell: f => T(pos.get(f.id) ? pos.get(f.id) + 'º' : '—', null, { fontVariantNumeric: 'tabular-nums', fontWeight: 600 }), exp: f => String(pos.get(f.id) || ''), desc: 'Posição da empresa entre as que têm valor na mesma métrica e no mesmo ano, do maior para o menor.' },
         { key: 'empresa', label: 'Empresa', w: 220, def: true, primary: true, get: f => C.norm(e(f).nome), cell: f => ({ isLink: true, parts: parts(e(f).nome, null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(f.empresaId, { tab: 'financeiro' }); } }), exp: f => e(f).nome, desc: 'Empresa do valor. Abre a aba Dados financeiros da empresa.' },
-        { key: 'metrica', label: 'Métrica', w: 180, def: true, get: f => C.norm(f.metrica), cell: f => T(f.metrica), exp: f => f.metrica, desc: 'O que o valor mede.' },
-        { key: 'ano', label: 'Ano', w: 90, def: true, num: true, prob: ['finAno'], get: f => f.ano, cell: f => T(String(f.ano), null, { fontVariantNumeric: 'tabular-nums' }), exp: f => String(f.ano), desc: 'Ano do valor. Um valor por empresa, métrica e ano.' },
         { key: 'valor', label: 'Valor', w: 190, def: true, num: true, get: f => f.valor, cell: f => T(C.fmtNum(f.valor), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: f => String(f.valor), desc: 'Valor na moeda da coluna Moeda.' },
         { key: 'moeda', label: 'Moeda', w: 100, def: true, prob: ['finMoeda'], get: f => f.moeda, cell: f => T(f.moeda), exp: f => f.moeda, desc: 'Moeda do valor. O normal é a moeda do país da empresa.' },
+        { key: 'metrica', label: 'Métrica', w: 180, def: true, get: f => C.norm(f.metrica), cell: f => T(f.metrica), exp: f => f.metrica, desc: 'O que o valor mede.' },
+        { key: 'ano', label: 'Ano', w: 90, def: true, num: true, prob: ['finAno'], get: f => f.ano, cell: f => T(String(f.ano), null, { fontVariantNumeric: 'tabular-nums' }), exp: f => String(f.ano), desc: 'Ano do valor. Um valor por empresa, métrica e ano.' },
         { key: 'pais', label: 'País', w: 130, def: true, get: f => C.norm(e(f).pais), cell: f => T(e(f).pais), exp: f => e(f).pais, desc: 'País da empresa. Define a moeda esperada.' },
-        { key: 'fonte', label: 'Fonte', w: 190, def: true, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
         { key: 'confianca', label: 'Confiança', w: 120, def: true, get: f => ({ Alta: 3, Média: 2, Baixa: 1 })[f.confianca] || 0, cell: f => ({ badges: [this.badge(f.confianca, confTone(f.confianca))] }), exp: f => f.confianca, desc: 'Quanto confiamos no valor.' },
+        { key: 'fonte', label: 'Fonte', w: 190, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
+        { key: 'saude', label: 'Saúde', w: 132, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
         { key: 'obs', label: 'Observações', w: 240, get: f => f.obs || '~', cell: f => f.obs ? T(f.obs) : M('—'), exp: f => f.obs || '', desc: 'Observações sobre o valor.' },
       ],
       filters: [
@@ -481,7 +481,10 @@ export function install(App, K) {
     const visCols = cp.order.map(k => cfg.cols.find(c => c.key === k)).filter(c => c && cp.vis[c.key]);
     const selectable = (cfg.bulk || []).length > 0; const sel = s.sel;
     const pidx = Math.max(0, visCols.findIndex(c => c.primary));
-    let left = selectable ? 44 : 0; const lefts = visCols.map((c, i) => { const w = cp.w[c.key] || c.w; const l = left; left += w; return i <= pidx ? l : null; });
+    // Coluna de número nunca fica mais estreita que o maior valor da página: cortado, o número vira outro (06/12/2026)
+    const minNum = c => { if (!c.num || !c.exp) return 0; let n = c.label.length + 4; for (const r of pageRows) { const t = c.cell(r) || {}; const txt = (t.parts || []).map(x => x.t || '').join('') || String(c.exp(r) || ''); if (txt.length > n) n = txt.length; } return Math.ceil(n * 8.2) + 32; };
+    const largura = c => Math.max(cp.w[c.key] || c.w, minNum(c));
+    let left = selectable ? 44 : 0; const lefts = visCols.map((c, i) => { const w = largura(c); const l = left; left += w; return i <= pidx ? l : null; });
     const sort = s.sort;
     // Problemas por coluna (como no Laika): a célula com problema fica marcada e o cabeçalho mostra quantas linhas filtradas têm
     const X = this.X, probsOf = r => ((X.h.get(r.id) || {}).problems || []), RANKL = { critico: 2, atencao: 1 };
@@ -489,7 +492,7 @@ export function install(App, K) {
     const probFilter = cfg.filters.find(f => f.key === 'problema');
     const addProbFilter = keys => { const labs = keys.map(k => C.PROB[k].label); const i = s.f.findIndex(f => f.key === 'problema'); if (i >= 0) s.f.splice(i, 1); s.f.push({ key: 'problema', op: 'any', values: labs }); s.page = 1; this.startLoad(); this.sync(false); this.render(); };
     const columns = visCols.map((c, i) => {
-      const w = cp.w[c.key] || c.w;
+      const w = largura(c);
       let probCount = null; if (c.prob) { let n = 0, lv = null; for (const r of rows) { const l = probLvl(r, c.prob); if (l) { n++; if (!lv || RANKL[l] > RANKL[lv]) lv = l; } } if (n) probCount = { n: C.fmtInt(n), style: { ...st.badge(lv), height: '20px', padding: '0 7px', cursor: probFilter ? 'pointer' : 'default', fontFamily: 'inherit' }, title: n + (n === 1 ? ' linha com problema' : ' linhas com problemas') + ' nesta coluna' + (probFilter ? '. O clique filtra.' : ''), onClick: probFilter ? e => { e.stopPropagation(); addProbFilter(c.prob); } : undefined }; } const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
       return {
         label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : 'none', sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '', iconStyle: { display: 'inline-flex', opacity: so ? 1 : 0.45 },
@@ -498,7 +501,7 @@ export function install(App, K) {
         btnStyle: { width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', cursor: 'pointer', whiteSpace: 'nowrap' },
         onSort: e => { const add = e.shiftKey; const cur = s.sort.find(o => o.key === c.key); if (!add) s.sort = cur ? (cur.dir === 'asc' ? [{ key: c.key, dir: 'desc' }] : []) : [{ key: c.key, dir: 'asc' }]; else { if (cur) { if (cur.dir === 'asc') cur.dir = 'desc'; else s.sort = s.sort.filter(o => o !== cur); } else s.sort.push({ key: c.key, dir: 'asc' }); } this.sync(false); this.render(); },
         sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
-        onResize: e => this.startResize(e, mod, c.key, w), probCount,
+        onResize: e => this.startResize(e, mod, c.key, w), onAutoFit: e => this.autoFit(e, mod, c.key), probCount,
       };
     });
     const rowsVM = pageRows.map(r => {
@@ -506,7 +509,7 @@ export function install(App, K) {
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
       const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); this.menuRow = r.id; if (a.menu) a.menu(e); else a.onClick(e); } }));
-      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, ...(i === pidx && acts.length ? { rowActs: acts, showActs: hov ? 'true' : 'false', actsStyle: { background: 'linear-gradient(to right, transparent, ' + bg + ' 18px)' } } : {}), num: c.num ? 'true' : undefined, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, ...(i === pidx && acts.length ? { rowActs: acts, showActs: hov ? 'true' : 'false', actsStyle: { background: 'linear-gradient(to right, transparent, ' + bg + ' 18px)' } } : {}), num: c.num ? 'true' : undefined, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
         onSel: e => { e.stopPropagation(); if (s.selAll) { s.selAll = false; s.sel = new Set(rows.map(x => x.id)); } if (s.sel.has(r.id)) s.sel.delete(r.id); else s.sel.add(r.id); this.render(); },
@@ -556,6 +559,14 @@ export function install(App, K) {
       headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5 },
       headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, width: '190px', background: 'transparent', boxShadow: 'none', borderBottomColor: 'transparent' },
     };
+  };
+  // Duplo clique na borda: a coluna fica com a largura do maior conteúdo da página (cabeçalho incluído)
+  P.autoFit = function (e, mod, key) {
+    e.preventDefault(); e.stopPropagation(); const th = e.target.closest('th'); if (!th) return;
+    const tab = th.closest('table'), idx = th.cellIndex, ctx = (this._cv = this._cv || document.createElement('canvas')).getContext('2d');
+    const medir = el => { if (!el) return 0; const cs = getComputedStyle(el); ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; return ctx.measureText((el.innerText || '').split('\n')[0]).width; };
+    let w = medir(th) + 40; for (const tr of tab.tBodies[0] ? tab.tBodies[0].rows : []) { const td = tr.cells[idx]; if (td) w = Math.max(w, medir(td) + 36); }
+    const cfg = this.cfg(mod), cp = this.colPrefs(mod, cfg); this.prefs.cols[mod] = { ...cp, w: { ...cp.w, [key]: Math.round(Math.max(70, Math.min(600, w))) } }; this.savePrefs(); this.render();
   };
   P.startResize = function (e, mod, key, w0) {
     e.preventDefault(); e.stopPropagation(); const x0 = e.clientX; const cfg = this.cfg(mod);

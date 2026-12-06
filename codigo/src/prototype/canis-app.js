@@ -68,6 +68,7 @@ export class App {
     const st = readLS(LS_DB);
     this.dbFiller = st && st.v === 2 ? !!st.filler : this.prefs.filler;
     this.db = st && st.v === 2 ? this.unpackDb(st) : this.freshDb(this.dbFiller);
+    if (this.prefs.colsVer !== 2) { delete this.prefs.cols.financeiro; this.prefs.colsVer = 2; } // Ranking ganhou colunas padrão novas (0.8.33)
     if (typeof document !== 'undefined') document.addEventListener('grin:clear-cache', () => { this.cleared = true; try { localStorage.removeItem(LS_DB); } catch (e) { } });
     for (const f of this.db.financeiro || []) if (D.METRICA_ANTIGA[f.metrica]) f.metrica = D.METRICA_ANTIGA[f.metrica]; // nomes de antes da 0.7.1
     { const rel = r => r === 'Evento (CxOs)' ? 'Evento' : r; // antes da 0.7.5: um relacionamento por empresa e "Evento (CxOs)" (D-28)
@@ -176,7 +177,17 @@ export class App {
   sel() { return this.X; }
 
   // ---------- rotas no fragmento (#) ----------
-  ls_(mod) { return this.ls[mod] || (this.ls[mod] = { q: '', qIn: '', f: [], inativos: false, sort: [], page: 1, size: 50, sel: new Set(), selAll: false, view: 'Todas' }); }
+  // Ranking abre comparando: Receita líquida no ano mais recente com valor, por posição (06/12/2026). Sem f no endereço vale este padrão; f=[] é a escolha de tirar todos.
+  filtrosPadrao(mod) {
+    if (mod !== 'financeiro' || !this.db) return [];
+    const anos = this.db.financeiro.filter(f => f.metrica === 'Receita líquida').map(f => f.ano);
+    return anos.length ? [{ key: 'metrica', op: 'any', values: ['Receita líquida'] }, { key: 'ano', op: 'eq', value: String(Math.max(...anos)) }] : [];
+  }
+  ls_(mod) {
+    if (this.ls[mod]) return this.ls[mod];
+    const f = this.filtrosPadrao(mod);
+    return (this.ls[mod] = { q: '', qIn: '', f, inativos: false, sort: [], page: 1, size: 50, sel: new Set(), selAll: false, view: 'Todas' });
+  }
   applyHash() {
     const raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')); const [path, qs] = raw.split('?');
     const seg = (path || 'inicio').split('/').filter(Boolean); const p = new URLSearchParams(qs || '');
@@ -188,6 +199,7 @@ export class App {
     if (LIST_MODS.includes(mod)) {
       const s = this.ls_(mod); s.q = p.get('q') || ''; s.qIn = s.q; s.inativos = p.get('inativos') === '1'; s.page = +(p.get('p') || 1); s.size = +(p.get('n') || 50);
       try { s.f = p.get('f') ? JSON.parse(p.get('f')) : []; } catch (e) { s.f = []; }
+      if (!p.has('f')) s.f = this.filtrosPadrao(mod); // sem f no endereço: filtros padrão da lista (f=[] quando a pessoa tira todos)
       s.sort = (p.get('o') || '').split(',').filter(Boolean).map(x => { const [key, dir] = x.split(':'); return { key, dir: dir || 'asc' }; });
       s.view = p.get('vis') || s.view || 'Todas';
     }
@@ -199,7 +211,7 @@ export class App {
     const p = new URLSearchParams();
     if (LIST_MODS.includes(mod) && !code) {
       const s = this.ls_(mod);
-      if (s.q) p.set('q', s.q); if (s.f.length) p.set('f', JSON.stringify(s.f)); if (s.inativos) p.set('inativos', '1');
+      if (s.q) p.set('q', s.q); if (s.f.length || mod === 'financeiro') p.set('f', JSON.stringify(s.f)); if (s.inativos) p.set('inativos', '1');
       if (s.sort.length) p.set('o', s.sort.map(x => x.key + ':' + x.dir).join(',')); if (s.page > 1) p.set('p', s.page); if (s.size !== 50) p.set('n', s.size);
       if (s.view && s.view !== 'Todas') p.set('vis', s.view);
     }
