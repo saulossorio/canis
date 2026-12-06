@@ -120,3 +120,13 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Ações da linha (D-59 item 47): aparecem com o mouse dentro da coluna do nome, à direita dela, sem cobrir as outras colunas */
 .canis-row-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
 .canis-row-acts[data-show="true"]{opacity:1;pointer-events:auto}
+
+/* Conta no canto superior direito (06/12/2026): saiu do rodapé da barra lateral */
+.canis-conta { position: absolute; top: 6px; right: 24px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--foreground); font: inherit; cursor: pointer; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.canis-conta:hover { background: var(--hover); border-color: var(--border-strong); }
+.canis-conta:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.canis-conta .avatar { width: 26px; height: 26px; font-size: 11px; }
+.canis-conta-txt { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.canis-conta-txt b { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.canis-conta-txt small { font-size: 11px; color: var(--muted-foreground); }
+@media (max-width: 720px) { .canis-conta-txt { display: none; } .canis-conta { padding: 3px; } }

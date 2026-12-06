@@ -123,11 +123,6 @@ export function CanisView({ v }: { v: any }) {
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-ajuda" dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
               <button type="button" className="nav-item small" data-theme-toggle dangerouslySetInnerHTML={{ __html: grinIcon("moon") + '<span class="label">Tema escuro</span>' }} />
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-aparencia" dangerouslySetInnerHTML={{ __html: grinIcon("sliders") + '<span class="label">Aparência</span>' }} />
-              {/* Conta do Grin: abre o menu do usuário (Ver como, idioma, sessões, notas do protótipo, sair) */}
-              <button type="button" className="account" onClick={v.top?.onUser} aria-haspopup="menu" aria-label="Menu do usuário">
-                <span className="avatar ok">{txt(v.top?.initials)}</span>
-                <div><b>{txt(v.top?.name)}</b><small>Ver como: {txt(v.top?.role)}</small></div>
-              </button>
             </div>
           </nav>
           {" "}
@@ -136,6 +131,11 @@ export function CanisView({ v }: { v: any }) {
 
             {" "}
             <main id="canis-main" style={{"flex": "1 1 auto", "minHeight": "0", "position": "relative"}}>
+              {/* Conta (06/12/2026): no canto superior direito de todas as telas, fora da barra lateral; abre o menu do usuário */}
+              <button type="button" className="canis-conta" onClick={v.top?.onUser} aria-haspopup="menu" aria-label={"Menu do usuário: " + (v.top?.name || "")}>
+                <span className="avatar ok">{txt(v.top?.initials)}</span>
+                <span className="canis-conta-txt"><b>{txt(v.top?.name)}</b><small>{txt(v.top?.role)}</small></span>
+              </button>
             <div key={v.routeKey} className="canis-route">
               {" "}
               {v.L?.show ? (
