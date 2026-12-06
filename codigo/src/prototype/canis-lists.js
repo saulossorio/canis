@@ -473,11 +473,11 @@ export function install(App, K) {
       };
     });
     const rowsVM = pageRows.map(r => {
-      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
+      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id || (!!this.pop && this.menuRow === r.id); // com o menu da linha aberto, a linha e seus botões continuam visíveis
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
       const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, num: c.num ? 'true' : undefined, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: (cp.w[c.key] || c.w) + 'px', overflow: 'hidden' } }; });
-      const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); if (a.menu) a.menu(e); else a.onClick(e); } }));
+      const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); this.menuRow = r.id; if (a.menu) a.menu(e); else a.onClick(e); } }));
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
         onSel: e => { e.stopPropagation(); if (s.selAll) { s.selAll = false; s.sel = new Set(rows.map(x => x.id)); } if (s.sel.has(r.id)) s.sel.delete(r.id); else s.sel.add(r.id); this.render(); },
