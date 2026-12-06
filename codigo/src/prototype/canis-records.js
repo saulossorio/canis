@@ -1,7 +1,7 @@
 // Canis — detalhes (pessoa, empresa), páginas, camadas e o modelo de tela completo
 export function install(App, K) {
   const { D, C, st, MOD_OF, ROLES, RANK } = K; const P = App.prototype; const { parts, T, M, DT, NUM } = K.cell;
-  const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
+  const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'historico', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
   P.B = function (label, variant, size, onClick, icon, extra = {}) { return { label: label || '', icon: icon ? this.Is[icon] : null, style: st.btn(variant, size, extra.disabled || extra.loading ? { ...(extra.style || {}), ...st.disabled } : extra.style), onClick: onClick || (() => { }), disabled: extra.disabled || extra.loading ? true : undefined, loading: !!extra.loading, title: extra.title || label || '' }; };
   const initials = s => (s || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   P.ui_ = function () { if (!this.ux) this.ux = { open: new Set(), draft: {}, edit: null, editVal: '', hist: {}, fsort: {} }; return this.ux; };
@@ -294,7 +294,7 @@ export function install(App, K) {
       items: [item('pessoas', 'Pessoas', 'userRound', ['pessoas']), item('empresas', 'Empresas', 'building', ['empresas']), item('solucoes', 'Soluções', 'package', ['solucoes']), item('edicoes', 'Eventos', 'calendar', ['edicoes', 'series', 'premios']), item('comunidades', 'Comunidades', 'usersRound', ['comunidades'])],
       // Grin (D-59): Revisão e Arquivo são lugares do produto (grupo Gestão, no alto); configurações vão no rodapé
       manage: [item('financeiro', 'Ranking', 'trendingUp', ['financeiro']), item('revisao', 'Revisão', 'review', ['revisao'], { dot: n > 0, dotLabel: 'Há registros críticos na Revisão' }), item('arquivo', 'Arquivo', 'archive', ['arquivo'])],
-      foot: [this.can.config && item('config', 'Configurações', 'settings', ['config'])].filter(Boolean) };
+      foot: [item('historico', 'Histórico', 'history', ['historico']), this.can.config && item('config', 'Configurações', 'settings', ['config'])].filter(Boolean) };
   };
   P.topVM = function () { const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), oculto = !!this.prefs.topoRecolhido; return { onSearch: () => this.openPalette(), kbd: mac ? '⌘K' : 'Ctrl K', onUser: e => this.userMenu(e), role: this.prefs.role + (this.prefs.role === 'Editor' && !this.prefs.editorExport ? ' sem exportar' : ''), initials: 'LC', name: 'Lia Campos', shown: !oculto, hidden: oculto, toggle: () => { this.prefs.topoRecolhido = !oculto; this.savePrefs(); this.render(); this.focus(oculto ? 'canis-topo-recolher' : 'canis-topo-mostrar'); } }; }; // barra superior recolhível, aprovada em 21/10/2026
   P.toastVM = function () { return this.toasts.map(t => { const [fg] = st.tone(t.tone === 'success' ? 'success' : t.tone); return { id: t.id, text: t.text, icon: this.Is[t.tone === 'success' ? 'circleCheck' : t.tone === 'atencao' ? 'triangleAlert' : 'info'], iconStyle: { display: 'inline-flex', color: fg, marginTop: '1px' }, action: t.action ? { label: t.action.label, onClick: () => { this.toasts = this.toasts.filter(x => x.id !== t.id); t.action.run(); this.render(); } } : null, close: () => { this.toasts = this.toasts.filter(x => x.id !== t.id); this.render(); } }; }); };

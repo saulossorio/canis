@@ -54,9 +54,9 @@ export function buildIcons(size) {
   return out;
 }
 
-const MOD_PATH = { inicio: 'inicio', pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'ranking', config: 'configuracoes', notas: 'notas', duplicados: 'duplicados', entrar: 'entrar' };
+const MOD_PATH = { inicio: 'inicio', pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', historico: 'historico', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'ranking', config: 'configuracoes', notas: 'notas', duplicados: 'duplicados', entrar: 'entrar' };
 export const MOD_OF = c => ({ PES: 'pessoas', EMP: 'empresas', EVT: 'edicoes', COM: 'comunidades', SER: 'series', SOL: 'solucoes' })[(c || '').slice(0, 3)];
-const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
+const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'historico', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
 
 export class App {
   constructor(rerender) {

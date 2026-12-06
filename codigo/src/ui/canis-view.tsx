@@ -121,6 +121,7 @@ export function CanisView({ v }: { v: any }) {
               ))}
               {/* O conteúdo destes botões é do Grin: o React não o redesenha. O tema se escolhe no painel Aparência (Grin 3.11: botão de tema opcional). */}
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-ajuda" dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
+              <button type="button" className="nav-item small" data-theme-toggle dangerouslySetInnerHTML={{ __html: grinIcon("moon") + '<span class="label">Tema escuro</span>' }} />
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-aparencia" dangerouslySetInnerHTML={{ __html: grinIcon("sliders") + '<span class="label">Aparência</span>' }} />
               {/* Conta do Grin: abre o menu do usuário (Ver como, idioma, sessões, notas do protótipo, sair) */}
               <button type="button" className="account" onClick={v.top?.onUser} aria-haspopup="menu" aria-label="Menu do usuário">

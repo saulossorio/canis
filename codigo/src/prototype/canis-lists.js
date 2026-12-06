@@ -238,6 +238,35 @@ export function install(App, K) {
     };
   };
 
+  // ---------- Histórico (06/12/2026, pedido do dono do produto): todas as alterações, das mais novas às mais antigas ----------
+  // A migração do Sirius fica de fora: é um registro por cadastro e esconderia as alterações.
+  P.cfg_historico = function () {
+    const db = this.db, nome = new Map();
+    for (const p of db.pessoas) nome.set(p.id, [this.pname(p), 'Pessoas']);
+    for (const e of db.empresas) nome.set(e.id, [e.nome, 'Empresas']);
+    for (const [arr, mod] of [[db.edicoes, 'Eventos'], [db.comunidades, 'Comunidades'], [db.solucoes, 'Soluções'], [db.series, 'Eventos']]) for (const x of arr || []) nome.set(x.id, [x.nome, mod]);
+    const rows = db.historico.filter(h => h.acao !== 'Registro migrado').map(h => { const [n, mod] = nome.get(h.alvo) || [h.alvo, '']; return { id: h.id, h, name: n, mod }; });
+    const det = h => [h.campo ? h.campo + ': ' + (h.de || 'vazio') + ' → ' + (h.para || 'vazio') : '', h.detalhe].filter(Boolean).join('. ');
+    return {
+      key: 'historico', title: 'Histórico', file: 'historico', sing: 'alteração', plur: 'alterações', scope: false, noCreate: true, hasActs: false,
+      rows: () => rows, search: r => [r.name, r.h.acao, r.h.usuario, det(r.h)], defaultSort: [{ key: 'em', dir: 'desc' }],
+      views: null, create: null, open: r => this.open(r.h.alvo), rowActions: null, bulk: [],
+      cols: [
+        { key: 'em', label: 'Quando', w: 150, def: true, get: r => r.h.em || '', cell: r => T(C.fmtDateTime(r.h.em), null, { fontVariantNumeric: 'tabular-nums' }), exp: r => C.fmtDateTime(r.h.em), desc: 'Data e hora da alteração.' },
+        { key: 'registro', label: 'Registro', w: 220, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.h.alvo); } }), exp: r => r.name, desc: 'Registro alterado.' },
+        { key: 'modulo', label: 'Módulo', w: 120, def: true, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Módulo do registro.' },
+        { key: 'acao', label: 'Ação', w: 190, def: true, get: r => r.h.acao, cell: r => T(r.h.acao), exp: r => r.h.acao, desc: 'O que foi feito.' },
+        { key: 'detalhe', label: 'Detalhe', w: 360, def: true, get: r => det(r.h), cell: r => T(det(r.h)), exp: r => det(r.h), desc: 'Campo alterado, valor antes e depois.' },
+        { key: 'usuario', label: 'Usuário', w: 160, def: true, get: r => r.h.usuario || '', cell: r => T(r.h.usuario), exp: r => r.h.usuario || '', desc: 'Quem fez a alteração.' },
+      ],
+      filters: [
+        { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas', 'Eventos', 'Comunidades', 'Soluções'], get: r => r.mod },
+        { key: 'usuario', label: 'Usuário', type: 'list', options: () => [...new Set(rows.map(r => r.h.usuario).filter(Boolean))].sort(), get: r => r.h.usuario },
+        { key: 'acao', label: 'Ação', type: 'list', options: () => [...new Set(rows.map(r => r.h.acao))].sort(), get: r => r.h.acao },
+      ],
+    };
+  };
+
   // ---------- Arquivo (6.11) ----------
   P.cfg_arquivo = function () {
     const db = this.db, can = this.can;
@@ -507,7 +536,7 @@ export function install(App, K) {
       create: cfg.create ? { label: cfg.create.label, onClick: cfg.create.onClick } : null,
       subnav, hasSubnav: subnav.length > 0, notice: cfg.notice || null,
       summary: sum, hasSummary: !!sum,
-      search: { value: s.qIn, onChange: e => this.setSearch(mod, e.target.value), placeholder: { pessoas: 'Buscar por nome, e-mail ou empresa', empresas: 'Buscar por nome, razão social, identificação ou domínio', revisao: 'Buscar registro', arquivo: 'Buscar registro arquivado', edicoes: 'Buscar edição', series: 'Buscar série', premios: 'Buscar prêmio ou premiado', comunidades: 'Buscar comunidade', solucoes: 'Buscar solução por nome' }[mod], onKey: e => { if (e.key === 'Escape' && s.qIn) { e.preventDefault(); e.stopPropagation(); this.setSearch(mod, ''); } }, clear: s.qIn ? () => this.setSearch(mod, '') : null },
+      search: { value: s.qIn, onChange: e => this.setSearch(mod, e.target.value), placeholder: { pessoas: 'Buscar por nome, e-mail ou empresa', empresas: 'Buscar por nome, razão social, identificação ou domínio', revisao: 'Buscar registro', arquivo: 'Buscar registro arquivado', historico: 'Buscar por registro, ação ou usuário', edicoes: 'Buscar edição', series: 'Buscar série', premios: 'Buscar prêmio ou premiado', comunidades: 'Buscar comunidade', solucoes: 'Buscar solução por nome' }[mod], onKey: e => { if (e.key === 'Escape' && s.qIn) { e.preventDefault(); e.stopPropagation(); this.setSearch(mod, ''); } }, clear: s.qIn ? () => this.setSearch(mod, '') : null },
       addFilter: cfg.filters.length ? e => this.filterPop(e, mod, null) : null,
       // Tipos de problema agrupados por nível, escolha múltipla (como o painel Filtros do Laika)
       probMenu: cfg.probMenu && probFilter ? (() => { const curVals = () => (s.f.find(f => f.key === 'problema') || { values: [] }).values; const cnt = new Map(); for (const r of cfg.rows()) for (const p of probsOf(r)) if (RANKL[p.level]) cnt.set(p.key, (cnt.get(p.key) || 0) + 1);
@@ -516,7 +545,7 @@ export function install(App, K) {
         const n = curVals().length; return { label: 'Tipos de problema', n: n ? String(n) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
       chips, probChips, clearAll: nConds >= 2 ? () => { s.f = s.f.filter(f => (cfg.filters.find(d => d.key === f.key) || {}).hidden); s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
-      exportBtn: can.export && !['revisao', 'arquivo'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
+      exportBtn: can.export && !['revisao', 'arquivo', 'historico'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
       selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha ficam na coluna do nome (D-59 item 47)
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
       selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
