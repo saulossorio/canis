@@ -33,6 +33,8 @@ export function ago(iso) {
 export const fmtNum = (n, dec = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 export const fmtInt = n => Number(n).toLocaleString('pt-BR');
 export const fmtMoney = (moeda, v) => (v == null || v === '') ? '' : moeda + ' ' + fmtNum(v, 2);
+// Valor curto para cartões (como pede o Grin: "R$ 253,70 mi"); o valor completo fica na dica e na tabela
+export const fmtMoneyShort = (moeda, v) => { if (v == null || v === '') return ''; const a = Math.abs(v); const [d, u] = a >= 1e9 ? [1e9, 'bi'] : a >= 1e6 ? [1e6, 'mi'] : a >= 1e3 ? [1e3, 'mil'] : [1, '']; return moeda + ' ' + fmtNum(v / d, d === 1 ? 2 : 2) + (u ? ' ' + u : ''); };
 export function parseMoney(s) {
   s = (s ?? '').toString().trim().replace(/\s|[A-Za-z]/g, ''); if (!s) return null;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');

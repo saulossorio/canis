@@ -1676,7 +1676,7 @@ export function CanisView({ v }: { v: any }) {
                                 {arr(b?.cards).map((cd, $index: number) => (
                                   <div key={$index} className="stat">
                                     <span className="stat-label">{txt(cd?.label)}</span>
-                                    <span className={cd?.muted ? "stat-value text-secondary" : "stat-value"}>{txt(cd?.value)}</span>
+                                    <span className={cd?.muted ? "stat-value text-secondary" : "stat-value"} title={cd?.full || undefined}>{txt(cd?.value)}</span>
                                     <span className="stat-delta">{txt(cd?.sub)}</span>
                                   </div>
                                 ))}

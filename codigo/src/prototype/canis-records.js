@@ -150,7 +150,7 @@ export function install(App, K) {
     }
     if (cur === 'financeiro') {
       const U = this.ui_(); const mets = D.METRICAS;
-      const cards = mets.map(m => { const r = fins.filter(f => f.metrica === m).sort((a, b) => b.ano - a.ano)[0]; return { label: m, value: r ? C.fmtMoney(r.moeda, r.valor) : e.naoDivulga ? 'Não divulga' : 'Sem dados', sub: !r && e.naoDivulga ? 'A empresa não divulga dados financeiros (D-17).' : r ? 'Ano ' + r.ano + ' · ' + r.fonte + ' · confiança ' + r.confianca.toLowerCase() : 'Adicione o primeiro valor.', muted: !r }; });
+      const cards = mets.map(m => { const r = fins.filter(f => f.metrica === m).sort((a, b) => b.ano - a.ano)[0]; return { label: m, value: r ? C.fmtMoneyShort(r.moeda, r.valor) : e.naoDivulga ? 'Não divulga' : 'Sem dados', full: r ? C.fmtMoney(r.moeda, r.valor) : '', sub: !r && e.naoDivulga ? 'A empresa não divulga dados financeiros (D-17).' : r ? 'Ano ' + r.ano + ' · ' + r.fonte + ' · confiança ' + r.confianca.toLowerCase() : 'Adicione o primeiro valor.', muted: !r }; });
       const vfF = this.vf(e.id, 'financeiro', 'Dados financeiros'); blocks.push({ isCards: true, cards, sub: vfF.text, subStyle: vfF.textStyle, actions: [ed && this.B('Adicionar valor', 'outline', 'sm', () => this.dialog('financeiro', { eid: e.id }), 'plus'), ...vfF.btns].filter(Boolean), title: 'Valor mais recente de cada métrica' });
       for (const m of mets.filter(m => fins.some(f => f.metrica === m))) { // tabela só para a métrica que tem valores; o cartão aparece sempre
         const key = e.id + m, so = U.fsort[key] || { key: 'ano', dir: 'desc' }; const rows = fins.filter(f => f.metrica === m).sort((a, b) => { const x = so.key === 'ano' ? a.ano - b.ano : a.valor - b.valor; return so.dir === 'asc' ? x : -x; });
