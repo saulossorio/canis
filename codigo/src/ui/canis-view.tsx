@@ -131,10 +131,9 @@ export function CanisView({ v }: { v: any }) {
 
             {" "}
             <main id="canis-main" style={{"flex": "1 1 auto", "minHeight": "0", "position": "relative"}}>
-              {/* Conta (06/12/2026): no canto superior direito de todas as telas, fora da barra lateral; abre o menu do usuário */}
-              <button type="button" className="canis-conta" onClick={v.top?.onUser} aria-haspopup="menu" aria-label={"Menu do usuário: " + (v.top?.name || "")}>
+              {/* Conta (06/12/2026): só o avatar, na linha do título, à direita das ações; o nome e o papel ficam no menu e no tooltip */}
+              <button type="button" className="canis-conta" onClick={v.top?.onUser} aria-haspopup="menu" aria-label={"Menu do usuário: " + (v.top?.name || "") + ", " + (v.top?.role || "")} title={(v.top?.name || "") + " · " + (v.top?.role || "")}>
                 <span className="avatar ok">{txt(v.top?.initials)}</span>
-                <span className="canis-conta-txt"><b>{txt(v.top?.name)}</b><small>{txt(v.top?.role)}</small></span>
               </button>
             <div key={v.routeKey} className="canis-route">
               {" "}
