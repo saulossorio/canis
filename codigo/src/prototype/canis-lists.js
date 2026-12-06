@@ -485,8 +485,8 @@ export function install(App, K) {
         onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
         onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
         selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg },
-        actTd: { position: 'sticky', right: 0, zIndex: 1, background: bg, width: '1%' },
-        actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, transition: 'opacity var(--dur)' },
+        actTd: { position: 'sticky', right: 0, zIndex: 1, background: hov ? bg : 'transparent', width: '1%' }, // vazia e transparente sem o mouse: não cobre as últimas colunas
+        actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, pointerEvents: hov ? 'auto' : 'none', transition: 'opacity var(--dur)' },
         trStyle: { cursor: cfg.open ? 'pointer' : 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
       };
     });
@@ -525,7 +525,7 @@ export function install(App, K) {
       pager: { text: total ? C.fmtInt((s.page - 1) * s.size + 1) + '–' + C.fmtInt(Math.min(total, s.page * s.size)) + ' de ' + (total > 10000 ? 'mais de 10.000' : C.fmtInt(total)) : '0 resultados', page: 'Página ' + s.page + ' de ' + pages, size: String(s.size), sizes: [{ value: '25', label: '25' }, { value: '50', label: '50' }, { value: '100', label: '100' }], onSize: e => { s.size = +e.target.value; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, prev: s.page > 1 ? () => { s.page--; this.startLoad(); this.sync(false); this.render(); } : null, next: s.page < pages ? () => { s.page++; this.startLoad(); this.sync(false); this.render(); } : null, prevStyle: st.btn('outline', 'icon', s.page > 1 ? {} : st.disabled), nextStyle: st.btn('outline', 'icon', s.page < pages ? {} : st.disabled), prevDisabled: s.page <= 1, nextDisabled: s.page >= pages },
       tableStyle: { width: left + (cfg.rowActions ? 190 : 0) + 'px', minWidth: '100%', tableLayout: 'fixed' },
       headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5 },
-      headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, width: '190px' },
+      headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, width: '190px', background: 'transparent', boxShadow: 'none', borderBottomColor: 'transparent' },
     };
   };
   P.startResize = function (e, mod, key, w0) {

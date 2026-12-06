@@ -147,3 +147,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.53 | 05/12/2026 | Página inicial na altura da janela, atalhos com cara de botão e resultados com entrada mais suave (D-59 item 42); app na versão 0.8.20. |
 | v0.3.54 | 05/12/2026 | Ranking em Gestão, fora dos atalhos (D-59 item 43); app na versão 0.8.21. |
 | v0.3.55 | 05/12/2026 | Ajuda > Limpar cache, Grin 3.19 (D-59 item 44); app na versão 0.8.23. |
+| v0.3.56 | 05/12/2026 | Lado direito das tabelas não fica mais coberto (D-59 item 45); app na versão 0.8.24. |
