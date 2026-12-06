@@ -706,25 +706,21 @@ export function CanisView({ v }: { v: any }) {
                           <div key={gi} role="group" aria-label={g?.title}>
                             <div className="canis-home-gt">{txt(g?.title)}</div>
                             {arr(g?.items).map((it: any) => (
-                              <button key={it?.id} id={it?.id} type="button" role="option" aria-selected={it?.active ? "true" : "false"} className="canis-home-opt" onClick={it?.onClick} onMouseEnter={it?.onEnter}>{txt(it?.icon)}<span><b>{txt(it?.label)}</b><small>{txt(it?.sub)}</small></span></button>
+                              <button key={it?.label + it?.sub} id={it?.id} style={{"animationDelay": Math.min(it?.n || 0, 8) * 35 + "ms"} as any} type="button" role="option" aria-selected={it?.active ? "true" : "false"} className="canis-home-opt" onClick={it?.onClick} onMouseEnter={it?.onEnter}>{txt(it?.icon)}<span><b>{txt(it?.label)}</b><small>{txt(it?.sub)}</small></span></button>
                             ))}
                           </div>
                         ))}
                       </div>
                     ) : null}
                     </div>
-                    {!v.inicio?.has ? (
-                      <>
-                        {arr(v.inicio?.recent).length ? (
-                          <div className="canis-home-recent"><span className="text-secondary">{"Buscas recentes"}</span>{arr(v.inicio?.recent).map((r: any, i: number) => <button key={i} type="button" className="chip-label canis-home-chip" onClick={r?.onClick}>{txt(v.inicio?.histIcon)}{txt(r?.label)}</button>)}</div>
-                        ) : null}
+                    <div className={v.inicio?.has ? "canis-home-rest is-hidden" : "canis-home-rest"} aria-hidden={v.inicio?.has || undefined}>
+                          {arr(v.inicio?.recent).length ? <div className="canis-home-recent"><span className="text-secondary">{"Buscas recentes"}</span>{arr(v.inicio?.recent).map((r: any, i: number) => <button key={i} type="button" className="chip-label canis-home-chip" onClick={r?.onClick}>{txt(v.inicio?.histIcon)}{txt(r?.label)}</button>)}</div> : null}
                         <nav className="canis-home-sc" aria-label="Módulos">
                           {arr(v.inicio?.shortcuts).map((sc: any, i: number) => (
-                            <button key={i} type="button" onClick={sc?.onClick}><span className="canis-home-ic">{txt(sc?.icon)}</span><b>{txt(sc?.label)}</b><small>{txt(sc?.count)}</small></button>
+                            <button key={i} type="button" onClick={sc?.onClick} tabIndex={v.inicio?.has ? -1 : undefined}><span className="canis-home-ic">{txt(sc?.icon)}</span><b>{txt(sc?.label)}</b></button>
                           ))}
                         </nav>
-                      </>
-                    ) : null}
+                    </div>
                   </div>
                 </div>
               ) : null}

@@ -291,7 +291,7 @@ export class App {
         else if (e.key === 'Escape') { e.preventDefault(); if (this.pal.inline) { this.pal.q = ''; this.pal.idx = 0; } else this.pal = null; this.render(); }
       },
       close: () => { this.pal = null; this.render(); }, activeId: flat.length ? 'pal-opt-' + idx : '',
-      groups: groups.map(g => ({ title: g.title, items: g.items.map(it => { const i = k++; return { id: 'pal-opt-' + i, label: it.label, code: it.code, sub: it.sub, icon: I[it.icon], active: i === idx, onClick: run(it), onEnter: () => { this.pal.idx = i; this.render(); }, style: { display: 'flex', alignItems: 'center', gap: '10px', width: '100%', textAlign: 'left', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', color: 'var(--foreground)', background: i === idx ? 'var(--accent)' : 'transparent' } }; }) })),
+      groups: groups.map(g => ({ title: g.title, items: g.items.map(it => { const i = k++; return { n: i, id: 'pal-opt-' + i, label: it.label, code: it.code, sub: it.sub, icon: I[it.icon], active: i === idx, onClick: run(it), onEnter: () => { this.pal.idx = i; this.render(); }, style: { display: 'flex', alignItems: 'center', gap: '10px', width: '100%', textAlign: 'left', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', color: 'var(--foreground)', background: i === idx ? 'var(--accent)' : 'transparent' } }; }) })),
     };
   }
 
