@@ -149,3 +149,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.55 | 05/12/2026 | Ajuda > Limpar cache, Grin 3.19 (D-59 item 44); app na versão 0.8.23. |
 | v0.3.56 | 05/12/2026 | Lado direito das tabelas não fica mais coberto (D-59 item 45); app na versão 0.8.24. |
 | v0.3.57 | 05/12/2026 | Menu da linha preso à linha, sem separador vazio (D-59 item 46); app na versão 0.8.25. |
+| v0.3.58 | 05/12/2026 | Botões da linha junto ao nome (D-59 item 47); app na versão 0.8.26. |

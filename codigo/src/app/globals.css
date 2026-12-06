@@ -116,3 +116,7 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-home-rest{display:flex;flex-direction:column;align-items:center;width:100%;transition:opacity var(--dur) var(--ease)}
 .canis-home-rest.is-hidden{opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
 .canis-home-res{max-height:calc(50dvh - 40px)}
+
+/* Ações da linha (D-59 item 47): aparecem com o mouse dentro da coluna do nome, à direita dela, sem cobrir as outras colunas */
+.canis-row-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
+.canis-row-acts[data-show="true"]{opacity:1;pointer-events:auto}

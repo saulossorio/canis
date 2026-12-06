@@ -502,6 +502,13 @@ export function CanisView({ v }: { v: any }) {
                                             </>
                                           ) : null}
                                           {" "}
+                                          {c?.rowActs ? (
+                                            <div className="canis-row-acts" data-show={c?.showActs} style={sx(c?.actsStyle)} onClick={(e: any) => e.stopPropagation()}>
+                                              {arr(c?.rowActs).map((a: any, ai: number) => (
+                                                <button key={ai} type="button" title={a?.title} aria-label={a?.title} onClick={a?.onClick} style={sx(a?.style)} className="hv-2da4ded6">{txt(a?.icon)}</button>
+                                              ))}
+                                            </div>
+                                          ) : null}
                                         </td>
                                       </Fragment>
                                     ))}
