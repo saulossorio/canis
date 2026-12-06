@@ -145,3 +145,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.51 | 05/12/2026 | Página inicial do Canis com busca e atalhos (D-59 item 40); app na versão 0.8.18. |
 | v0.3.52 | 05/12/2026 | Busca da página inicial com foco e abas de tipo, movimento na troca de tela, Ranking no lugar de Dados financeiros na barra lateral (D-59 item 41); app na versão 0.8.19. |
 | v0.3.53 | 05/12/2026 | Página inicial na altura da janela, atalhos com cara de botão e resultados com entrada mais suave (D-59 item 42); app na versão 0.8.20. |
+| v0.3.54 | 05/12/2026 | Ranking em Gestão, fora dos atalhos (D-59 item 43); app na versão 0.8.21. |
