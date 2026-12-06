@@ -142,3 +142,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.48 | 05/12/2026 | Data real no protótipo e cabeçalho do registro reorganizado (D-59 item 37); app na versão 0.8.15. |
 | v0.3.49 | 05/12/2026 | Editar por área, edição de participações em eventos e comunidades, "Última atualização" ao lado de Verificar, ordem dos ícones (D-59 item 38, RN-ATU-005); app na versão 0.8.16. |
 | v0.3.50 | 05/12/2026 | Valores curtos nos cartões de dados financeiros (D-59 item 39); app na versão 0.8.17. |
+| v0.3.51 | 05/12/2026 | Página inicial do Canis com busca e atalhos (D-59 item 40); app na versão 0.8.18. |

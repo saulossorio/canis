@@ -85,7 +85,7 @@ export function CanisView({ v }: { v: any }) {
           <div className="app" style={{"flex": "1 1 auto", "minWidth": "0", "minHeight": "0"}}>
           {/* Barra lateral do Grin (D-59): o sidebar.js do Grin recolhe e expande pelo botão redondo e guarda a escolha. */}
           <nav className="sidebar" data-sidebar="manual" aria-label="Navegação principal">
-            <a className="app-logo" href="#/pessoas">
+            <a className="app-logo" href="#/inicio" aria-label="Início">
               <CanisMark />
               <span>Canis</span>
               <span className="tag">{CANIS_VERSION}</span>
@@ -688,6 +688,44 @@ export function CanisView({ v }: { v: any }) {
                     </div>
                   ) : null}
                 </section>
+              ) : null}
+              {v.inicio?.show ? (
+                <div className="canis-home">
+                  <div className="canis-home-in">
+                    <svg className="canis-home-logo" viewBox="0 6.7 100 86.6" aria-hidden="true" focusable="false"><polygon points="50,50 0,50 25,6.7" /><polygon points="50,50 75,6.7 100,50" /><polygon points="50,50 75,93.3 25,93.3" /></svg>
+                    <div className="canis-home-box"><div className="canis-home-search">
+                      {txt(v.inicio?.searchIcon)}
+                      <input id="canis-home-q" type="search" role="combobox" aria-expanded={v.inicio?.has ? "true" : "false"} aria-controls="canis-home-res" aria-activedescendant={v.inicio?.pal?.activeId || undefined} aria-label="Buscar no Canis" placeholder="Nome, e-mail, empresa, CNPJ ou cidade" autoComplete="off" value={v.inicio?.q ?? ""} onChange={v.inicio?.onQ} onKeyDown={v.inicio?.pal?.onKey} />
+                      <select className="select sm" aria-label="Tipo de registro" value={v.inicio?.scope} onChange={v.inicio?.onScope}>{arr(v.inicio?.scopes).map((o: any) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+                    </div>
+                    {v.inicio?.has ? (
+                      <div className="canis-home-res" id="canis-home-res" role="listbox" aria-label="Resultados">
+                        {v.inicio?.pal?.empty ? <p className="text-secondary" style={{"margin": "0", "padding": "16px"}}>{txt(v.inicio?.pal?.emptyText)}</p> : null}
+                        {arr(v.inicio?.pal?.groups).map((g: any, gi: number) => (
+                          <div key={gi} role="group" aria-label={g?.title}>
+                            <div className="canis-home-gt">{txt(g?.title)}</div>
+                            {arr(g?.items).map((it: any) => (
+                              <button key={it?.id} id={it?.id} type="button" role="option" aria-selected={it?.active ? "true" : "false"} className="canis-home-opt" onClick={it?.onClick} onMouseEnter={it?.onEnter}>{txt(it?.icon)}<span><b>{txt(it?.label)}</b><small>{txt(it?.sub)}</small></span></button>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                    </div>
+                    {!v.inicio?.has ? (
+                      <>
+                        {arr(v.inicio?.recent).length ? (
+                          <div className="canis-home-recent"><span className="text-secondary">{"Buscas recentes"}</span>{arr(v.inicio?.recent).map((r: any, i: number) => <button key={i} type="button" className="chip-label canis-home-chip" onClick={r?.onClick}>{txt(v.inicio?.histIcon)}{txt(r?.label)}</button>)}</div>
+                        ) : null}
+                        <nav className="canis-home-sc" aria-label="Módulos">
+                          {arr(v.inicio?.shortcuts).map((sc: any, i: number) => (
+                            <button key={i} type="button" onClick={sc?.onClick}><span className="canis-home-ic">{txt(sc?.icon)}</span><b>{txt(sc?.label)}</b><small>{txt(sc?.count)}</small></button>
+                          ))}
+                        </nav>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
               ) : null}
               {v.notas?.show ? (
                 <>
@@ -2514,7 +2552,7 @@ export function CanisView({ v }: { v: any }) {
             </>
           ) : null}
           {" "}
-          {v.pal?.open ? (
+          {v.pal?.open && !v.pal?.inline ? (
             <>
               {" "}
               <div aria-hidden="true" onClick={v.pal?.close} style={{"position": "fixed", "inset": "0", "zIndex": "96", "background": "var(--overlay)", "animation": "canis-fade var(--dur) ease-out"}} />

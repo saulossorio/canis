@@ -300,7 +300,20 @@ export function install(App, K) {
   P.toastVM = function () { return this.toasts.map(t => { const [fg] = st.tone(t.tone === 'success' ? 'success' : t.tone); return { id: t.id, text: t.text, icon: this.Is[t.tone === 'success' ? 'circleCheck' : t.tone === 'atencao' ? 'triangleAlert' : 'info'], iconStyle: { display: 'inline-flex', color: fg, marginTop: '1px' }, action: t.action ? { label: t.action.label, onClick: () => { this.toasts = this.toasts.filter(x => x.id !== t.id); t.action.run(); this.render(); } } : null, close: () => { this.toasts = this.toasts.filter(x => x.id !== t.id); this.render(); } }; }); };
 
   // ---------- Entrar (versão mínima; completa na etapa P2) ----------
-  P.loginVM = function () { return { step: this.loginStep || 'entrar', enter: () => { this.logged = true; this.lastAuth = Date.now(); this.go('pessoas'); this.toast('Bem-vinda, Lia.', { tone: 'info' }); } }; };
+  // Página inicial (D-59 item 40): busca no centro da tela, buscas recentes e atalhos para cada módulo com o total
+  P.inicioVM = function () {
+    if (!this.pal) this.pal = { q: '', idx: 0, inline: true, scope: 'Tudo' };
+    const db = this.db, I = this.I, Is = this.Is, pv = this.palVM(), q = this.pal.q, has = C.tokens(q).length > 0;
+    const ativos = a => a.filter(x => x.status !== 'Arquivado');
+    const SC = [['pessoas', 'Pessoas', 'users', ativos(db.pessoas).length], ['empresas', 'Empresas', 'building', ativos(db.empresas).length], ['edicoes', 'Eventos', 'calendar', db.edicoes.length + (db.edicoes.length === 1 ? ' edição' : ' edições')], ['comunidades', 'Comunidades', 'usersRound', db.comunidades.filter(c => c.status === 'Ativo').length], ['solucoes', 'Soluções', 'package', db.solucoes.filter(x => x.status === 'Ativo').length], ['financeiro', 'Dados financeiros', 'trendingUp', db.financeiro.length + ' valores']];
+    const setQ = v => { this.pal.q = v; this.pal.idx = 0; this.render(); };
+    return { show: true, q, has, pal: pv, scope: this.pal.scope, scopes: ['Tudo', 'Pessoas', 'Empresas', 'Eventos', 'Comunidades'].map(x => ({ value: x, label: x })),
+      onScope: e => { this.pal.scope = e.target.value; this.pal.idx = 0; this.render(); },
+      onQ: e => setQ(e.target.value), clear: () => setQ(''),
+      recent: (this.prefs.recentQ || []).map(x => ({ label: x, onClick: () => setQ(x) })), searchIcon: I.search, histIcon: Is.history,
+      shortcuts: SC.map(([m, l, ic, n]) => ({ label: l, count: String(n), icon: I[ic], onClick: () => this.go(m) })) };
+  };
+  P.loginVM = function () { return { step: this.loginStep || 'entrar', enter: () => { this.logged = true; this.lastAuth = Date.now(); this.go('inicio'); this.toast('Bem-vinda, Lia.', { tone: 'info' }); } }; };
 
   // ---------- modelo de tela ----------
   const NOICONS = new Proxy({}, { get: () => null });
@@ -310,6 +323,6 @@ export function install(App, K) {
     const base = { ready: true, I, Is, Il, live: this.live, isLogin, isShell: !isLogin };
     if (isLogin) return { ...base, login: this.loginVM(), side: { items: [], foot: [] }, top: {}, L: { show: false }, layers: [], pop: { show: false }, pal: { open: false }, cal: { show: false }, toasts: [], notas: { show: false }, dups: { show: false } };
     const isList = LIST_MODS.includes(this.r.mod) && !this.r.code;
-    return { ...base, login: { step: '' }, side: this.sideVM(), top: this.topVM(), L: isList ? this.listVM() : { show: false }, notas: this.r.mod === 'notas' && !this.r.code ? this.notasVM() : { show: false }, dups: this.r.mod === 'duplicados' && !this.r.code ? this.dupsVM() : { show: false }, cfgPage: this.r.mod === 'config' && this.configVM ? this.configVM() : { show: false }, layers: this.layersVM(), pop: this.popVM(), pal: this.palVM(), cal: this.calVM(), toasts: this.toastVM() };
+    return { ...base, login: { step: '' }, side: this.sideVM(), top: this.topVM(), L: isList ? this.listVM() : { show: false }, inicio: this.r.mod === 'inicio' && !this.r.code ? this.inicioVM() : { show: false }, notas: this.r.mod === 'notas' && !this.r.code ? this.notasVM() : { show: false }, dups: this.r.mod === 'duplicados' && !this.r.code ? this.dupsVM() : { show: false }, cfgPage: this.r.mod === 'config' && this.configVM ? this.configVM() : { show: false }, layers: this.layersVM(), pop: this.popVM(), pal: this.palVM(), cal: this.calVM(), toasts: this.toastVM() };
   };
 }

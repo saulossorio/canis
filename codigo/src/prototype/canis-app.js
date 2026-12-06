@@ -54,7 +54,7 @@ export function buildIcons(size) {
   return out;
 }
 
-const MOD_PATH = { pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'dados-financeiros', config: 'configuracoes', notas: 'notas', duplicados: 'duplicados', entrar: 'entrar' };
+const MOD_PATH = { inicio: 'inicio', pessoas: 'pessoas', empresas: 'empresas', revisao: 'revisao', arquivo: 'arquivo', edicoes: 'eventos', series: 'eventos/series', premios: 'eventos/premios', comunidades: 'comunidades', solucoes: 'solucoes', financeiro: 'dados-financeiros', config: 'configuracoes', notas: 'notas', duplicados: 'duplicados', entrar: 'entrar' };
 export const MOD_OF = c => ({ PES: 'pessoas', EMP: 'empresas', EVT: 'edicoes', COM: 'comunidades', SER: 'series', SOL: 'solucoes' })[(c || '').slice(0, 3)];
 const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'edicoes', 'series', 'premios', 'comunidades', 'solucoes'];
 
@@ -83,7 +83,7 @@ export class App {
   save() { writeLS(LS_DB, this.db); }
   savePrefs() { writeLS(LS_PREF, this.prefs); this.applyPrefs(); }
   freshDb(filler) { const db = D.seed(); if (filler) D.preenchimento(db, C.cnpjDV); return db; }
-  restoreSample() { this.db = this.freshDb(this.prefs.filler); this.ov = []; this.ls = {}; this.save(); this.go('pessoas'); this.toast('Dados de exemplo restaurados.'); }
+  restoreSample() { this.db = this.freshDb(this.prefs.filler); this.ov = []; this.ls = {}; this.save(); this.go('inicio'); this.toast('Dados de exemplo restaurados.'); }
   applyPrefs() {
     // Tema e tamanho da fonte são do painel Aparência do Grin (D-59); aqui fica só o idioma.
     document.documentElement.lang = 'pt-BR';
@@ -144,10 +144,10 @@ export class App {
   ls_(mod) { return this.ls[mod] || (this.ls[mod] = { q: '', qIn: '', f: [], inativos: false, sort: [], page: 1, size: 50, sel: new Set(), selAll: false, view: 'Todas' }); }
   applyHash() {
     const raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')); const [path, qs] = raw.split('?');
-    const seg = (path || 'pessoas').split('/').filter(Boolean); const p = new URLSearchParams(qs || '');
-    let mod = 'pessoas', code = null;
+    const seg = (path || 'inicio').split('/').filter(Boolean); const p = new URLSearchParams(qs || '');
+    let mod = 'inicio', code = null;
     if (seg[0] === 'eventos') { mod = seg[1] === 'series' ? 'series' : seg[1] === 'premios' ? 'premios' : 'edicoes'; if (seg[1] && /^EVT-/.test(seg[1])) code = seg[1]; }
-    else { mod = Object.keys(MOD_PATH).find(k => MOD_PATH[k] === seg[0]) || 'pessoas'; if (seg[1]) code = seg[1]; }
+    else { mod = Object.keys(MOD_PATH).find(k => MOD_PATH[k] === seg[0]) || 'inicio'; if (seg[1]) code = seg[1]; }
     if (mod === 'entrar') { this.logged = false; this.loginStep = p.get('passo') || 'entrar'; }
     this.r = { mod, code, tab: p.get('aba'), sheet: code ? null : p.get('abrir'), sheetTab: code ? null : p.get('aba') };
     if (LIST_MODS.includes(mod)) {
@@ -254,12 +254,11 @@ export class App {
   openPalette() { this.pop = null; this.pal = { q: '', idx: 0 }; this.render(); this.focus('canis-pal-input', 30); }
   palVM() {
     if (!this.pal) return { open: false };
-    const q = this.pal.q, toks = C.tokens(q), X = this.X, can = this.can, groups = [];
+    const q = this.pal.q, toks = C.tokens(q), X = this.X, can = this.can, groups = [], scope = this.pal.scope || 'Tudo';
     const cmds = [
       can.edit && { label: 'Nova pessoa', icon: 'userPlus', run: () => this.newPessoa() },
       can.edit && { label: 'Nova empresa', icon: 'building', run: () => this.newEmpresa() },
       { label: 'Ir para Revisão', icon: 'review', run: () => this.go('revisao') },
-      { label: 'Ir para Duplicados', icon: 'copy', run: () => this.go('duplicados') },
       { label: 'Ir para Arquivo', icon: 'archive', run: () => this.go('arquivo') },
     ].filter(Boolean).filter(c => !toks.length || toks.every(t => C.norm(c.label).includes(t)));
     if (cmds.length) groups.push({ title: 'Comandos', items: cmds.map(c => ({ ...c, sub: '', code: '' })) });
@@ -274,17 +273,21 @@ export class App {
       const cs = this.db.comunidades.filter(x => hit(x.nome + ' ' + x.id)).slice(0, 5);
       if (cs.length) groups.push({ title: 'Comunidades', items: cs.map(x => ({ label: x.nome, code: x.id, sub: 'Responsável: ' + x.responsavel, icon: 'usersRound', run: () => this.open(x.id) })) });
     }
+    if (this.pal.inline) { // página inicial: só registros, filtrados pelo tipo escolhido
+      const keep = { Tudo: null, Pessoas: 'Pessoas', Empresas: 'Empresas', Eventos: 'Edições', Comunidades: 'Comunidades' }[scope];
+      for (let i = groups.length - 1; i >= 0; i--) if (groups[i].title === 'Comandos' || (keep && groups[i].title !== keep)) groups.splice(i, 1);
+    }
     const flat = groups.flatMap(g => g.items); const idx = Math.min(this.pal.idx, Math.max(0, flat.length - 1));
     let k = 0; const I = this.Is;
-    const run = it => () => { this.pal = null; it.run(); };
+    const run = it => () => { const qq = (this.pal.q || '').trim(); if (qq.length >= 2) { const R = (this.prefs.recentQ || []).filter(x => C.norm(x) !== C.norm(qq)); R.unshift(qq); this.prefs.recentQ = R.slice(0, 5); this.savePrefs(); } this.pal = null; it.run(); };
     return {
-      open: true, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. Tente o e-mail ou parte do nome.',
+      open: true, inline: !!this.pal.inline, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. Tente o e-mail ou parte do nome.',
       onQ: e => { this.pal.q = e.target.value; this.pal.idx = 0; this.render(); },
       onKey: e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); this.pal.idx = Math.min(idx + 1, flat.length - 1); this.render(); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); this.pal.idx = Math.max(idx - 1, 0); this.render(); }
         else if (e.key === 'Enter') { e.preventDefault(); if (flat[idx]) run(flat[idx])(); }
-        else if (e.key === 'Escape') { e.preventDefault(); this.pal = null; this.render(); }
+        else if (e.key === 'Escape') { e.preventDefault(); if (this.pal.inline) { this.pal.q = ''; this.pal.idx = 0; } else this.pal = null; this.render(); }
       },
       close: () => { this.pal = null; this.render(); }, activeId: flat.length ? 'pal-opt-' + idx : '',
       groups: groups.map(g => ({ title: g.title, items: g.items.map(it => { const i = k++; return { id: 'pal-opt-' + i, label: it.label, code: it.code, sub: it.sub, icon: I[it.icon], active: i === idx, onClick: run(it), onEnter: () => { this.pal.idx = i; this.render(); }, style: { display: 'flex', alignItems: 'center', gap: '10px', width: '100%', textAlign: 'left', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: '.875rem', color: 'var(--foreground)', background: i === idx ? 'var(--accent)' : 'transparent' } }; }) })),
