@@ -36,3 +36,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 | 05/12/2026 | `canis-core.js`, `canis-app.js`, `canis-dialogs.js`, `canis-forms.js`, `canis-records.js` | D-59 item 36 (0.8.14): `vfStyle` e `vfAll` (verde da marca e pulso `canis-verified`), diálogo `dupCompare` com campo `table` e `dupCompareData` |
 
 - 0.8.31 (06/12/2026): `canis-lists.js` ganhou `cfg_historico` (tela Histórico, rota `#/historico`); `canis-records.js` põe Histórico no rodapé da barra lateral.
+- 0.8.38 (13/12/2026): `canis-app.js` ouve `grin:clear-cache-check` (Grin 3.24) para o diálogo de confirmação do Limpar cache, que agora apaga tudo o que começa com `canis-`.

@@ -4,7 +4,8 @@ import "./globals.css";
 
 const GRIN_PREPAINT = "try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}";
 
-export const metadata: Metadata = { title: "Canis" };
+// Grin 3.24: Limpar cache apaga só o que é do Canis (o localStorage do github.io é dividido com as outras ferramentas)
+export const metadata: Metadata = { title: "Canis", other: { "grin-storage": "canis-*" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -70,6 +70,8 @@ export class App {
     this.db = st && st.v === 2 ? this.unpackDb(st) : this.freshDb(this.dbFiller);
     if (this.prefs.colsVer !== 2) { delete this.prefs.cols.financeiro; this.prefs.colsVer = 2; } // Ranking ganhou colunas padrão novas (0.8.33)
     if (typeof document !== 'undefined') document.addEventListener('grin:clear-cache', () => { this.cleared = true; try { localStorage.removeItem(LS_DB); } catch (e) { } });
+    // Grin 3.24: Limpar cache apaga tudo o que o Canis guarda (canis-*, declarado no layout); com alterações nos dados, o diálogo do Grin pede confirmação
+    if (typeof document !== 'undefined') document.addEventListener('grin:clear-cache-check', e => { try { if (localStorage.getItem(LS_DB)) e.detail.saved.push('as alterações feitas nos dados'); } catch (x) { } });
     for (const f of this.db.financeiro || []) if (D.METRICA_ANTIGA[f.metrica]) f.metrica = D.METRICA_ANTIGA[f.metrica]; // nomes de antes da 0.7.1
     { const rel = r => r === 'Evento (CxOs)' ? 'Evento' : r; // antes da 0.7.5: um relacionamento por empresa e "Evento (CxOs)" (D-28)
       for (const e of this.db.empresas) e.relacionamento = [].concat(e.relacionamento || []).map(rel);

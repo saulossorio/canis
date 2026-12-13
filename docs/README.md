@@ -161,3 +161,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.67 | 06/12/2026 | App 0.8.35: filtros e colunas opcionais de UF, cidade, categoria e porte no Ranking (D-59 item 52). |
 | v0.3.68 | 06/12/2026 | App 0.8.36: conta do usuário como avatar na linha do título, à direita das ações (D-59 item 51). |
 | v0.3.69 | 06/12/2026 | App 0.8.37: conta do usuário com avatar, nome e papel na linha do título; Exportar e ação principal na linha da busca (D-59 item 53). |
+| v0.3.70 | 13/12/2026 | App 0.8.38: Grin 3.24; Limpar cache apaga tudo o que o Canis guarda no navegador (alterações nos dados e preferências), com confirmação quando há alterações (pedido do dono do produto). |
