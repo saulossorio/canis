@@ -261,7 +261,7 @@ export function seed(cnpjDV) {
   hist('PES-000123', '2026-08-12T14:32', 'Lia Campos', 'Editou o vínculo', '', { campo: 'Nível', de: '2', para: '1' });
   hist('PES-000123', '2026-09-16T18:20', 'Marcelo Tavares', 'Participação alterada', 'Summit de CIOs 2026', { campo: 'Status de presença', de: 'Confirmado', para: 'Presente' });
   hist('PES-000123', '2026-10-02T09:14', 'Lia Campos', 'Nota adicionada', '');
-  hist('PES-000252', '2026-09-30T11:30', 'Marcelo Tavares', 'Desvinculou', 'Gama Seguros; escolha: Revisar depois', { campo: 'Afiliação', de: 'Empresa', para: 'Pendente' });
+  hist('PES-000252', '2026-09-30T11:30', 'Marcelo Tavares', 'Desvinculou', 'Gama Seguros; opção: Revisar depois', { campo: 'Afiliação', de: 'Empresa', para: 'Pendente' });
   hist('EMP-000045', '2026-09-20T16:40', 'Marcelo Tavares', 'Nota adicionada', '');
 
   for (const [eid, metrica, ano, valor, moeda, fonte, confianca] of FIN) db.financeiro.push({ id: id('F'), empresaId: eid, metrica, ano, valor, moeda, fonte, confianca, obs: '' });

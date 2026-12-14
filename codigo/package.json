@@ -1,12 +1,13 @@
 {
   "name": "canis",
-  "version": "0.8.38",
+  "version": "0.8.39",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:tone": "node tools/check-tone.cjs src/ui/canis-view.tsx src/ui/canis-client.tsx src/ui/exit.tsx src/app/layout.tsx src/app/page.tsx src/prototype/canis-app.js src/prototype/canis-core.js src/prototype/canis-data.js src/prototype/canis-dialogs.js src/prototype/canis-forms.js src/prototype/canis-lists.js src/prototype/canis-records.js"
   },
   "dependencies": {
     "lucide": "0.469.0",

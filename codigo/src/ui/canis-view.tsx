@@ -64,7 +64,7 @@ export function CanisView({ v }: { v: any }) {
               </h1>
               {" "}
               <p style={{"margin": "0", "color": "var(--muted-foreground)"}}>
-                {"Use a chave de acesso deste dispositivo."}
+                {"Chave de acesso deste dispositivo."}
               </p>
               {" "}
               <button type="button" onClick={v.login?.enter} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "gap": "8px", "height": "40px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "var(--primary)", "color": "var(--primary-foreground)", "fontWeight": "600", "cursor": "pointer"}} className="hv-7133d57f">
@@ -351,7 +351,7 @@ export function CanisView({ v }: { v: any }) {
                                         {txt(col?.probCount?.n)}
                                       </button>
                                     ) : null}
-                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} onDoubleClick={col?.onAutoFit} title="Arraste para mudar a largura; duplo clique ajusta ao conteúdo" style={{"position": "absolute", "right": "-4px", "top": "0", "bottom": "0", "width": "10px", "zIndex": 2, "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
+                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} onDoubleClick={col?.onAutoFit} title="Arrastar muda a largura; duplo clique ajusta ao conteúdo" style={{"position": "absolute", "right": "-4px", "top": "0", "bottom": "0", "width": "10px", "zIndex": 2, "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
                                     {" "}
                                   </div>
                                   {" "}
@@ -699,8 +699,9 @@ export function CanisView({ v }: { v: any }) {
               ) : null}
               {v.inicio?.show ? (
                 <div className="canis-home">
-                  <div className="canis-home-in">
-                    <svg className="canis-home-logo" viewBox="0 6.7 100 86.6" aria-hidden="true" focusable="false"><polygon points="50,50 0,50 25,6.7" /><polygon points="50,50 75,6.7 100,50" /><polygon points="50,50 75,93.3 25,93.3" /></svg>
+                  {/* Grin 3.25: página inicial de base de dados, com o cabeçalho na posição de todas as telas e a busca logo abaixo */}
+                  <div className="page-header"><div className="page-title-row"><div className="page-title"><h1 id="canis-home-title">{"Canis"}</h1></div></div></div>
+                  <div className="page-content start-screen"><div className="canis-home-in">
                     <div className="canis-home-box"><div className="canis-home-search">
                       {txt(v.inicio?.searchIcon)}
                       <input id="canis-home-q" type="search" autoFocus role="combobox" aria-expanded={v.inicio?.has ? "true" : "false"} aria-controls="canis-home-res" aria-activedescendant={v.inicio?.pal?.activeId || undefined} aria-label="Buscar no Canis" placeholder="Nome, e-mail, empresa, CNPJ ou cidade" autoComplete="off" value={v.inicio?.q ?? ""} onChange={v.inicio?.onQ} onKeyDown={v.inicio?.pal?.onKey} />
@@ -728,7 +729,7 @@ export function CanisView({ v }: { v: any }) {
                           ))}
                         </nav>
                     </div>
-                  </div>
+                  </div></div>
                 </div>
               ) : null}
               {v.notas?.show ? (
@@ -829,7 +830,7 @@ export function CanisView({ v }: { v: any }) {
           </div>
           {/* Painéis do Grin: Ajuda (assinatura) e Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
           <div className="popover help-menu" id="canis-ajuda" role="dialog" aria-label="Ajuda">
-            <button type="button" className="menu-item" data-clear-cache dangerouslySetInnerHTML={{ __html: grinIcon("brush-cleaning") + '<span class="menu-label">Limpar cache<small>Apaga a cópia da página e tudo o que o Canis guardou neste navegador, inclusive as alterações nos dados e as preferências, e recarrega; os dados de exemplo voltam ao estado inicial</small></span>' }} />
+            <button type="button" className="menu-item" data-clear-cache dangerouslySetInnerHTML={{ __html: grinIcon("brush-cleaning") + '<span class="menu-label">Limpar cache</span>' }} />
             <div className="help-about"><b>Canis {CANIS_VERSION}</b><span>por Saúl Ossorio</span><span>Feito com <a href="https://saulossorio.github.io/grin/">Grin {GRIN_VERSION}</a></span></div>
           </div>
           <div className="popover appearance" id="canis-aparencia" data-appearance />
@@ -2033,7 +2034,7 @@ export function CanisView({ v }: { v: any }) {
                               {b?.empty ? (
                                 <>
                                   <p style={{"margin": "0", "color": "var(--muted-foreground)"}}>
-                                    {"Nenhuma nota ainda."}
+                                    {"Nenhuma nota."}
                                   </p>
                                 </>
                               ) : null}
@@ -2477,7 +2478,7 @@ export function CanisView({ v }: { v: any }) {
                           </button>
                         </div>
                         <p style={{"margin": "0 4px", "fontSize": ".75rem", "color": "var(--muted-foreground)"}}>
-                          {"Arraste para reordenar. Para mudar a largura, arraste a borda do cabeçalho."}
+                          {"Arrastar muda a ordem. A borda do cabeçalho muda a largura."}
                         </p>
                         <ul style={{"listStyle": "none", "margin": "0", "padding": "0", "maxHeight": "380px", "overflow": "auto"}}>
                           {arr(pp?.cl?.items).map((ci, $index: number) => (

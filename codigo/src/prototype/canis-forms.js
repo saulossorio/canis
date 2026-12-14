@@ -105,7 +105,7 @@ export function install(App, K) {
   P.similares = function (F) {
     const v = F.v; if ((v.nome || '').trim().length < 2 || (v.sobrenome || '').trim().length < 2) return [];
     const a = C.norm(v.nome.trim()), b = C.norm(v.sobrenome.trim()), X = this.X;
-    return this.db.pessoas.filter(p => p.id !== F.id && p.status !== 'Arquivado' && C.norm(p.nome).startsWith(a) && C.norm(p.sobrenome).startsWith(b)).slice(0, 4).map(p => { const vv = X.vinc.get(p.id), e = vv && X.emp.get(vv.empresaId); return { id: p.id, text: 'Já existe ' + this.pname(p) + (e ? ' na ' + e.nome : p.afiliacao === 'sem' ? ', Sem empresa,' : ', com vínculo Pendente,') + ' (' + p.id + '). Confira se não é a mesma pessoa.' }; });
+    return this.db.pessoas.filter(p => p.id !== F.id && p.status !== 'Arquivado' && C.norm(p.nome).startsWith(a) && C.norm(p.sobrenome).startsWith(b)).slice(0, 4).map(p => { const vv = X.vinc.get(p.id), e = vv && X.emp.get(vv.empresaId); return { id: p.id, text: 'Já existe ' + this.pname(p) + (e ? ' na ' + e.nome : p.afiliacao === 'sem' ? ', Sem empresa,' : ', com vínculo Pendente,') + ' (' + p.id + '). Pode ser a mesma pessoa.' }; });
   };
 
   // ---------- Pessoa: formulário (6.4) ----------
@@ -124,18 +124,18 @@ export function install(App, K) {
   P.val_pessoa = function (F) {
     const v = F.v, errs = {}, warns = {}, X = this.X, can = this.can, others = this.db.pessoas.filter(p => p.id !== F.id), p0 = F.id ? this.rec(F.id) : null;
     const e1 = C.validateName(v.nome, 'Nome'); if (e1) errs.nome = { text: e1 };
-    { const em_ = v.afiliacao === 'empresa' && v.empresaId ? X.emp.get(v.empresaId) : null, falta = em_ ? C.relFaltando(v.relacionamento, em_) : []; if (falta.length) errs.relacionamento = { text: (em_.relacionamento || []).length ? 'A ' + em_.nome + ' não tem o relacionamento ' + falta.join(', ') + '. Tire da pessoa ou acrescente na empresa.' : 'A ' + em_.nome + ' ainda não tem relacionamento. Acrescente na empresa antes.' }; } // RN-PES-012
+    { const em_ = v.afiliacao === 'empresa' && v.empresaId ? X.emp.get(v.empresaId) : null, falta = em_ ? C.relFaltando(v.relacionamento, em_) : []; if (falta.length) errs.relacionamento = { text: (em_.relacionamento || []).length ? 'A ' + em_.nome + ' não tem o relacionamento ' + falta.join(', ') + ', que a pessoa tem.' : 'A ' + em_.nome + ' não tem relacionamento.' }; } // RN-PES-012
     const e2 = C.validateName(v.sobrenome, 'Sobrenome'); if (e2) errs.sobrenome = { text: e2 };
     const em = v.email.trim().toLowerCase(), dom = C.domainOf(em), local = C.localOf(em);
     const emp = v.afiliacao === 'empresa' && v.empresaId ? X.emp.get(v.empresaId) : null;
-    if (!em) errs.email = { text: 'Informe o e-mail.' };
-    else if (!C.emailOk(em)) errs.email = { text: 'E-mail inválido: confira o formato, por exemplo nome@empresa.com.' };
+    if (!em) errs.email = { text: 'Falta o e-mail.' };
+    else if (!C.emailOk(em)) errs.email = { text: 'E-mail inválido: formato nome@empresa.com.' };
     else {
       const dono = others.find(p => p.email.toLowerCase() === em || (p.emailsAnteriores || []).some(x => x.email.toLowerCase() === em));
       const pessoal = X.ctx.pessoais.has(dom), excecao = emp && (emp.dominiosAutorizados || []).some(x => x.dominio === dom), jaAut = p0 && p0.emailPessoal && p0.email.toLowerCase() === em;
-      if (dono) errs.email = { text: 'E-mail já cadastrado: pertence a ' + this.pname(dono) + '. Abra o registro existente ou use outro e-mail.', links: [{ label: 'Abrir ' + this.pname(dono) + ' (' + dono.id + ')', onClick: () => this.open(dono.id, { peek: true }) }] };
+      if (dono) errs.email = { text: 'E-mail já cadastrado: pertence a ' + this.pname(dono) + '.', links: [{ label: 'Abrir ' + this.pname(dono) + ' (' + dono.id + ')', onClick: () => this.open(dono.id, { peek: true }) }] };
       else if (this.db.supressao.some(s => s.email === em)) errs.email = { text: 'Este contato pediu para não ser cadastrado.' };
-      else if (pessoal && !excecao && !jaAut && !(v.autorizar && can.authorize)) errs.email = { text: 'Use o e-mail corporativo. ' + dom + ' é um provedor pessoal.', links: can.authorize ? [{ label: 'Autorizar e-mail pessoal', onClick: () => { v.autorizar = true; F.dirty = true; this.render(); this.focus(F.uid + '-justificativa', 40); } }] : [] };
+      else if (pessoal && !excecao && !jaAut && !(v.autorizar && can.authorize)) errs.email = { text: dom + ' é um provedor pessoal; o e-mail precisa ser corporativo.', links: can.authorize ? [{ label: 'Autorizar e-mail pessoal', onClick: () => { v.autorizar = true; F.dirty = true; this.render(); this.focus(F.uid + '-justificativa', 40); } }] : [] };
       else {
         const w = [];
         if (X.ctx.funcao.has(local)) w.push('E-mail não é de uma pessoa: ' + local + '@ é um endereço de função.');
@@ -145,16 +145,16 @@ export function install(App, K) {
     }
     for (const [k, pk] of [['tel', 'telPais'], ['cel', 'celPais']]) { const dg = (v[k] || '').replace(/\D/g, ''); if (dg) { const r = C.validatePhone(v[pk], dg); if (r.error) errs[k] = { text: r.error }; } }
     if (v.linkedin.trim()) { const r = C.normLinkedIn(v.linkedin, 'in'); if (r.error) errs.linkedin = { text: r.error }; }
-    if (!v.afiliacao) errs.afiliacao = { text: 'Escolha uma empresa ou marque Sem empresa' };
+    if (!v.afiliacao) errs.afiliacao = { text: 'Falta a empresa (ou Sem empresa).' };
     if (v.afiliacao === 'empresa') {
-      if (!v.empresaId) errs.empresa = { text: 'Escolha uma empresa ou marque Sem empresa' };
-      if (!v.cargo.trim()) errs.cargo = { text: 'Informe o cargo da pessoa nesta empresa.' };
-      if (v.inicio && !C.parseBR(v.inicio)) errs.inicio = { text: 'Data inválida: use dd/mm/aaaa.' };
-      if (emp && v.tipo && v.nivel) { const o = [...X.vinc.values()].find(x => x.empresaId === emp.id && x.pessoaId !== F.id && x.tipo === v.tipo && x.nivel === v.nivel && X.pes.get(x.pessoaId) && X.pes.get(x.pessoaId).status === 'Ativo'); if (o) { const op = X.pes.get(o.pessoaId); warns.nivel = { text: 'Já existe ' + v.tipo + ' nível ' + v.nivel + ' na ' + emp.nome + ': ' + this.pname(op) + ' (' + op.id + '). Você pode salvar mesmo assim.', links: [{ label: 'Abrir ' + this.pname(op), onClick: () => this.open(op.id, { peek: true }) }] }; } }
+      if (!v.empresaId) errs.empresa = { text: 'Falta a empresa (ou Sem empresa).' };
+      if (!v.cargo.trim()) errs.cargo = { text: 'Falta o cargo da pessoa nesta empresa.' };
+      if (v.inicio && !C.parseBR(v.inicio)) errs.inicio = { text: 'Data inválida: formato dd/mm/aaaa.' };
+      if (emp && v.tipo && v.nivel) { const o = [...X.vinc.values()].find(x => x.empresaId === emp.id && x.pessoaId !== F.id && x.tipo === v.tipo && x.nivel === v.nivel && X.pes.get(x.pessoaId) && X.pes.get(x.pessoaId).status === 'Ativo'); if (o) { const op = X.pes.get(o.pessoaId); warns.nivel = { text: 'Já existe ' + v.tipo + ' nível ' + v.nivel + ' na ' + emp.nome + ': ' + this.pname(op) + ' (' + op.id + '). Salvar continua possível.', links: [{ label: 'Abrir ' + this.pname(op), onClick: () => this.open(op.id, { peek: true }) }] }; } }
     }
-    if (F.mode === 'edit' && F.oldEmp && (v.afiliacao !== 'empresa' || (v.empresaId && v.empresaId !== F.oldEmp)) && !C.parseBR(v.fimAnterior)) errs.fimAnterior = { text: 'Data inválida: use dd/mm/aaaa.' };
-    if (v.nc) { if (!C.parseBR(v.ncData)) errs.ncData = { text: 'Data inválida: use dd/mm/aaaa.' }; if (!v.ncOrigem.trim()) errs.ncOrigem = { text: 'Informe a origem do pedido.' }; if (!v.ncMotivo.trim()) errs.ncMotivo = { text: 'Informe o motivo.' }; }
-    if (v.autorizar && can.authorize && !v.justificativa.trim() && C.domainOf(v.email) && X.ctx.pessoais.has(C.domainOf(v.email))) errs.justificativa = { text: 'Escreva a justificativa da autorização.' };
+    if (F.mode === 'edit' && F.oldEmp && (v.afiliacao !== 'empresa' || (v.empresaId && v.empresaId !== F.oldEmp)) && !C.parseBR(v.fimAnterior)) errs.fimAnterior = { text: 'Data inválida: formato dd/mm/aaaa.' };
+    if (v.nc) { if (!C.parseBR(v.ncData)) errs.ncData = { text: 'Data inválida: formato dd/mm/aaaa.' }; if (!v.ncOrigem.trim()) errs.ncOrigem = { text: 'Falta a origem do pedido.' }; if (!v.ncMotivo.trim()) errs.ncMotivo = { text: 'Falta o motivo.' }; }
+    if (v.autorizar && can.authorize && !v.justificativa.trim() && C.domainOf(v.email) && X.ctx.pessoais.has(C.domainOf(v.email))) errs.justificativa = { text: 'Falta a justificativa da autorização.' };
     return { errs, warns };
   };
   P.view_pessoa = function (F) {
@@ -165,13 +165,13 @@ export function install(App, K) {
     const isE = v.afiliacao === 'empresa';
     return {
       title: F.mode === 'create' ? 'Nova pessoa' : F.only ? 'Editar ' + F.only.toLowerCase() : 'Editar pessoa', sub: F.mode === 'edit' ? this.pname(p0) : '', width: 720, only: F.only,
-      banners: F.mode === 'edit' && p0.afiliacao === 'pendente' && !v.afiliacao ? [this.bn('atencao', 'O vínculo de ' + this.pname(p0) + ' precisa de revisão.', 'Escolha Empresa para vincular ou marque Sem empresa.')] : [],
+      banners: F.mode === 'edit' && p0.afiliacao === 'pendente' && !v.afiliacao ? [this.bn('atencao', 'O vínculo de ' + this.pname(p0) + ' precisa de revisão.', 'Opções: Empresa, para vincular, ou Sem empresa.')] : [],
       sections: [
         { title: 'Identificação', fields: [
           { key: 'nome', label: 'Nome', req: true, w: 'lg', max: 80, autofocus: true }, { key: 'sobrenome', label: 'Sobrenome', req: true, w: 'lg', max: 120 },
           sim.length && { key: 'similares', kind: 'notice', w: 'full', tone: 'info', title: sim.length === 1 ? 'Pessoa parecida' : 'Pessoas parecidas', items: sim.map(s => ({ text: s.text, actions: [{ label: 'Abrir', onClick: () => this.open(s.id, { peek: true }) }] })) },
           { key: 'genero', label: 'Gênero', kind: 'select', w: 'md', options: opts(this.lv('genero'), '—'), onSet: g => { if (v.saudAuto) v.saudacao = g === 'Feminino' ? 'Prezada' : g === 'Masculino' ? 'Prezado' : 'Prezado(a)'; } },
-          { key: 'saudacao', label: 'Saudação', kind: 'select', w: 'md', options: opts(this.lv('saudacao')), help: 'Calculada pelo gênero. Pode ser ajustada.', onSet: () => { v.saudAuto = false; } },
+          { key: 'saudacao', label: 'Saudação', kind: 'select', w: 'md', options: opts(this.lv('saudacao')), help: 'Calculada pelo gênero.', onSet: () => { v.saudAuto = false; } },
           { key: 'idioma', label: 'Idioma', kind: 'select', w: 'md', options: opts(this.lv('idioma'), '—') },
           { key: 'alcance', label: 'Alcance', kind: 'select', w: 'md', options: opts(this.lv('alcance'), '—') },
         ] },
@@ -240,7 +240,7 @@ export function install(App, K) {
       if (p.emailPessoal && !X.ctx.pessoais.has(C.domainOf(p.email))) p.emailPessoal = null;
       if (any) this.touch(p, principal);
     });
-    this.removeOv(o); this.toast(any ? 'Alterações salvas. Use o botão de verificar da área quando os dados estiverem conferidos.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
+    this.removeOv(o); this.toast(any ? 'Alterações salvas.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
   };
 
   // ---------- Empresa: formulário completo e painel "Criar empresa" (6.5, 6.9) ----------
@@ -255,27 +255,27 @@ export function install(App, K) {
   P.val_empresa = function (F, o) {
     const v = F.v, errs = {}, warns = {}, quick = o && o.kind === 'empresaQuick', others = this.db.empresas.filter(e => e.id !== F.id);
     const useBtn = e => quick ? { label: 'Usar esta empresa', onClick: () => this.useEmpresa(o, e.id) } : null;
-    if (!v.nome.trim()) errs.nome = { text: 'Informe o nome comercial.' };
+    if (!v.nome.trim()) errs.nome = { text: 'Falta o nome comercial.' };
     else if (v.nome.trim().length >= 3) { const n = C.norm(v.nome.trim()); const sim = others.find(e => e.status !== 'Arquivado' && !v.naoDup.includes(e.id) && (C.norm(e.nome).includes(n) || n.includes(C.norm(e.nome)) || C.norm(e.razao || '').includes(n))); if (sim) warns.nome = { text: 'Existe uma empresa com nome parecido: ' + sim.nome + ' (' + sim.id + ').', links: [{ label: 'Abrir ' + sim.nome, onClick: () => this.open(sim.id, { peek: true }) }, useBtn(sim) || { label: 'Não é duplicado', onClick: () => { v.naoDup.push(sim.id); this.render(); } }] }; }
-    if (!v.pais) errs.pais = { text: 'Escolha o país.' };
+    if (!v.pais) errs.pais = { text: 'Falta o país.' };
     else {
       const tipo = v.pais === 'Brasil' ? 'CNPJ' : v.idTipo;
-      if (v.pais !== 'Brasil' && v.nd) { if (!v.ndMotivo.trim()) errs.ndMotivo = { text: 'Informe o motivo de a identificação não estar disponível.' }; }
+      if (v.pais !== 'Brasil' && v.nd) { if (!v.ndMotivo.trim()) errs.ndMotivo = { text: 'Falta o motivo de a identificação não estar disponível.' }; }
       else if (!String(v.ident || '').trim()) warns.ident = { text: v.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.' }; // opcional, com advertência (RN-EMP-001, 21/10/2026)
-      else if (!tipo) errs.idTipo = { text: 'Escolha o tipo de identificação.' };
-      else { const r = C.validateIdent(tipo, v.ident); if (r.error) errs.ident = { text: r.error }; else { const key = C.cleanIdent(r.value); const dono = others.find(e => e.pais === v.pais && e.idTipo === tipo && C.cleanIdent(e.ident) === key); if (dono) errs.ident = { text: 'Identificação já cadastrada: pertence a ' + dono.nome + ' (' + dono.id + '). Abra o registro existente ou confira o número.', links: [{ label: 'Abrir ' + dono.nome, onClick: () => this.open(dono.id, { peek: true }) }, dono.status !== 'Arquivado' && useBtn(dono)].filter(Boolean) }; } }
+      else if (!tipo) errs.idTipo = { text: 'Falta o tipo de identificação.' };
+      else { const r = C.validateIdent(tipo, v.ident); if (r.error) errs.ident = { text: r.error }; else { const key = C.cleanIdent(r.value); const dono = others.find(e => e.pais === v.pais && e.idTipo === tipo && C.cleanIdent(e.ident) === key); if (dono) errs.ident = { text: 'Identificação já cadastrada: pertence a ' + dono.nome + ' (' + dono.id + ').', links: [{ label: 'Abrir ' + dono.nome, onClick: () => this.open(dono.id, { peek: true }) }, dono.status !== 'Arquivado' && useBtn(dono)].filter(Boolean) }; } }
     }
-    if (!v.razao.trim()) errs.razao = { text: 'Informe a razão social.' }; // obrigatória desde 20/10/2026 (D-09, RN-EMP-001); categoria é opcional (RN-EMP-006)
-    if (!v.relacionamento.length) errs.relacionamento = { text: 'Escolha pelo menos um relacionamento.' };
+    if (!v.razao.trim()) errs.razao = { text: 'Falta a razão social.' }; // obrigatória desde 20/10/2026 (D-09, RN-EMP-001); categoria é opcional (RN-EMP-006)
+    if (!v.relacionamento.length) errs.relacionamento = { text: 'Falta pelo menos um relacionamento.' };
     if (!quick) {
-      if (v.porte && !v.porteAno) errs.porteAno = { text: 'Informe o ano de referência do porte.' };
-      if (v.porteAno && (!/^\d{4}$/.test(v.porteAno) || +v.porteAno < 1990 || +v.porteAno > +C.todayISO().slice(0, 4))) errs.porteAno = { text: 'Ano inválido: use um ano de 1990 até ' + C.todayISO().slice(0, 4) + '.' };
+      if (v.porte && !v.porteAno) errs.porteAno = { text: 'Falta o ano de referência do porte.' };
+      if (v.porteAno && (!/^\d{4}$/.test(v.porteAno) || +v.porteAno < 1990 || +v.porteAno > +C.todayISO().slice(0, 4))) errs.porteAno = { text: 'Ano inválido: de 1990 até ' + C.todayISO().slice(0, 4) + '.' };
       if (v.site.trim()) { const r = C.normSite(v.site); if (r.error) errs.site = { text: r.error }; }
       const dg = (v.tel || '').replace(/\D/g, ''); if (dg) { const r = C.validatePhone(v.telPais, dg); if (r.error) errs.tel = { text: r.error }; }
       if (v.linkedin.trim()) { const r = C.normLinkedIn(v.linkedin, 'company'); if (r.error) errs.linkedin = { text: r.error }; }
-      if (v.pais === 'Brasil' && v.cep && v.cep.replace(/\D/g, '').length !== 8) errs.cep = { text: 'CEP inválido: informe os 8 dígitos.' };
+      if (v.pais === 'Brasil' && v.cep && v.cep.replace(/\D/g, '').length !== 8) errs.cep = { text: 'CEP inválido: são 8 dígitos.' };
       if (F.cepWarn) warns.cep = { text: F.cepWarn };
-      if (v.categoria === 'Outros' && F.id && this.rec(F.id).categoriaRevisar) warns.categoria = { text: 'Categoria a revisar: veio da migração sem correspondência. Confirme ou escolha outra.' };
+      if (v.categoria === 'Outros' && F.id && this.rec(F.id).categoriaRevisar) warns.categoria = { text: 'Categoria a revisar: veio da migração sem correspondência.' };
     }
     return { errs, warns };
   };
@@ -285,15 +285,15 @@ export function install(App, K) {
     const v = F.v, quick = o.kind === 'empresaQuick', BR = v.pais === 'Brasil', e0 = F.id ? this.rec(F.id) : null;
     const onPais = pais => { if (pais === 'Brasil') { v.idTipo = 'CNPJ'; v.nd = false; } else { if (!v.idTipo || v.idTipo === 'CNPJ') v.idTipo = (D.PAISES.find(x => x.nome === pais) || {}).ident || 'Outro'; } if (!v.tel && C.PHONE_PAISES.includes(pais)) v.telPais = pais; };
     const identF = !v.pais ? [] : BR ? [{ key: 'ident', label: 'CNPJ', w: 'md', mono: true, max: 24, help: 'CNPJ para empresas do Brasil. Pode colar com pontos, barras e traços. Aceita o formato alfanumérico.', placeholder: '00.000.000/0000-00', onBlur: () => { const r = C.validateIdent('CNPJ', v.ident); if (r.value && !r.error) v.ident = C.fmtIdent('CNPJ', r.value); } }]
-      : [{ key: 'idTipo', label: 'Tipo de identificação', kind: 'select', w: 'md', options: opts(this.lv('tipoIdent').filter(t => t !== 'CNPJ')) }, !v.nd && { key: 'ident', label: 'Identificação', w: 'md', mono: true, max: 40, help: 'Para outros países, escolha o tipo de identificador fiscal. Pode colar com pontuação.', onBlur: () => { const r = C.validateIdent(v.idTipo, v.ident); if (r.value && !r.error) v.ident = C.fmtIdent(v.idTipo, r.value); } }, { key: 'nd', kind: 'check', w: 'full', text: 'Não disponível' }, v.nd && { key: 'ndMotivo', label: 'Motivo', req: true, w: 'lg', placeholder: 'Ex.: Empresa não informou o EIN' }];
-    const idSec = [{ key: 'nome', label: 'Nome comercial', req: true, w: 'lg', max: 120, autofocus: !quick, help: 'Nome curto pelo qual a empresa é conhecida. Aparece nas listas e nos títulos.' }, { key: 'razao', label: 'Razão social', req: true, w: 'lg', max: 200, help: 'Nome jurídico registrado. A busca também encontra a empresa por ele.' }, { key: 'pais', label: 'País', req: true, kind: 'select', w: 'md', placeholder: 'Escolha o país', options: opts(D.PAISES.map(p => p.nome)), onSet: onPais, autofocus: quick }, ...identF];
+      : [{ key: 'idTipo', label: 'Tipo de identificação', kind: 'select', w: 'md', options: opts(this.lv('tipoIdent').filter(t => t !== 'CNPJ')) }, !v.nd && { key: 'ident', label: 'Identificação', w: 'md', mono: true, max: 40, help: 'Identificador fiscal do tipo escolhido. Aceita pontuação.', onBlur: () => { const r = C.validateIdent(v.idTipo, v.ident); if (r.value && !r.error) v.ident = C.fmtIdent(v.idTipo, r.value); } }, { key: 'nd', kind: 'check', w: 'full', text: 'Não disponível' }, v.nd && { key: 'ndMotivo', label: 'Motivo', req: true, w: 'lg', placeholder: 'Ex.: Empresa não informou o EIN' }];
+    const idSec = [{ key: 'nome', label: 'Nome comercial', req: true, w: 'lg', max: 120, autofocus: !quick, help: 'Nome curto pelo qual a empresa é conhecida. Aparece nas listas e nos títulos.' }, { key: 'razao', label: 'Razão social', req: true, w: 'lg', max: 200, help: 'Nome jurídico registrado. A busca também encontra a empresa por ele.' }, { key: 'pais', label: 'País', req: true, kind: 'select', w: 'md', placeholder: 'Selecionar país', options: opts(D.PAISES.map(p => p.nome)), onSet: onPais, autofocus: quick }, ...identF];
     const clsSec = [{ key: 'categoria', label: 'Categoria', kind: 'select', w: 'md', options: opts(this.lv('categoria'), '—') }, { key: 'relacionamento', label: 'Relacionamento', req: true, kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Relação da empresa com a organizadora fora dos eventos. Os patrocínios de cada ano aparecem como selos, calculados pelos eventos.' }, !quick && { key: 'porte', label: 'Porte', kind: 'select', w: 'md', options: opts(this.lv('porte'), '—'), help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }, !quick && v.porte && { key: 'porteAno', label: 'Ano do porte', req: true, w: 'sm', max: 4, inputMode: 'numeric', mono: true }, !quick && { key: 'naoDivulga', label: 'Não divulga dados financeiros', kind: 'switch', w: 'full', help: 'A empresa não publica faturamento nem investimento. Explica a falta de valores na aba Dados financeiros (D-17).' }, { key: 'naoDivulga', label: 'Não divulga dados financeiros', kind: 'switch', w: 'full', help: 'A empresa não publica faturamento nem investimento. Explica a falta de valores na aba Dados financeiros (D-17).' }];
-    const cepBlur = () => { const dg = (v.cep || '').replace(/\D/g, ''); F.cepWarn = null; if (BR && dg.length === 8) { v.cep = dg.slice(0, 5) + '-' + dg.slice(5); const c = D.CEPS[dg]; if (c) Object.assign(v, c); else F.cepWarn = 'CEP não encontrado na base de exemplo do protótipo. Preencha o endereço.'; } };
-    const sections = quick ? [{ title: '', desc: 'Só os campos obrigatórios. Os demais você completa depois, na empresa.', fields: [...idSec, ...clsSec] }] : [
+    const cepBlur = () => { const dg = (v.cep || '').replace(/\D/g, ''); F.cepWarn = null; if (BR && dg.length === 8) { v.cep = dg.slice(0, 5) + '-' + dg.slice(5); const c = D.CEPS[dg]; if (c) Object.assign(v, c); else F.cepWarn = 'CEP não encontrado na base de exemplo do protótipo.'; } };
+    const sections = quick ? [{ title: '', desc: 'Só os campos obrigatórios. Os demais ficam na empresa.', fields: [...idSec, ...clsSec] }] : [
       { title: 'Identificação', fields: idSec }, { title: 'Classificação', fields: clsSec },
       { title: 'Contato e endereço', fields: [
         { key: 'site', label: 'Site', w: 'full', max: 200, placeholder: 'https://www.empresa.com', onBlur: () => { const r = C.normSite(v.site); if (r.value) { v.site = r.value; if (r.domain && !v.dominios.includes(r.domain)) v.dominios = [...v.dominios, r.domain]; } } },
-        { key: 'dominios', label: 'Domínios de e-mail', kind: 'chips', inKey: 'domIn', w: 'full', placeholder: 'Digite um domínio e Enter', help: 'Domínios de e-mail das pessoas da empresa. O domínio do site entra sozinho. Servem para avisar quando o e-mail de uma pessoa é de outro domínio.' },
+        { key: 'dominios', label: 'Domínios de e-mail', kind: 'chips', inKey: 'domIn', w: 'full', placeholder: 'Domínio e Enter', help: 'Domínios de e-mail das pessoas da empresa. O domínio do site entra sozinho. Servem para avisar quando o e-mail de uma pessoa é de outro domínio.' },
         { key: 'tel', label: 'Telefone', kind: 'phone', paisKey: 'telPais', w: 'lg' },
         { key: 'linkedin', label: 'LinkedIn', w: 'full', max: 300, placeholder: 'https://www.linkedin.com/company/…', onBlur: () => { const r = C.normLinkedIn(v.linkedin, 'company'); if (r.value) v.linkedin = r.value; } },
         { key: 'cep', label: BR ? 'CEP' : 'Código postal', w: 'sm', max: 12, mono: true, hint: BR ? 'Preenche logradouro, bairro, cidade e UF.' : '', onBlur: cepBlur },
@@ -303,7 +303,7 @@ export function install(App, K) {
       ] },
       { title: 'Descrição', fields: [{ key: 'descricao', label: 'Descrição', kind: 'textarea', w: 'full', max: 2000, rows: 3 }, { key: 'resumo', label: 'Resumo', kind: 'textarea', w: 'full', max: 500, rows: 2, help: 'Contexto curto que precisa estar sempre visível. Fatos com data vão em Notas.' }] },
     ];
-    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : F.only ? 'Editar ' + F.only.toLowerCase() : 'Editar empresa', sub: quick ? 'O que você já digitou na pessoa continua lá.' : F.mode === 'edit' ? e0.nome : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
+    return { title: quick ? 'Criar empresa' : F.mode === 'create' ? 'Nova empresa' : F.only ? 'Editar ' + F.only.toLowerCase() : 'Editar empresa', sub: quick ? 'O que já está na pessoa continua lá.' : F.mode === 'edit' ? e0.nome : '', width: quick ? 560 : 760, sections, primary: quick ? 'Criar e selecionar' : F.mode === 'create' ? 'Salvar empresa' : 'Salvar alterações' };
   };
   P.view_empresaQuick = function (F, V, o) { return this.view_empresa(F, V, o); };
   P.empresaDados = function (v, quick) {
@@ -328,7 +328,7 @@ export function install(App, K) {
       if (e.categoriaRevisar) { e.categoriaRevisar = false; any = true; this.log(e.id, 'Revisou a categoria', 'Categoria confirmada: ' + e.categoria); }
       if (any) this.touch(e, principal);
     });
-    this.removeOv(o); this.toast(any ? 'Alterações salvas. Use o botão de verificar da área quando os dados estiverem conferidos.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
+    this.removeOv(o); this.toast(any ? 'Alterações salvas.' : 'Nenhuma alteração para salvar.', { tone: any ? 'success' : 'info' });
   };
   P.save_empresaQuick = function (F, o) { return this.save_empresa(F, o); };
 }

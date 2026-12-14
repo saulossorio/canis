@@ -153,7 +153,7 @@ Painel lateral em vez de janela modal: mantém o contexto visível e evita perda
 | Pessoa Pendente | "O vínculo de Ana precisa de revisão." | Vincular empresa, Marcar Sem empresa |
 | Lista filtrada sem resultado | "Nenhuma pessoa corresponde aos filtros." | Limpar filtros |
 | Busca sem resultado | "Nada encontrado para 'xyz'. Tente o e-mail ou parte do nome." | |
-| Módulo vazio | "Ainda não há empresas cadastradas." | Criar empresa |
+| Módulo vazio | "Sem empresas cadastradas." | Criar empresa |
 
 ### Carregamento
 - Tabelas: linhas esqueleto.

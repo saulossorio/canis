@@ -77,10 +77,10 @@ export function identLabel(e) { if (e.identND) return 'Não disponível'; if (!e
 export function identKey(tipo, v) { return tipo + ':' + cleanIdent(v); }
 export function validateIdent(tipo, raw) {
   const c = cleanIdent(raw);
-  if (!c) return { error: tipo === 'CNPJ' ? 'Informe o CNPJ.' : 'Informe a identificação ou marque Não disponível.' };
+  if (!c) return { error: tipo === 'CNPJ' ? 'Falta o CNPJ.' : 'Falta a identificação (ou Não disponível).' };
   if (tipo === 'CNPJ') {
-    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return { value: c, error: 'CNPJ inválido: informe os 14 caracteres, por exemplo 48.291.735/0001-48.' };
-    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return { value: c, error: 'CNPJ inválido: dígito verificador não confere. Confira os dois últimos dígitos.' };
+    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return { value: c, error: 'CNPJ inválido: são 14 caracteres, por exemplo 48.291.735/0001-48.' };
+    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return { value: c, error: 'CNPJ inválido: os dois últimos dígitos não conferem.' };
     return { value: c };
   }
   if (tipo === 'NIT') { if (!/^\d{9,10}$/.test(c.slice(0, -1)) || !/^\d$/.test(c.slice(-1)) || nitDV(c.slice(0, -1)) !== c.slice(-1)) return { value: c, error: 'NIT inválido: dígito verificador não confere.' }; return { value: c }; }
@@ -123,7 +123,7 @@ export function fmtPhone(e164) { if (!e164) return ''; const { pais, num } = spl
 export function validatePhone(pais, num) {
   if (!num) return { value: null };
   const [a, b] = LEN[pais] || [6, 15];
-  if (num.length < a || num.length > b) return { error: 'Telefone inválido: confira o código de área e o número (' + (a === b ? a : a + ' a ' + b) + ' dígitos sem o código do país).' };
+  if (num.length < a || num.length > b) return { error: 'Telefone inválido: código de área e número somam ' + (a === b ? a : a + ' a ' + b) + ' dígitos, sem o código do país.' };
   return { value: '+' + DDI[pais] + num };
 }
 export const ddi = pais => DDI[pais] || '';
@@ -143,7 +143,7 @@ export function normLinkedIn(v, kind) {
   v = (v || '').trim(); if (!v) return { value: '' };
   const pre = 'linkedin.com/' + kind + '/';
   let s = v.replace(/^(https?:\/\/)?([a-z]{2,3}\.)?/i, '');
-  if (!s.toLowerCase().startsWith(pre)) return { error: 'LinkedIn inválido: use um endereço com ' + pre + '.' };
+  if (!s.toLowerCase().startsWith(pre)) return { error: 'LinkedIn inválido: o endereço começa com ' + pre + '.' };
   s = s.split(/[?#]/)[0].replace(/\/+$/, ''); const slug = s.slice(pre.length);
   if (!slug) return { error: 'LinkedIn inválido: falta o nome do perfil depois de ' + pre + '.' };
   return { value: 'https://www.' + pre + slug };

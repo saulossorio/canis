@@ -109,7 +109,7 @@ export function install(App, K) {
         { label: 'Adicionar à edição', icon: 'calendar', onClick: ids => this.dialog('edicaoAdd', { pids: ids }) },
         { label: 'Adicionar à comunidade', icon: 'usersRound', onClick: ids => this.dialog('comunidadeAdd', { pids: ids }) },
       ].filter(Boolean) : (can.export ? [{ label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'pessoas', ids }) }] : []),
-      empty: { module: 'Ainda não há pessoas cadastradas.', moduleAction: can.edit ? { label: 'Criar pessoa', onClick: () => this.newPessoa() } : null, filter: 'Nenhuma pessoa corresponde aos filtros.' },
+      empty: { module: 'Sem pessoas cadastradas.', moduleAction: can.edit ? { label: 'Criar pessoa', onClick: () => this.newPessoa() } : null, filter: 'Nenhuma pessoa corresponde aos filtros.' },
     };
   };
   P.moreItems = function (code, inList) {
@@ -198,7 +198,7 @@ export function install(App, K) {
         return out;
       },
       bulk: [can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }, can.export && { label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'empresas', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há empresas cadastradas.', moduleAction: can.edit ? { label: 'Criar empresa', onClick: () => this.newEmpresa() } : null, filter: 'Nenhuma empresa corresponde aos filtros.' },
+      empty: { module: 'Sem empresas cadastradas.', moduleAction: can.edit ? { label: 'Criar empresa', onClick: () => this.newEmpresa() } : null, filter: 'Nenhuma empresa corresponde aos filtros.' },
     };
   };
 
@@ -324,7 +324,7 @@ export function install(App, K) {
         { key: 'status', label: 'Status da edição', type: 'list', options: () => this.lv('statusEdicao'), get: x => x.status },
       ],
       views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.dialog('edicaoForm', {}) } : null, open: x => this.open(x.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'edicoes', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há edições cadastradas.', filter: 'Nenhuma edição corresponde aos filtros.' },
+      empty: { module: 'Sem edições cadastradas.', filter: 'Nenhuma edição corresponde aos filtros.' },
     };
   };
   P.cfg_series = function () {
@@ -338,7 +338,7 @@ export function install(App, K) {
         { key: 'ultima', label: 'Última edição', w: 280, def: true, get: s => (eds(s)[0] || {}).inicio || '', cell: s => eds(s)[0] ? { ...T(eds(s)[0].nome), sub: C.fmtDate(eds(s)[0].inicio) + ' · ' + eds(s)[0].status } : T(''), exp: s => (eds(s)[0] || {}).nome || '', desc: 'Edição mais recente.' },
       ],
       filters: [], views: null, create: can.edit ? { label: 'Nova série', onClick: () => this.dialog('serieForm', {}) } : null, open: s => this.open(s.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'series', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há séries.', filter: 'Nenhuma série corresponde aos filtros.' },
+      empty: { module: 'Sem séries.', filter: 'Nenhuma série corresponde aos filtros.' },
     };
   };
   P.cfg_premios = function () {
@@ -357,7 +357,7 @@ export function install(App, K) {
       filters: [{ key: 'ano', label: 'Ano', type: 'list', options: () => [...new Set(db.premios.map(p => String(p.ano)))].sort().reverse(), get: p => String(p.ano) }],
       views: null, create: can.edit ? { label: 'Novo prêmio', onClick: () => this.dialog('premioForm', {}) } : null,
       open: p => can.edit ? this.dialog('premioForm', { id: p.id }) : (p.premiados[0] && this.open(p.premiados[0].id)), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'premios', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há prêmios.', filter: 'Nenhum prêmio corresponde aos filtros.' },
+      empty: { module: 'Sem prêmios.', filter: 'Nenhum prêmio corresponde aos filtros.' },
     };
   };
   P.cfg_comunidades = function () {
@@ -373,7 +373,7 @@ export function install(App, K) {
       ],
       filters: [{ key: 'resp', label: 'Responsável', type: 'list', options: () => [...new Set(db.comunidades.map(c => c.responsavel))], get: c => c.responsavel }],
       views: null, create: can.edit ? { label: 'Nova comunidade', onClick: () => this.dialog('comunidadeForm', {}) } : null, open: c => this.open(c.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'comunidades', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há comunidades.', filter: 'Nenhuma comunidade corresponde aos filtros.' },
+      empty: { module: 'Sem comunidades.', filter: 'Nenhuma comunidade corresponde aos filtros.' },
     };
   };
   // Dados financeiros: todos os valores, de todas as empresas, numa lista só (como a tabela do Laika, D-59). Um valor por empresa, métrica e ano (D-17)
@@ -427,7 +427,7 @@ export function install(App, K) {
       create: null, open: f => this.open(f.empresaId, { tab: 'financeiro' }),
       rowActions: f => [{ label: 'Ver empresa', icon: 'eye', onClick: () => this.open(f.empresaId, { tab: 'financeiro' }) }, can.edit && { label: 'Editar valor', icon: 'pencil', onClick: () => this.dialog('financeiro', { eid: f.empresaId, id: f.id }) }].filter(Boolean),
       bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'financeiro', ids }) }].filter(Boolean),
-      empty: { module: 'Ainda não há dados financeiros. Cadastre na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
+      empty: { module: 'Sem dados financeiros. O cadastro fica na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
     };
   };
   P.cfg_solucoes = function () {
@@ -449,7 +449,7 @@ export function install(App, K) {
         { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: s => e(s).pais },
       ],
       views: null, create: null, open: s => this.open(s.empresaId, { tab: 'solucoes' }), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'solucoes', ids }) }, can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }].filter(Boolean),
-      empty: { module: 'Ainda não há soluções. Cadastre na aba Soluções da empresa.', filter: 'Nenhuma solução corresponde aos filtros.' },
+      empty: { module: 'Sem soluções. O cadastro fica na aba Soluções da empresa.', filter: 'Nenhuma solução corresponde aos filtros.' },
     };
   };
 
@@ -561,7 +561,7 @@ export function install(App, K) {
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
       selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
       bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
-      empty: emptyKind && !this.loading() ? (emptyKind === 'module' ? { text: cfg.empty.module, action: cfg.empty.moduleAction || null } : emptyKind === 'search' ? { text: 'Nada encontrado para “' + s.q + '”. Tente o e-mail ou parte do nome.', action: s.f.length ? { label: 'Limpar filtros', onClick: () => { s.f = []; this.sync(false); this.render(); } } : null } : { text: cfg.empty.filter, action: { label: 'Limpar filtros', onClick: () => { s.f = []; s.inativos = false; s.view = 'Todas'; this.sync(false); this.render(); } } }) : null,
+      empty: emptyKind && !this.loading() ? (emptyKind === 'module' ? { text: cfg.empty.module, action: cfg.empty.moduleAction || null } : emptyKind === 'search' ? { text: 'Nada encontrado para “' + s.q + '”. A busca aceita e-mail ou parte do nome.', action: s.f.length ? { label: 'Limpar filtros', onClick: () => { s.f = []; this.sync(false); this.render(); } } : null } : { text: cfg.empty.filter, action: { label: 'Limpar filtros', onClick: () => { s.f = []; s.inativos = false; s.view = 'Todas'; this.sync(false); this.render(); } } }) : null,
       pager: { text: total ? C.fmtInt((s.page - 1) * s.size + 1) + '–' + C.fmtInt(Math.min(total, s.page * s.size)) + ' de ' + (total > 10000 ? 'mais de 10.000' : C.fmtInt(total)) : '0 resultados', page: 'Página ' + s.page + ' de ' + pages, size: String(s.size), sizes: [{ value: '25', label: '25' }, { value: '50', label: '50' }, { value: '100', label: '100' }], onSize: e => { s.size = +e.target.value; s.page = 1; this.startLoad(); this.sync(false); this.render(); }, prev: s.page > 1 ? () => { s.page--; this.startLoad(); this.sync(false); this.render(); } : null, next: s.page < pages ? () => { s.page++; this.startLoad(); this.sync(false); this.render(); } : null, prevStyle: st.btn('outline', 'icon', s.page > 1 ? {} : st.disabled), nextStyle: st.btn('outline', 'icon', s.page < pages ? {} : st.disabled), prevDisabled: s.page <= 1, nextDisabled: s.page >= pages },
       tableStyle: { width: left + 'px', minWidth: '100%', tableLayout: 'fixed' },
       headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5 },
@@ -611,7 +611,7 @@ export function install(App, K) {
       isValue: true, title: def.label, ops: C.OPS[type].map(([v, l]) => ({ value: v, label: l })), op: fs.op, onOp: e => { fs.op = e.target.value; this.render(); },
       isList: needVal && type === 'list', many: opts.length > 8, q2: fs.q2 || '', onQ2: e => { fs.q2 = e.target.value; this.render(); },
       opts: opts.filter(o => !t2 || C.norm(def.labelOf ? def.labelOf(o) : o).includes(t2)).map(o => ({ label: def.labelOf ? def.labelOf(o) : o, checked: fs.values.includes(o), onChange: () => { fs.values = fs.values.includes(o) ? fs.values.filter(x => x !== o) : [...fs.values, o]; this.render(); } })),
-      isText: needVal && type === 'text', textHint: fs.op === 'anyOf' ? 'Separe os valores com vírgula ou ponto e vírgula.' : '', text: fs.value, onText: e => { fs.value = e.target.value; this.render(); },
+      isText: needVal && type === 'text', textHint: fs.op === 'anyOf' ? 'Valores separados por vírgula ou ponto e vírgula.' : '', text: fs.value, onText: e => { fs.value = e.target.value; this.render(); },
       isDate1: needVal && type === 'date' && fs.op !== 'last', d1: dIn('value'), isDate2: needVal && type === 'date' && fs.op === 'between', d2: dIn('value2'),
       isLast: needVal && type === 'date' && fs.op === 'last', n: fs.n, onN: e => { fs.n = e.target.value.replace(/\D/g, '').slice(0, 4); this.render(); }, unit: fs.unit, units: [{ value: 'dias', label: 'dias' }, { value: 'meses', label: 'meses' }, { value: 'anos', label: 'anos' }], onUnit: e => { fs.unit = e.target.value; this.render(); },
       isNum: needVal && type === 'number', num1: fs.value, onNum1: e => { fs.value = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); }, isNum2: needVal && type === 'number' && fs.op === 'between', num2: fs.value2, onNum2: e => { fs.value2 = e.target.value.replace(/[^\d,.-]/g, ''); this.render(); },

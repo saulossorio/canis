@@ -1,5 +1,5 @@
 /*
- * Estilos globais do Canis sobre o Grin 3.24 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
+ * Estilos globais do Canis sobre o Grin 3.25 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
  * As cores, fontes, raios, sombras e temas são os do Grin. A tela ainda usa os nomes de token do protótipo,
  * que aqui apontam para os tokens do Grin; os que têm o mesmo nome nos dois não precisam de linha.
  */
@@ -73,11 +73,12 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-rec-bar{display:flex;align-items:center;justify-content:flex-start;gap:8px 16px;flex-wrap:wrap}
 .canis-rec-meta{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 20px;font-size:.8125rem;color:var(--muted-foreground)}
 
-/* Página inicial (D-59 itens 40 a 42): ocupa a altura da janela; busca no centro; resultados rolam dentro do próprio painel */
-.canis-home{height:100%;overflow:hidden;display:flex}
-.canis-home-in{margin:auto;width:min(760px,100% - 48px);display:flex;flex-direction:column;align-items:center;animation:grin-rise var(--dur-slow) var(--ease)}
-.canis-home-logo{width:56px;height:49px;fill:var(--primary)}
-.canis-home-box{position:relative;width:100%;margin-top:28px}
+/* Página inicial (D-59 itens 40 a 42; Grin 3.25): cabeçalho na posição de todas as telas e busca logo abaixo, alinhada à esquerda,
+   sem centralizar na vertical; resultados rolam dentro do próprio painel */
+.canis-home{height:100%;overflow:auto}
+.canis-home .page-content{padding-top:24px}
+.canis-home-in{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:flex-start}
+.canis-home-box{position:relative;width:100%}
 .canis-home-search{width:100%;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;border:1px solid var(--border-strong);border-radius:28px;background:var(--surface);box-shadow:var(--shadow-sm);transition:box-shadow var(--dur) var(--ease),border-color var(--dur)}
 .canis-home-search:focus-within{border-color:var(--ring);box-shadow:0 0 0 3px var(--brand-bg),var(--shadow-sm)}
 .canis-home-search svg{width:20px;height:20px;color:var(--muted-foreground);flex:0 0 auto}
@@ -96,26 +97,26 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 @keyframes canis-home-item{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .canis-home-opt[aria-selected="true"],.canis-home-opt:hover{background:var(--row-hover)}
 .canis-home-opt span{display:flex;flex-direction:column;min-width:0}.canis-home-opt small{color:var(--muted-foreground);font-size:var(--text-sm)}
-.canis-home-recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:20px;font-size:var(--text-sm)}
+.canis-home-recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;margin-top:20px;font-size:var(--text-sm)}
 .canis-home-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--border);background:var(--surface);color:var(--muted-foreground);cursor:pointer;font:inherit;font-size:var(--text-sm);transition:border-color var(--dur),color var(--dur)}
 .canis-home-chip:hover{border-color:var(--border-strong);color:var(--foreground)}
 .canis-home-chip svg{width:14px;height:14px}
-.canis-home-sc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.canis-home-sc{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:32px}
 .canis-home-sc button{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 8px;border:1px solid var(--border);border-radius:22px;background:var(--surface);color:var(--foreground);font:inherit;font-weight:500;cursor:pointer;box-shadow:var(--shadow-xs);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .canis-home-sc button:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
 .canis-home-sc button:active{transform:translateY(0) scale(.98)}
 .canis-home-sc button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .canis-home-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--muted)}
 .canis-home-ic svg{width:16px;height:16px}
-@media (prefers-reduced-motion:reduce){.canis-home-in,.canis-home-res,.canis-home-opt{animation:none}}
+@media (prefers-reduced-motion:reduce){.canis-home-res,.canis-home-opt{animation:none}}
 
 /* Troca de tela com o movimento do Grin: o conteúdo novo aparece suavemente (D-59 item 41) */
 .canis-route{height:100%;animation:grin-fade var(--dur) var(--ease)}
 @media (prefers-reduced-motion:reduce){.canis-route{animation:none}}
 /* Enquanto há busca, atalhos e buscas recentes somem sem mexer na posição da busca (D-59 item 42) */
-.canis-home-rest{display:flex;flex-direction:column;align-items:center;width:100%;transition:opacity var(--dur) var(--ease)}
+.canis-home-rest{display:flex;flex-direction:column;align-items:flex-start;width:100%;transition:opacity var(--dur) var(--ease)}
 .canis-home-rest.is-hidden{opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
-.canis-home-res{max-height:calc(50dvh - 40px)}
+.canis-home-res{max-height:calc(100dvh - 240px)}
 
 /* Ações da linha (D-59 item 47): aparecem com o mouse dentro da coluna do nome, à direita dela, sem cobrir as outras colunas */
 .canis-row-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}

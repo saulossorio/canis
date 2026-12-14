@@ -758,7 +758,7 @@ Textos marcados como "proposta" seguem o padrão de 05 §8 e podem ser ajustados
 | Pessoa Pendente | "O vínculo de Marcos Teixeira precisa de revisão." com "Vincular empresa" e "Marcar Sem empresa" | 05 §8 |
 | Lista filtrada sem resultado | "Nenhuma pessoa corresponde aos filtros." e "Limpar filtros" | 05 §8 |
 | Busca sem resultado | "Nada encontrado para 'xyz'. Tente o e-mail ou parte do nome." | 05 §8 |
-| Módulo vazio | "Ainda não há empresas cadastradas." e "Criar empresa" | 05 §8 |
+| Módulo vazio | "Sem empresas cadastradas." e "Criar empresa" (texto desde a 0.8.39, D-59 item 54) | 05 §8 |
 | Revisão vazia | "Nenhum registro precisa de revisão." | Proposta |
 
 ### 7.11 Ajuda "i" dos campos

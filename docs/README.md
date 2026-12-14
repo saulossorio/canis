@@ -162,3 +162,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.68 | 06/12/2026 | App 0.8.36: conta do usuário como avatar na linha do título, à direita das ações (D-59 item 51). |
 | v0.3.69 | 06/12/2026 | App 0.8.37: conta do usuário com avatar, nome e papel na linha do título; Exportar e ação principal na linha da busca (D-59 item 53). |
 | v0.3.70 | 13/12/2026 | App 0.8.38: Grin 3.24; Limpar cache apaga tudo o que o Canis guarda no navegador (alterações nos dados e preferências), com confirmação quando há alterações (pedido do dono do produto). |
+| v0.3.71 | 14/12/2026 | App 0.8.39: Grin 3.25; regra de tom do Grin no Canis, com o verificador `tools/check-tone.cjs` e os textos da tela reescritos; página inicial com o cabeçalho na posição de todas as telas e a busca logo abaixo; Ajuda sem a linha de explicação do Limpar cache (D-59 item 54). |

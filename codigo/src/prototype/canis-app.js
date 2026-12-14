@@ -247,7 +247,7 @@ export class App {
   collapse() { const code = this.r.code; const mod = MOD_OF(code); this.r = { mod, code: null, tab: null, sheet: code, sheetTab: this.r.tab }; this.sync(true); this.render(); }
   setTab(tab, isPage, peekIdx) { if (peekIdx != null) this.ov[peekIdx].tab = tab; else if (isPage) this.r.tab = tab; else this.r.sheetTab = tab; this.sync(false); this.render(); }
   link(code) { return location.href.split('#')[0] + '#/' + (MOD_OF(code) === 'edicoes' ? 'eventos' : MOD_PATH[MOD_OF(code)]) + '/' + code; }
-  async copy(text, what) { const ok = await C.copyText(text); this.toast(ok ? what + ' copiado.' : 'Não foi possível copiar. Selecione o texto e use Ctrl+C.', { tone: ok ? 'success' : 'atencao' }); }
+  async copy(text, what) { const ok = await C.copyText(text); this.toast(ok ? what + ' copiado.' : 'Não foi possível copiar. Ctrl+C copia o texto selecionado.', { tone: ok ? 'success' : 'atencao' }); }
 
   // ---------- teclado ----------
   onKey(e) {
@@ -331,7 +331,7 @@ export class App {
     let k = 0; const I = this.Is;
     const run = it => () => { const qq = (this.pal.q || '').trim(); if (qq.length >= 2) { const R = (this.prefs.recentQ || []).filter(x => C.norm(x) !== C.norm(qq)); R.unshift(qq); this.prefs.recentQ = R.slice(0, 5); this.savePrefs(); } this.pal = null; it.run(); };
     return {
-      open: true, inline: !!this.pal.inline, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. Tente o e-mail ou parte do nome.',
+      open: true, inline: !!this.pal.inline, q, empty: toks.length > 0 && !flat.length, emptyText: 'Nada encontrado para “' + q + '”. A busca aceita e-mail ou parte do nome.',
       onQ: e => { this.pal.q = e.target.value; this.pal.idx = 0; this.render(); },
       onKey: e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); this.pal.idx = Math.min(idx + 1, flat.length - 1); this.render(); }
@@ -383,7 +383,7 @@ export class App {
     this.toast(txt, { undo });
   }
   restaurar(code) {
-    const r = this.rec(code); if (!this.can.restore) { this.toast('Você não tem permissão para restaurar registros. Peça a um Gestor de Pessoas.', { tone: 'atencao' }); return; }
+    const r = this.rec(code); if (!this.can.restore) { this.toast('Restaurar registros é permissão do Gestor de Pessoas.', { tone: 'atencao' }); return; }
     this.mutate(() => { r.status = r.statusAnterior || 'Ativo'; r.statusAnterior = null; r.arquivadoEm = null; r.arquivadoPor = null; r.statusMotivo = r.status === 'Ativo' ? null : r.statusMotivo; this.touch(r, false); this.log(code, 'Restaurou', 'Voltou ao status ' + r.status, 'Status', 'Arquivado', r.status); });
     this.toast(this.title(code) + ' foi restaurad' + (this.fem(code) ? 'a' : 'o') + ' e voltou ao status ' + r.status + '.', { action: { label: 'Abrir', run: () => this.open(code) } });
   }
@@ -412,7 +412,7 @@ export class App {
   }
   desvincular(pid, escolha, fim) {
     const v = this.X.vinc.get(pid), p = this.X.pes.get(pid), e = v && this.X.emp.get(v.empresaId);
-    const undo = this.mutate(() => { v.fim = fim; p.afiliacao = escolha; this.touch(p, true); this.log(pid, 'Desvinculou', e.nome + '; fim em ' + C.fmtDate(fim) + '; escolha: ' + (escolha === 'sem' ? 'Sem empresa' : 'Revisar depois'), 'Afiliação', 'Empresa', escolha === 'sem' ? 'Sem empresa' : 'Pendente'); });
+    const undo = this.mutate(() => { v.fim = fim; p.afiliacao = escolha; this.touch(p, true); this.log(pid, 'Desvinculou', e.nome + '; fim em ' + C.fmtDate(fim) + '; opção: ' + (escolha === 'sem' ? 'Sem empresa' : 'Revisar depois'), 'Afiliação', 'Empresa', escolha === 'sem' ? 'Sem empresa' : 'Pendente'); });
     this.toast('Vínculo com a ' + e.nome + ' encerrado. ' + this.pname(p) + (escolha === 'sem' ? ' está como Sem empresa.' : ' ficou Pendente e entrou na Revisão.'), { undo });
   }
   vincular(pid, d, fimAnterior) {

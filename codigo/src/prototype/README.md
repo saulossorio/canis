@@ -37,3 +37,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 
 - 0.8.31 (06/12/2026): `canis-lists.js` ganhou `cfg_historico` (tela Histórico, rota `#/historico`); `canis-records.js` põe Histórico no rodapé da barra lateral.
 - 0.8.38 (13/12/2026): `canis-app.js` ouve `grin:clear-cache-check` (Grin 3.24) para o diálogo de confirmação do Limpar cache, que agora apaga tudo o que começa com `canis-`.
+- 0.8.39 (14/12/2026): regra de tom do Grin (D-59 item 54). Textos da tela reescritos em `canis-app.js`, `canis-core.js`, `canis-data.js`, `canis-dialogs.js`, `canis-forms.js`, `canis-lists.js` e `canis-records.js`, com o mesmo sentido; `pnpm check:tone` confere.
