@@ -381,14 +381,19 @@ export function install(App, K) {
     const db = this.db, X = this.X, can = this.can; const e = f => X.emp.get(f.empresaId) || {};
     const rank = h => h && h.level ? { critico: 3, atencao: 2, info: 1 }[h.level] : 0, lvlLabel = h => h && h.level ? C.LEVELS[h.level].label : '';
     const confTone = c => c === 'Alta' ? 'success' : c === 'Média' ? 'info' : 'atencao';
-    const pos = new Map(); { const g = new Map(); for (const f of db.financeiro) { if (!e(f).status || e(f).status === 'Arquivado') continue; const k = f.metrica + '|' + f.ano; if (!g.has(k)) g.set(k, []); g.get(k).push(f); } for (const arr of g.values()) arr.sort((a, b) => b.valor - a.valor).forEach((f, i) => pos.set(f.id, i + 1)); }
-    return {
+    // Ranking por país (decisão de 17/12/2026): um país sempre escolhido, e a posição conta só as empresas que passam pelos filtros
+    // (país, UF, cidade, categoria...), na mesma métrica, ano e país. Assim não se comparam moedas diferentes.
+    { const s0 = this.ls_('financeiro'); if (!s0.f.some(f => f.key === 'pais')) s0.f.unshift({ key: 'pais', op: 'any', values: ['Brasil'] }); }
+    let posM = null; const cfgRef = {};
+    const posOf = id => { if (!posM) { posM = new Map(); const s0 = this.ls_('financeiro'), g = new Map(); let rows = db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'); for (const f of s0.f) { const def = cfgRef.filters.find(d => d.key === f.key); if (def) rows = rows.filter(r => C.matchFilter(def.get(r), f, def.type)); } for (const f of rows) { const k = f.metrica + '|' + f.ano + '|' + e(f).pais; if (!g.has(k)) g.set(k, []); g.get(k).push(f); } for (const arr of g.values()) arr.sort((a, b) => b.valor - a.valor).forEach((f, i) => posM.set(f.id, i + 1)); } return posM.get(id); };
+    const pos = { get: posOf };
+    const cfg = {
       key: 'financeiro', title: 'Ranking', file: 'ranking', sing: 'valor', plur: 'valores', scope: false,
       // Ranking (D-59 item 41): posição de cada valor entre as empresas, na mesma métrica e no mesmo ano
       rows: () => db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'),
       search: f => [e(f).nome, e(f).razao, f.metrica, String(f.ano), f.empresaId], defaultSort: [{ key: 'posicao', dir: 'asc' }],
       cols: [
-        { key: 'posicao', label: 'Posição', w: 96, def: true, num: true, get: f => pos.get(f.id) || 999, cell: f => T(pos.get(f.id) ? pos.get(f.id) + 'º' : '—', null, { fontVariantNumeric: 'tabular-nums', fontWeight: 600 }), exp: f => String(pos.get(f.id) || ''), desc: 'Posição da empresa entre as que têm valor na mesma métrica e no mesmo ano, do maior para o menor.' },
+        { key: 'posicao', label: 'Posição', w: 96, def: true, num: true, get: f => pos.get(f.id) || 999, cell: f => T(pos.get(f.id) ? pos.get(f.id) + 'º' : '—', null, { fontVariantNumeric: 'tabular-nums', fontWeight: 600 }), exp: f => String(pos.get(f.id) || ''), desc: 'Posição da empresa entre as que passam pelos filtros, no mesmo país, métrica e ano, do maior para o menor.' },
         { key: 'empresa', label: 'Empresa', w: 220, def: true, primary: true, get: f => C.norm(e(f).nome), cell: f => ({ isLink: true, parts: parts(e(f).nome, null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(f.empresaId, { tab: 'financeiro' }); } }), exp: f => e(f).nome, desc: 'Empresa do valor. Abre a aba Dados financeiros da empresa.' },
         { key: 'valor', label: 'Valor', w: 190, def: true, num: true, get: f => f.valor, cell: f => T(C.fmtNum(f.valor), null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: f => String(f.valor), desc: 'Valor na moeda da coluna Moeda.' },
         { key: 'moeda', label: 'Moeda', w: 100, def: true, prob: ['finMoeda'], get: f => f.moeda, cell: f => T(f.moeda), exp: f => f.moeda, desc: 'Moeda do valor. O normal é a moeda do país da empresa.' },
@@ -429,6 +434,7 @@ export function install(App, K) {
       bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'financeiro', ids }) }].filter(Boolean),
       empty: { module: 'Sem dados financeiros. O cadastro fica na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
     };
+    cfgRef.filters = cfg.filters; return cfg;
   };
   P.cfg_solucoes = function () {
     const db = this.db, X = this.X, can = this.can; const e = s => X.emp.get(s.empresaId) || {};

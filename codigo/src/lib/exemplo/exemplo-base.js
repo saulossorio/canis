@@ -26,6 +26,8 @@ function gerarBaseExemplo() {
   const vistos = ['Acme Energia', 'Beta Cloud', 'Gama Seguros', 'Delta Saúde', 'Fênix Telecom', 'Kappa Segurança', 'Lumen Dados', 'Vale Solar Energia', 'Íris Educação', 'Cometa Alimentos', 'Ômega Têxtil', 'Andes Retail', 'Pacífico Logística', 'Lakeview Analytics', 'Rede Gestores TI', 'Zeta Construções', 'Nova Fintech'].map(tri);
   const nomesOk = [];
   for (const c of combos) { if (nomesOk.length === 400) break; const g = tri(c[0] + ' ' + c[1][0]); if (vistos.some(v => parece(g, v))) continue; vistos.push(g); nomesOk.push(c); }
+  // valores gerados em reais e passados para a moeda do país (cotação aproximada e fixa, só para a escala do exemplo)
+  const naMoeda = (v, pais) => pais === 'Brasil' ? v : pais === 'Colômbia' ? Math.round(v * 750 / 1e8) * 1e8 : Math.round(v * 0.18 / 1e4) * 1e4;
   const empresas = [], pessoas = [], linkedins = new Set(), nomesUsados = new Set(); // nome completo único na base: senão a regra de duplicados acusa homônimos
   for (let i = 0; i < nomesOk.length; i++) {
     const [pre, [suf, seg]] = nomesOk[i], nome = pre + ' ' + suf, x = rnd();
@@ -39,8 +41,8 @@ function gerarBaseExemplo() {
       idTipo: pais === 'Brasil' ? 'CNPJ' : pais === 'Colômbia' ? 'NIT' : 'EIN',
       ident: pais === 'Brasil' ? String(60000000 + i * 7919).slice(0, 8) + '0001' : pais === 'Colômbia' ? String(900100000 + i * 37) : String(74 + (i % 20)) + '-' + String(1000000 + i * 4111).slice(0, 7),
       moeda: pais === 'Brasil' ? 'BRL' : pais === 'Colômbia' ? 'COP' : 'USD', porte, porteAno: rnd() < 0.7 ? 2025 : 2024,
-      naoDivulga: rnd() < 0.06, receita: rnd() < 0.62 ? { 2024: receita24, 2025: receita25 } : null,
-      investTI: rnd() < 0.4 ? { 2025: Math.round(receita25 * (0.015 + rnd() * 0.035) / 1e5) * 1e5 } : null,
+      naoDivulga: rnd() < 0.06, receita: rnd() < 0.62 ? { 2024: naMoeda(receita24, pais), 2025: naMoeda(receita25, pais) } : null,
+      investTI: rnd() < 0.4 ? { 2025: naMoeda(Math.round(receita25 * (0.015 + rnd() * 0.035) / 1e5) * 1e5, pais) } : null,
     });
     const nPes = 2 + Math.floor(rnd() * 8); // 2 a 9 pessoas por empresa
     const usados = new Set();

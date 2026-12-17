@@ -181,7 +181,6 @@ export function install(App, K) {
     ];
     return { show: true, sections: N.map(([t, items]) => ({ title: t, items: items.map(x => ({ text: x })) })),
       restore: this.B('Restaurar dados de exemplo', 'destructive', 'md', () => this.dialog('restaurarDados'), 'rotate'),
-      filler: { checked: P_.filler ? 'true' : 'false', onToggle: () => { P_.filler = !P_.filler; this.savePrefs(); this.toast(P_.filler ? 'Ao restaurar, os dados terão 40 pessoas e 20 empresas de preenchimento.' : 'Ao restaurar, os dados voltam sem registros de preenchimento.', { tone: 'info' }); this.render(); }, swStyle: this.swStyle(P_.filler), knobStyle: this.knobStyle(P_.filler) },
       simErro: { checked: P_.simErro ? 'true' : 'false', onToggle: () => { P_.simErro = !P_.simErro; this.savePrefs(); this.render(); }, swStyle: this.swStyle(P_.simErro), knobStyle: this.knobStyle(P_.simErro) },
       conf: [['Pessoas', '25 ativas; 26 com Incluir inativos'], ['Empresas', '14 ativas; 15 com Incluir inativos'], ['Revisão', '8 Críticos e 8 de Atenção'], ['Barra lateral', 'Revisão mostra 8']].map(([a, b]) => ({ a, b })) };
   };

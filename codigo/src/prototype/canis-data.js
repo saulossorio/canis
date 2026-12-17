@@ -342,27 +342,3 @@ export function seed(cnpjDV) {
   db.seq.n = n;
   return db;
 }
-
-// Registros de preenchimento (opcional): todos Ativos, verificados em 2026, sem problemas, fora de Energia e de eventos.
-export function preenchimento(db, cnpjDV) {
-  const nomesE = ['Aurora Varejo', 'Boreal Logística', 'Cedro Engenharia', 'Dínamo Mídia', 'Estrela Turismo', 'Farol Seguros', 'Granito Imóveis', 'Horizonte Saúde', 'Ipê Alimentos', 'Jade Moda', 'Lótus Serviços', 'Marés Hotelaria', 'Nexo Software', 'Orion Química', 'Prisma Educação', 'Quasar Telecom', 'Rumo Agro', 'Sigma Automotiva', 'Tucano Esportes', 'Urbe Construtora'];
-  const cats = ['Varejo', 'Logística', 'Construção', 'Mídia', 'Viagens', 'Finanças', 'Imóveis', 'Saúde', 'Alimentos e Bebidas', 'Moda', 'Serviços', 'Hospitalidade', 'Tecnologia', 'Químicos', 'Educação', 'Telecomunicações', 'Agricultura', 'Automotivo', 'Esportes', 'Construção'];
-  const cid = [['São Paulo', 'SP'], ['Campinas', 'SP'], ['Rio de Janeiro', 'RJ'], ['Belo Horizonte', 'MG'], ['Curitiba', 'PR'], ['Porto Alegre', 'RS'], ['Recife', 'PE'], ['Brasília', 'DF']];
-  const nomes = ['Adriana', 'Beatriz', 'Caio', 'Daniela', 'Eduardo', 'Fernanda', 'Gabriel', 'Heloísa', 'Igor', 'Joana', 'Karina', 'Leonardo', 'Mariana', 'Nicolas', 'Olívia', 'Paulo', 'Renata', 'Samuel', 'Tatiana', 'Vinícius'];
-  const sobren = ['Almeida', 'Barbosa', 'Cardoso', 'Duarte', 'Esteves', 'Ferraz', 'Guimarães', 'Henriques', 'Ibrahim', 'Jardim', 'Leal', 'Machado', 'Nascimento', 'Oliveira', 'Peixoto', 'Queiroz', 'Ramos', 'Siqueira', 'Toledo', 'Vasconcelos'];
-  const cargos = [['Diretora de TI', 'Diretor', '2'], ['Gerente de Sistemas', 'Gerente', '3'], ['CIO', 'CIO', '1'], ['Diretor Financeiro', 'CFO', '1']];
-  nomesE.forEach((nome, i) => {
-    const code = 'EMP-' + String(700 + i).padStart(6, '0');
-    const base = String(51000000 + i * 137).padStart(8, '0') + '0001';
-    const [cidade, uf] = cid[i % cid.length];
-    const dom = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '') + '.example';
-    db.empresas.push({ id: code, nome, razao: nome + ' Ltda.', pais: 'Brasil', idTipo: 'CNPJ', ident: base + cnpjDV(base), identND: null, categoria: cats[i], relacionamento: ['Evento'], porte: '250 a 999', porteAno: 2025, site: 'https://www.' + dom, dominios: [dom], dominiosAutorizados: [], telefone: '+55' + DDD[cidade] + '3000' + String(700 + i).slice(-4), linkedin: '', cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade, uf, descricao: '', resumo: '', moeda: 'BRL', categoriaRevisar: false, status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null, origem: 'Manual', siriusId: null, criadoEm: '2026-02-10T10:00', criadoPor: 'Marcelo Tavares', verificadoEm: '2026-0' + (1 + i % 9) + '-15', verificadoPor: 'Marcelo Tavares', atualizadoEm: '2026-0' + (1 + i % 9) + '-15', atualizadoPor: 'Marcelo Tavares', preenchimento: true });
-    for (let k = 0; k < 2; k++) {
-      const j = i * 2 + k; const pc = 'PES-' + String(700 + j).padStart(6, '0');
-      const nm = nomes[j % 20], sb = sobren[(j * 7) % 20]; const [cargo, tipo, nivel] = cargos[(i + k) % 4];
-      const fem = /a$/.test(nm) || ['Heloísa', 'Olívia'].includes(nm);
-      db.pessoas.push({ id: pc, nome: nm, sobrenome: sb, genero: fem ? 'Feminino' : 'Masculino', saudacao: fem ? 'Prezada' : 'Prezado', idioma: 'Português', alcance: 'Nacional', email: (nm + '.' + sb).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@' + dom, emailsAnteriores: [], telefone: null, celular: null, linkedin: '', afiliacao: 'empresa', naoContatar: null, emailPessoal: null, resumo: '', status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null, origem: 'Manual', siriusId: null, criadoEm: '2026-02-10T10:00', criadoPor: 'Marcelo Tavares', verificadoEm: '2026-0' + (1 + j % 9) + '-20', verificadoPor: 'Marcelo Tavares', atualizadoEm: '2026-0' + (1 + j % 9) + '-20', atualizadoPor: 'Marcelo Tavares', preenchimento: true });
-      db.vinculos.push({ id: 'V-F' + j, pessoaId: pc, empresaId: code, cargo, tipo, nivel, inicio: null, fim: null });
-    }
-  });
-}

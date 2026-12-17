@@ -61,12 +61,12 @@ const LIST_MODS = ['pessoas', 'empresas', 'financeiro', 'revisao', 'arquivo', 'h
 export class App {
   constructor(rerender) {
     this.rr = rerender;
-    this.prefs = Object.assign({ role: 'Gestor', editorExport: true, theme: 'light', font: '100', collapsed: false, cols: {}, density: {}, filler: false, simErro: false }, readLS(LS_PREF) || {});
+    this.prefs = Object.assign({ role: 'Gestor', editorExport: true, theme: 'light', font: '100', collapsed: false, cols: {}, density: {}, simErro: false }, readLS(LS_PREF) || {});
     // Os dados ficam guardados como diferença em relação aos dados de exemplo (06/12/2026): a base de exemplo passa de 2,7 MB,
     // e o localStorage do github.io é dividido entre as ferramentas. Limpar cache (Grin, evento grin:clear-cache) apaga a diferença.
     try { localStorage.removeItem(LS_DB_V1); } catch (e) { }
     const st = readLS(LS_DB);
-    this.dbFiller = st && st.v === 2 ? !!st.filler : this.prefs.filler;
+    this.dbFiller = false; // registros de preenchimento retirados em 17/12/2026: a base de exemplo já tem volume
     this.db = st && st.v === 2 ? this.unpackDb(st) : this.freshDb(this.dbFiller);
     if (this.prefs.colsVer !== 2) { delete this.prefs.cols.financeiro; this.prefs.colsVer = 2; } // Ranking ganhou colunas padrão novas (0.8.33)
     if (typeof document !== 'undefined') document.addEventListener('grin:clear-cache', () => { this.cleared = true; try { localStorage.removeItem(LS_DB); } catch (e) { } });
@@ -120,8 +120,8 @@ export class App {
     return db;
   }
   savePrefs() { writeLS(LS_PREF, this.prefs); this.applyPrefs(); }
-  freshDb(filler) { const db = D.seed(C.cnpjDV); if (filler) D.preenchimento(db, C.cnpjDV); return db; }
-  restoreSample() { this.dbFiller = this.prefs.filler; this.db = this.freshDb(this.dbFiller); this.ov = []; this.ls = {}; this.save(); this.go('inicio'); this.toast('Dados de exemplo restaurados.'); }
+  freshDb() { return D.seed(C.cnpjDV); }
+  restoreSample() { this.db = this.freshDb(this.dbFiller); this.ov = []; this.ls = {}; this.save(); this.go('inicio'); this.toast('Dados de exemplo restaurados.'); }
   applyPrefs() {
     // Tema e tamanho da fonte são do painel Aparência do Grin (D-59); aqui fica só o idioma.
     document.documentElement.lang = 'pt-BR';

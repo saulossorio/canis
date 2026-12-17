@@ -751,15 +751,6 @@ export function CanisView({ v }: { v: any }) {
                         </h2>
                         {" "}
                         <div style={{"display": "flex", "alignItems": "center", "gap": "10px"}}>
-                          <button type="button" role="switch" aria-checked={v.notas?.filler?.checked} aria-labelledby="canis-filler-l" onClick={v.notas?.filler?.onToggle} style={sx(v.notas?.filler?.swStyle)}>
-                            <span style={sx(v.notas?.filler?.knobStyle)} />
-                          </button>
-                          <span id="canis-filler-l">
-                            {"Incluir 40 pessoas e 20 empresas de preenchimento ao restaurar os dados (para testar paginação e volume). Desligado por padrão, para bater com a conferência A.11."}
-                          </span>
-                        </div>
-                        {" "}
-                        <div style={{"display": "flex", "alignItems": "center", "gap": "10px"}}>
                           <button type="button" role="switch" aria-checked={v.notas?.simErro?.checked} aria-labelledby="canis-err-l" onClick={v.notas?.simErro?.onToggle} style={sx(v.notas?.simErro?.swStyle)}>
                             <span style={sx(v.notas?.simErro?.knobStyle)} />
                           </button>
