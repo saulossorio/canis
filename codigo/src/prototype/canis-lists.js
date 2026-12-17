@@ -207,8 +207,8 @@ export function install(App, K) {
     const X = this.X, db = this.db, can = this.can;
     { const s0 = this.ls_('revisao'); if (!s0.f.some(f => f.key === 'modulo')) s0.f.unshift({ key: 'modulo', op: 'any', values: ['Pessoas'] }); } // um módulo sempre escolhido no alto
     const rows = [...db.pessoas.map(p => ({ id: p.id, rec: p, mod: 'Pessoas', name: this.pname(p) })), ...db.empresas.map(e => ({ id: e.id, rec: e, mod: 'Empresas', name: e.nome }))]
-      .filter(r => r.rec.status === 'Ativo' && ['critico', 'atencao'].includes((X.h.get(r.id) || {}).level)).map(r => ({ ...r, status: 'Ativo', h: X.h.get(r.id) }));
-    const probs = r => r.h.problems.filter(p => p.level !== 'info');
+      .filter(r => r.rec.status === 'Ativo' && ['critico', 'atencao', 'info'].includes((X.h.get(r.id) || {}).level)).map(r => ({ ...r, status: 'Ativo', h: X.h.get(r.id) })); // com Observação, como no Laika (17/12/2026)
+    const probs = r => r.h.problems;
     return {
       key: 'revisao', title: 'Revisão', file: 'revisao', sing: 'registro', plur: 'registros', scope: false, noCreate: true,
       rows: () => rows, search: r => [r.name], defaultSort: [{ key: 'saude', dir: 'asc' }, { key: 'registro', dir: 'asc' }],
@@ -216,7 +216,7 @@ export function install(App, K) {
         { key: 'saude', label: 'Saúde', w: 132, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
         { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); } }), exp: r => r.name, desc: 'Nome do registro.' },
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
-        { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas de nível Crítico e Atenção.' },
+        { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas do registro.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
         { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
       ],
@@ -224,7 +224,7 @@ export function install(App, K) {
       filters: [
         { key: 'modulo', label: 'Módulo', type: 'list', hidden: true, options: ['Pessoas', 'Empresas'], get: r => r.mod },
         ...['pessoas', 'empresas'].flatMap(m => { const lab = m === 'pessoas' ? 'Pessoas' : 'Empresas'; return this.cfg(m).filters.filter(f => !['problema', 'saude'].includes(f.key)).map(f => ({ ...f, key: m + ':' + f.key, show: () => ((this.ls_('revisao').f.find(x => x.key === 'modulo') || { values: ['Pessoas'] }).values[0] === lab), get: r => r.mod === lab ? f.get(r.rec) : null })); }),
-        { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].filter(k => C.PROB[k].level !== 'info').map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
+        { key: 'problema', label: 'Tipo de problema', type: 'list', options: [...new Set([...C.PROB_PESSOA, ...C.PROB_EMPRESA])].map(k => C.PROB[k].label), get: r => probs(r).map(p => C.PROB[p.key].label) },
       ],
       views: null, create: null, open: r => this.open(r.id), rowActions: null, bulk: can.edit ? [{ label: 'Verificar tudo', icon: 'circleCheck', onClick: ids => this.confirmarVarios(ids) }, { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }] : [], // seleção como no Laika
       probMenu: true,
@@ -556,12 +556,13 @@ export function install(App, K) {
       search: { value: s.qIn, onChange: e => this.setSearch(mod, e.target.value), placeholder: { pessoas: 'Buscar por nome, e-mail ou empresa', empresas: 'Buscar por nome, razão social, identificação ou domínio', revisao: 'Buscar registro', arquivo: 'Buscar registro arquivado', historico: 'Buscar por registro, ação ou usuário', edicoes: 'Buscar edição', series: 'Buscar série', premios: 'Buscar prêmio ou premiado', comunidades: 'Buscar comunidade', solucoes: 'Buscar solução por nome' }[mod], onKey: e => { if (e.key === 'Escape' && s.qIn) { e.preventDefault(); e.stopPropagation(); this.setSearch(mod, ''); } }, clear: s.qIn ? () => this.setSearch(mod, '') : null },
       addFilter: cfg.filters.length ? e => this.filterPop(e, mod, null) : null,
       // Tipos de problema agrupados por nível, escolha múltipla (como o painel Filtros do Laika)
-      probMenu: cfg.probMenu && probFilter ? (() => { const curVals = () => (s.f.find(f => f.key === 'problema') || { values: [] }).values; const cnt = new Map(); for (const r of cfg.rows()) for (const p of probsOf(r)) if (RANKL[p.level]) cnt.set(p.key, (cnt.get(p.key) || 0) + 1);
-        const items = () => ['critico', 'atencao'].flatMap(lv => { const ks = [...cnt.keys()].filter(k => C.PROB[k].level === lv).sort((a, b) => cnt.get(b) - cnt.get(a)); return ks.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ks.map(k => ({ label: C.PROB[k].label, hint: C.fmtInt(cnt.get(k)), checked: curVals().includes(C.PROB[k].label), keep: true, onClick: toggle(C.PROB[k].label) }))] : []; });
+      probMenu: cfg.probMenu && probFilter ? (() => { const curVals = () => (s.f.find(f => f.key === 'problema') || { values: [] }).values; const cnt = new Map(); for (const r of cfg.rows()) for (const p of probsOf(r)) if (RANKL[p.level] || (mod === 'revisao' && p.level === 'info')) cnt.set(p.key, (cnt.get(p.key) || 0) + 1);
+        const items = () => ['critico', 'atencao', 'info'].flatMap(lv => { const ks = [...cnt.keys()].filter(k => C.PROB[k].level === lv).sort((a, b) => cnt.get(b) - cnt.get(a)); return ks.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ks.map(k => ({ label: C.PROB[k].label, hint: C.fmtInt(cnt.get(k)), checked: curVals().includes(C.PROB[k].label), keep: true, onClick: toggle(C.PROB[k].label) }))] : []; });
         const toggle = lab => () => { const i = s.f.findIndex(f => f.key === 'problema'); const vals = i >= 0 ? s.f[i].values.slice() : []; const j = vals.indexOf(lab); if (j >= 0) vals.splice(j, 1); else vals.push(lab); if (i >= 0) s.f.splice(i, 1); if (vals.length) s.f.push({ key: 'problema', op: 'any', values: vals }); s.page = 1; this.startLoad(); this.sync(false); this.pop.items = items(); };
         const n = curVals().length; return { label: 'Tipos de problema', n: n ? String(n) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
       chips, probChips, clearAll: nConds >= 2 ? () => { s.f = s.f.filter(f => (cfg.filters.find(d => d.key === f.key) || {}).hidden); s.q = ''; s.qIn = ''; s.page = 1; s.view = 'Todas'; this.startLoad(); this.sync(false); this.render(); } : null,
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
+      undoBtn: can.edit ? { onClick: () => this.undoLast(), disabled: !this.hist_().undo.length } : null, redoBtn: can.edit ? { onClick: () => this.redoLast(), disabled: !this.hist_().redo.length } : null,
       exportBtn: can.export && !['revisao', 'arquivo', 'historico'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
       selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha ficam na coluna do nome (D-59 item 47)
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },

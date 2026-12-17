@@ -135,3 +135,11 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-conta-seta svg { width: 14px; height: 14px; }
 #canis-main .page-header > :first-child { padding-right: 190px; }
 @media (max-width: 720px) { .canis-conta { top: 14px; right: 12px; } .canis-conta-txt, .canis-conta-seta { display: none; } #canis-main .page-header > :first-child { padding-right: 56px; } }
+
+/* Mescla (como no Laika): escolha da linha principal e do valor de cada campo */
+.canis-mescla th[scope="row"] { font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
+.canis-mescla-op { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.canis-mescla td.canis-mescla-on { background: var(--brand-bg); }
+
+/* Desfazer e refazer logo depois do título e da contagem (escolha do dono do produto, 17/12/2026) */
+.canis-desfazer { display: flex; gap: 6px; margin-left: 16px; align-self: center; }

@@ -108,7 +108,7 @@ O aviso mostra o candidato com link. Critérios em `src/lib/regras/regras.js` (D
 
 **RN-DUP-003 Não é duplicado.** O usuário pode marcar um par como "Não é duplicado". A decisão é gravada e o aviso não volta para esse par. Status: PROPOSTO (D-14).
 
-**RN-DUP-004 Mescla (R2).** Um Gestor mescla dois registros: escolhe o sobrevivente, escolhe o valor de cada campo, e todos os vínculos, participações, notas e histórico passam para o sobrevivente. O código do registro eliminado passa a redirecionar para o sobrevivente. A operação fica na auditoria. Status: PROPOSTO (D-14).
+**RN-DUP-004 Mescla (R2).** Um Gestor mescla dois registros: escolhe o sobrevivente, escolhe o valor de cada campo, e todos os vínculos, participações, notas e histórico passam para o sobrevivente. O código do registro eliminado passa a redirecionar para o sobrevivente. A operação fica na auditoria. Status: DECIDIDO em 17/12/2026 pelo dono do produto, igual ao Laika: "Comparar e mesclar" na tela Duplicados e no aviso de duplicado; o principal é o registro mais completo (no empate, o código menor) e pode ser trocado; o valor de cada campo é escolhido; os outros ficam Arquivados com motivo Duplicado e apontam para o principal; tudo num passo com Desfazer (D-59 item 58).
 
 ## Atualidade dos dados (ATU)
 

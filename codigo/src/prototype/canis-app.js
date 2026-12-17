@@ -41,7 +41,7 @@ export const TONE = { critico: 'crit', atencao: 'warn', info: 'info' };
 export const LEVEL_ICON = { critico: 'circleAlert', atencao: 'triangleAlert', info: 'info' };
 
 // ---------- ícones Lucide ----------
-const ICON_NAMES = { users: 'Users', userRound: 'UserRound', building: 'Building2', package: 'Package', calendar: 'CalendarDays', usersRound: 'UsersRound', review: 'ClipboardCheck', archive: 'Archive', settings: 'Settings', panelLeft: 'PanelLeft', search: 'Search', plus: 'Plus', x: 'X', chevronDown: 'ChevronDown', chevronRight: 'ChevronRight', chevronLeft: 'ChevronLeft', chevronUp: 'ChevronUp', chevronsLeft: 'ChevronsLeft', chevronsRight: 'ChevronsRight', arrowUp: 'ArrowUp', arrowDown: 'ArrowDown', arrowUpDown: 'ArrowUpDown', arrowLeft: 'ArrowLeft', maximize: 'Maximize2', minimize: 'Minimize2', more: 'Ellipsis', pencil: 'Pencil', eye: 'Eye', copy: 'Copy', check: 'Check', circleCheck: 'CircleCheck', circleAlert: 'CircleAlert', triangleAlert: 'TriangleAlert', info: 'Info', ban: 'Ban', inativo: 'CirclePause', reativar: 'CirclePlay', link: 'Link2', unlink: 'Link2Off', swap: 'ArrowRightLeft', download: 'Download', filter: 'ListFilter', columns: 'Columns3', rows: 'Rows3', grip: 'GripVertical', trash: 'Trash2', undo: 'Undo2', restore: 'ArchiveRestore', lock: 'Lock', key: 'KeyRound', fingerprint: 'Fingerprint', logout: 'LogOut', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', type: 'Type', languages: 'Languages', laptop: 'Laptop', notebook: 'NotebookPen', mail: 'Mail', phone: 'Phone', globe: 'Globe', clock: 'Clock', history: 'History', message: 'MessageSquare', award: 'Award', briefcase: 'Briefcase', power: 'Power', userPlus: 'UserPlus', external: 'ExternalLink', loader: 'LoaderCircle', enter: 'CornerDownLeft', calendarDay: 'Calendar', shield: 'ShieldCheck', handshake: 'Handshake', medal: 'Medal', userCheck: 'UserCheck', eyeOff: 'EyeOff', fileSheet: 'FileSpreadsheet', send: 'Send', layers: 'Layers', trophy: 'Trophy', circleDot: 'CircleDot', listChecks: 'ListChecks', rotate: 'RotateCcw', trendingUp: 'TrendingUp', ranking: 'ListOrdered', inbox: 'Inbox', circleSlash: 'CircleSlash' };
+const ICON_NAMES = { users: 'Users', userRound: 'UserRound', building: 'Building2', package: 'Package', calendar: 'CalendarDays', usersRound: 'UsersRound', review: 'ClipboardCheck', archive: 'Archive', settings: 'Settings', panelLeft: 'PanelLeft', search: 'Search', plus: 'Plus', x: 'X', chevronDown: 'ChevronDown', chevronRight: 'ChevronRight', chevronLeft: 'ChevronLeft', chevronUp: 'ChevronUp', chevronsLeft: 'ChevronsLeft', chevronsRight: 'ChevronsRight', arrowUp: 'ArrowUp', arrowDown: 'ArrowDown', arrowUpDown: 'ArrowUpDown', arrowLeft: 'ArrowLeft', maximize: 'Maximize2', minimize: 'Minimize2', more: 'Ellipsis', pencil: 'Pencil', eye: 'Eye', copy: 'Copy', check: 'Check', circleCheck: 'CircleCheck', circleAlert: 'CircleAlert', triangleAlert: 'TriangleAlert', info: 'Info', ban: 'Ban', inativo: 'CirclePause', reativar: 'CirclePlay', link: 'Link2', unlink: 'Link2Off', swap: 'ArrowRightLeft', download: 'Download', filter: 'ListFilter', columns: 'Columns3', rows: 'Rows3', grip: 'GripVertical', trash: 'Trash2', undo: 'Undo2', restore: 'ArchiveRestore', lock: 'Lock', key: 'KeyRound', fingerprint: 'Fingerprint', logout: 'LogOut', sun: 'Sun', moon: 'Moon', monitor: 'Monitor', type: 'Type', languages: 'Languages', laptop: 'Laptop', notebook: 'NotebookPen', mail: 'Mail', phone: 'Phone', globe: 'Globe', clock: 'Clock', history: 'History', message: 'MessageSquare', award: 'Award', briefcase: 'Briefcase', power: 'Power', userPlus: 'UserPlus', external: 'ExternalLink', loader: 'LoaderCircle', enter: 'CornerDownLeft', calendarDay: 'Calendar', shield: 'ShieldCheck', handshake: 'Handshake', medal: 'Medal', userCheck: 'UserCheck', eyeOff: 'EyeOff', fileSheet: 'FileSpreadsheet', send: 'Send', layers: 'Layers', trophy: 'Trophy', circleDot: 'CircleDot', listChecks: 'ListChecks', rotate: 'RotateCcw', trendingUp: 'TrendingUp', ranking: 'ListOrdered', inbox: 'Inbox', circleSlash: 'CircleSlash', merge: 'Merge', redo: 'Redo2' };
 const ALIAS = { Ellipsis: 'MoreHorizontal', CircleAlert: 'AlertCircle', TriangleAlert: 'AlertTriangle', LoaderCircle: 'Loader2', CircleCheck: 'CheckCircle2', Columns3: 'Columns', ListFilter: 'Filter' };
 export function buildIcons(size) {
   const src = window.lucide && (window.lucide.icons || window.lucide); const out = {};
@@ -138,12 +138,18 @@ export class App {
 
   // ---------- desfazer genérico: restaura só as entidades alteradas ----------
   index() { const out = {}; for (const [k, arr] of Object.entries(this.db)) if (Array.isArray(arr)) out[k] = new Map(arr.map(x => [x.id, JSON.stringify(x)])); return out; }
+  // Pilha de desfazer e refazer como no Laika (17/12/2026): até 300 passos, Ctrl+Z, Ctrl+Shift+Z ou Ctrl+Y, e botões no alto das listas
   mutate(fn) {
     const before = this.index(); fn(); const after = this.index(); const ch = [];
-    for (const k of Object.keys(after)) { const b = before[k] || new Map(), a = after[k]; for (const [id, j] of a) if (b.get(id) !== j) ch.push([k, id, b.get(id) ?? null]); for (const [id, j] of b) if (!a.has(id)) ch.push([k, id, j]); }
+    for (const k of Object.keys(after)) { const b = before[k] || new Map(), a = after[k]; for (const [id, j] of a) if (b.get(id) !== j) ch.push([k, id, b.get(id) ?? null, j]); for (const [id, j] of b) if (!a.has(id)) ch.push([k, id, j, null]); }
     this.save();
-    return () => { for (const [k, id, j] of ch) { const arr = this.db[k]; const i = arr.findIndex(x => x.id === id); if (j == null) { if (i >= 0) arr.splice(i, 1); } else { const o = JSON.parse(j); if (i >= 0) arr[i] = o; else arr.push(o); } } this.save(); };
+    const H = this.hist_(); const step = { ch }; if (ch.length) { H.undo.push(step); if (H.undo.length > 300) H.undo.shift(); H.redo = []; }
+    return () => { const i = H.undo.indexOf(step); if (i >= 0) H.undo.splice(i, 1); this.applySteps(ch, 2); H.redo.push(step); };
   }
+  hist_() { return this._h || (this._h = { undo: [], redo: [] }); }
+  applySteps(ch, col) { for (const c of ch) { const [k, id] = c, j = c[col]; const arr = this.db[k]; const i = arr.findIndex(x => x.id === id); if (j == null) { if (i >= 0) arr.splice(i, 1); } else { const o = JSON.parse(j); if (i >= 0) arr[i] = o; else arr.push(o); } } this.save(); this.render(); }
+  undoLast() { const H = this.hist_(), st_ = H.undo.pop(); if (!st_) { this.toast('Nada para desfazer.', { tone: 'info' }); return; } this.applySteps(st_.ch, 2); H.redo.push(st_); this.toast('Ação desfeita.', { tone: 'info' }); }
+  redoLast() { const H = this.hist_(), st_ = H.redo.pop(); if (!st_) { this.toast('Nada para refazer.', { tone: 'info' }); return; } this.applySteps(st_.ch, 3); H.undo.push(st_); this.toast('Ação refeita.', { tone: 'info' }); }
   toast(text, opt = {}) {
     const id = ++this.uid; const ms = opt.undo ? 8000 : (opt.ms || 5000);
     const t = { id, text, tone: opt.tone || 'success', action: opt.undo ? { label: 'Desfazer', run: () => { opt.undo(); this.toast(opt.undoText || 'Ação desfeita.', { tone: 'info' }); } } : opt.action || null };
@@ -160,7 +166,7 @@ export class App {
     // Duplicados calculados pelos critérios de RN-DUP-001 e RN-DUP-002; os pares marcados como Não é duplicado ficam de fora (RN-DUP-003)
     X.pares = C.dupPares(db.pessoas, db.empresas, pid => X.vinc.get(pid), new Set((db.naoDuplicados || []).map(d => d.id)), db.config.limites.similaridade || 0.6);
     X.grupos = C.dupGrupos(X.pares);
-    X.dup = new Map(); for (const pr of X.pares.values()) for (const [a, b] of [[pr.a, pr.b], [pr.b, pr.a]]) { if (!X.dup.has(a)) X.dup.set(a, []); X.dup.get(a).push(X.pes.get(b) || X.emp.get(b)); }
+    X.dup = new Map(); for (const pr of X.pares.values()) for (const [a, b] of [[pr.a, pr.b], [pr.b, pr.a]]) { if (!X.dup.has(a)) X.dup.set(a, []); for (const k of pr.ks) X.dup.get(a).push({ k, rec: X.pes.get(b) || X.emp.get(b) }); }
     const ctx = { lim: db.config.limites, emp: id => X.emp.get(id), vinc: pid => X.vinc.get(pid), contatos: id => X.cont.get(id) || 0, temCio: id => X.cio.has(id), pessoais: new Set(db.config.dominiosPessoais.map(d => d.dominio)), funcao: new Set(db.config.emailsFuncao), dups: id => X.dup.get(id) || [] };
     X.ctx = ctx; X.h = new Map();
     for (const p of db.pessoas) X.h.set(p.id, C.healthPessoa(p, ctx));
@@ -253,6 +259,7 @@ export class App {
   onKey(e) {
     const mod = e.ctrlKey || e.metaKey;
     if (mod && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.openPalette(); return; }
+    if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z' || e.key === 'y' || e.key === 'Y')) { const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); if (!typing && !this.ov.some(o => o.t === 'form' || o.t === 'dialog')) { e.preventDefault(); if ((e.key === 'z' || e.key === 'Z') && !e.shiftKey) this.undoLast(); else this.redoLast(); return; } }
     if (mod && e.key === 'Enter') { const top = this.ov[this.ov.length - 1]; if (top && (top.t === 'form' || top.t === 'dialog')) { e.preventDefault(); this.submit(top); } return; }
     if (e.altKey && !mod && this.r.sheet && !this.ov.length && !this.pop && !this.pal) { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.moveSheet(e.key === 'ArrowUp' ? -1 : 1); return; } if (e.key === 'Enter') { e.preventDefault(); this.confirmNext(); return; } }
     if (e.key === 'Escape') {
@@ -425,6 +432,16 @@ export class App {
     });
     this.toast(old ? this.pname(p) + ' agora está na ' + e.nome + '. O vínculo com a ' + oe.nome + ' foi encerrado em ' + C.fmtDate(fimAnterior || C.todayISO()) + '.' : this.pname(p) + ' foi vinculad' + (p.genero === 'Feminino' ? 'a' : 'o') + ' à ' + e.nome + '.', { undo });
   }
+  generoTrocar(pid, g) { // como no Laika: troca o gênero (e a saudação, quando segue o gênero) para o do nome
+    const p = this.X.pes.get(pid), de = p.genero;
+    const undo = this.mutate(() => { p.genero = g; if (/^Prezad[oa]$/.test(p.saudacao || '')) p.saudacao = g === 'Feminino' ? 'Prezada' : 'Prezado'; this.touch(p, true); this.log(pid, 'Trocou o gênero', '', 'Gênero', de, g); });
+    this.toast('Gênero de ' + this.pname(p) + ' trocado para ' + g + '.', { undo }); this.closePop();
+  }
+  relAjustar(pid, onde) { // relacionamento que a empresa não tem: tirar da pessoa ou acrescentar na empresa (como no Laika)
+    const p = this.X.pes.get(pid), v = this.X.vinc.get(pid), e = v && this.X.emp.get(v.empresaId); if (!e) return; const falta = C.relFaltando(p.relacionamento, e); if (!falta.length) return;
+    const undo = this.mutate(() => { if (onde === 'pessoa') { const de = p.relacionamento.join(', '); p.relacionamento = p.relacionamento.filter(r => !falta.includes(r)); this.touch(p, true); this.log(pid, 'Tirou relacionamento', '', 'Relacionamento', de, p.relacionamento.join(', ')); } else { const de = (e.relacionamento || []).join(', '); e.relacionamento = [...(e.relacionamento || []), ...falta]; this.touch(e, true); this.log(e.id, 'Acrescentou relacionamento', 'Pedido pela pessoa ' + this.pname(p), 'Relacionamento', de, e.relacionamento.join(', ')); } });
+    this.toast(onde === 'pessoa' ? falta.join(', ') + ' saiu de ' + this.pname(p) + '.' : falta.join(', ') + ' entrou na ' + e.nome + '.', { undo }); this.closePop();
+  }
   generoCerto(pid) { // RN-PES-011: quem revisa marca que está certo, e o aviso não volta para esta pessoa
     const p = this.X.pes.get(pid);
     const undo = this.mutate(() => { p.generoConferido = true; this.log(pid, 'Confirmou o gênero', 'Gênero ' + p.genero + ' conferido; o aviso de gênero diferente do nome não volta'); });
@@ -434,9 +451,6 @@ export class App {
     const p = this.X.pes.get(pid);
     const undo = this.mutate(() => { p.afiliacao = 'sem'; this.touch(p, true); this.log(pid, 'Marcou Sem empresa', '', 'Afiliação', 'Pendente', 'Sem empresa'); });
     this.toast(this.pname(p) + ' foi marcad' + (p.genero === 'Feminino' ? 'a' : 'o') + ' como Sem empresa.', { undo }); this.closePop();
-  }
-  verDup(code) { // Revisão → Duplicados: a tela abre só com o grupo do registro, num chip que se tira para ver todos
-    this.dupUi = { ent: code.startsWith('PES-') ? 'pessoas' : 'empresas', motivos: [], alvo: code, page: 1 }; this.go('duplicados');
   }
   naoDup(pid, chaves) { // RN-DUP-003: o par fica gravado e o aviso não volta. Sem chaves, todos os pares do registro
     const pr = chaves || [...this.X.pares.keys()].filter(k => k.split('|').includes(pid)); if (!pr.length) return;
@@ -452,8 +466,9 @@ export class App {
   // Ação direta de um problema de saúde (7.8)
   probAction(key, code, prob) {
     const mod = MOD_OF(code), p = this.rec(code), name = this.title(code);
-    const L = { comparar: ['Ver em Duplicados', 'copy', () => this.verDup(code)], confirmar: ['Verificar tudo', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code)], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar pessoa', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }[key];
-    if (!L) return null; if (key !== 'abrirDup' && key !== 'comparar' && !this.can.edit) return null;
+    const sx = mod === 'pessoas' && C.sexoDoNome(p.nome), gAlvo = sx ? (sx.sexo === 'F' ? 'Feminino' : 'Masculino') : '';
+    const L0 = { mesclar: ['Comparar e mesclar', 'merge', () => this.dialog('mesclar', { ids: [code, ...(prob.outros || [])] })], generoTrocar: gAlvo && ['Trocar para ' + gAlvo, 'swap', () => this.generoTrocar(code, gAlvo)], relTirar: ['Tirar da pessoa', 'x', () => this.relAjustar(code, 'pessoa')], relAcrescentar: ['Acrescentar na empresa', 'building', () => this.relAjustar(code, 'empresa')], confirmar: ['Verificar tudo', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code, (prob.outros || []).map(o => C.parKey(code, o)).filter(k => this.X.pares.has(k)))], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar pessoa', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }, L = L0[key];
+    if (!L) return null; if (key !== 'abrirDup' && !this.can.edit) return null;
     return { label: L[0], icon: this.Is[L[1]], style: st.btn('outline', 'xs'), onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); this.pop = null; L[2](); }, title: L[0] + ': ' + name };
   }
   // Grin (D-59, versão 0.8.6): indicador de saúde do Grin (.health e .health-list); nível do Canis → tom do Grin

@@ -157,6 +157,10 @@ export function CanisView({ v }: { v: any }) {
                           <span aria-live="polite" className="text-secondary" style={{"fontVariantNumeric": "tabular-nums"}}>
                             {txt(v.L?.count)}
                           </span>
+                          {v.L?.undoBtn ? <div className="canis-desfazer" role="group" aria-label="Desfazer e refazer">
+                          {v.L?.undoBtn ? <button type="button" className="btn icon" aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)" onClick={v.L?.undoBtn?.onClick} disabled={v.L?.undoBtn?.disabled}>{txt(v.Is?.undo)}</button> : null}
+                          {v.L?.redoBtn ? <button type="button" className="btn icon" aria-label="Refazer (Ctrl+Shift+Z)" title="Refazer (Ctrl+Shift+Z)" onClick={v.L?.redoBtn?.onClick} disabled={v.L?.redoBtn?.disabled}>{txt(v.Is?.redo)}</button> : null}
+                        </div> : null}
                           {" "}
                         </div>
                         {" "}
@@ -658,7 +662,8 @@ export function CanisView({ v }: { v: any }) {
                           ))}
                           <span className="text-secondary" style={{"fontSize": "var(--text-sm)"}}>{txt(g?.sub)}</span>
                           <span style={{"flex": "1"}} />
-                          {g?.naoDup ? <button type="button" className="btn" onClick={g?.naoDup}>{txt(v.Is?.check)}<span>{"Não são duplicados"}</span></button> : null}
+                          {g?.naoDup ? <button type="button" className="btn" onClick={g?.naoDup}>{"Não são duplicados"}</button> : null}
+                          {g?.mesclar ? <button type="button" className="btn primary" onClick={g?.mesclar}>{txt(v.Is?.merge)}<span>{"Comparar e mesclar"}</span></button> : null}
                         </header>
                         <div className="canis-dcard-b">
                           <table className="table compact">
@@ -1382,12 +1387,16 @@ export function CanisView({ v }: { v: any }) {
                                         </>
                                       ) : null}
                                       {" "}
-                                      {fd?.isTableField ? (
-                                        <div className="table-wrap">
+                                      {fd?.isMergeField ? (
+                                        <div className="table-wrap canis-mescla">
                                           <table className="table compact">
-                                            <thead><tr><th><span className="sr-only">{"Abrir"}</span></th>{arr(fd?.cols).map((c, i: number) => <th key={i} scope="col">{txt(c)}</th>)}</tr></thead>
+                                            <thead><tr><th scope="col">{"Campo"}</th>{arr(fd?.heads).map((h: any) => (
+                                              <th key={h?.code} scope="col"><label className="canis-mescla-op"><input type="radio" name={fd?.id + "-principal"} checked={!!h?.on} onChange={h?.pick} /><span>{txt(h?.label)}</span>{h?.on ? <span className="badge success">{"principal"}</span> : null}</label><div className="text-secondary" style={{"fontWeight": 400}}>{txt(h?.sub)}</div></th>
+                                            ))}</tr></thead>
                                             <tbody>{arr(fd?.rows).map((r: any) => (
-                                              <tr key={r?.code}><td><button type="button" className="link" title={r?.title} onClick={r?.open}>{"Abrir"}</button></td>{arr(r?.cells).map((c: any, i: number) => <td key={i} className={c?.cls} title={c?.text}>{txt(c?.text)}</td>)}</tr>
+                                              <tr key={r?.key}><th scope="row">{txt(r?.label)}</th>{r?.same ? <td colSpan={arr(fd?.heads).length} className={r?.empty ? "text-secondary" : undefined}>{r?.empty ? <em>{"vazio em todas"}</em> : txt(r?.same)}</td> : arr(r?.cells).map((c: any, i: number) => (
+                                                <td key={i} className={c?.on ? "canis-mescla-on" : undefined}><label className="canis-mescla-op"><input type="radio" name={fd?.id + "-" + r?.key} checked={!!c?.on} onChange={c?.pick} />{c?.empty ? <em className="text-secondary">{"vazio"}</em> : <span>{txt(c?.text)}</span>}</label></td>
+                                              ))}</tr>
                                             ))}</tbody>
                                           </table>
                                         </div>

@@ -183,6 +183,68 @@ export function install(App, K) {
     this.toast(F.pids.length === 1 ? this.title(F.pids[0]) + ' entrou na comunidade ' + c.nome + '.' : n + (n === 1 ? ' pessoa adicionada' : ' pessoas adicionadas') + ' à ' + c.nome + '.' + (skip ? ' ' + skip + (skip === 1 ? ' já era membro e foi ignorada.' : ' já eram membros e foram ignoradas.') : ''));
   };
 
+  // Comparar e mesclar (como no Laika; RN-DUP-004 decidido pelo dono do produto em 17/12/2026). Os registros ficam lado a lado;
+  // o principal fica com o valor escolhido de cada campo; os outros são arquivados com o motivo Duplicado e apontam para o principal.
+  // Vínculos, participações, comunidades, prêmios, notas e histórico passam para o principal; empresas levam pessoas, dados financeiros,
+  // soluções e eventos. Tudo num passo só, com Desfazer.
+  const MESCLA_P = [['nome', 'Nome'], ['sobrenome', 'Sobrenome'], ['genero', 'Gênero'], ['saudacao', 'Saudação'], ['email', 'E-mail'], ['celular', 'Celular', 'tel'], ['telefone', 'Telefone', 'tel'], ['linkedin', 'LinkedIn'], ['idioma', 'Idioma'], ['alcance', 'Alcance'], ['relacionamento', 'Relacionamento', 'lista'], ['resumo', 'Resumo']];
+  const MESCLA_E = [['nome', 'Nome comercial'], ['razao', 'Razão social'], ['pais', 'País'], ['ident', 'Identificação', 'ident'], ['categoria', 'Categoria'], ['porte', 'Porte'], ['relacionamento', 'Relacionamento', 'lista'], ['site', 'Site'], ['dominios', 'Domínios de e-mail', 'lista'], ['telefone', 'Telefone', 'tel'], ['linkedin', 'LinkedIn'], ['cep', 'CEP'], ['logradouro', 'Logradouro'], ['numero', 'Número'], ['complemento', 'Complemento'], ['bairro', 'Bairro'], ['cidade', 'Cidade'], ['uf', 'UF'], ['descricao', 'Descrição'], ['resumo', 'Resumo']];
+  const mVal = (A, r, k, t) => { const v = r[k]; if (t === 'lista') return (v || []).join(', '); if (t === 'tel') return v ? C.fmtPhone(v) : ''; if (t === 'ident') return r.identND ? 'Não disponível' : r.ident ? C.identLabel(r) : ''; if (k === 'porte') return v ? v + (r.porteAno ? ' (' + r.porteAno + ')' : '') : ''; return v == null ? '' : String(v); };
+  const mPadrao = (A, F) => { const regs = F.ids.map(id => A.rec(id)), pr = A.rec(F.principal), esc = {};
+    for (const [k, , t] of F.campos) { const v0 = mVal(A, pr, k, t).trim(); esc[k] = v0 ? pr.id : (regs.find(r => mVal(A, r, k, t).trim()) || pr).id; }
+    if (F.pes) { const comEmp = id => !!A.X.vinc.get(id); esc.$emp = comEmp(pr.id) ? pr.id : (F.ids.find(comEmp) || pr.id); }
+    F.v.esc = esc; };
+  P.init_mesclar = function ({ ids }) {
+    const regs = [...new Set(ids)].map(id => this.rec(id)).filter(r => r && r.status !== 'Arquivado');
+    if (regs.length < 2) { this.toast('A mescla precisa de pelo menos dois registros não arquivados.', { tone: 'atencao' }); return null; }
+    if (regs.length > 8) { this.toast('A mescla aceita no máximo 8 registros por vez.', { tone: 'atencao' }); return null; }
+    const pes = MOD_OF(regs[0].id) === 'pessoas', campos = pes ? MESCLA_P : MESCLA_E;
+    const cheios = r => campos.filter(([k, , t]) => mVal(this, r, k, t).trim()).length;
+    const principal = regs.slice().sort((a, b) => cheios(b) - cheios(a) || a.id.localeCompare(b.id))[0].id; // o mais completo; no empate, o código menor
+    const F = this.newF('mesclar', { esc: {} }, { ids: regs.map(r => r.id).sort(), pes, campos, principal }); mPadrao(this, F); return F;
+  };
+  P.view_mesclar = function (F) {
+    const A = this, X = this.X, regs = F.ids.map(id => this.rec(id)), n = regs.length;
+    const pick = (k, id) => () => { F.v.esc[k] = id; F.dirty = true; this.render(); };
+    const heads = regs.map(r => ({ code: r.id, label: this.title(r.id), sub: r.id + (F.pes ? '' : ' · ' + C.countText(X.cont.get(r.id) || 0, 'pessoa', 'pessoas')), on: F.principal === r.id, pick: () => { F.principal = r.id; mPadrao(A, F); F.dirty = true; this.render(); } }));
+    const linha = (key, label, vals) => { const t = vals.map(v => v.trim()), same = t.every(v => C.norm(v) === C.norm(t[0])); return same ? { key, label, same: t[0] || ' ', empty: !t[0] } : { key, label, cells: regs.map((r, i) => ({ text: vals[i], empty: !t[i], on: F.v.esc[key] === r.id, pick: pick(key, r.id) })) }; };
+    const rows = [];
+    if (F.pes) rows.push(linha('$emp', 'Empresa', regs.map(r => { const v = X.vinc.get(r.id), e = v && X.emp.get(v.empresaId); return e ? e.nome + (v.cargo ? ' · ' + v.cargo : '') : r.afiliacao === 'sem' ? 'Sem empresa' : ''; })));
+    for (const [k, l, t] of F.campos) rows.push(linha(k, l, regs.map(r => mVal(this, r, k, t))));
+    return { title: 'Mesclar ' + n + ' registros', sub: 'O registro principal fica com os valores escolhidos. Os outros são arquivados com o motivo Duplicado e apontam para ele. ' + (F.pes ? 'Vínculos, eventos, comunidades, prêmios, notas e histórico passam para o principal.' : 'Pessoas, dados financeiros, soluções, eventos, prêmios, notas e histórico passam para a empresa principal.') + ' Pode ser desfeito.', width: Math.min(1180, 300 + 250 * n),
+      sections: [{ fields: [{ key: 'mescla', kind: 'merge', w: 'full', heads, rows }] }], primary: 'Mesclar ' + n + ' registros' };
+  };
+  P.val_mesclar = function () { return { errs: {}, warns: {} }; };
+  P.save_mesclar = function (F, o) {
+    const db = this.db, X = this.X, pr = this.rec(F.principal), outros = F.ids.filter(id => id !== pr.id), agora = C.nowISO(), hoje = C.todayISO(); let nPes = 0;
+    const undo = this.mutate(() => {
+      for (const [k, l, t] of F.campos) { const de = this.rec(F.v.esc[k]); if (!de || de.id === pr.id) continue; const antes = mVal(this, pr, k, t), depois = mVal(this, de, k, t); if (C.norm(antes) === C.norm(depois)) continue;
+        if (t === 'ident') { pr.ident = de.ident; pr.idTipo = de.idTipo; pr.identND = de.identND; } else if (k === 'porte') { pr.porte = de.porte; pr.porteAno = de.porteAno; } else pr[k] = Array.isArray(de[k]) ? de[k].slice() : de[k];
+        this.log(pr.id, 'Mesclou registros', 'Valor de ' + de.id, l, antes, depois); }
+      if (F.pes) {
+        const escEmp = F.v.esc.$emp; const vAtual = id => db.vinculos.find(v => v.pessoaId === id && !v.fim);
+        for (const id of outros) { if (pr.email && this.rec(id).email && C.norm(this.rec(id).email) !== C.norm(pr.email)) { pr.emailsAnteriores = [...(pr.emailsAnteriores || []), { email: this.rec(id).email, ate: hoje }]; } }
+        if (escEmp !== pr.id) { const vp = vAtual(pr.id); if (vp) vp.fim = hoje; const vo = vAtual(escEmp); if (vo) { vo.pessoaId = pr.id; pr.afiliacao = 'empresa'; } }
+        for (const v of db.vinculos) if (outros.includes(v.pessoaId)) { if (!v.fim) v.fim = hoje; v.pessoaId = pr.id; }
+        for (const x of db.participacoes) if (outros.includes(x.pessoaId)) x.pessoaId = pr.id;
+        for (const m of db.membros) if (outros.includes(m.pessoaId)) m.pessoaId = pr.id;
+      } else {
+        for (const v of db.vinculos) if (outros.includes(v.empresaId)) { if (!v.fim) nPes++; v.empresaId = pr.id; }
+        for (const f of db.financeiro) if (outros.includes(f.empresaId)) f.empresaId = pr.id;
+        for (const x of db.solucoes) if (outros.includes(x.empresaId)) x.empresaId = pr.id;
+        for (const x of db.empresasEvento) if (outros.includes(x.empresaId)) x.empresaId = pr.id;
+        for (const x of db.participacoes) if (outros.includes(x.empresaNaData)) x.empresaNaData = pr.id;
+      }
+      for (const x of db.premios) for (const z of x.premiados) if (outros.includes(z.id)) z.id = pr.id;
+      for (const x of db.notas) if (outros.includes(x.alvo)) x.alvo = pr.id;
+      for (const h of db.historico) if (outros.includes(h.alvo)) { h.detalhe = (h.detalhe ? h.detalhe + ' · ' : '') + 'em ' + h.alvo; h.alvo = pr.id; }
+      for (const id of outros) { const r = this.rec(id); r.statusAnterior = r.status; r.status = 'Arquivado'; r.statusMotivo = 'Duplicado'; r.mescladoEm = pr.id; r.arquivadoEm = agora; r.arquivadoPor = this.user; this.log(id, 'Mesclado', 'Mesclado em ' + this.title(pr.id) + ' (' + pr.id + ')', 'Status', 'Ativo', 'Arquivado'); }
+      this.touch(pr); this.log(pr.id, 'Mesclou registros', outros.map(id => this.title(id) + ' (' + id + ')').join(', ') + ' mesclad' + (outros.length > 1 ? 'os' : 'o') + ' neste registro');
+    });
+    this.removeOv(o);
+    this.toast(F.ids.length + ' registros mesclados em ' + this.title(pr.id) + (nPes ? '. ' + C.countText(nPes, 'pessoa passou', 'pessoas passaram') + ' para esta empresa' : '') + '.', { undo, action: { label: 'Abrir', run: () => this.open(pr.id, { peek: this.ov.length > 0 }) } });
+  };
+
   // A partir da ficha da edição e da comunidade (17/12/2026): escolher a pessoa; o resto é o mesmo de Adicionar a uma edição/comunidade
   const pessoaCombo = (A, F) => ({ key: 'pessoa', label: 'Pessoa', req: true, kind: 'combo', qKey: 'pessoaQ', w: 'lg', autofocus: true, items: () => A.peopleItems(F.v.pessoaQ, []), selHint: pid => { const p = A.X.pes.get(pid), vv = A.X.vinc.get(pid); return p ? p.email + ' · ' + (vv ? A.X.emp.get(vv.empresaId).nome : p.afiliacao === 'sem' ? 'Sem empresa' : 'Pendente') : ''; }, placeholder: 'Buscar pessoa por nome, e-mail ou código' });
   P.init_participanteAdd = function ({ edicao }) { return this.newF('participanteAdd', { pessoa: null, pessoaQ: '', edicao, papel: 'Participante', presenca: 'Convidado' }, { pids: [] }); };

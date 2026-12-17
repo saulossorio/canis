@@ -73,7 +73,8 @@ export function install(App, K) {
     const tabs = [['dados', 'Dados'], ['vinculos', 'Vínculos', vincs.length], ['eventos', 'Eventos', parts_.length], ['comunidades', 'Comunidades', mems.filter(m => !m.ate).length], ['notas', 'Notas', nNotes], can.history && ['historico', 'Histórico']].filter(Boolean);
     const cur = tabs.some(t => t[0] === tab) ? tab : 'dados';
     const banners = [];
-    if (arch) banners.push(this.bn('atencao', 'Registro arquivado em ' + C.fmtDateTime(p.arquivadoEm) + ' por ' + p.arquivadoPor + '.', 'Motivo: ' + p.statusMotivo + '. Arquivados não aparecem em buscas e listas.', [can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(p.id) }]));
+    if (arch && p.mescladoEm) banners.push(this.bn('atencao', 'Registro mesclado em ' + this.title(p.mescladoEm) + ' em ' + C.fmtDateTime(p.arquivadoEm) + ' por ' + p.arquivadoPor + '.', 'Os vínculos, eventos, notas e o histórico passaram para o registro principal. Restaurar não desfaz a mescla.', [{ label: 'Abrir ' + this.title(p.mescladoEm), icon: 'eye', onClick: () => this.open(p.mescladoEm) }, can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(p.id) }]));
+    else if (arch) banners.push(this.bn('atencao', 'Registro arquivado em ' + C.fmtDateTime(p.arquivadoEm) + ' por ' + p.arquivadoPor + '.', 'Motivo: ' + p.statusMotivo + '. Arquivados não aparecem em buscas e listas.', [can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(p.id) }]));
     if (p.status === 'Inativo') banners.push(this.bn('neutral', 'Pessoa inativa.', 'Motivo: ' + p.statusMotivo + '.', [ed && { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([p.id], 'Ativo') }]));
     if (p.naoContatar) banners.push(this.bn('critico', 'Não contatar desde ' + C.fmtDate(p.naoContatar.data) + '.', 'Origem: ' + p.naoContatar.origem + '. Motivo: ' + p.naoContatar.motivo + '. Fica fora de exportações e ações em lote.'));
     if (e && (e.status === 'Arquivado' || e.status === 'Inativo')) banners.push(this.bn('atencao', 'A empresa do vínculo, ' + e.nome + ', está ' + (e.status === 'Arquivado' ? 'arquivada.' : 'inativa.'), 'O vínculo foi mantido. Atualize se a pessoa mudou de empresa.', [ed && { label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: p.id }) }, ed && { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: p.id }) }]));
@@ -126,7 +127,8 @@ export function install(App, K) {
     const tabs = [['dados', 'Dados'], ['pessoas', 'Pessoas', atuais.length], ['financeiro', 'Dados financeiros', fins.length], ['solucoes', 'Soluções', sols.length], ['eventos', 'Eventos'], ['notas', 'Notas', db.notas.filter(n => n.alvo === e.id).length], can.history && ['historico', 'Histórico']].filter(Boolean);
     const cur = tabs.some(t => t[0] === tab) ? tab : 'dados';
     const banners = [];
-    if (arch) banners.push(this.bn('atencao', 'Empresa arquivada em ' + C.fmtDateTime(e.arquivadoEm) + ' por ' + e.arquivadoPor + '.', 'Motivo: ' + e.statusMotivo + '. As pessoas vinculadas mantêm o vínculo e mostram o aviso Empresa arquivada.', [can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(e.id) }]));
+    if (arch && e.mescladoEm) banners.push(this.bn('atencao', 'Empresa mesclada em ' + this.title(e.mescladoEm) + ' em ' + C.fmtDateTime(e.arquivadoEm) + ' por ' + e.arquivadoPor + '.', 'Os vínculos, eventos, notas e o histórico passaram para o registro principal. Restaurar não desfaz a mescla.', [{ label: 'Abrir ' + this.title(e.mescladoEm), icon: 'eye', onClick: () => this.open(e.mescladoEm) }, can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(e.id) }]));
+    else if (arch) banners.push(this.bn('atencao', 'Empresa arquivada em ' + C.fmtDateTime(e.arquivadoEm) + ' por ' + e.arquivadoPor + '.', 'Motivo: ' + e.statusMotivo + '. As pessoas vinculadas mantêm o vínculo e mostram o aviso Empresa arquivada.', [can.restore && { label: 'Restaurar', icon: 'restore', onClick: () => this.restaurar(e.id) }]));
     if (e.status === 'Inativo') banners.push(this.bn('neutral', 'Empresa inativa.', 'Motivo: ' + e.statusMotivo + '.', [ed && { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([e.id], 'Ativo') }]));
     const hd = { title: e.nome, sub: e.razao || '', avatar: initials(e.nome), square: true, code: e.id, badges: [this.statusBadge(e, true), ...this.relBadges(e.relacionamento), ...this.selos(e.id)].filter(Boolean), health: this.healthVM(e.id, { big: true }),
       line: [{ text: [e.pais, C.identLabel(e)].filter(Boolean).join(' · '), isLink: false }],
@@ -326,6 +328,7 @@ export function install(App, K) {
       return { key: g.ids.join(','), sub: regs.length + ' registros',
         badges: [...g.motivos].sort((a, b) => (b[1] === 'critico') - (a[1] === 'critico')).map(([m, n]) => ({ cls: 'badge ' + tom(n), icon: icn(n), label: m })),
         naoDup: this.can.edit ? () => this.naoDup(null, g.pares) : null,
+        mesclar: this.can.edit ? () => this.dialog('mesclar', { ids: g.ids }) : null,
         cols: cols.map(([l]) => l),
         rows: regs.map(r => ({ code: r.id, title: 'Abrir registro', open: () => this.open(r.id), cells: cols.map(([, f], i) => ({ text: v(f(r)), cls: dif[i] ? 'cell-diff' : undefined })) })) };
     };
@@ -336,8 +339,8 @@ export function install(App, K) {
       tipos: doEnt.length ? (() => { const items = () => ['critico', 'atencao'].flatMap(lv => { const ms = [...motivos].filter(([, x]) => x.nivel === lv).sort((a, b) => b[1].n - a[1].n); return ms.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ms.map(([m, x]) => ({ label: m, hint: C.fmtInt(x.n), checked: U.motivos.includes(m), keep: true, onClick: () => { const j = U.motivos.indexOf(m); if (j >= 0) U.motivos.splice(j, 1); else U.motivos.push(m); U.page = 1; this.pop.items = items(); this.render(); } }))] : []; });
         return { label: 'Tipos de duplicado', n: U.motivos.length ? String(U.motivos.length) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
       chips: [...(U.alvo ? [{ label: 'Grupo de ' + this.title(U.alvo), removeLabel: 'Mostrar todos os grupos', onRemove: set({ alvo: null, page: 1 }) }] : []), ...U.motivos.map(m => ({ label: m, removeLabel: 'Remover filtro ' + m, onRemove: set({ motivos: U.motivos.filter(x => x !== m), page: 1 }) }))],
-      intro: 'Registros que parecem a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', pelos critérios de duplicidade, lado a lado e com as diferenças marcadas. Quando não são a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', “Não são duplicados” tira o aviso de vez.',
-      groups: lista.map(grupo), empty: !lista.length, emptyText: 'Nenhum possível duplicado entre ' + (U.ent === 'pessoas' ? 'pessoas' : 'empresas') + '.',
+      intro: 'Nada é mesclado sozinho. Os registros ficam lado a lado, com a escolha do valor de cada campo. Registros que não são a mesma pessoa ou empresa ficam marcados com “Não são duplicados”.' + (U.ent === 'empresas' ? ' Ao mesclar empresas, as pessoas e os dados financeiros delas passam para a empresa que fica.' : ''),
+      groups: lista.map(grupo), empty: !lista.length, emptyText: 'Nenhum duplicado encontrado.',
       pager: pages > 1 ? { range: 'Grupos ' + C.fmtInt((U.page - 1) * porPag + 1) + '–' + C.fmtInt((U.page - 1) * porPag + lista.length) + ' de ' + C.fmtInt(gs.length), page: 'Página ' + U.page + ' de ' + pages, prev: set({ page: U.page - 1 }), prevDisabled: U.page <= 1, next: set({ page: U.page + 1 }), nextDisabled: U.page >= pages } : null };
   };
   P.sideVM = function () {

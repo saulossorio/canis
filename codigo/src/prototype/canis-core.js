@@ -165,12 +165,19 @@ export const PROB = {
   empStatus: { label: 'Empresa do vínculo arquivada ou inativa', level: 'atencao', actions: ['trocar', 'desvincular'] },
   dominio: { label: 'Domínio do e-mail diferente da empresa', level: 'atencao', actions: ['editar'] },
   funcao: { label: 'E-mail de função', level: 'atencao', actions: ['editar'] },
-  generoNome: { label: 'Gênero diferente do nome', level: 'atencao', actions: ['editar', 'generoCerto'] },
+  generoNome: { label: 'Gênero diferente do nome', level: 'atencao', actions: ['generoTrocar', 'generoCerto'] },
   caixa: { label: 'Nome em maiúsculas', level: 'info', actions: ['editar'] },
-  relEmp: { label: 'Relacionamento que a empresa não tem', level: 'critico', actions: ['editar'] },
-  dup: { label: 'Possível duplicado não resolvido', level: 'atencao', actions: ['comparar', 'naoDup'] },
-  identND: { label: 'Identificação não disponível', level: 'atencao', actions: ['editar'] },
-  semIdent: { label: 'Sem identificação', level: 'atencao', actions: ['editar'] },
+  relEmp: { label: 'Relacionamento que a empresa não tem', level: 'critico', actions: ['relTirar', 'relAcrescentar'] },
+  // Duplicados como no Laika (17/12/2026): um problema por motivo, com o nível do motivo; Comparar e mesclar e Não é duplicado
+  dup_email: { label: 'Duplicado: mesmo e-mail', level: 'critico', actions: ['mesclar', 'naoDup'] },
+  dup_ident: { label: 'Duplicado: mesma identificação', level: 'critico', actions: ['mesclar', 'naoDup'] },
+  dup_linkedin: { label: 'Possível duplicado: mesmo LinkedIn', level: 'atencao', actions: ['mesclar', 'naoDup'] },
+  dup_site: { label: 'Possível duplicado: mesmo site', level: 'atencao', actions: ['mesclar', 'naoDup'] },
+  dup_celular: { label: 'Possível duplicado: mesmo celular', level: 'atencao', actions: ['mesclar', 'naoDup'] },
+  dup_nome: { label: 'Possível duplicado: mesmo nome na mesma empresa', level: 'atencao', actions: ['mesclar', 'naoDup'] },
+  dup_empresa: { label: 'Possível duplicado: nome semelhante', level: 'atencao', actions: ['mesclar', 'naoDup'] },
+  // Identificação "Não disponível" com motivo substitui o aviso, como no Laika (17/12/2026)
+  semIdent: { label: 'Empresa sem identificação', level: 'atencao', actions: ['editar'] },
   categoria: { label: 'Categoria a revisar', level: 'atencao', actions: ['editar'] },
   sem: { label: 'Sem empresa', level: 'info', actions: ['vincular'] },
   pessoal: { label: 'E-mail pessoal autorizado', level: 'info', actions: [] },
@@ -181,8 +188,8 @@ export const PROB = {
   finAno: { label: 'Ano inválido', level: 'critico', actions: ['editarFin'] },
   finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
-export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup', 'sem', 'pessoal', 'naoContatar'];
-export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup', 'identND', 'semIdent', 'categoria', 'semCio', 'semContatos'];
+export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup_email', 'dup_celular', 'dup_linkedin', 'dup_nome', 'sem', 'pessoal', 'naoContatar'];
+export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup_ident', 'dup_site', 'dup_linkedin', 'dup_empresa', 'semIdent', 'categoria', 'semCio', 'semContatos'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Observação', rank: 1 } };
 function summarize(pr) {
@@ -198,7 +205,7 @@ function verifProblems(rec, lim, pr) {
 }
 /* RN-PES-012: relacionamentos da pessoa que a empresa do vínculo atual não tem. Sem acentos nem maiúsculas */
 // Regras compartilhadas com o Laika (src/lib/regras/regras.js), ligadas por canis-client
-let R = null; export const setRegras = r => { R = r; };
+let R = null; export const setRegras = r => { R = r; }; export const sexoDoNome = n => R ? R.sexoDoNome(n) : null;
 /* RN-PES-011: gênero oposto ao sexo de 95% ou mais das pessoas com o mesmo primeiro nome no Censo 2010. Gênero marcado como certo não avisa */
 export function generoDiferente(p) {
   if (!R || p.generoConferido) return null; const gen = R.sexoDoGenero(p.genero); if (!gen) return null;
@@ -208,6 +215,11 @@ export function generoDiferente(p) {
 /* Nota do Laika: nome válido escrito todo em maiúsculas */
 export const emMaiusculas = v => !!v && v === v.toLocaleUpperCase('pt-BR') && /\p{L}{2}/u.test(v);
 export function relFaltando(rels, e) { const tem = new Set((e.relacionamento || []).map(norm)); return (rels || []).filter(r => !tem.has(norm(r))); }
+// Um problema por motivo de duplicidade (como no Laika): "Mesmo e-mail que Fulano." com os outros registros do motivo
+function dupProblems(list, nome, pr) {
+  const por = new Map(); for (const d of list) { if (!por.has(d.k)) por.set(d.k, []); por.get(d.k).push(d.rec); }
+  for (const [k, regs] of por) pr.push(mk('dup_' + k, DUP_MOTIVOS[k][0] + ' que ' + regs.map(nome).join(', ') + '.', { outros: regs.map(r => r.id) }));
+}
 export function healthPessoa(p, X) {
   const pr = []; verifProblems(p, X.lim, pr);
   if (p.afiliacao === 'pendente') pr.push(mk('pendente', 'A pessoa não tem empresa nem a marcação Sem empresa.'));
@@ -223,7 +235,7 @@ export function healthPessoa(p, X) {
   const autorizado = pessoal && (!!p.emailPessoal || !!(e && (e.dominiosAutorizados || []).some(d => d.dominio === dom)));
   if (e && dom && !autorizado && (e.dominios || []).length && !(e.dominios || []).includes(dom)) pr.push(mk('dominio', 'A ' + e.nome + ' usa ' + e.dominios.join(', ') + '.'));
   if (X.funcao.has(local)) pr.push(mk('funcao', local + '@ é um endereço de função.'));
-  const dups = X.dups(p.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome + ' ' + d.sobrenome).join(', '), { outros: dups.map(d => d.id) }));
+  dupProblems(X.dups(p.id), d => d.nome + ' ' + d.sobrenome, pr);
   if (p.afiliacao === 'sem') pr.push(mk('sem'));
   if (autorizado) pr.push(mk('pessoal', p.emailPessoal ? 'Autorizado por ' + p.emailPessoal.por + ' em ' + fmtDate(p.emailPessoal.em) + '.' : 'Domínio aceito pela empresa.'));
   if (p.naoContatar) pr.push(mk('naoContatar', 'Desde ' + fmtDate(p.naoContatar.data) + '.'));
@@ -238,9 +250,8 @@ export function healthFin(f, e, moedaDoPais) {
 export function healthEmpresa(e, X) {
   const pr = []; verifProblems(e, X.lim, pr);
   if (identInvalid(e)) pr.push(mk('legado', 'Identificação ' + identLabel(e) + ' não passa na validação.'));
-  if (e.identND) pr.push(mk('identND', 'Motivo: ' + e.identND));
-  else if (!e.ident) pr.push(mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.')); // RN-EMP-001, 21/10/2026
-  const dups = X.dups(e.id); if (dups.length) pr.push(mk('dup', dups.map(d => d.nome).join(', '), { outros: dups.map(d => d.id) }));
+  if (!e.ident && !e.identND) pr.push({ ...mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.'), label: e.pais === 'Brasil' ? 'Empresa sem CNPJ' : 'Empresa sem identificação' }); // RN-EMP-001, 21/10/2026
+  dupProblems(X.dups(e.id), d => d.nome, pr);
   if (emMaiusculas(e.nome)) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + e.nome + '.'));
   if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
@@ -265,7 +276,7 @@ export const parKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
    Devolve Map parKey → { a, b, motivos: Map(motivo → nível) } */
 export function dupPares(pessoas, empresas, vincDe, naoDup, limite = 0.6) {
   const pares = new Map();
-  const add = (a, b, k) => { if (a === b) return; const key = parKey(a, b); if (naoDup.has(key)) return; if (!pares.has(key)) pares.set(key, { a: a < b ? a : b, b: a < b ? b : a, motivos: new Map() }); const [m, n] = DUP_MOTIVOS[k]; pares.get(key).motivos.set(m, n); };
+  const add = (a, b, k) => { if (a === b) return; const key = parKey(a, b); if (naoDup.has(key)) return; if (!pares.has(key)) pares.set(key, { a: a < b ? a : b, b: a < b ? b : a, motivos: new Map() }); const [m, n] = DUP_MOTIVOS[k]; pares.get(key).motivos.set(m, n); pares.get(key).ks = pares.get(key).ks || new Set(); pares.get(key).ks.add(k); };
   const porChave = (regs, k, chaves) => { const m = new Map(); for (const r of regs) for (const c of new Set(chaves(r).filter(Boolean))) { if (!m.has(c)) m.set(c, []); m.get(c).push(r.id); } for (const ids of m.values()) if (ids.length > 1) { const lig = ids.length > 25 ? ids.slice(1).map(x => [ids[0], x]) : ids.flatMap((x, i) => ids.slice(i + 1).map(y => [x, y])); for (const [x, y] of lig) add(x, y, k); } };
   const P = pessoas.filter(p => p.status !== 'Arquivado'), E = empresas.filter(e => e.status !== 'Arquivado');
   porChave(P, 'email', p => [p.email, ...(p.emailsAnteriores || []).map(x => x.email || x)].map(x => (x || '').trim().toLowerCase()));
