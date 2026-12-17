@@ -435,6 +435,9 @@ export class App {
     const undo = this.mutate(() => { p.afiliacao = 'sem'; this.touch(p, true); this.log(pid, 'Marcou Sem empresa', '', 'Afiliação', 'Pendente', 'Sem empresa'); });
     this.toast(this.pname(p) + ' foi marcad' + (p.genero === 'Feminino' ? 'a' : 'o') + ' como Sem empresa.', { undo }); this.closePop();
   }
+  verDup(code) { // Revisão → Duplicados: a tela abre só com o grupo do registro, num chip que se tira para ver todos
+    this.dupUi = { ent: code.startsWith('PES-') ? 'pessoas' : 'empresas', motivos: [], alvo: code, page: 1 }; this.go('duplicados');
+  }
   naoDup(pid, chaves) { // RN-DUP-003: o par fica gravado e o aviso não volta. Sem chaves, todos os pares do registro
     const pr = chaves || [...this.X.pares.keys()].filter(k => k.split('|').includes(pid)); if (!pr.length) return;
     const n = new Set(pr.flatMap(k => k.split('|'))).size;
@@ -449,7 +452,7 @@ export class App {
   // Ação direta de um problema de saúde (7.8)
   probAction(key, code, prob) {
     const mod = MOD_OF(code), p = this.rec(code), name = this.title(code);
-    const L = { comparar: ['Comparar', 'columns', () => this.dialog('dupCompare', { code })], confirmar: ['Verificar tudo', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code)], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar pessoa', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }[key];
+    const L = { comparar: ['Ver em Duplicados', 'copy', () => this.verDup(code)], confirmar: ['Verificar tudo', 'circleCheck', () => this.confirmar(code)], vincular: ['Vincular empresa', 'link', () => this.dialog('vincular', { pid: code })], marcarSem: ['Marcar Sem empresa', 'circleSlash', () => this.marcarSem(code)], editar: ['Editar', 'pencil', () => mod === 'pessoas' ? this.editPessoa(code) : this.editEmpresa(code)], trocar: ['Trocar de empresa', 'swap', () => this.dialog('trocar', { pid: code })], desvincular: ['Desvincular', 'unlink', () => this.dialog('desvincular', { pid: code })], abrirDup: ['Abrir', 'eye', () => this.open(prob.outros[0], { peek: this.ov.length > 0 })], naoDup: ['Não é duplicado', 'check', () => this.naoDup(code)], generoCerto: ['O gênero está certo', 'check', () => this.generoCerto(code)], addFuncionario: ['Adicionar pessoa', 'userPlus', () => this.dialog('funcionario', { eid: code })], editarFin: ['Editar valor', 'pencil', () => this.dialog('financeiro', { eid: p.empresaId, id: code })] }[key];
     if (!L) return null; if (key !== 'abrirDup' && key !== 'comparar' && !this.can.edit) return null;
     return { label: L[0], icon: this.Is[L[1]], style: st.btn('outline', 'xs'), onClick: e => { if (e && e.stopPropagation) e.stopPropagation(); this.pop = null; L[2](); }, title: L[0] + ': ' + name };
   }

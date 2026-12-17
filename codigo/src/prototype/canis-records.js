@@ -241,26 +241,15 @@ export function install(App, K) {
 
   // ---------- estrutura: barra lateral, topo, avisos ----------
   // ---------- Duplicados (como no Laika): grupos de registros parecidos, lado a lado, com as diferenças marcadas ----------
-  // Comparação lado a lado de um grupo de possíveis duplicados (Revisão → Comparar, e a antiga tela Duplicados)
-  P.dupCompareData = function (g) {
-    const X = this.X, v = x => x == null ? '' : String(x), pes = g.ids[0].startsWith('PES-');
-    const empDe = pid => { const vn = X.vinc.get(pid); return vn ? { e: X.emp.get(vn.empresaId), cargo: vn.cargo } : null; };
-    const COLS = pes
-      ? [['Nome', p => p.nome], ['Sobrenome', p => p.sobrenome], ['E-mail', p => p.email], ['Celular', p => C.fmtPhone(p.celular)], ['LinkedIn', p => p.linkedin], ['Empresa', p => { const x = empDe(p.id); return x && x.e ? x.e.nome : p.afiliacao === 'sem' ? 'Sem empresa' : ''; }], ['Cargo', p => { const x = empDe(p.id); return x ? x.cargo : ''; }], ['Status', p => p.status], ['Verificado em', p => C.fmtDate(p.verificadoEm)]]
-      : [['Nome', e => e.nome], ['Razão social', e => e.razao], ['País', e => e.pais], ['Identificação', e => C.identLabel(e)], ['Site', e => e.site], ['LinkedIn', e => e.linkedin], ['Status', e => e.status], ['Verificado em', e => C.fmtDate(e.verificadoEm)]];
-    const regs = g.ids.map(id => X.pes.get(id) || X.emp.get(id)).filter(Boolean), cols = COLS.filter(([, f]) => regs.some(r => v(f(r)).trim()));
-    const dif = cols.map(([, f]) => new Set(regs.map(r => C.norm(v(f(r)).trim()))).size > 1);
-    return { pes, motivos: [...g.motivos.keys()], cols: cols.map(([l]) => l), rows: regs.map(r => ({ code: r.id, title: 'Abrir registro', open: () => this.open(r.id, { peek: true }), cells: cols.map(([, f], i) => ({ text: v(f(r)), cls: dif[i] ? 'cell-diff' : undefined })) })) };
-  };
   P.dupsVM = function () {
-    const U = this.dupUi || (this.dupUi = { ent: null, motivo: null, page: 1 }), X = this.X, Is = this.Is;
+    const U = this.dupUi || (this.dupUi = { ent: null, motivos: [], alvo: null, page: 1 }), X = this.X, Is = this.Is;
     const ehPes = id => id.startsWith('PES-'), todos = X.grupos;
     const porEnt = { pessoas: todos.filter(g => ehPes(g.ids[0])), empresas: todos.filter(g => !ehPes(g.ids[0])) };
     if (!U.ent) U.ent = porEnt.pessoas.length || !porEnt.empresas.length ? 'pessoas' : 'empresas';
     const doEnt = porEnt[U.ent], motivos = new Map();
     for (const g of doEnt) for (const [m, n] of g.motivos) { const x = motivos.get(m) || { n: 0, nivel: 'atencao' }; x.n++; if (n === 'critico') x.nivel = 'critico'; motivos.set(m, x); }
-    if (U.motivo && !motivos.has(U.motivo)) U.motivo = null;
-    const gs = U.motivo ? doEnt.filter(g => g.motivos.has(U.motivo)) : doEnt, porPag = 20, pages = Math.max(1, Math.ceil(gs.length / porPag)); if (U.page > pages) U.page = pages;
+    U.motivos = U.motivos.filter(m => motivos.has(m)); if (U.alvo && !doEnt.some(g => g.ids.includes(U.alvo))) U.alvo = null;
+    const gs = doEnt.filter(g => (!U.alvo || g.ids.includes(U.alvo)) && (!U.motivos.length || U.motivos.some(m => g.motivos.has(m)))), porPag = 20, pages = Math.max(1, Math.ceil(gs.length / porPag)); if (U.page > pages) U.page = pages;
     const lista = gs.slice((U.page - 1) * porPag, U.page * porPag), nRegs = doEnt.reduce((s, g) => s + g.ids.length, 0);
     const set = o => () => { Object.assign(U, o); this.render(); const m = document.querySelector('.canis-dups'); if (m) m.scrollTop = 0; };
     const tom = n => n === 'critico' ? 'crit' : 'warn', icn = n => n === 'critico' ? Is.circleAlert : Is.triangleAlert;
@@ -278,11 +267,14 @@ export function install(App, K) {
         cols: cols.map(([l]) => l),
         rows: regs.map(r => ({ code: r.id, title: 'Abrir registro', open: () => this.open(r.id), cells: cols.map(([, f], i) => ({ text: v(f(r)), cls: dif[i] ? 'cell-diff' : undefined })) })) };
     };
-    const ent = (k, label, icon) => ({ label, icon: Is[icon], count: C.fmtInt(porEnt[k].length), pressed: U.ent === k, onClick: set({ ent: k, motivo: null, page: 1 }) });
+    const ent = (k, label, icon) => ({ label, icon: Is[icon], count: C.fmtInt(porEnt[k].length), pressed: U.ent === k, onClick: set({ ent: k, motivos: [], alvo: null, page: 1 }) });
     return { show: true, title: 'Duplicados', count: C.countText(doEnt.length, 'grupo', 'grupos') + ' · ' + C.countText(nRegs, 'registro', 'registros'),
       ents: [ent('pessoas', 'Pessoas', 'userRound'), ent('empresas', 'Empresas', 'building')],
-      motivos: doEnt.length ? [{ label: 'Todos', count: C.fmtInt(doEnt.length), pressed: !U.motivo, dot: null, onClick: set({ motivo: null, page: 1 }) }, ...[...motivos].map(([m, x]) => ({ label: m, count: C.fmtInt(x.n), pressed: U.motivo === m, dot: 'dot ' + tom(x.nivel), onClick: set({ motivo: m, page: 1 }) }))] : [],
-      intro: 'Registros que parecem a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', pelos critérios de duplicidade. As diferenças entre eles ficam marcadas. Quando não são a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', “Não são duplicados” tira o aviso de vez. A mescla de registros chega na R2 (RN-DUP-004).',
+      // Tipos de duplicado: menu de escolha múltipla por nível, como Tipos de problema na Revisão e no Laika; os escolhidos viram chips
+      tipos: doEnt.length ? (() => { const items = () => ['critico', 'atencao'].flatMap(lv => { const ms = [...motivos].filter(([, x]) => x.nivel === lv).sort((a, b) => b[1].n - a[1].n); return ms.length ? [{ header: C.LEVELS[lv].label, level: lv }, ...ms.map(([m, x]) => ({ label: m, hint: C.fmtInt(x.n), checked: U.motivos.includes(m), keep: true, onClick: () => { const j = U.motivos.indexOf(m); if (j >= 0) U.motivos.splice(j, 1); else U.motivos.push(m); U.page = 1; this.pop.items = items(); this.render(); } }))] : []; });
+        return { label: 'Tipos de duplicado', n: U.motivos.length ? String(U.motivos.length) : '', onClick: e => this.menu(e, items(), 320) }; })() : null,
+      chips: [...(U.alvo ? [{ label: 'Grupo de ' + this.title(U.alvo), removeLabel: 'Mostrar todos os grupos', onRemove: set({ alvo: null, page: 1 }) }] : []), ...U.motivos.map(m => ({ label: m, removeLabel: 'Remover filtro ' + m, onRemove: set({ motivos: U.motivos.filter(x => x !== m), page: 1 }) }))],
+      intro: 'Registros que parecem a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', pelos critérios de duplicidade, lado a lado e com as diferenças marcadas. Quando não são a mesma ' + (U.ent === 'pessoas' ? 'pessoa' : 'empresa') + ', “Não são duplicados” tira o aviso de vez.',
       groups: lista.map(grupo), empty: !lista.length, emptyText: 'Nenhum possível duplicado entre ' + (U.ent === 'pessoas' ? 'pessoas' : 'empresas') + '.',
       pager: pages > 1 ? { range: 'Grupos ' + C.fmtInt((U.page - 1) * porPag + 1) + '–' + C.fmtInt((U.page - 1) * porPag + lista.length) + ' de ' + C.fmtInt(gs.length), page: 'Página ' + U.page + ' de ' + pages, prev: set({ page: U.page - 1 }), prevDisabled: U.page <= 1, next: set({ page: U.page + 1 }), nextDisabled: U.page >= pages } : null };
   };
@@ -293,7 +285,7 @@ export function install(App, K) {
       toggle: () => { this.prefs.collapsed = !col; this.savePrefs(); this.render(); }, toggleLabel: col ? 'Expandir barra lateral' : 'Recolher barra lateral',
       items: [item('pessoas', 'Pessoas', 'userRound', ['pessoas']), item('empresas', 'Empresas', 'building', ['empresas']), item('solucoes', 'Soluções', 'package', ['solucoes']), item('edicoes', 'Eventos', 'calendar', ['edicoes', 'series', 'premios']), item('comunidades', 'Comunidades', 'usersRound', ['comunidades'])],
       // Grin (D-59): Revisão e Arquivo são lugares do produto (grupo Gestão, no alto); configurações vão no rodapé
-      manage: [item('financeiro', 'Ranking', 'trendingUp', ['financeiro']), item('revisao', 'Revisão', 'review', ['revisao'], { dot: n > 0, dotLabel: 'Há registros críticos na Revisão' }), item('arquivo', 'Arquivo', 'archive', ['arquivo'])],
+      manage: [item('financeiro', 'Ranking', 'trendingUp', ['financeiro']), item('revisao', 'Revisão', 'review', ['revisao'], { dot: n > 0, dotLabel: 'Há registros críticos na Revisão' }), item('duplicados', 'Duplicados', 'copy', ['duplicados']), item('arquivo', 'Arquivo', 'archive', ['arquivo'])],
       foot: [item('historico', 'Histórico', 'history', ['historico']), this.can.config && item('config', 'Configurações', 'settings', ['config'])].filter(Boolean) };
   };
   P.topVM = function () { const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), oculto = !!this.prefs.topoRecolhido; return { onSearch: () => this.openPalette(), kbd: mac ? '⌘K' : 'Ctrl K', onUser: e => this.userMenu(e), role: this.prefs.role + (this.prefs.role === 'Editor' && !this.prefs.editorExport ? ' sem exportar' : ''), initials: 'LC', name: 'Lia Campos', shown: !oculto, hidden: oculto, toggle: () => { this.prefs.topoRecolhido = !oculto; this.savePrefs(); this.render(); this.focus(oculto ? 'canis-topo-recolher' : 'canis-topo-mostrar'); } }; }; // barra superior recolhível, aprovada em 21/10/2026

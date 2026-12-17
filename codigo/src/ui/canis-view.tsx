@@ -311,10 +311,8 @@ export function CanisView({ v }: { v: any }) {
                     <div style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
                       {" "}
                       <table className="table" style={sx(v.L?.tableStyle)}>
-                        {" "}
                         <thead>
                           <tr>
-                            {" "}
                             {v.L?.selectable ? (
                               <>
                                 <th scope="col" className="select-col" style={sx(v.L?.headSel)}>
@@ -322,10 +320,8 @@ export function CanisView({ v }: { v: any }) {
                                 </th>
                               </>
                             ) : null}
-                            {" "}
                             {arr(v.L?.columns).map((col, $index: number) => (
                               <Fragment key={$index}>
-                                {" "}
                                 <th scope="col" aria-sort={col?.ariaSort} style={sx(col?.thStyle)}>
                                   {" "}
                                   <div style={{"position": "relative", "display": "flex", "alignItems": "center"}}>
@@ -356,10 +352,8 @@ export function CanisView({ v }: { v: any }) {
                                   </div>
                                   {" "}
                                 </th>
-                                {" "}
                               </Fragment>
                             ))}
-                            {" "}
                             {v.L?.hasActs ? (
                               <>
                                 <th scope="col" style={sx(v.L?.headAct)}>
@@ -369,10 +363,8 @@ export function CanisView({ v }: { v: any }) {
                                 </th>
                               </>
                             ) : null}
-                            {" "}
                           </tr>
                         </thead>
-                        {" "}
                         <tbody>
                           {v.L?.loading ? (
                             <>
@@ -387,14 +379,11 @@ export function CanisView({ v }: { v: any }) {
                               ))}
                             </>
                           ) : null}
-                          {" "}
                           {v.L?.showRows ? (
                             <>
                               {arr(v.L?.rows).map((row, $index: number) => (
                                 <Fragment key={$index}>
-                                  {" "}
                                   <tr tabIndex={0} aria-selected={row?.ariaSel} onClick={row?.onClick} onKeyDown={row?.onKey} onMouseEnter={row?.onEnter} onMouseLeave={row?.onLeave} onFocus={row?.onFocus} onBlur={row?.onBlur} style={sx(row?.trStyle)}>
-                                    {" "}
                                     {v.L?.selectable ? (
                                       <>
                                         <td className="select-col" style={sx(row?.selTd)} onClick={row?.stop}>
@@ -402,7 +391,6 @@ export function CanisView({ v }: { v: any }) {
                                         </td>
                                       </>
                                     ) : null}
-                                    {" "}
                                     {arr(row?.cells).map((c, $index: number) => (
                                       <Fragment key={$index}>
                                         <td className={c?.tdCls} data-num={c?.num} style={sx(c?.tdStyle)}>
@@ -512,7 +500,6 @@ export function CanisView({ v }: { v: any }) {
                                         </td>
                                       </Fragment>
                                     ))}
-                                    {" "}
                                     {v.L?.hasActs ? (
                                       <>
                                         <td style={sx(row?.actTd)}>
@@ -528,16 +515,12 @@ export function CanisView({ v }: { v: any }) {
                                         </td>
                                       </>
                                     ) : null}
-                                    {" "}
                                   </tr>
-                                  {" "}
                                 </Fragment>
                               ))}
                             </>
                           ) : null}
-                          {" "}
                         </tbody>
-                        {" "}
                       </table>
                       {" "}
                       {v.L?.empty ? (
@@ -647,16 +630,19 @@ export function CanisView({ v }: { v: any }) {
                           </button>
                         ))}
                       </div>
-                      {arr(v.dups?.motivos).length ? <span className="divider-v" /> : null}
-                      {arr(v.dups?.motivos).length ? (
-                        <div role="group" aria-label="Motivo" style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
-                          {arr(v.dups?.motivos).map((mo, $index: number) => (
-                            <button key={$index} type="button" className="btn" aria-pressed={mo?.pressed} onClick={mo?.onClick}>
-                              {mo?.dot ? <span className={mo?.dot} /> : null}<span>{txt(mo?.label)}</span><span className="count-inline">{txt(mo?.count)}</span>
-                            </button>
-                          ))}
-                        </div>
+                      {v.dups?.tipos ? <span className="divider-v" /> : null}
+                      {v.dups?.tipos ? (
+                        <button type="button" className="btn" aria-haspopup="menu" onClick={v.dups?.tipos?.onClick}>
+                          {txt(v.Is?.copy)}<span>{txt(v.dups?.tipos?.label)}</span>
+                          {v.dups?.tipos?.n ? <span className="count-inline">{txt(v.dups?.tipos?.n)}</span> : null}
+                        </button>
                       ) : null}
+                      {arr(v.dups?.chips).map((ch, $index: number) => (
+                        <span key={$index} className="chip">
+                          <span className="chip-label">{txt(ch?.label)}</span>
+                          <button type="button" className="chip-remove" aria-label={ch?.removeLabel} onClick={ch?.onRemove}>{txt(v.Is?.x)}</button>
+                        </span>
+                      ))}
                     </div>
                     <p className="text-secondary canis-dups-intro">{txt(v.dups?.intro)}</p>
                   </div>
@@ -1772,7 +1758,6 @@ export function CanisView({ v }: { v: any }) {
                                     {" "}
                                     <div style={{"overflowX": "auto", "border": "1px solid var(--border)", "borderRadius": "var(--radius)"}}>
                                       <table style={{"width": "100%", "borderCollapse": "separate", "borderSpacing": "0", "fontSize": ".8125rem"}}>
-                                        {" "}
                                         <thead>
                                           <tr>
                                             {arr(b?.cols).map((hc, $index: number) => (
@@ -1807,7 +1792,6 @@ export function CanisView({ v }: { v: any }) {
                                             ))}
                                           </tr>
                                         </thead>
-                                        {" "}
                                         <tbody>
                                           {arr(b?.rows).map((tr, $index: number) => (
                                             <Fragment key={$index}>
@@ -1918,7 +1902,6 @@ export function CanisView({ v }: { v: any }) {
                                             </Fragment>
                                           ))}
                                         </tbody>
-                                        {" "}
                                       </table>
                                     </div>
                                     {" "}
