@@ -323,7 +323,7 @@ export function install(App, K) {
         { key: 'formato', label: 'Formato', type: 'list', options: () => this.lv('formato'), get: x => x.formato },
         { key: 'status', label: 'Status da edição', type: 'list', options: () => this.lv('statusEdicao'), get: x => x.status },
       ],
-      views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.dialog('edicaoForm', {}) } : null, open: x => this.open(x.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'edicoes', ids }) }].filter(Boolean),
+      views: null, create: can.edit ? { label: 'Nova edição', onClick: () => this.pushForm('edicaoForm', this.init_edicaoForm(), 'nome') } : null, open: x => this.open(x.id), rowActions: null, bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'edicoes', ids }) }].filter(Boolean),
       empty: { module: 'Sem edições cadastradas.', filter: 'Nenhuma edição corresponde aos filtros.' },
     };
   };

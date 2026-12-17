@@ -172,6 +172,69 @@ export function install(App, K) {
     return { hd, banners, tabs: this.tabsVM(tabs, cur, ctx), blocks };
   };
 
+  // ---------- Edição e comunidade (docs/15, 6.14 e 6.15; 17/12/2026): a mesma ficha da pessoa e da empresa ----------
+  P.rec_edicoes = function (x, tab, ctx) {
+    const X = this.X, db = this.db, can = this.can, Is = this.Is, ed = can.edit && x.status !== 'Cancelada', peek = ctx.mode !== 'page';
+    const serie = db.series.find(s => s.id === x.serieId) || null;
+    const pts = db.participacoes.filter(y => y.edicaoId === x.id), emps = db.empresasEvento.filter(y => y.edicaoId === x.id), prs = db.premios.filter(pr => pr.edicaoId === x.id);
+    const datas = x.inicio === x.fim || !x.fim ? C.fmtDate(x.inicio) : C.fmtDate(x.inicio) + ' a ' + C.fmtDate(x.fim);
+    const stTone = { Planejada: 'neutral', Confirmada: 'info', Realizada: 'success', Cancelada: 'critico' };
+    const presentes = pts.filter(y => y.presenca === 'Presente').length;
+    const tabs = [['participantes', 'Participantes', pts.length], ['empresas', 'Empresas', emps.length], ['premios', 'Prêmios', prs.length], ['dados', 'Dados'], ['notas', 'Notas', db.notas.filter(n => n.alvo === x.id).length], can.history && ['historico', 'Histórico']].filter(Boolean);
+    const cur = tabs.some(t => t[0] === tab) ? tab : 'participantes';
+    const hd = { title: x.nome, sub: serie ? serie.nome : '', avatar: initials(x.nome), square: true, code: x.id, badges: [this.badge(x.status, stTone[x.status] || 'neutral')],
+      line: [{ text: [datas, [x.cidade, x.pais].filter(Boolean).join(', '), x.formato].filter(Boolean).join(' · '), isLink: false }],
+      meta: [{ label: 'Participantes', value: C.fmtInt(pts.length), help: 'Participações na edição, em qualquer papel e presença.' }, { label: 'Presentes', value: C.fmtInt(presentes), help: 'Participações com presença Presente.' }, { label: 'Empresas', value: C.fmtInt(emps.length), help: 'Empresas com papel na edição: patrocinadora, expositora, parceira ou apoiadora.' }],
+      actions: [], more: null };
+    let blocks = [];
+    if (cur === 'participantes') {
+      const ord = pts.slice().sort((a, b) => { const pa = X.pes.get(a.pessoaId), pb = X.pes.get(b.pessoaId); return C.norm(pa ? this.pname(pa) : '~').localeCompare(C.norm(pb ? this.pname(pb) : '~')); });
+      blocks.push(this.tbl('Participantes', [{ label: 'Pessoa' }, { label: 'Empresa e cargo na data', help: 'Gravados quando a participação foi registrada. Não mudam se a pessoa trocar de empresa depois.' }, { label: 'Papel' }, { label: 'Presença' }, { label: '', w: 48 }], ord.map(y => {
+        const pe = y.pessoaId && X.pes.get(y.pessoaId), ee = y.empresaNaData && X.emp.get(y.empresaNaData);
+        const sp = y.papel === 'Executivo patrocinador' && y.empresaNaData && !emps.some(z => z.empresaId === y.empresaNaData && z.papel === 'Patrocinadora');
+        return { onClick: pe ? () => this.open(pe.id, { peek }) : null, cells: [pe ? { isLink: true, parts: parts(this.pname(pe), null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(pe.id, { peek }); }, badges: pe.status === 'Arquivado' ? [this.badge('Arquivada', 'atencao', 'archive')] : [] } : M('Participante removido'),
+          { ...T(ee ? ee.nome : '—'), sub: y.cargoNaData || '', warn: sp ? ee.nome + ' não é patrocinadora desta edição.' : '' }, T(y.papel), { badges: [this.badge(y.presenca, { Presente: 'success', Ausente: 'atencao', Cancelado: 'neutral' }[y.presenca] || 'info')] },
+          { actions: ed && pe ? [{ label: '', icon: Is.pencil, style: st.btn('ghost', 'iconSm'), title: 'Editar participação de ' + this.pname(pe), onClick: ev => { ev.stopPropagation(); this.dialog('participacaoEdit', { id: y.id }); } }] : [] }] };
+      }), { sub: 'Em ordem alfabética.', empty: 'Nenhum participante nesta edição.', actions: [ed && this.B('Adicionar participante', 'outline', 'sm', () => this.dialog('participanteAdd', { edicao: x.id }), 'userPlus')] }));
+    }
+    if (cur === 'empresas') blocks.push(this.tbl('Empresas na edição', [{ label: 'Empresa' }, { label: 'Papel' }, { label: 'Cota' }, { label: 'Valor', num: true, help: 'Visível só para Gestores e Administradores.' }, { label: 'Observações' }], emps.slice().sort((a, b) => C.norm((X.emp.get(a.empresaId) || {}).nome || '').localeCompare(C.norm((X.emp.get(b.empresaId) || {}).nome || ''))).map(y => {
+      const e = X.emp.get(y.empresaId);
+      return { onClick: e ? () => this.open(e.id, { peek }) : null, cells: [e ? { isLink: true, parts: parts(e.nome, null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(e.id, { peek }); } } : M('Empresa removida'), T(y.papel), T(y.cota || '—'), can.values ? T(y.valor != null ? C.fmtMoney(y.moeda, y.valor) : '—', null, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }) : M('Restrito'), y.obs ? T(y.obs) : M('—')] };
+    }), { empty: 'Nenhuma empresa com papel nesta edição.' }));
+    if (cur === 'premios') blocks.push(this.tbl('Prêmios', [{ label: 'Prêmio' }, { label: 'Categoria' }, { label: 'Premiado' }], prs.map(pr => ({ cells: [T(pr.nome, null, { fontWeight: 500 }), T(pr.categoria), { isLink: true, parts: parts(pr.premiados.map(z => this.title(z.id)).join(', ')), onClick: ev => { ev.stopPropagation(); if (pr.premiados[0]) this.open(pr.premiados[0].id, { peek }); } }] })), { empty: 'Nenhum prêmio nesta edição.' }));
+    if (cur === 'dados') blocks = [
+      this.kv('Edição', [this.kr('Nome', x.nome), this.kr('Código', x.id, { mono: true }), this.kr('Série', serie ? serie.nome : ''), this.kr('Status da edição', x.status), this.kr('Formato', x.formato)]),
+      this.kv('Data e local', [this.kr('Início', C.fmtDate(x.inicio)), this.kr('Fim', x.fim ? C.fmtDate(x.fim) : ''), this.kr('Cidade', x.cidade), this.kr('País', x.pais), this.kr('Local', x.local)]),
+      this.kv('Descrição', [this.kr('Descrição', x.descricao, { pre: true })]),
+    ];
+    if (cur === 'notas') blocks.push(this.notesBlock(x.id, true));
+    if (cur === 'historico') blocks.push(this.historyBlock(x.id));
+    return { hd, banners: [], tabs: this.tabsVM(tabs, cur, ctx), blocks };
+  };
+  P.rec_comunidades = function (c, tab, ctx) {
+    const X = this.X, db = this.db, can = this.can, Is = this.Is, ed = can.edit && c.status === 'Ativo', peek = ctx.mode !== 'page';
+    const mem = db.membros.filter(m => m.comunidadeId === c.id), atuais = mem.filter(m => !m.ate), ex = mem.filter(m => m.ate).sort((a, b) => b.ate.localeCompare(a.ate));
+    const tabs = [['membros', 'Membros', atuais.length], ['dados', 'Dados'], ['notas', 'Notas', db.notas.filter(n => n.alvo === c.id).length], can.history && ['historico', 'Histórico']].filter(Boolean);
+    const cur = tabs.some(t => t[0] === tab) ? tab : 'membros';
+    const hd = { title: c.nome, sub: c.descricao || '', avatar: initials(c.nome), square: true, code: c.id, badges: [c.status !== 'Ativo' ? this.badge(c.status, 'neutral') : null].filter(Boolean),
+      line: [{ text: 'Responsável: ' + (c.responsavel || '—'), isLink: false }],
+      meta: [{ label: 'Membros atuais', value: C.fmtInt(atuais.length), help: 'Pessoas na comunidade sem data de saída.' }, { label: 'Ex-membros', value: C.fmtInt(ex.length), help: 'Pessoas que saíram da comunidade.' }],
+      actions: [], more: null };
+    const linha = m => { const pe = X.pes.get(m.pessoaId), v = pe && X.vinc.get(pe.id), e = v && X.emp.get(v.empresaId);
+      return { muted: !!m.ate, onClick: pe ? () => this.open(pe.id, { peek }) : null, cells: [pe ? { isLink: true, parts: parts(this.pname(pe), null, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(pe.id, { peek }); }, badges: pe.status === 'Arquivado' ? [this.badge('Arquivada', 'atencao', 'archive')] : [] } : M('Pessoa removida'), T(e ? e.nome : '—'), T(m.papel), DT(m.desde), m.ate ? DT(m.ate) : { badges: [this.badge('Atual', 'success', 'check')] },
+        { actions: ed && pe ? [{ label: '', icon: Is.pencil, style: st.btn('ghost', 'iconSm'), title: 'Editar participação de ' + this.pname(pe), onClick: ev => { ev.stopPropagation(); this.dialog('membroEdit', { id: m.id }); } }] : [] }] }; };
+    const cols = [{ label: 'Pessoa' }, { label: 'Empresa atual' }, { label: 'Papel' }, { label: 'Desde' }, { label: 'Até' }, { label: '', w: 48 }];
+    let blocks = [];
+    if (cur === 'membros') {
+      blocks.push(this.tbl('Membros atuais', cols, atuais.sort((a, b) => a.desde.localeCompare(b.desde)).map(linha), { sub: 'Dos mais antigos para os mais novos.', empty: 'Nenhum membro atual.', actions: [ed && this.B('Adicionar membro', 'outline', 'sm', () => this.dialog('membroAdd', { comunidade: c.id }), 'userPlus')] }));
+      if (ex.length) blocks.push(this.tbl('', cols, ex.map(linha), { disclosure: (ex.length === 1 ? '1 pessoa saiu' : ex.length + ' pessoas saíram') + ' da comunidade', sub: 'Da saída mais recente para a mais antiga.' }));
+    }
+    if (cur === 'dados') blocks = [this.kv('Comunidade', [this.kr('Nome', c.nome), this.kr('Código', c.id, { mono: true }), this.kr('Responsável', c.responsavel), this.kr('Status', c.status), this.kr('Descrição', c.descricao, { pre: true })])];
+    if (cur === 'notas') blocks.push(this.notesBlock(c.id, true));
+    if (cur === 'historico') blocks.push(this.historyBlock(c.id));
+    return { hd, banners: [], tabs: this.tabsVM(tabs, cur, ctx), blocks };
+  };
+
   // ---------- Notas do protótipo (6.19) ----------
   P.notasVM = function () {
     const P_ = this.prefs; const N = [
