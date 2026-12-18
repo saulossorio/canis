@@ -345,10 +345,10 @@ Base: RF-PES-004, RF-PES-010, RF-GER-002, RN-STA-004.
 - Título "Pessoas", contagem e botão "Nova pessoa".
 - Busca em nome, sobrenome, e-mail atual e anteriores, empresa atual e código. "joao conc" encontra "João Conceição" (CA-1).
 - Colunas padrão: Saúde, Nome, Empresa, Cargo, Tipo de cargo, Nível, E-mail, Celular, Verificado em.
-- Colunas opcionais: Código, Telefone comercial, LinkedIn, Categoria da empresa, País da empresa, Relacionamento da empresa, Idioma, Alcance, Gênero, Status, Atualizado em, Não contatar, Comunidades, Telefone da empresa (derivada), Última participação (derivada).
+- Colunas opcionais: Código, Telefone comercial, LinkedIn, Segmento da empresa, País da empresa, Relacionamento da empresa, Idioma, Alcance, Gênero, Status, Atualizado em, Não contatar, Comunidades, Telefone da empresa (derivada), Última participação (derivada).
 - Célula Empresa: nome comercial com link; "Sem empresa" em texto neutro; "Pendente" com ícone de atenção.
 - Célula Nome: ícone de "Não contatar" quando marcado; badge "Inativo" quando for o caso.
-- Filtros: Status, Afiliação (Empresa, Sem empresa, Pendente), Empresa, Categoria da empresa, País da empresa, Relacionamento da empresa, Tipo de cargo, Nível, Alcance, Idioma, Gênero, Saúde (nível e tipo de problema), Verificado em, Atualizado em, Não contatar, Comunidade, Participou da edição, Papel em evento.
+- Filtros: Status, Afiliação (Empresa, Sem empresa, Pendente), Empresa, Segmento da empresa, País da empresa, Relacionamento da empresa, Tipo de cargo, Nível, Alcance, Idioma, Gênero, Saúde (nível e tipo de problema), Verificado em, Atualizado em, Não contatar, Comunidade, Participou da edição, Papel em evento.
 - "Empresa está vazio" mostra as pessoas Sem empresa e as Pendentes, com o chip "Empresa: está vazio ×" (CA-2).
 - Visualizações pré-definidas: Todas, Sem empresa, Críticos, Verificados há mais de 2 anos.
 - Ações na linha: além de Ver, Editar e Copiar, "Vincular empresa" ou "Desvincular"; no menu Mais, Confirmar dados, Inativar e Arquivar.
@@ -411,11 +411,11 @@ Base: RF-EMP-006, RN-EMP-007, RN-EMP-011.
 
 - Título "Empresas", contagem e botão "Nova empresa".
 - Busca em nome comercial, razão social, identificação (com ou sem pontuação), domínio e código.
-- Colunas padrão: Saúde, Nome comercial, Razão social, País, Identificação, Categoria, Relacionamento, Selos, Contatos no Canis, Verificado em.
+- Colunas padrão: Saúde, Nome comercial, Razão social, País, Identificação, Segmento, Relacionamento, Selos, Contatos no Canis, Verificado em.
 - Colunas opcionais: Código, Cidade, UF ou estado, Porte, Site, Telefone, Tipos de cargo atuais (derivada), Atualizado em, Status.
 - Identificação: CNPJ com máscara; outros tipos com o nome do tipo antes ("NIT 900.123.456-8"); "Não disponível" em texto neutro.
 - Tipos de cargo atuais: tipos de cargo dos vínculos atuais da empresa, por exemplo "CIO, CFO". Só mostra dados; não é a regra de "empresa sem CIO" (2.4, item 14).
-- Filtros: Status, País, UF ou estado, Cidade, Categoria, Relacionamento, Selo de evento (papel e ano), Porte, Contatos no Canis, Tipos de cargo atuais (é qualquer de, não é, está vazio), Situação da identificação (informada, não disponível, inválida vinda da migração), Saúde, Verificado em, Atualizado em.
+- Filtros: Status, País, UF ou estado, Cidade, Segmento, Subsegmento, Relacionamento, Selo de evento (papel e ano), Porte, Contatos no Canis, Tipos de cargo atuais (é qualquer de, não é, está vazio), Situação da identificação (informada, não disponível, inválida vinda da migração), Saúde, Verificado em, Atualizado em.
 - Visualizações pré-definidas: Todas, Críticas, Verificadas há mais de 2 anos, Sem contatos no Canis.
 - Ações em lote: Arquivar, Exportar selecionadas.
 
@@ -590,7 +590,7 @@ A pessoa não tem CPF, RG, data de nascimento, passaporte, estado civil, natural
 | Identificação | Tipo de identificação | Lista | Sim, fora do Brasil | CNPJ fixo para o Brasil; nos demais países, 7.7 |
 | Identificação | Identificação | Texto, md | Sim, salvo "Não disponível" | Seção 6.9 (RN-EMP-002, RN-EMP-003) |
 | Identificação | Não disponível e Motivo | Caixa e texto | Motivo obrigatório se marcada | Só fora do Brasil; saúde Atenção (RN-EMP-005) |
-| Classificação | Categoria | Lista | Sim | 24 valores (RN-EMP-006) |
+| Classificação | Segmento e Subsegmento | Lista | Sim | 20 segmentos e os subsegmentos de `src/lib/segmentos.js`; o subsegmento depende do segmento (RN-EMP-006) |
 | Classificação | Relacionamento | Lista | Sim | 7.7 (RN-EMP-007) |
 | Classificação | Porte | Lista | Não | Faixas de 7.7 (RN-EMP-009) |
 | Classificação | Ano do porte | Número, sm | Se houver porte | |
@@ -653,7 +653,7 @@ Base: RN-EVT-001 a RN-EVT-008.
 
 | Lista | Valores | Situação |
 |---|---|---|
-| Categoria da empresa | Agricultura, Automotivo, Químicos, Construção, Educação, Energia, Entretenimento, Finanças, Alimentos e Bebidas, Moda, Saúde, Hospitalidade, Logística, Manufatura, Mídia, Outros, Setor Público, Imóveis, Varejo, Serviços, Esportes, Tecnologia, Telecomunicações, Viagens | Valores decididos na v0.1 |
+| Segmento e subsegmento | Os de `src/lib/segmentos.js` (RN-EMP-006) | Decidido em 17/12/2026 |
 | Relacionamento | Evento (CxOs): empresa do público dos eventos. Patrocinador: empresa que compra cotas ou expõe nos eventos. Fornecedor: presta serviço à organizadora. Parceiro: associação ou entidade parceira | Lista da operação (SIR-102), a confirmar (Q-21, L-04) |
 | Tipo de identificação | CNPJ, NIT, RUT, CUIT, RFC, EIN, VAT, Outro | Proposta |
 | Tipo de cargo | CEO, COO, CFO, CIO, CTO, CISO, CDO, CMO, CHRO, Diretor, Gerente, Coordenador, Especialista, Outro | Proposta (Q-08) |
@@ -689,7 +689,9 @@ Base: RN-EVT-001 a RN-EVT-008.
 | E-mail de função | ✓ | | Atenção | Editar |
 | Possível duplicado não resolvido | ✓ | ✓ | Atenção | Abrir; Não é duplicado |
 | Identificação não disponível | | ✓ | Atenção | Editar |
-| Categoria a revisar (migração sem correspondência) | | ✓ | Atenção | Editar |
+| Categoria antiga (migração sem segmento equivalente) | | ✓ | Atenção | Editar |
+| Segmento pela CNAE | | ✓ | Informativo | Preencher pela CNAE |
+| Segmento diferente da CNAE | | ✓ | Informativo | |
 | Sem empresa (intencional) | ✓ | | Informativo | Vincular empresa |
 | E-mail pessoal autorizado | ✓ | | Informativo | |
 | Não contatar | ✓ | | Informativo | |

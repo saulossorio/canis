@@ -76,7 +76,8 @@ Presentes em Pessoa, Empresa, Série, Edição e Comunidade.
 | `id_value` | texto | Condicional | Maiúsculas, sem máscara. Obrigatório quando `id_status = informed`. RN-EMP-002 |
 | `id_status` | enum: informed, missing, not_available, legacy_invalid | Sim | `missing`: sem identificação, permitido com advertência desde 21/10/2026 (RN-EMP-001). `not_available` só fora do Brasil (RN-EMP-005). `legacy_invalid` só pela migração (10) |
 | `id_unavailable_reason` | texto | Condicional | Obrigatório quando `not_available` |
-| `category_id` | lista controlada, aberta | Não | RN-EMP-006 |
+| `segment_id`, `subsegment_id` | ids de os 20 segmentos oficiais e os subsegmentos, em `src/lib/segmentos.js` | Não | RN-EMP-006. O subsegmento é do segmento |
+| `cnae` | texto, 7 dígitos | Não | CNAE principal (CIIU na Colômbia). Não aparece na tela: indica o segmento (RN-EMP-006) |
 | `relationship_type_ids` | lista controlada, um ou mais | Sim | RN-EMP-007 |
 | `financials_undisclosed` | booleano | Não | Não divulga dados financeiros. Vem do Sirius; decidido em 22/10/2026 (D-17) |
 | `website` | URL | Não | RN-FMT-005 |
@@ -261,7 +262,7 @@ Os valores desta tabela também estão em `src/lib/regras/regras.js` (LISTAS), a
 
 | Lista | Valores iniciais | Status |
 |---|---|---|
-| Categoria da empresa | Agricultura, Automotivo, Químicos, Construção, Educação, Energia, Entretenimento, Finanças, Alimentos e Bebidas, Moda, Saúde, Hospitalidade, Logística, Manufatura, Mídia, Outros, Setor Público, Imóveis, Varejo, Serviços, Esportes, Tecnologia, Telecomunicações, Viagens, Governo | Valores DECIDIDOS na v0.1; Governo DECIDIDO em 20/10/2026 (Q-54). Lista aberta: o usuário cria uma categoria nova quando nenhuma serve, DECIDIDO em 20/10/2026 (RN-EMP-006) |
+| Segmento e subsegmento da empresa | Os 20 segmentos oficiais, com os subsegmentos, a tabela CNAE → subsegmento e a equivalência das categorias antigas, em `src/lib/segmentos.js`, o único lugar para mudá-los. Fora desta tabela para não haver duas cópias | DECIDIDO em 17/12/2026 pelo dono do produto (substitui a Categoria) |
 | Tipo de relacionamento | Evento, Patrocinador, Fornecedor, Parceiro | DECIDIDO em 20/10/2026 (D-28, Q-21): os quatro valores do novo EVE, os mesmos que a operação pediu (SIR-102). Um ou mais por empresa (RN-EMP-007) e por pessoa (RN-PES-012) |
 | Tipo de identificação | CNPJ, NIT, RUT, CUIT, RFC, EIN, VAT, Outro | PROPOSTO |
 | Tipo de cargo | CEO, COO, CFO, CIO, CTO, CISO, CDO, CMO, CHRO, Diretor, Gerente, Coordenador, Especialista, Outro | PROPOSTO (Q-08) |

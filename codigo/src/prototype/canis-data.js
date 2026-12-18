@@ -31,7 +31,6 @@ export const CEPS = {
 // Listas controladas: 'pt|en|es'
 const L = s => s.split(';').map(x => { const [pt, en, es] = x.split('|'); return { pt, en: en || pt, es: es || pt, ativo: true }; });
 export const LISTAS_SEED = {
-  categoria: { nome: 'Categoria da empresa', valores: L('Agricultura|Agriculture|Agricultura;Automotivo|Automotive|Automotriz;Químicos|Chemicals|Químicos;Construção|Construction|Construcción;Educação|Education|Educación;Energia|Energy|Energía;Entretenimento|Entertainment|Entretenimiento;Finanças|Finance|Finanzas;Alimentos e Bebidas|Food and Beverage|Alimentos y Bebidas;Moda|Fashion|Moda;Saúde|Healthcare|Salud;Hospitalidade|Hospitality|Hospitalidad;Logística|Logistics|Logística;Manufatura|Manufacturing|Manufactura;Mídia|Media|Medios;Outros|Other|Otros;Setor Público|Public Sector|Sector Público;Imóveis|Real Estate|Inmobiliario;Varejo|Retail|Comercio minorista;Serviços|Services|Servicios;Esportes|Sports|Deportes;Tecnologia|Technology|Tecnología;Telecomunicações|Telecommunications|Telecomunicaciones;Viagens|Travel|Viajes') },
   relacionamento: { nome: 'Relacionamento', valores: L('Evento|Event|Evento;Patrocinador|Sponsor|Patrocinador;Fornecedor|Supplier|Proveedor;Parceiro|Partner|Socio') },
   tipoIdent: { nome: 'Tipo de identificação', valores: L('CNPJ;NIT;RUT;CUIT;RFC;EIN;VAT;Outro|Other|Otro') },
   tipoCargo: { nome: 'Tipo de cargo', valores: L('CEO;COO;CFO;CIO;CTO;CISO;CDO;CMO;CHRO;Diretor|Director|Director;Gerente|Manager|Gerente;Coordenador|Coordinator|Coordinador;Especialista|Specialist|Especialista;Outro|Other|Otro') },
@@ -68,24 +67,27 @@ const USUARIOS = [
   { id: 'USR-6', nome: 'Fábio Mattos', email: 'fabio.mattos@organizadora.example', status: 'Desativado', papeis: { pessoas: 'Editor', empresas: 'Editor', eventos: 'Editor', comunidades: 'Editor' }, admin: false, exportar: false, ultimoAcesso: '2026-05-20T17:05' },
 ];
 
-// code, nome, razão, país, tipo, ident, categoria, relacionamento, porte, ano, cidade, uf, domínio, verificado, extra
+// code, nome, razão, país, tipo, ident, segmento/subsegmento (ids de src/lib/segmentos.js), relacionamento, porte, ano, cidade, uf, domínio, verificado, extra
+// CNAE principal das empresas do Brasil (só a ligação com o segmento; a tela mostra o segmento). Kappa Segurança tem o segmento
+// diferente do que a CNAE indica, e a Íris Educação veio do Sirius como Outros, sem segmento: exemplos dos avisos (RN-EMP-006)
+const CNAE_EMP = { 'EMP-000045': '3511501', 'EMP-000046': '6204000', 'EMP-000047': '6512000', 'EMP-000048': '8610101', 'EMP-000049': '6110801', 'EMP-000050': '6209100', 'EMP-000051': '6311900', 'EMP-000052': '3511501', 'EMP-000053': '8599699', 'EMP-000054': '1091101', 'EMP-000055': '1351100', 'EMP-000059': '9430800', 'EMP-000060': '4120400' };
 const EMP = [
-  ['EMP-000045', 'Acme Energia', 'Acme Energia S.A.', 'Brasil', 'CNPJ', '48291735000148', 'Energia', ['Evento', 'Patrocinador'], '5.000 ou mais', 2025, 'São Paulo', 'SP', 'acmeenergia.example', '2026-09-01'],
-  ['EMP-000046', 'Beta Cloud', 'Beta Cloud Tecnologia Ltda.', 'Brasil', 'CNPJ', '12ABC34501DE35', 'Tecnologia', 'Patrocinador', '1.000 a 4.999', 2025, 'Campinas', 'SP', 'betacloud.example', '2026-09-05'],
-  ['EMP-000047', 'Gama Seguros', 'Gama Seguros S.A.', 'Brasil', 'CNPJ', '30958417000122', 'Finanças', 'Evento', '1.000 a 4.999', 2024, 'Rio de Janeiro', 'RJ', 'gamaseguros.example', '2026-07-22'],
-  ['EMP-000048', 'Delta Saúde', 'Delta Saúde Ltda.', 'Brasil', 'CNPJ', '61520398000181', 'Saúde', 'Evento', '250 a 999', 2021, 'Belo Horizonte', 'MG', 'deltasaude.example', '2022-02-02'],
-  ['EMP-000049', 'Fênix Telecom', 'Fênix Telecomunicações S.A.', 'Brasil', 'CNPJ', '77401625000190', 'Telecomunicações', 'Patrocinador', '5.000 ou mais', 2025, 'São Paulo', 'SP', 'fenixtelecom.example', '2026-04-30'],
-  ['EMP-000050', 'Kappa Segurança', 'Kappa Segurança Digital Ltda.', 'Brasil', 'CNPJ', '20873641000168', 'Tecnologia', 'Patrocinador', '250 a 999', 2025, 'Curitiba', 'PR', 'kappaseguranca.example', '2025-12-10'],
-  ['EMP-000051', 'Lumen Dados', 'Lumen Dados e Analytics Ltda.', 'Brasil', 'CNPJ', '53719082000195', 'Tecnologia', 'Patrocinador', '50 a 249', 2025, 'Florianópolis', 'SC', 'lumendados.example', '2026-08-01'],
-  ['EMP-000052', 'Vale Solar Energia', 'Vale Solar Energia S.A.', 'Brasil', 'CNPJ', '84625103000137', 'Energia', 'Evento', '250 a 999', 2025, 'Recife', 'PE', 'valesolar.example', '2026-06-20'],
-  ['EMP-000053', 'Íris Educação', 'Instituto Íris de Educação Ltda.', 'Brasil', 'CNPJ', '19384756000100', 'Outros', 'Evento', '50 a 249', 2023, 'Porto Alegre', 'RS', 'iriseducacao.example', '2026-02-14', { categoriaRevisar: true }],
-  ['EMP-000054', 'Cometa Alimentos', 'Cometa Alimentos Ltda.', 'Brasil', 'CNPJ', '41827365000181', 'Alimentos e Bebidas', 'Evento', null, null, 'Goiânia', 'GO', 'cometaalimentos.example', null],
-  ['EMP-000055', 'Ômega Têxtil', 'Ômega Têxtil Ltda.', 'Brasil', 'CNPJ', '70265914000160', 'Moda', 'Evento', '250 a 999', 2023, 'Blumenau', 'SC', 'omegatextil.example', '2025-03-20', { status: 'Arquivado', statusAnterior: 'Ativo', statusMotivo: 'Empresa encerrada', arquivadoEm: '2025-08-15T10:20', arquivadoPor: 'Marcelo Tavares' }],
-  ['EMP-000056', 'Andes Retail', 'Andes Retail S.A.S.', 'Colômbia', 'NIT', '9001234568', 'Varejo', 'Evento', '1.000 a 4.999', 2025, 'Bogotá', 'Bogotá D.C.', 'andesretail.example', '2026-07-07', { telefone: '+576013000056' }],
-  ['EMP-000057', 'Pacífico Logística', 'Pacífico Logística SpA', 'Chile', 'RUT', '761234560', 'Logística', 'Evento', '250 a 999', 2025, 'Santiago', 'Región Metropolitana', 'pacificologistica.example', '2026-01-15', { telefone: null }],
-  ['EMP-000058', 'Lakeview Analytics', 'Lakeview Analytics LLC', 'Estados Unidos', 'EIN', '', 'Tecnologia', 'Fornecedor', '50 a 249', 2025, 'Austin', 'TX', 'lakeviewanalytics.example', '2025-09-19', { identND: 'Empresa não informou o EIN', telefone: '+15125550158', origem: 'Manual', criadoEm: '2025-09-19T11:05' }],
-  ['EMP-000059', 'Rede Gestores TI', 'Associação Rede de Gestores de TI', 'Brasil', 'CNPJ', '35790826000186', 'Outros', 'Parceiro', '1 a 49', 2025, 'Brasília', 'DF', 'redegestoresti.example', '2026-03-03', { origem: 'Manual', criadoEm: '2026-03-03T15:20' }],
-  ['EMP-000060', 'Zeta Construções', 'Zeta Construções Ltda.', 'Brasil', 'CNPJ', '61589023000178', 'Construção', 'Evento', '50 a 249', 2022, 'Campinas', 'SP', 'zetaconstrucoes.example', '2025-04-11', { status: 'Inativo', statusMotivo: 'Empresa encerrada' }],
+  ['EMP-000045', 'Acme Energia', 'Acme Energia S.A.', 'Brasil', 'CNPJ', '48291735000148', 'utility/geracao', ['Evento', 'Patrocinador'], '5.000 ou mais', 2025, 'São Paulo', 'SP', 'acmeenergia.example', '2026-09-01'],
+  ['EMP-000046', 'Beta Cloud', 'Beta Cloud Tecnologia Ltda.', 'Brasil', 'CNPJ', '12ABC34501DE35', 'tecnologia/fornecedoras', 'Patrocinador', '1.000 a 4.999', 2025, 'Campinas', 'SP', 'betacloud.example', '2026-09-05'],
+  ['EMP-000047', 'Gama Seguros', 'Gama Seguros S.A.', 'Brasil', 'CNPJ', '30958417000122', 'financas/financeiras', 'Evento', '1.000 a 4.999', 2024, 'Rio de Janeiro', 'RJ', 'gamaseguros.example', '2026-07-22'],
+  ['EMP-000048', 'Delta Saúde', 'Delta Saúde Ltda.', 'Brasil', 'CNPJ', '61520398000181', 'saude/hospitais', 'Evento', '250 a 999', 2021, 'Belo Horizonte', 'MG', 'deltasaude.example', '2022-02-02'],
+  ['EMP-000049', 'Fênix Telecom', 'Fênix Telecomunicações S.A.', 'Brasil', 'CNPJ', '77401625000190', 'infocom/telecom', 'Patrocinador', '5.000 ou mais', 2025, 'São Paulo', 'SP', 'fenixtelecom.example', '2026-04-30'],
+  ['EMP-000050', 'Kappa Segurança', 'Kappa Segurança Digital Ltda.', 'Brasil', 'CNPJ', '20873641000168', 'seguranca/patrimonial', 'Patrocinador', '250 a 999', 2025, 'Curitiba', 'PR', 'kappaseguranca.example', '2025-12-10'],
+  ['EMP-000051', 'Lumen Dados', 'Lumen Dados e Analytics Ltda.', 'Brasil', 'CNPJ', '53719082000195', 'tecnologia/fornecedoras', 'Patrocinador', '50 a 249', 2025, 'Florianópolis', 'SC', 'lumendados.example', '2026-08-01'],
+  ['EMP-000052', 'Vale Solar Energia', 'Vale Solar Energia S.A.', 'Brasil', 'CNPJ', '84625103000137', 'utility/geracao', 'Evento', '250 a 999', 2025, 'Recife', 'PE', 'valesolar.example', '2026-06-20'],
+  ['EMP-000053', 'Íris Educação', 'Instituto Íris de Educação Ltda.', 'Brasil', 'CNPJ', '19384756000100', '', 'Evento', '50 a 249', 2023, 'Porto Alegre', 'RS', 'iriseducacao.example', '2026-02-14', { segmentoRevisar: 'Outros' }],
+  ['EMP-000054', 'Cometa Alimentos', 'Cometa Alimentos Ltda.', 'Brasil', 'CNPJ', '41827365000181', 'leve/alimentos', 'Evento', null, null, 'Goiânia', 'GO', 'cometaalimentos.example', null],
+  ['EMP-000055', 'Ômega Têxtil', 'Ômega Têxtil Ltda.', 'Brasil', 'CNPJ', '70265914000160', 'leve/textil', 'Evento', '250 a 999', 2023, 'Blumenau', 'SC', 'omegatextil.example', '2025-03-20', { status: 'Arquivado', statusAnterior: 'Ativo', statusMotivo: 'Empresa encerrada', arquivadoEm: '2025-08-15T10:20', arquivadoPor: 'Marcelo Tavares' }],
+  ['EMP-000056', 'Andes Retail', 'Andes Retail S.A.S.', 'Colômbia', 'NIT', '9001234568', 'comercio/varejo', 'Evento', '1.000 a 4.999', 2025, 'Bogotá', 'Bogotá D.C.', 'andesretail.example', '2026-07-07', { telefone: '+576013000056' }],
+  ['EMP-000057', 'Pacífico Logística', 'Pacífico Logística SpA', 'Chile', 'RUT', '761234560', 'transito', 'Evento', '250 a 999', 2025, 'Santiago', 'Región Metropolitana', 'pacificologistica.example', '2026-01-15', { telefone: null }],
+  ['EMP-000058', 'Lakeview Analytics', 'Lakeview Analytics LLC', 'Estados Unidos', 'EIN', '', 'tecnologia/fornecedoras', 'Fornecedor', '50 a 249', 2025, 'Austin', 'TX', 'lakeviewanalytics.example', '2025-09-19', { identND: 'Empresa não informou o EIN', telefone: '+15125550158', origem: 'Manual', criadoEm: '2025-09-19T11:05' }],
+  ['EMP-000059', 'Rede Gestores TI', 'Associação Rede de Gestores de TI', 'Brasil', 'CNPJ', '35790826000186', '', 'Parceiro', '1 a 49', 2025, 'Brasília', 'DF', 'redegestoresti.example', '2026-03-03', { origem: 'Manual', criadoEm: '2026-03-03T15:20' }],
+  ['EMP-000060', 'Zeta Construções', 'Zeta Construções Ltda.', 'Brasil', 'CNPJ', '61589023000178', 'pesada/construcao', 'Evento', '50 a 249', 2022, 'Campinas', 'SP', 'zetaconstrucoes.example', '2025-04-11', { status: 'Inativo', statusMotivo: 'Empresa encerrada' }],
 ];
 
 // code, nome, sobrenome, e-mail, empresa ('sem' | 'pend'), cargo, tipo, nível, verificado, extra
@@ -199,15 +201,15 @@ export function seed(cnpjDV) {
   const siriusId = code => String(10000 + (parseInt(code.slice(-4), 10) * 7919) % 89999);
 
   for (const r of EMP) {
-    const [code, nome, razao, pais, idTipo, ident, categoria, rel, porte, porteAno, cidade, uf, dom, verif, x = {}] = r;
+    const [code, nome, razao, pais, idTipo, ident, seg, rel, porte, porteAno, cidade, uf, dom, verif, x = {}] = r;
     const pa = PAISES.find(p => p.nome === pais);
     const manual = x.origem === 'Manual';
     const e = {
-      id: code, nome, razao, pais, idTipo, ident: ident || '', identND: x.identND || null, categoria, relacionamento: Array.isArray(rel) ? rel : [rel], porte, porteAno,
+      id: code, nome, razao, pais, idTipo, ident: ident || '', identND: x.identND || null, segmento: seg.split('/')[0] || null, subsegmento: seg.split('/')[1] || null, cnae: CNAE_EMP[code] || '', relacionamento: Array.isArray(rel) ? rel : [rel], porte, porteAno,
       site: 'https://www.' + dom, dominios: [dom], dominiosAutorizados: [],
       telefone: 'telefone' in x ? x.telefone : (pais === 'Brasil' ? '+55' + DDD[cidade] + '30000' + code.slice(-3) : null),
       linkedin: '', cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade, uf, descricao: '', resumo: '', moeda: pa.moeda,
-      categoriaRevisar: !!x.categoriaRevisar, status: x.status || 'Ativo', statusMotivo: x.statusMotivo || null, statusAnterior: x.statusAnterior || null,
+      segmentoRevisar: x.segmentoRevisar || null, status: x.status || 'Ativo', statusMotivo: x.statusMotivo || null, statusAnterior: x.statusAnterior || null,
       arquivadoEm: x.arquivadoEm || null, arquivadoPor: x.arquivadoPor || null,
       origem: manual ? 'Manual' : 'Migração Sirius', siriusId: manual ? null : siriusId(code),
       criadoEm: manual ? x.criadoEm : MIGRACAO, criadoPor: manual ? 'Marcelo Tavares' : 'Migração Sirius',
@@ -312,11 +314,11 @@ export function seed(cnpjDV) {
     const code = empCode(b), verif = verifDe((b.i * 0.6180339887) % 1);
     const ident = b.idTipo === 'CNPJ' && cnpjDV ? b.ident + cnpjDV(b.ident) : b.ident;
     const e = {
-      id: code, nome: b.nome, razao: b.razao, pais: b.pais, idTipo: b.idTipo, ident, identND: null, categoria: b.segmento, relacionamento: b.relacionamento.slice(), porte: b.porte, porteAno: b.porteAno,
+      id: code, nome: b.nome, razao: b.razao, pais: b.pais, idTipo: b.idTipo, ident, identND: null, segmento: b.seg.split('/')[0], subsegmento: b.seg.split('/')[1] || null, cnae: b.cnae, relacionamento: b.relacionamento.slice(), porte: b.porte, porteAno: b.porteAno,
       naoDivulga: b.naoDivulga, site: 'https://www.' + b.dominio, dominios: [b.dominio], dominiosAutorizados: [],
       telefone: (b.pais === 'Brasil' ? '+55' : b.pais === 'Colômbia' ? '+57' : '+1') + b.ddd + '3' + String(2000000 + b.i * 173).slice(0, 7),
       linkedin: '', cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade: b.cidade, uf: b.uf, descricao: '', resumo: '', moeda: b.moeda,
-      categoriaRevisar: false, status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null,
+      segmentoRevisar: null, status: 'Ativo', statusMotivo: null, statusAnterior: null, arquivadoEm: null, arquivadoPor: null,
       origem: 'Migração Sirius', siriusId: String(20000 + b.i), criadoEm: MIGRACAO, criadoPor: 'Migração Sirius', verificadoEm: verif, verificadoPor: porVerif(verif),
     };
     e.atualizadoEm = verif && verif > MIGRACAO.slice(0, 10) ? verif : MIGRACAO; e.atualizadoPor = e.atualizadoEm === MIGRACAO ? 'Migração Sirius' : e.verificadoPor;

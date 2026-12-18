@@ -81,7 +81,7 @@ Abas: Dados, Pessoas (vínculos atuais), Ex-funcionários, Dados financeiros, Ev
 - **CA-3** Dado três ou mais anos de uma métrica, então aparece um gráfico de evolução ao lado da tabela.
 
 ### RF-EMP-006 Listar, buscar e filtrar empresas · R1
-Busca por nome comercial, razão social, identificação e código. Filtros por status, categoria, tipo de relacionamento, país, saúde, porte, selo de evento (R2). CA a detalhar, seguindo o padrão de RF-PES-004.
+Busca por nome comercial, razão social, identificação e código. Filtros por status, segmento, subsegmento, tipo de relacionamento, país, saúde, porte, selo de evento (R2). CA a detalhar, seguindo o padrão de RF-PES-004.
 
 ### RF-EMP-007 Adicionar funcionário a partir da empresa · R1
 - **CA-1** Dado a página da Acme, quando o usuário clica em "Adicionar funcionário", então pode buscar uma pessoa existente para vincular ou abrir o cadastro de pessoa com a Acme já selecionada (RN-VIN-008).

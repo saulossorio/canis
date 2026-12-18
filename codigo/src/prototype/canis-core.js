@@ -178,7 +178,10 @@ export const PROB = {
   dup_empresa: { label: 'Possível duplicado: nome semelhante', level: 'atencao', actions: ['mesclar', 'naoDup'] },
   // Identificação "Não disponível" com motivo substitui o aviso, como no Laika (17/12/2026)
   semIdent: { label: 'Empresa sem identificação', level: 'atencao', actions: ['editar'] },
-  categoria: { label: 'Categoria a revisar', level: 'atencao', actions: ['editar'] },
+  // Segmento (RN-EMP-006), como no Laika: categoria antiga sem equivalente; a CNAE indica o segmento que falta ou avisa quando o informado é outro
+  segAntigo: { label: 'Categoria antiga', level: 'atencao', actions: ['editar'] },
+  segmentoPelaCnae: { label: 'Segmento pela CNAE', level: 'info', actions: ['segmentoPelaCnae'] },
+  segmentoDiferenteCnae: { label: 'Segmento diferente da CNAE', level: 'info', actions: [] },
   sem: { label: 'Sem empresa', level: 'info', actions: ['vincular'] },
   pessoal: { label: 'E-mail pessoal autorizado', level: 'info', actions: [] },
   naoContatar: { label: 'Não contatar', level: 'info', actions: [] },
@@ -189,7 +192,7 @@ export const PROB = {
   finMoeda: { label: 'Moeda diferente da do país', level: 'atencao', actions: ['editarFin'] },
 };
 export const PROB_PESSOA = ['nunca', 'verif4', 'pendente', 'relEmp', 'generoNome', 'caixa', 'legado', 'verif2', 'empStatus', 'dominio', 'funcao', 'dup_email', 'dup_celular', 'dup_linkedin', 'dup_nome', 'sem', 'pessoal', 'naoContatar'];
-export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup_ident', 'dup_site', 'dup_linkedin', 'dup_empresa', 'semIdent', 'categoria', 'semCio', 'semContatos'];
+export const PROB_EMPRESA = ['nunca', 'verif4', 'caixa', 'legado', 'verif2', 'dup_ident', 'dup_site', 'dup_linkedin', 'dup_empresa', 'semIdent', 'segAntigo', 'semCio', 'semContatos', 'segmentoPelaCnae', 'segmentoDiferenteCnae'];
 export const PROB_FIN = ['finAno', 'finMoeda'];
 export const LEVELS = { critico: { label: 'Crítico', rank: 3 }, atencao: { label: 'Atenção', rank: 2 }, info: { label: 'Observação', rank: 1 } };
 function summarize(pr) {
@@ -205,7 +208,13 @@ function verifProblems(rec, lim, pr) {
 }
 /* RN-PES-012: relacionamentos da pessoa que a empresa do vínculo atual não tem. Sem acentos nem maiúsculas */
 // Regras compartilhadas com o Laika (src/lib/regras/regras.js), ligadas por canis-client
-let R = null; export const setRegras = r => { R = r; }; export const sexoDoNome = n => R ? R.sexoDoNome(n) : null;
+let R = null; export const setRegras = r => { R = r; };
+// Segmento e subsegmento (RN-EMP-006, 18/12/2026): a empresa guarda os ids; os nomes e a tabela da CNAE vêm de src/lib/segmentos.js, pelas funções de regras.js
+export const segmentos = () => R ? R.TS.SEGMENTOS : [];
+export const segNomes = e => R ? R.nomeSegmento(e.segmento, e.subsegmento) : { segmento: '', subsegmento: '' };
+export const segTexto = e => { const n = segNomes(e); return n.subsegmento ? n.segmento + ' · ' + n.subsegmento : n.segmento; };
+export const segAntigo = v => R && v ? R.segmentoAntigo(v) : undefined;
+export const segDaCnae = e => R && e && e.cnae ? R.segmentoDaAtividade(e.cnae, e.razao) : null; export const sexoDoNome = n => R ? R.sexoDoNome(n) : null;
 /* RN-PES-011: gênero oposto ao sexo de 95% ou mais das pessoas com o mesmo primeiro nome no Censo 2010. Gênero marcado como certo não avisa */
 export function generoDiferente(p) {
   if (!R || p.generoConferido) return null; const gen = R.sexoDoGenero(p.genero); if (!gen) return null;
@@ -253,7 +262,10 @@ export function healthEmpresa(e, X) {
   if (!e.ident && !e.identND) pr.push({ ...mk('semIdent', e.pais === 'Brasil' ? 'Sem CNPJ, fica mais difícil achar duplicados.' : 'Sem identificação, fica mais difícil achar duplicados.'), label: e.pais === 'Brasil' ? 'Empresa sem CNPJ' : 'Empresa sem identificação' }); // RN-EMP-001, 21/10/2026
   dupProblems(X.dups(e.id), d => d.nome, pr);
   if (emMaiusculas(e.nome)) pr.push(mk('caixa', 'Escrito todo em maiúsculas: ' + e.nome + '.'));
-  if (e.categoriaRevisar) pr.push(mk('categoria', 'Veio da migração sem correspondência na lista atual.'));
+  if (e.segmentoRevisar && !e.segmento) pr.push(mk('segAntigo', 'Veio da migração como ' + e.segmentoRevisar + ', categoria antiga sem segmento novo equivalente.'));
+  const sc = segDaCnae(e), nc = sc && R.nomeSegmento(sc.seg, sc.sub);
+  if (nc && !e.segmento) pr.push(mk('segmentoPelaCnae', 'A CNAE indica ' + nc.segmento + (nc.subsegmento ? ', subsegmento ' + nc.subsegmento : '') + '.'));
+  else if (nc && e.segmento !== sc.seg) pr.push(mk('segmentoDiferenteCnae', 'A CNAE indica ' + nc.segmento + '. O segmento informado fica.'));
   if (X.contatos(e.id) === 0) pr.push(mk('semContatos'));
   // RN-EMP-012 (L-03): empresa ativa com relacionamento Evento precisa de uma pessoa ativa com tipo de cargo CIO no vínculo atual.
   // Calculado, nunca marcado à mão; empresas só de Patrocinador, Fornecedor ou Parceiro ficam fora

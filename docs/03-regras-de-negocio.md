@@ -79,7 +79,7 @@ Efeito: Bloqueia. Status: PROPOSTO (D-10).
 
 **RN-EMP-005 Identificação não disponível.** Permitida apenas para empresas fora do Brasil, com motivo obrigatório. O registro recebe saúde Atenção. Como a identificação é opcional (RN-EMP-001), serve para registrar por que ela não existe; marcada com motivo, substitui a advertência de empresa sem identificação. Status: PROPOSTO (D-10).
 
-**RN-EMP-006 Categoria.** Opcional, uma por empresa, da lista controlada com os 24 valores iniciais da v0.1 e Governo, incluído em 20/10/2026 (Q-54). Quando nenhuma serve, o usuário que edita a empresa cria uma categoria nova. Na importação, valor que não está na lista entra como categoria nova, mostrada na simulação. No Canis Lite, esse valor fica com uma nota (Info) e não conta como linha recusada (D-58). Administradores desativam valores. Status: DECIDIDO em 20/10/2026 pelo dono do produto (opcional, lista fixa e criação de novas); criação na importação por delegação; desativação PROPOSTA.
+**RN-EMP-006 Segmento e subsegmento.** Opcionais, um de cada por empresa, dos 20 segmentos oficiais e os subsegmentos de cada um, os mesmos em todas as ferramentas da família, cada uma com a sua cópia. No Canis ficam em `src/lib/segmentos.js`, o único lugar para mudá-los, que explica como no começo. O subsegmento é do segmento escolhido. A CNAE principal (CIIU na Colômbia), lida na importação ou na consulta do CNPJ, é guardada como ligação e não aparece na tela: pela tabela CNAE → subsegmento, ela indica o segmento quando ele falta (aviso Informativo, com a ação Preencher pela CNAE) e avisa quando o escolhido é outro (Informativo); o escolhido fica, quem cadastra decide. Substitui a Categoria: as categorias antigas do Sirius viram o segmento equivalente; Outros, Serviços, Manufatura, Setor Público e Governo não têm equivalente, e a empresa fica sem segmento e com o aviso Categoria antiga (Atenção). Na importação, valor fora da lista é erro. Status: DECIDIDO em 17/12/2026 pelo dono do produto (segmentos da ferramenta ligados à CNAE, a CNAE é lida e o segmento é mostrado, troca manual com aviso).
 
 **RN-EMP-007 Relacionamento.** Um ou mais tipos de relacionamento, manuais e obrigatórios, da lista Evento, Patrocinador, Fornecedor e Parceiro. Relações com eventos aparecem também como selos derivados de Empresa no evento, por exemplo "Patrocinador 2025" e "Expositor 2026", e não são digitados. As pessoas da empresa seguem RN-PES-012. Empresa sem relacionamento é erro que bloqueia, também no Canis Lite, onde os outros campos vazios não viram problema. Status: lista, vários por empresa e empresa sem relacionamento como erro DECIDIDOS em 20/10/2026 (D-28, Q-21, dono do produto); selos derivados PROPOSTOS (D-18).
 
@@ -159,7 +159,8 @@ Status: limites DECIDIDOS na v0.1. Contagem em dias e configuração PROPOSTAS.
 | Possível duplicado não resolvido | ✓ | ✓ | Atenção |
 | Identificação não disponível | | ✓ | Atenção |
 | Empresa sem identificação (RN-EMP-001) | | ✓ | Atenção |
-| Categoria a revisar (migração sem correspondência, ver 10) | | ✓ | Atenção |
+| Categoria antiga sem segmento equivalente (RN-EMP-006, ver 10) | | ✓ | Atenção |
+| Segmento pela CNAE, ou diferente da CNAE (RN-EMP-006) | | ✓ | Informativo |
 | Candidato a eliminação (RN-LGP-008) | ✓ | | Atenção |
 | Sem empresa (intencional) | ✓ | | Informativo |
 | E-mail pessoal autorizado (RN-PES-003) | ✓ | | Informativo |

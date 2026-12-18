@@ -51,7 +51,7 @@ Termos usados na documentação e na interface (português) e o nome corresponde
 | Cargo | `job_title` | Título do cargo como a pessoa o descreve (texto livre). |
 | Tipo de cargo | `job_type` | Função normalizada (CEO, CIO, CMO...). Lista controlada. |
 | Nível | `job_level` | Posição na hierarquia: 1 C-level, 2 Diretoria, 3 Gerência. Lista controlada. |
-| Categoria da empresa | `category` | Setor de atuação, opcional. Lista controlada com 25 valores iniciais; o usuário cria uma categoria nova quando nenhuma serve (RN-EMP-006). |
+| Segmento e subsegmento | `segment`, `subsegment` | Setor de atuação da empresa, opcional: 20 segmentos oficiais, cada um com subsegmentos, em `src/lib/segmentos.js`. A CNAE principal indica o segmento (RN-EMP-006). Substitui a Categoria. |
 | Tipo de relacionamento | `relationship_type` | Relação da empresa ou da pessoa com a organizadora: Evento, Patrocinador, Fornecedor ou Parceiro, um ou mais. Cada relacionamento da pessoa precisa existir na empresa dela (RN-PES-012). |
 | Selo derivado | `derived_badge` | Rótulo calculado a partir de eventos, como "Patrocinador 2025". Não é digitado. |
 | Porte | `headcount_band` | Faixa de número de funcionários informada manualmente, com ano de referência. |

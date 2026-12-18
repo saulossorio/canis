@@ -37,8 +37,9 @@ ok(!rotulos('empresas', 'uf_estado', 'Paraná').length && !rotulos('empresas', '
 ok(rotulos('empresas', 'uf_estado', 'XX').includes('UF inválida:atencao'), 'estado que não é sigla nem nome é aviso');
 ok(!rotulos('empresas', 'uf_estado', 'Ontario', { brasil: false }).length, 'UF de fora do Brasil não é validada');
 ok(rotulos('pessoas', 'genero', 'Masc').includes('Valor fora da lista:critico'), '08 §2: valor fora da lista é recusado no Canis');
-ok(rotulos('empresas', 'categoria', 'Utilidades').join() === 'Valor novo na lista:info', 'RN-EMP-006: categoria de fora da lista entra como categoria nova');
-ok(!rotulos('empresas', 'categoria', 'Governo').length, 'RN-EMP-006: Governo está na lista de Categoria');
+ok(!rotulos('empresas', 'segmento', 'Comércio').length && rotulos('empresas', 'segmento', 'Varejo').join() === 'Categoria antiga:atencao', 'RN-EMP-006: segmento da lista; categoria antiga é aviso, com o segmento novo');
+ok(rotulos('empresas', 'segmento', 'Utilidades').join() === 'Valor fora da lista:critico', 'RN-EMP-006: segmento fora da lista e das categorias antigas é erro');
+ok(JSON.stringify(R.segmentoDaAtividade('6201-5/01')) === '{"seg":"tecnologia","sub":"fornecedoras"}' && R.segmentoDaAtividade('8411-6/00', 'Tribunal de Contas do Estado').sub === 'contas', 'RN-EMP-006: segmento pela CNAE (prefixo mais longo) e, no órgão público, pelo nome');
 ok(!rotulos('empresas', 'tipo_relacionamento', 'Evento, Patrocinador').length && !rotulos('empresas', 'tipo_relacionamento', 'Evento\nPatrocinador').length, 'RN-EMP-007: empresa com mais de um relacionamento');
 ok(rotulos('empresas', 'tipo_relacionamento', 'Evento\nPesquisa').join() === 'Valor fora da lista:critico', 'relacionamento fora da lista é crítico, um problema por célula');
 ok(rotulos('pessoas', 'email', 'a@x.example\nb@x.example').includes('Mais de um valor:atencao'), 'vários valores na célula');
@@ -90,14 +91,24 @@ const a = R.trigramas(R.chaveEmpresa('Acme Energia S.A.')), b = R.trigramas(R.ch
 ok(R.semelhanca(a, b) >= R.DUPLICIDADE.empresa.semelhancaMinima, 'RN-DUP-002: nomes de empresa semelhantes');
 
 secao('Listas iguais à tabela do doc 02');
-const LINHA_02 = { afiliacao: 'Afiliação', categoria: 'Categoria da empresa', relacionamento: 'Tipo de relacionamento', tipoIdent: 'Tipo de identificação', tipoCargo: 'Tipo de cargo', nivel: 'Nível', alcance: 'Alcance', genero: 'Gênero', idioma: 'Idioma', status: 'Status', motivo: 'Motivo de status', porte: 'Faixa de porte', metrica: 'Métrica financeira', moeda: 'Moeda', fonte: 'Fonte do dado financeiro', confianca: 'Confiança do dado financeiro' };
+const LINHA_02 = { afiliacao: 'Afiliação', relacionamento: 'Tipo de relacionamento', tipoIdent: 'Tipo de identificação', tipoCargo: 'Tipo de cargo', nivel: 'Nível', alcance: 'Alcance', genero: 'Gênero', idioma: 'Idioma', status: 'Status', motivo: 'Motivo de status', porte: 'Faixa de porte', metrica: 'Métrica financeira', moeda: 'Moeda', fonte: 'Fonte do dado financeiro', confianca: 'Confiança do dado financeiro' };
 const d02 = doc('02'), tabela = d02.slice(d02.indexOf('## Listas controladas'), d02.indexOf('\n## ', d02.indexOf('## Listas controladas') + 5));
 const linhas02 = new Map(tabela.split('\n').filter(l => l.startsWith('| ') && !l.startsWith('| Lista') && !l.startsWith('|---')).map(l => { const c = l.split('|').map(x => x.trim()); return [c[1], c[2]]; }));
 for (const [k, valores] of Object.entries(R.LISTAS)) {
+  if (k === 'segmento' || k === 'subsegmento') continue; // vêm de src/lib/segmentos.js, conferido abaixo
   const nome = LINHA_02[k], celula = linhas02.get(nome);
   if (!nome || celula === undefined) { ok(false, 'lista ' + k + ' tem linha no doc 02', nome); continue; }
   const doDoc = celula.split(', ').map(v => v.replace(/^(\d+): /, '$1 ')).filter(v => v !== 'demais a definir');
   ok(JSON.stringify(doDoc) === JSON.stringify(valores), 'lista ' + nome + ' igual nos docs e nas regras', { doc: doDoc, regras: valores });
+}
+
+secao('Segmentos (src/lib/segmentos.js)');
+{
+  const T = R.TS, existe = x => { const [s, b] = x.split('/'), g = T.SEGMENTOS.find(y => y.id === s); return !!g && (b === undefined || g.subs.some(y => y[0] === b)); };
+  const ruins = [...Object.values(T.SEG_ATIVIDADE).flatMap(v => v.split(' ').filter(x => x[0] !== '@')), ...T.SEG_NOME_ORGAO.map(x => x[1]), ...Object.values(T.SEG_ANTIGOS).filter(Boolean)].filter(x => !existe(x));
+  ok(!ruins.length, 'toda linha das tabelas aponta para um segmento e subsegmento que existem', ruins);
+  const ids = T.SEGMENTOS.map(x => x.id);
+  ok(new Set(ids).size === ids.length && T.SEGMENTOS.every(g => new Set(g.subs.map(x => x[0])).size === g.subs.length), 'ids de segmento e de subsegmento sem repetir');
 }
 
 secao('Campos iguais ao layout do doc 08 §2');

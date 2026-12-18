@@ -29,7 +29,6 @@ const vazio = v => String(v ?? '').trim() === '';
    Comparação sem diferenciar acentos e maiúsculas (08 §2). O teste confere esta lista com a tabela do doc 02. */
 const LISTAS = {
   afiliacao: ['Empresa', 'Sem empresa'],
-  categoria: ['Agricultura', 'Automotivo', 'Químicos', 'Construção', 'Educação', 'Energia', 'Entretenimento', 'Finanças', 'Alimentos e Bebidas', 'Moda', 'Saúde', 'Hospitalidade', 'Logística', 'Manufatura', 'Mídia', 'Outros', 'Setor Público', 'Imóveis', 'Varejo', 'Serviços', 'Esportes', 'Tecnologia', 'Telecomunicações', 'Viagens', 'Governo'],
   relacionamento: ['Evento', 'Patrocinador', 'Fornecedor', 'Parceiro'],
   tipoIdent: ['CNPJ', 'NIT', 'RUT', 'CUIT', 'RFC', 'EIN', 'VAT', 'Outro'],
   tipoCargo: ['CEO', 'COO', 'CFO', 'CIO', 'CTO', 'CISO', 'CDO', 'CMO', 'CHRO', 'Diretor', 'Gerente', 'Coordenador', 'Especialista', 'Outro'],
@@ -46,8 +45,37 @@ const LISTAS = {
   confianca: ['Alta', 'Média', 'Baixa'],
 };
 const foraDaLista = (lista, v) => !LISTAS[lista].some(x => norm(x) === norm(v));
-/* Listas abertas: valor de fora entra como valor novo. Categoria (RN-EMP-006): o usuário cria uma categoria nova quando nenhuma serve */
-const LISTAS_ABERTAS = new Set(['categoria']);
+/* Listas abertas: valor de fora entra como valor novo. Nenhuma hoje: a Categoria, que era aberta, virou Segmento (RN-EMP-006, 18/12/2026) */
+const LISTAS_ABERTAS = new Set([]);
+
+/* Segmento e subsegmento (RN-EMP-006): as tabelas ficam no bloco ou arquivo de segmentos (SEGMENTOS, SEG_ATIVIDADE,
+   SEG_NOME_ORGAO, SEG_ANTIGOS), o único lugar para mudá-los; aqui ficam só as funções que as usam. Os registros guardam
+   os ids; as planilhas trazem os nomes. A CNAE (ou a CIIU) é a ligação: indica o segmento, e o que se mostra é o segmento. */
+const TS = typeof SEGMENTOS !== 'undefined' ? { SEGMENTOS, SEG_ATIVIDADE, SEG_NOME_ORGAO, SEG_ANTIGOS } : require('../segmentos.js');
+LISTAS.segmento = TS.SEGMENTOS.map(s => s.nome);
+LISTAS.subsegmento = [...new Set(TS.SEGMENTOS.flatMap(s => s.subs.map(x => x[1])))];
+/* Segmento pelo nome ou pelo id; subsegmento do segmento pelo nome ou pelo id; o segmento dono de um subsegmento (pelo nome) */
+const segmentoDe = v => { const k = norm(String(v ?? '').trim()); return k ? TS.SEGMENTOS.find(s => norm(s.nome) === k || s.id === k) || null : null; };
+const subsegmentoDe = (seg, v) => { const k = norm(String(v ?? '').trim()); return seg && k ? seg.subs.find(x => norm(x[1]) === k || x[0] === k) || null : null; };
+const segmentoDoSub = v => { const k = norm(String(v ?? '').trim()); return k ? TS.SEGMENTOS.find(s => s.subs.some(x => norm(x[1]) === k)) || null : null; };
+/* ids → nomes */
+const nomeSegmento = (seg, sub) => { const s = TS.SEGMENTOS.find(x => x.id === seg); const b = s && s.subs.find(x => x[0] === sub); return { segmento: s ? s.nome : '', subsegmento: b ? b[1] : '' }; };
+/* Atividade principal (CNAE de 7 dígitos ou CIIU de 4) → { seg, sub } em ids, pelo prefixo mais longo da tabela;
+   órgão público (CNAE 84) também pelo nome do órgão. null quando a tabela não dá segmento. */
+function segmentoDaAtividade(cod, nome) {
+  const c = String(cod ?? '').replace(/\D/g, ''); if (c.length < 2) return null;
+  let v = null; for (let n = Math.min(c.length, 7); n >= 2 && v == null; n--) v = TS.SEG_ATIVIDADE[c.slice(0, n)] ?? null;
+  const partes = (v || '').split(' ').filter(Boolean); let alvo = partes.find(x => x[0] !== '@') || '';
+  if (partes.includes('@publico') && nome) { const pn = TS.SEG_NOME_ORGAO.find(([re]) => re.test(norm(nome))); if (pn) alvo = pn[1]; }
+  if (!alvo) return null;
+  const [seg, sub] = alvo.split('/'); return { seg, sub: sub || '' };
+}
+/* Categoria antiga (lista do Sirius) → { seg, sub } em ids; null quando ela não tem equivalente; undefined quando não é categoria antiga */
+function segmentoAntigo(v) {
+  const k = norm(String(v ?? '').trim()), e = k ? Object.entries(TS.SEG_ANTIGOS).find(([a]) => norm(a) === k) : null;
+  if (!e) return undefined; if (!e[1]) return null;
+  const [seg, sub] = e[1].split('/'); return { seg, sub: sub || '' };
+}
 
 /* ---------- 3. Campos do layout de importação e exportação (doc 08, §2) ----------
    tipo: como o valor é validado. dup: critério de duplicado (DUPLICIDADE). sin: outros nomes de cabeçalho
@@ -85,7 +113,9 @@ const CAMPOS = {
     F('codigo', 'Código', 'codigo', { prefixo: 'EMP', sin: ['codigo canis'] }),
     F('nome_comercial', 'Nome comercial', 'empresa', { dup: 'empresa', sin: ['nome fantasia', 'fantasia', 'empresa', 'nome da empresa', 'nome', 'company', 'company name', 'organizacao'] }),
     F('pais', 'País', 'texto', { sin: ['country', 'pais empresa', 'pais da empresa', 'pais empresa dados gerais'] }),
-    F('categoria', 'Categoria', 'lista', { lista: 'categoria', sin: ['setor', 'segmento', 'industry', 'category', 'ramo'] }),
+    F('segmento', 'Segmento', 'lista', { lista: 'segmento', sin: ['categoria', 'categoria da empresa', 'setor', 'industry', 'category', 'ramo', 'segmento da empresa'] }),
+    F('subsegmento', 'Subsegmento', 'lista', { lista: 'subsegmento', sin: ['sub segmento', 'subsetor', 'sub setor', 'subcategoria'] }),
+    F('cnae', 'CNAE principal', 'cnae', { sin: ['cnae', 'cnae fiscal', 'atividade principal', 'codigo cnae', 'ciiu', 'codigo da atividade', 'cnae da empresa'] }),
     F('tipo_relacionamento', 'Tipo de relacionamento', 'listas', { lista: 'relacionamento', sin: ['relacionamento', 'relationship', 'relacionamento empresa'] }),
     F('identificacao_tipo', 'Tipo de identificação', 'lista', { lista: 'tipoIdent', sin: ['tipo identificacao', 'tipo de documento', 'tipo documento'] }),
     F('identificacao', 'Identificação', 'ident', { dup: 'ident', tipoDe: 'identificacao_tipo', paisDe: 'pais', sin: ['cnpj', 'documento', 'tax id', 'nit', 'rut', 'cuit', 'rfc', 'ein', 'numero de identificacao', 'cnpj da empresa', 'cnpj empresa', 'identificacao da empresa', 'documento da empresa', 'cnpj identificador equivalente', 'identificador equivalente'] }),
@@ -129,7 +159,7 @@ const CAMPOS = {
 /* Colunas de vínculo da pessoa (08 §2): cada uma vem do primeiro campo preenchido da empresa ligada */
 const VINCULO = { empresa_codigo: ['codigo'], empresa_pais: ['pais'], empresa_identificacao_tipo: ['identificacao_tipo'], empresa_identificacao: ['identificacao'], empresa_nome: ['nome_comercial', 'razao_social'] };
 /* Tipos de campo que aceitam um valor só por célula */
-const TIPOS_UM_VALOR = new Set(['nome', 'empresa', 'email', 'telefone', 'cnpj', 'ident', 'cep', 'uf', 'site', 'linkedin', 'lista', 'codigo', 'ano']);
+const TIPOS_UM_VALOR = new Set(['nome', 'empresa', 'email', 'telefone', 'cnpj', 'ident', 'cep', 'uf', 'site', 'linkedin', 'lista', 'codigo', 'ano', 'cnae']);
 
 /* ---------- 4. Validações de valores (doc 03) ---------- */
 const limparIdent = s => (s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
@@ -232,11 +262,19 @@ function problemasDoValor(campo, bruto, ctx = {}) {
       if (t && (e = erroIdent(t, v))) add('ident', 'critico', 'Identificação inválida', e, t === 'CNPJ' && /^\d{11,13}$/.test(limparIdent(v)) ? 'zeros' : '');
       break;
     }
-    case 'lista':
+    case 'lista': {
       if (!foraDaLista(campo.lista, v)) break;
+      const ant = campo.lista === 'segmento' ? segmentoAntigo(v) : undefined; // Categoria da lista antiga (RN-EMP-006)
+      if (ant !== undefined) {
+        const n = ant && nomeSegmento(ant.seg, ant.sub);
+        add('segAntigo', 'atencao', 'Categoria antiga', '“' + v + '” é da lista antiga de categorias. ' + (n ? 'No segmento novo: ' + n.segmento + (n.subsegmento ? ', subsegmento ' + n.subsegmento : '') + '.' : 'Ela não tem um segmento novo certo: escolher um dos ' + LISTAS.segmento.length + '.'), ant ? 'segAntigo' : 'trocar');
+        break;
+      }
+      if (campo.lista === 'segmento' || campo.lista === 'subsegmento') { add('lista', 'critico', 'Valor fora da lista', '“' + v + '” não está na lista de ' + nome + '.', 'trocar'); break; }
       if (LISTAS_ABERTAS.has(campo.lista)) add('lista', 'info', 'Valor novo na lista', '“' + v + '” não está na lista de ' + nome + ': no Canis, entra como valor novo.', 'trocar');
       else add('lista', 'critico', 'Valor fora da lista', '“' + v + '” não está na lista de ' + nome + '. Aceitos: ' + LISTAS[campo.lista].join(', ') + '.', 'trocar');
       break;
+    }
     case 'listas': { // um ou mais valores da lista na célula (RN-EMP-007, RN-PES-012)
       const fora = valoresDeLista(v).filter(x => foraDaLista(campo.lista, x));
       if (fora.length) add('lista', 'critico', 'Valor fora da lista', fora.map(x => '“' + x + '”').join(', ') + (fora.length > 1 ? ' não estão' : ' não está') + ' na lista de ' + nome + '. Aceitos: ' + LISTAS[campo.lista].join(', ') + '.', 'trocar');
@@ -256,6 +294,7 @@ function problemasDoValor(campo, bruto, ctx = {}) {
     case 'site': if ((e = erroSite(v))) add('site', 'atencao', 'Site inválido', e); break;
     case 'linkedin': if ((e = erroLinkedIn(v, campo.li || (/\/company\//i.test(v) ? 'company' : 'in')))) add('linkedin', 'atencao', 'LinkedIn fora do padrão', e); break;
     case 'dominios': if (v.split(/[\s,;]+/).filter(Boolean).some(d => !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(d))) add('dominios', 'atencao', 'Domínio inválido', 'Separe os domínios por vírgula, por exemplo empresa.com.br, empresa.com.'); break;
+    case 'cnae': if (!/^(\d{4}|\d{7})$/.test(v.replace(/[\s.\/-]/g, ''))) add('cnae', 'atencao', 'CNAE inválida', 'A CNAE tem 7 dígitos, por exemplo 6201-5/01 (a CIIU, 4).'); break;
     case 'ano': if (!/^(19|20)\d\d$/.test(v)) add('ano', 'atencao', 'Ano inválido', 'Informe o ano com 4 dígitos.'); break;
     case 'simnao': if (simNaoDe(v) === null) add('simnao', 'atencao', 'Sim ou Não', 'Use Sim ou Não.'); break;
     case 'codigo': if (!new RegExp('^' + campo.prefixo + '-\\d{6}$', 'i').test(v)) add('codigo', 'atencao', 'Código fora do padrão', 'Use o formato ' + campo.prefixo + '-000123.'); break;
@@ -315,13 +354,25 @@ function problemasDaEmpresa(v, tem = () => true) {
     const br = ehPaisBrasil(v.pais);
     out.push({ tipo: 'semIdentificacao', nivel: 'atencao', rotulo: br ? 'Empresa sem CNPJ' : 'Empresa sem identificação', col: 'identificacao', texto: br ? 'A empresa está sem CNPJ. O Canis aceita, mas sem ele fica mais difícil achar duplicados.' : 'A empresa está sem identificação. O Canis aceita, mas sem ela fica mais difícil achar duplicados.', acao: 'semIdentificacao' });
   }
+  /* Segmento (RN-EMP-006): subsegmento de outro segmento é aviso; a CNAE indica o segmento quando ele falta e avisa
+     quando o informado é outro, que fica (quem cadastra decide) */
+  const seg = segmentoDe(v.segmento);
+  if (tem('subsegmento') && !vazio(v.subsegmento) && seg && !subsegmentoDe(seg, v.subsegmento)) {
+    const dono = segmentoDoSub(v.subsegmento);
+    if (dono) out.push({ tipo: 'subOutroSegmento', nivel: 'atencao', rotulo: 'Subsegmento de outro segmento', col: 'subsegmento', texto: '“' + String(v.subsegmento).trim() + '” é do segmento ' + dono.nome + ', não de ' + seg.nome + '.' });
+  }
+  if (tem('cnae') && !vazio(v.cnae)) {
+    const a = segmentoDaAtividade(v.cnae, v.razao_social), n = a && nomeSegmento(a.seg, a.sub);
+    if (n && vazio(v.segmento)) out.push({ tipo: 'segmentoPelaCnae', nivel: 'info', rotulo: 'Segmento pela CNAE', col: 'segmento', texto: 'A CNAE indica ' + n.segmento + (n.subsegmento ? ', subsegmento ' + n.subsegmento : '') + '.', acao: 'segmentoPelaCnae' });
+    else if (n && seg && seg.id !== a.seg) out.push({ tipo: 'segmentoDiferenteCnae', nivel: 'info', rotulo: 'Segmento diferente da CNAE', col: 'segmento', texto: 'A CNAE indica ' + n.segmento + '. O segmento informado fica.' });
+  }
   return out;
 }
 
 /* Campos obrigatórios na importação do Canis (D-09, 08 §2): devolve as chaves vazias. Pessoa: nome, sobrenome e
    e-mail, e cargo quando há empresa; afiliação vazia não recusa, vira Pendente ou Empresa (08 §2). Empresa: nome
    comercial, razão social, país e relacionamento. A identificação deixou de ser obrigatória em 21/10/2026: vazia, vira
-   advertência (RN-EMP-001, problemasDaEmpresa). Categoria é opcional (RN-EMP-006). O Laika usa só no aviso da exportação (D-58). */
+   advertência (RN-EMP-001, problemasDaEmpresa). Segmento é opcional (RN-EMP-006). O Laika usa só no aviso da exportação (D-58). */
 function obrigatoriosVazios(ent, v) {
   const g = k => String(v[k] ?? '').trim(), falta = [];
   if (ent === 'pessoas') {
@@ -456,7 +507,7 @@ function problemasDoFinanceiro(v, tem = () => true) {
 /* ---------- Para o Canis (Node) ----------
    No navegador, module não existe e nada acontece; no Node, require devolve as regras. */
 if (typeof module === 'object' && module.exports) module.exports = {
-  norm, chave, vazio, LISTAS, foraDaLista, LISTAS_ABERTAS, F, CAMPOS, VINCULO, TIPOS_UM_VALOR,
+  norm, chave, vazio, LISTAS, foraDaLista, LISTAS_ABERTAS, TS, segmentoDe, subsegmentoDe, segmentoDoSub, nomeSegmento, segmentoDaAtividade, segmentoAntigo, F, CAMPOS, VINCULO, TIPOS_UM_VALOR,
   limparIdent, cnpjDV, nitDV, rutDV, erroIdent, emailOk, dominioDe, usuarioDe, erroNome, erroLinkedIn, erroSite,
   DOMINIOS_PESSOAIS, EMAILS_FUNCAO, UFS, UF_NOME, ufDeNome, MARCADORES_VAZIO, ehMarcador, linhaComDados,
   valoresDaCelula, valoresDeLista, juntarLista, semEspacosExtras, ehPaisBrasil, tipoIdentDe, problemasDoValor, problemasDoRelacionamento, problemasDaPessoa, problemasDaEmpresa, obrigatoriosVazios,

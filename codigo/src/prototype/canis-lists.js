@@ -51,7 +51,7 @@ export function install(App, K) {
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: p => p.verificadoEm || '0', cell: p => DT(p.verificadoEm, 'Nunca verificado'), exp: p => p.verificadoEm ? C.fmtDate(p.verificadoEm) : 'Nunca verificado', desc: 'Última vez que alguém confirmou os dados principais.' },
         { key: 'telefone', label: 'Telefone comercial', w: 168, get: p => p.telefone || '~', cell: p => T(C.fmtPhone(p.telefone), null, { whiteSpace: 'nowrap' }), exp: p => C.fmtPhone(p.telefone), desc: 'Telefone comercial da pessoa. Exportado como texto.' },
         { key: 'linkedin', label: 'LinkedIn', w: 240, get: p => p.linkedin || '~', cell: p => T(p.linkedin.replace('https://www.', '')), exp: p => p.linkedin, desc: 'Endereço do perfil, normalizado.' },
-        { key: 'catEmp', label: 'Categoria da empresa', w: 170, get: p => exE(p, e => e.categoria) || '~', cell: p => T(exE(p, e => e.categoria)), exp: p => exE(p, e => e.categoria), desc: 'Categoria da empresa atual, lida da empresa.' },
+        { key: 'segEmp', label: 'Segmento da empresa', w: 170, get: p => exE(p, e => C.segNomes(e).segmento) || '~', cell: p => T(exE(p, e => C.segNomes(e).segmento)), exp: p => exE(p, e => C.segNomes(e).segmento), desc: 'Segmento da empresa atual, lido da empresa.' },
         { key: 'paisEmp', label: 'País da empresa', w: 140, get: p => exE(p, e => e.pais) || '~', cell: p => T(exE(p, e => e.pais)), exp: p => exE(p, e => e.pais), desc: 'País da empresa atual.' },
         { key: 'relPes', label: 'Relacionamento', w: 190, prob: ['relEmp'], get: p => (p.relacionamento || []).join(', ') || '~', cell: p => ({ badges: this.relBadges(p.relacionamento) }), exp: p => (p.relacionamento || []).join('; '), desc: 'Relacionamento da pessoa com a organizadora. Cada um precisa existir na empresa (RN-PES-012).' },
         { key: 'relEmp', label: 'Relacionamento da empresa', w: 190, get: p => exE(p, e => (e.relacionamento || []).join(', ')) || '~', cell: p => ({ badges: em(p) ? this.relBadges(em(p).relacionamento) : [] }), exp: p => exE(p, e => (e.relacionamento || []).join('; ')), desc: 'Relacionamento da empresa atual com a organizadora.' },
@@ -69,7 +69,7 @@ export function install(App, K) {
         { key: 'status', label: 'Status', type: 'list', options: ['Ativo', 'Inativo'], get: p => p.status },
         { key: 'afiliacao', label: 'Afiliação', type: 'list', options: ['Empresa', 'Sem empresa', 'Pendente'], get: afl },
         { key: 'empresa', label: 'Empresa', type: 'list', options: () => db.empresas.filter(e => e.status !== 'Arquivado').map(e => e.nome).sort((a, b) => a.localeCompare(b)), get: p => em(p) ? em(p).nome : null },
-        { key: 'catEmp', label: 'Categoria da empresa', type: 'list', options: () => this.lv('categoria'), get: p => exE(p, e => e.categoria) || null },
+        { key: 'segEmp', label: 'Segmento da empresa', type: 'list', options: () => C.segmentos().map(x => x.nome), get: p => exE(p, e => C.segNomes(e).segmento) || null },
         { key: 'paisEmp', label: 'País da empresa', type: 'list', options: D.PAISES.map(x => x.nome), get: p => exE(p, e => e.pais) || null },
         { key: 'relPes', label: 'Relacionamento', type: 'list', options: () => this.lv('relacionamento'), get: p => p.relacionamento || [] },
         { key: 'relEmp', label: 'Relacionamento da empresa', type: 'list', options: () => this.lv('relacionamento'), get: p => exE(p, e => e.relacionamento) || null },
@@ -151,7 +151,8 @@ export function install(App, K) {
         { key: 'razao', label: 'Razão social', w: 240, def: true, get: e => C.norm(e.razao), cell: (e, t) => T(e.razao, t), exp: e => e.razao || '', desc: 'Nome jurídico registrado.' },
         { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
         { key: 'ident', label: 'Identificação', w: 200, def: true, prob: ['identND', 'semIdent'], get: e => e.ident || '~', cell: (e, t) => e.identND ? M('Não disponível') : T(C.identLabel(e), t, { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }), exp: e => C.identLabel(e), desc: 'CNPJ com máscara; outros tipos com o nome do tipo antes. Exportado como texto.' },
-        { key: 'categoria', label: 'Categoria', w: 160, def: true, prob: ['categoria'], get: e => C.norm(e.categoria), cell: e => ({ ...T(e.categoria), warn: e.categoriaRevisar ? 'A revisar' : '' }), exp: e => e.categoria, desc: 'Categoria da empresa (lista de 24 valores).' },
+        { key: 'segmento', label: 'Segmento', w: 170, def: true, prob: ['segAntigo', 'segmentoPelaCnae', 'segmentoDiferenteCnae'], get: e => C.norm(C.segNomes(e).segmento), cell: e => ({ ...T(C.segNomes(e).segmento), warn: e.segmentoRevisar && !e.segmento ? 'Categoria antiga' : '' }), exp: e => C.segNomes(e).segmento, desc: 'Segmento da empresa, um dos 20 de src/lib/segmentos.js.' },
+        { key: 'subsegmento', label: 'Subsegmento', w: 220, get: e => C.norm(C.segNomes(e).subsegmento), cell: e => T(C.segNomes(e).subsegmento), exp: e => C.segNomes(e).subsegmento, desc: 'Subsegmento da empresa, dentro do segmento.' },
         { key: 'rel', label: 'Relacionamento', w: 170, def: true, get: e => (e.relacionamento || []).join(', '), cell: e => ({ badges: this.relBadges(e.relacionamento) }), exp: e => (e.relacionamento || []).join('; '), desc: 'Relação com a organizadora fora dos eventos.' },
         { key: 'selos', label: 'Selos', w: 260, def: true, get: e => selos(e).join(',') || '~', cell: e => ({ badges: this.selos(e.id, 2) }), exp: e => selos(e).join(', '), desc: 'Selos derivados dos eventos, um por papel e ano.' },
         { key: 'contatos', label: 'Contatos no Canis', w: 140, def: true, num: true, get: e => cont(e), cell: e => NUM(cont(e)), exp: e => String(cont(e)), desc: 'Pessoas ativas com vínculo atual nesta empresa. Calculado.' },
@@ -170,7 +171,8 @@ export function install(App, K) {
         { key: 'pais', label: 'País', type: 'list', options: D.PAISES.map(x => x.nome), get: e => e.pais },
         { key: 'uf', label: 'UF ou estado', type: 'list', options: () => [...new Set(db.empresas.map(e => e.uf).filter(Boolean))].sort(), get: e => e.uf || null },
         { key: 'cidade', label: 'Cidade', type: 'text', get: e => e.cidade },
-        { key: 'categoria', label: 'Categoria', type: 'list', options: () => this.lv('categoria'), get: e => e.categoria },
+        { key: 'segmento', label: 'Segmento', type: 'list', options: () => C.segmentos().map(x => x.nome), get: e => C.segNomes(e).segmento || null },
+        { key: 'subsegmento', label: 'Subsegmento', type: 'list', options: () => [...new Set(C.segmentos().flatMap(x => x.subs.map(y => y[1])))], get: e => C.segNomes(e).subsegmento || null },
         { key: 'rel', label: 'Relacionamento', type: 'list', options: () => this.lv('relacionamento'), get: e => e.relacionamento },
         { key: 'selo', label: 'Selo de evento', type: 'list', options: () => [...new Set([...X.selos.values()].flatMap(m => [...m.keys()]))].sort().reverse(), get: selos },
         { key: 'porte', label: 'Porte', type: 'list', options: () => this.lv('porte'), get: e => e.porte || null },
@@ -382,7 +384,7 @@ export function install(App, K) {
     const rank = h => h && h.level ? { critico: 3, atencao: 2, info: 1 }[h.level] : 0, lvlLabel = h => h && h.level ? C.LEVELS[h.level].label : '';
     const confTone = c => c === 'Alta' ? 'success' : c === 'Média' ? 'info' : 'atencao';
     // Ranking por país (decisão de 17/12/2026): um país sempre escolhido, e a posição conta só as empresas que passam pelos filtros
-    // (país, UF, cidade, categoria...), na mesma métrica, ano e país. Assim não se comparam moedas diferentes.
+    // (país, UF, cidade, segmento...), na mesma métrica, ano e país. Assim não se comparam moedas diferentes.
     { const s0 = this.ls_('financeiro'); if (!s0.f.some(f => f.key === 'pais')) s0.f.unshift({ key: 'pais', op: 'any', values: ['Brasil'] }); }
     let posM = null; const cfgRef = {};
     const posOf = id => { if (!posM) { posM = new Map(); const s0 = this.ls_('financeiro'), g = new Map(); let rows = db.financeiro.filter(f => e(f).status && e(f).status !== 'Arquivado'); for (const f of s0.f) { const def = cfgRef.filters.find(d => d.key === f.key); if (def) rows = rows.filter(r => C.matchFilter(def.get(r), f, def.type)); } for (const f of rows) { const k = f.metrica + '|' + f.ano + '|' + e(f).pais; if (!g.has(k)) g.set(k, []); g.get(k).push(f); } for (const arr of g.values()) arr.sort((a, b) => b.valor - a.valor).forEach((f, i) => posM.set(f.id, i + 1)); } return posM.get(id); };
@@ -402,7 +404,7 @@ export function install(App, K) {
         { key: 'pais', label: 'País', w: 130, def: true, get: f => C.norm(e(f).pais), cell: f => T(e(f).pais), exp: f => e(f).pais, desc: 'País da empresa. Define a moeda esperada.' },
         { key: 'uf', label: 'UF ou estado', w: 130, get: f => e(f).uf || '~', cell: f => T(e(f).uf), exp: f => e(f).uf || '', desc: 'UF da empresa no Brasil; estado ou província nos demais países.' },
         { key: 'cidade', label: 'Cidade', w: 150, get: f => C.norm(e(f).cidade), cell: f => T(e(f).cidade), exp: f => e(f).cidade || '', desc: 'Cidade da empresa.' },
-        { key: 'categoria', label: 'Categoria', w: 160, get: f => C.norm(e(f).categoria), cell: f => T(e(f).categoria), exp: f => e(f).categoria || '', desc: 'Categoria (segmento) da empresa.' },
+        { key: 'segmento', label: 'Segmento', w: 170, get: f => C.norm(C.segNomes(e(f)).segmento), cell: f => T(C.segNomes(e(f)).segmento), exp: f => C.segNomes(e(f)).segmento, desc: 'Segmento da empresa.' },
         { key: 'porte', label: 'Porte', w: 150, get: f => e(f).porte || '~', cell: f => T(e(f).porte), exp: f => e(f).porte || '', desc: 'Faixa de funcionários da empresa.' },
         { key: 'confianca', label: 'Confiança', w: 120, def: true, get: f => ({ Alta: 3, Média: 2, Baixa: 1 })[f.confianca] || 0, cell: f => ({ badges: [this.badge(f.confianca, confTone(f.confianca))] }), exp: f => f.confianca, desc: 'Quanto confiamos no valor.' },
         { key: 'fonte', label: 'Fonte', w: 190, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
@@ -416,7 +418,7 @@ export function install(App, K) {
         { key: 'pais', label: 'País', type: 'list', options: D.PAISES.map(x => x.nome), get: f => e(f).pais },
         { key: 'uf', label: 'UF ou estado', type: 'list', options: () => [...new Set(db.empresas.map(x => x.uf).filter(Boolean))].sort(), get: f => e(f).uf || null },
         { key: 'cidade', label: 'Cidade', type: 'list', options: () => [...new Set(db.empresas.map(x => x.cidade).filter(Boolean))].sort(), get: f => e(f).cidade || null },
-        { key: 'categoria', label: 'Categoria', type: 'list', options: () => this.lv('categoria'), get: f => e(f).categoria },
+        { key: 'segmento', label: 'Segmento', type: 'list', options: () => C.segmentos().map(x => x.nome), get: f => C.segNomes(e(f)).segmento || null },
         { key: 'porte', label: 'Porte', type: 'list', options: () => this.lv('porte'), get: f => e(f).porte || null },
         { key: 'moeda', label: 'Moeda', type: 'list', options: D.MOEDAS, get: f => f.moeda },
         { key: 'fonte', label: 'Fonte', type: 'list', options: () => [...new Set(db.financeiro.map(f => f.fonte))].sort(), get: f => f.fonte },

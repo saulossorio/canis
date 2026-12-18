@@ -59,7 +59,7 @@ Regra para compartilhar: dados pessoais reais anonimizados ou ocultos (RN-LGP-00
 | Datas de criação e atualização | Preservadas em `created_at` e `updated_at` |
 | Data de verificação | Vazia, salvo se o Sirius tiver data de revisão confiável (Q-17) |
 | Status | Mapear para Ativo, Inativo, Arquivado. Motivo "Migração Sirius" quando não houver |
-| Categoria da empresa | Tabela de-para para os 24 valores. Sem correspondência: "Outros" e problema "Categoria a revisar" |
+| Categoria da empresa | Vira Segmento pela equivalência das categorias antigas (`SEG_ANTIGOS` em `src/lib/segmentos.js`). Sem equivalente: sem segmento e problema "Categoria antiga" (RN-EMP-006) |
 | Categoria de relacionamento (patrocinador, participante) | Tipo de relacionamento manual. Se houver dados de evento e ano, também Empresa no evento |
 | Lista de funcionários guardada na empresa | Reconciliada com os vínculos. Divergências listadas no relatório |
 | Vínculo de pessoa sem empresa | Afiliação Pendente |

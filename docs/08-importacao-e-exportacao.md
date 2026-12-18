@@ -40,7 +40,8 @@ Cabeçalhos em português, sem acentos, em minúsculas. Colunas marcadas "só ex
 |---|---|
 | `codigo` | Identifica o registro existente |
 | `nome_comercial`, `razao_social`, `pais`, `tipo_relacionamento` | Obrigatórios (D-09). `tipo_relacionamento` aceita um ou mais valores, separados por vírgula (RN-EMP-007) |
-| `categoria` | Opcional. Valor que não está na lista entra como categoria nova, mostrada na simulação (RN-EMP-006) |
+| `segmento`, `subsegmento` | Opcionais. Valor que não está na lista gera erro. Categoria da lista antiga do Sirius vira o segmento equivalente, mostrado na simulação; sem equivalente, a empresa entra sem segmento e com o aviso Categoria antiga. A coluna antiga `categoria` é lida como `segmento` (RN-EMP-006) |
+| `cnae` | Opcional. CNAE principal (7 dígitos; a CIIU da Colômbia, 4). Guardada como ligação: indica o segmento quando ele falta e avisa quando o informado é outro (RN-EMP-006) |
 | `identificacao_tipo`, `identificacao`, `identificacao_status`, `motivo_sem_identificacao` | Opcionais: empresa sem identificação entra com advertência (RN-EMP-001, 21/10/2026). Formato e unicidade: RN-EMP-002 a RN-EMP-005 |
 | `site`, `dominios_email`, `descricao`, `resumo` | Domínios separados por vírgula |
 | `porte`, `porte_ano` | |
@@ -68,7 +69,7 @@ Um valor por empresa, métrica e ano (RN-EMP-008, D-17).
 `edicao_codigo`, `pessoa_codigo` ou `email`, `papel`, `status_presenca`, `observacoes`.
 
 ### Valores de listas controladas
-Comparados pelo rótulo, sem diferenciar acentos e maiúsculas. Valor desconhecido gera erro na linha, com a lista de valores aceitos, exceto na Categoria, que aceita valor novo (RN-EMP-006). Nas colunas com vários valores (`tipo_relacionamento` e `relacionamento`), cada valor é comparado, e ponto e vírgula ou quebra de linha também separam valores.
+Comparados pelo rótulo, sem diferenciar acentos e maiúsculas. Valor desconhecido gera erro na linha, com a lista de valores aceitos (em Segmento e Subsegmento, sem a lista, que é longa; RN-EMP-006). Nas colunas com vários valores (`tipo_relacionamento` e `relacionamento`), cada valor é comparado, e ponto e vírgula ou quebra de linha também separam valores.
 
 ## 3. Fluxo de importação
 **PROPOSTO (D-31). Release R2.** Só Gestores importam (06).
@@ -136,7 +137,7 @@ Comparados pelo rótulo, sem diferenciar acentos e maiúsculas. Valor desconheci
 - **RF-IMP-001 CA-2** Dado a importação confirmada, quando termina, então o arquivo de erros tem exatamente as 10 linhas rejeitadas, com as colunas originais e o motivo.
 - **RF-IMP-001 CA-3** Dado uma linha com e-mail de pessoa excluída a pedido do titular, quando simulada, então aparece em "Bloqueados por supressão" e nunca é gravada.
 - **RF-IMP-001 CA-4** Dado a opção "Pular existentes", quando uma linha corresponde a um registro existente com cargo diferente, então o registro existente não muda.
-- **RF-EXP-001 CA-1** Dado uma lista filtrada por categoria Energia com 3 colunas visíveis, quando o usuário exporta "Visualização atual" em XLSX, então o arquivo tem só as pessoas filtradas e só as 3 colunas.
+- **RF-EXP-001 CA-1** Dado uma lista filtrada pelo segmento Utility com 3 colunas visíveis, quando o usuário exporta "Visualização atual" em XLSX, então o arquivo tem só as pessoas filtradas e só as 3 colunas.
 - **RF-EXP-001 CA-2** Dado um Leitor, então a opção Exportar não aparece, e uma requisição direta ao servidor é recusada.
 - **RF-EXP-001 CA-3** Dado uma exportação de 200.000 linhas em XLSX, quando solicitada, então roda em segundo plano e o usuário é avisado ao terminar.
 
