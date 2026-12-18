@@ -6,11 +6,11 @@
  * modelo de tela (vm) que src/prototype/canis-app.js monta a cada renderização.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any -- o modelo de tela vem dos módulos do protótipo, ainda sem tipos */
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { ExitList, exitAnim } from "./exit";
 import { arr, str, sx, txt } from "./dc";
 import "./canis-hover.css";
-import { CANIS_VERSION, GRIN_VERSION, grinIcon } from "./grin";
+import { CANIS_VERSION, grinIcon } from "./grin";
 
 /** Marca do Canis (Sirius, escolhida em 02/12/2026): três triângulos equiláteros de um hexágono, em volta do centro; o desenho inteiro girado um quarto de volta, com as pontas para cima (05/12/2026). */
 // Regra do Grin: o desenho cabe num quadrado de 24 × 24 px (.app-logo-mark), centralizado e sem distorcer, com o viewBox do próprio desenho.
@@ -23,6 +23,25 @@ function CanisMark() {
 }
 
 /** Grin (details.disclosure): bloco discreto, fechado por padrão, que abre ao clicar no título. */
+/** Texto da Ajuda com o índice à esquerda (Grin 3.27, .with-toc.toc-start). O índice marca a seção sendo lida, como o
+ *  toc.js do Grin, e os links rolam até a seção sem mudar a rota (#/ajuda). */
+function AjudaTexto({ html }: { html: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = ref.current; if (!box) return;
+    const links = [...box.querySelectorAll<HTMLAnchorElement>(".toc a[data-aj]")];
+    const secs = links.map((a) => box.querySelector<HTMLElement>("#" + a.dataset.aj)).filter(Boolean) as HTMLElement[];
+    const marca = (id: string) => links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.aj === id)));
+    let fixo = 0; // depois de um clique no índice, a seção clicada fica marcada até a rolagem terminar (as últimas não chegam ao topo)
+    const io = new IntersectionObserver((es) => { if (Date.now() < fixo) return; const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top); if (v[0]) marca(v[0].target.id); }, { root: box.closest("[data-scroll]"), rootMargin: "0px 0px -70% 0px" });
+    secs.forEach((x) => io.observe(x)); if (secs[0]) marca(secs[0].id);
+    const clique = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.("a[data-aj]") as HTMLAnchorElement | null; if (!a) return; e.preventDefault(); marca(String(a.dataset.aj)); fixo = Date.now() + 900; const t = box.querySelector("#" + a.dataset.aj); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+    box.addEventListener("click", clique);
+    return () => { io.disconnect(); box.removeEventListener("click", clique); };
+  }, [html]);
+  return <div ref={ref} className="with-toc toc-start" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 function Disclose({ label, children }: { label?: string; children: any }) {
   return label ? <details className="disclosure canis-disclosure"><summary>{label}</summary>{children}</details> : <>{children}</>;
 }
@@ -119,10 +138,10 @@ export function CanisView({ v }: { v: any }) {
                 </button>
                 </Fragment>
               ))}
-              {/* O conteúdo destes botões é do Grin: o React não o redesenha. O tema se escolhe no painel Aparência (Grin 3.11: botão de tema opcional). */}
-              <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-ajuda" dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
+              {/* O conteúdo destes botões é do Grin: o React não o redesenha. O tema se escolhe no painel Aparência (Grin 3.11: botão de tema opcional). Ajuda é o último item, uma página (Grin 3.27). */}
               <button type="button" className="nav-item small" data-theme-toggle dangerouslySetInnerHTML={{ __html: grinIcon("moon") + '<span class="label">Tema escuro</span>' }} />
               <button type="button" className="nav-item small" aria-expanded="false" data-popover="canis-aparencia" dangerouslySetInnerHTML={{ __html: grinIcon("sliders") + '<span class="label">Aparência</span>' }} />
+              <button type="button" className="nav-item small" aria-current={v.side?.ajuda?.current} onClick={v.side?.ajuda?.onClick} dangerouslySetInnerHTML={{ __html: grinIcon("help-circle") + '<span class="label">Ajuda</span>' }} />
             </div>
           </nav>
           {" "}
@@ -723,6 +742,14 @@ export function CanisView({ v }: { v: any }) {
                   </div></div>
                 </div>
               ) : null}
+              {v.ajuda?.show ? (
+                <div className="canis-ajuda" style={{"height": "100%", "overflow": "auto"}} data-scroll="ajuda">
+                  <div className="page-header"><div className="page-title-row"><div><div className="page-title"><h1>{"Ajuda"}</h1></div><div className="page-meta">{arr(v.ajuda?.meta).map((m, i: number) => <span key={i}>{txt(m)}</span>)}</div></div></div></div>
+                  <div className="page-content" style={{"paddingTop": "24px"}}>
+                    <AjudaTexto html={str(v.ajuda?.html)} />
+                  </div>
+                </div>
+              ) : null}
               {v.notas?.show ? (
                 <>
                   {" "}
@@ -810,11 +837,7 @@ export function CanisView({ v }: { v: any }) {
           </div>
           {" "}
           </div>
-          {/* Painéis do Grin: Ajuda (assinatura) e Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
-          <div className="popover help-menu" id="canis-ajuda" role="dialog" aria-label="Ajuda">
-            <button type="button" className="menu-item" data-clear-cache dangerouslySetInnerHTML={{ __html: grinIcon("brush-cleaning") + '<span class="menu-label">Limpar cache</span>' }} />
-            <div className="help-about"><b>Canis {CANIS_VERSION}</b><span>por Saúl Ossorio</span><span>Feito com <a href="https://saulossorio.github.io/grin/">Grin {GRIN_VERSION}</a></span></div>
-          </div>
+          {/* Painel do Grin: Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
           <div className="popover appearance" id="canis-aparencia" data-appearance />
           <ExitList items={arr(v.layers)} keyOf={(ly: any) => String(ly?.key)} render={(ly: any, closing: boolean) => (
             <Fragment>

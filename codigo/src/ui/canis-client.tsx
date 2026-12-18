@@ -17,6 +17,7 @@ import * as R from "../prototype/canis-records.js";
 // regras.js: a mesma fonte de regras do Laika (D-58), em CommonJS
 import Regras from "../lib/regras/regras.js";
 import { CanisView } from "./canis-view";
+import { CANIS_VERSION } from "./grin";
 
 let installed = false;
 let grinLoaded: Promise<unknown> | null = null;
@@ -31,6 +32,7 @@ function installPrototype() {
   (window as any).lucide = lucide;
   C.setRegras(Regras);
   A.init(D, C, React);
+  (A.App.prototype as any).version = CANIS_VERSION; // a página Ajuda mostra a versão
   const K = { D, C, st: A.st, MOD_OF: A.MOD_OF, RANK: A.RANK, ROLES: A.ROLES, LEVEL_ICON: A.LEVEL_ICON };
   L.install(A.App, K);
   F.install(A.App, K);

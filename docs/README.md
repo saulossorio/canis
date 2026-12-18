@@ -170,3 +170,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.76 | 17/12/2026 | App 0.8.44: Canis e Laika iguais em Revisão e Duplicados; mescla (RN-DUP-004 decidido); aviso de duplicado por motivo; desfazer e refazer com pilha; Revisão com Observação; regra do Não disponível igual à do Laika; ações de gênero e relacionamento (D-59 item 58). |
 | v0.3.77 | 18/12/2026 | App 0.8.45: Segmento e Subsegmento no lugar da Categoria (RN-EMP-006, D-59 item 59), em `codigo/src/lib/segmentos.js`; CNAE como ligação, com Preencher pela CNAE e aviso de segmento diferente; categoria antiga do Sirius pela equivalência. Docs 01, 02, 03, 04, 08, 10, 12 e 15 |
 | v0.3.78 | 18/12/2026 | App 0.8.46: filtro em uso mostra o valor escolhido no menu Filtro (D-59 item 60) |
+| v0.3.79 | 18/12/2026 | App 0.8.47: Grin 3.28; página Ajuda no lugar do painel (D-59 item 61) |
