@@ -171,3 +171,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.77 | 18/12/2026 | App 0.8.45: Segmento e Subsegmento no lugar da Categoria (RN-EMP-006, D-59 item 59), em `codigo/src/lib/segmentos.js`; CNAE como ligação, com Preencher pela CNAE e aviso de segmento diferente; categoria antiga do Sirius pela equivalência. Docs 01, 02, 03, 04, 08, 10, 12 e 15 |
 | v0.3.78 | 18/12/2026 | App 0.8.46: filtro em uso mostra o valor escolhido no menu Filtro (D-59 item 60) |
 | v0.3.79 | 18/12/2026 | App 0.8.47: Grin 3.28; página Ajuda no lugar do painel (D-59 item 61) |
+| v0.3.80 | 18/12/2026 | App 0.8.48: logo trocado com o do Vezen (D-59 item 62) |

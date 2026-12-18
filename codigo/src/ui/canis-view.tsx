@@ -16,8 +16,9 @@ import { CANIS_VERSION, grinIcon } from "./grin";
 // Regra do Grin: o desenho cabe num quadrado de 24 × 24 px (.app-logo-mark), centralizado e sem distorcer, com o viewBox do próprio desenho.
 function CanisMark() {
   return (
-    <svg className="app-logo-mark" viewBox="0 6.7 100 86.6" aria-hidden="true" focusable="false">
-      <polygon points="50,50 0,50 25,6.7" /><polygon points="50,50 75,6.7 100,50" /><polygon points="50,50 75,93.3 25,93.3" />
+    <svg className="app-logo-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      {/* logo trocado com o do Vezen em 18/12/2026 (pedido do dono do produto): quatro triângulos */}
+      <path d="M9.4 9.4H18.6L14 1.43Z M9.4 18.6H18.6L14 26.57Z M9.4 9.4V18.6L1.43 14Z M18.6 9.4V18.6L26.57 14Z" />
     </svg>
   );
 }
