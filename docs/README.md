@@ -181,3 +181,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.87 | 20/12/2026 | App 0.8.55: linha marcada no lugar do nome no menu do botão direito; Revisão sem Ações rápidas para o Leitor (D-59 item 69) |
 | v0.3.88 | 20/12/2026 | App 0.8.56: Grin 3.33, borda animada nas células copiadas (D-59 item 70) |
 | v0.3.89 | 20/12/2026 | 17: pendências ao fim da sessão de 20/12/2026 |
+| v0.3.90 | 20/12/2026 | App 0.8.57: menu do botão direito do Grin 3.34 no lugar do próprio (D-59 item 71) |

@@ -518,8 +518,8 @@ export function install(App, K) {
     const base = can.export ? (s.page - 1) * s.size : 0;
     this._cells = { mod, cfg, s, all: can.export, rows: can.export ? rows : pageRows, cols: Object.fromEntries(visCols.map(c => [c.key, c])), key: JSON.stringify([mod, s.q, s.f, s.sort, can.export ? 0 : s.page, visCols.map(c => c.key)]) };
     const rowsVM = pageRows.map((r, ri) => {
-      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id, men = !!this.pop && this.pop.keepCells && this.menuRow === r.id; // a linha do menu do botão direito fica marcada enquanto ele está aberto
-      const bg = men ? 'color-mix(in oklch, var(--primary) 9%, var(--surface))' : isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
+      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id;
+      const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
       const cells = visCols.map((c, i) => { let cv = c.cell(r, toks) || {}; if (i === pidx && cfg.open && cv.parts && !cv.isLink) cv = { ...cv, isText: false, isLink: true, linkStyle: { color: 'inherit' }, onClick: ev => { ev.stopPropagation(); cfg.open(r); } }; /* o nome abre o registro */ const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, num: c.num ? 'true' : undefined, value: this.cellText(c, r), tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { '--canis-td': bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
       return {
@@ -529,7 +529,7 @@ export function install(App, K) {
           e.preventDefault(); cfg.open && cfg.open(r); } },
         onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
         onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
-        selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg },
+        selTd: { position: 'sticky', left: 0, zIndex: 1, '--canis-td': bg },
         trStyle: { cursor: 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
       };
     });
@@ -561,7 +561,7 @@ export function install(App, K) {
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
       undoBtn: can.edit ? { onClick: () => this.undoLast(), disabled: !this.hist_().undo.length } : null, redoBtn: can.edit ? { onClick: () => this.redoLast(), disabled: !this.hist_().redo.length } : null,
       exportBtn: can.export && !['revisao', 'arquivo', 'historico'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
-      cellRows: this._cells.rows.length, selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, onMenu: e => this.cellMenu(e), onMenuDown: e => { if (e.button === 0 && e.ctrlKey && /Mac/.test(navigator.platform)) e.nativeEvent.stopImmediatePropagation(); }, // ações da linha no menu do botão direito (D-59 item 64); no Mac, Ctrl+clique também o abre, sem desfazer a marca
+      cellRows: this._cells.rows.length, selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha no menu do botão direito (D-59 item 64); no Mac, Ctrl+clique também o abre, sem desfazer a marca
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
       selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
       bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
@@ -584,26 +584,9 @@ export function install(App, K) {
     const cols = d.keys.map(k => K.cols[k]), lines = K.rows.slice(d.r0, d.r1 + 1).map(r => cols.map(c => { const x = this.cellText(c, r); return c.num && /^-?\d+\.\d+$/.test(x) ? x.replace('.', ',') : x; }).join('\t')); // decimais com vírgula, como o Excel em português lê
     if (d.column) lines.unshift(cols.map(c => c.label).join('\t')); return lines.join('\r\n');
   };
-  // Menu do botão direito: ver, editar e copiar. Mudanças de estrutura (arquivar, inativar, desvincular) ficam só na ficha. Fora do bloco marcado, a célula
-  // do clique é marcada antes, como no Excel. Também com Shift+F10 ou a tecla de menu numa linha em foco
-  P.cellMenu = function (e) {
-    const t = e.currentTarget, K = this._cells, G = window.Grin, tr = e.target.closest('tbody tr[data-row]'); if (!tr || !K || !G || e.target.closest('input')) return;
-    const r = K.rows[+tr.dataset.row]; if (!r) return; e.preventDefault(); clearTimeout(this._tipT);
-    const td = e.target.closest('td') || tr.querySelector('td.cell-selected'), th = td && t.tHead.rows[0].cells[td.cellIndex];
-    if (td && th.dataset.key && !td.classList.contains('cell-selected')) { const c = [...t.querySelectorAll('thead th[data-key]')].indexOf(th); G.selectCells(t, [+tr.dataset.row, c], [+tr.dataset.row, c]); }
-    const d = t.querySelector('td.cell-selected') ? this._sel : null, acts = K.cfg.rowActions ? K.cfg.rowActions(r) : [], n = d ? (d.r1 - d.r0 + 1) * (d.c1 - d.c0 + 1) : 0;
-    const items = [];
-    if (K.cfg.open && !acts.some(a => a.icon === 'eye')) items.push({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
-    items.push(...acts);
-    if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); if (ok) G.markCopied(document.querySelector('table[data-cells=lista]') || t); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
-    this.menuRow = r.id; this.menu(null, items, 220);
-    const b = td ? td.getBoundingClientRect() : tr.getBoundingClientRect(), x = e.clientX || b.left + 12, y = e.clientY || b.bottom, vw = window.innerWidth, vh = window.innerHeight, down = vh - y > 440 || vh - y >= y;
-    this.pop.keepCells = true; this.pop.style = { position: 'fixed', left: Math.max(8, Math.min(x, vw - 228)) + 'px', width: '220px', top: down ? y + 2 + 'px' : 'auto', bottom: down ? 'auto' : vh - y + 2 + 'px', maxHeight: (down ? vh - y - 12 : y - 12) + 'px' };
-    this.render();
-  };
   P.onCells = function (e) {
     const t = e.target, d = e.detail, K = this._cells; if (!K || !t.matches || !t.matches('table[data-cells="lista"]')) return;
-    if (e.type === 'grin:cellselect') { this._sel = d; // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
+    if (e.type === 'grin:cellselect') { // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
       const c = d && d.keys.length === 1 && d.r1 > d.r0 && K.cols[d.keys[0]], el = document.getElementById('canis-cel-st'); if (!c || !c.num || !el) return;
       const vs = K.rows.slice(d.r0, d.r1 + 1).map(r => this.cellText(c, r)).filter(x => x !== '').map(Number).filter(Number.isFinite); if (!vs.length) return;
       const sum = vs.reduce((a, x) => a + x, 0), n = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -612,6 +595,10 @@ export function install(App, K) {
       d.text = this.cellsText(d);
     } else if (e.type === 'grin:cellrow') { // a célula ativa fora da página: muda de página
       const p = Math.floor(d.row / K.s.size) + 1; if (K.all && p !== K.s.page) { K.s.page = p; this.startLoad(); this.sync(false); this.render(); }
+    } else if (e.type === 'grin:cellmenu') { // botão direito (Grin): ver e editar; o Grin acrescenta a cópia. Arquivar, inativar e desvincular ficam só na ficha
+      const r = K.rows[d.row], acts = r && K.cfg.rowActions ? K.cfg.rowActions(r) : []; if (!r) return; clearTimeout(this._tipT); if (this.pop) { this.pop = null; this.render(); }
+      if (K.cfg.open && !acts.some(a => a.icon === 'eye')) acts.unshift({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
+      d.items.push(...acts.map(a => ({ label: a.label, icon: a.icon, onSelect: () => a.onClick() })));
     } else { const r = K.rows[d.row]; if (r && K.cfg.open) K.cfg.open(r); } // grin:cellopen: clique duplo ou Enter
   };
   // Duplo clique na borda: a coluna fica com a largura do maior conteúdo da página (cabeçalho incluído)

@@ -334,7 +334,7 @@ export function CanisView({ v }: { v: any }) {
                     {" "}
                     <div style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
                       {" "}
-                      <table className="table canis-lista" data-cells="lista" data-rows={v.L?.cellRows} data-cells-status="#canis-cel-st" onContextMenu={v.L?.onMenu} onPointerDown={v.L?.onMenuDown} style={sx(v.L?.tableStyle)}>
+                      <table className="table canis-lista" data-cells="lista" data-rows={v.L?.cellRows} data-cells-status="#canis-cel-st" style={sx(v.L?.tableStyle)}>
                         <thead>
                           <tr>
                             {v.L?.selectable ? (
@@ -2216,11 +2216,11 @@ export function CanisView({ v }: { v: any }) {
               {" "}
               {pp?.catcher && !closing ? (
                 <>
-                  <div aria-hidden="true" onClick={pp?.onCatch} onContextMenu={(e: any) => { e.preventDefault(); pp?.onCatch?.(); }} onPointerDown={pp?.keepCells ? (e: any) => e.nativeEvent.stopImmediatePropagation() : undefined} style={{"position": "fixed", "inset": "0", "zIndex": "89"}} />
+                  <div aria-hidden="true" onClick={pp?.onCatch} style={{"position": "fixed", "inset": "0", "zIndex": "89"}} />
                 </>
               ) : null}
               {" "}
-              <div onPointerDown={pp?.keepCells ? (e: any) => e.nativeEvent.stopImmediatePropagation() : undefined} onMouseEnter={closing ? undefined : pp?.onEnter} onMouseLeave={closing ? undefined : pp?.onLeave} aria-hidden={closing || undefined} style={sx(closing ? { ...pp?.style, animation: "grin-scale-out var(--dur-fast) var(--ease) forwards", pointerEvents: "none" } : { ...pp?.style, animation: pp?.keepCells ? undefined : "grin-scale-in var(--dur) var(--ease)" })}>
+              <div onMouseEnter={closing ? undefined : pp?.onEnter} onMouseLeave={closing ? undefined : pp?.onLeave} aria-hidden={closing || undefined} style={sx(closing ? { ...pp?.style, animation: "grin-scale-out var(--dur-fast) var(--ease) forwards", pointerEvents: "none" } : { ...pp?.style, animation: "grin-scale-in var(--dur) var(--ease)" })}>
                 {" "}
                 <div style={{"background": "var(--popover)", "border": "1px solid var(--border)", "borderRadius": "var(--radius)", "boxShadow": "var(--shadow-lg)", "padding": "6px", "maxHeight": "inherit", "overflow": "auto", "fontSize": ".8125rem"}}>
                   {" "}
