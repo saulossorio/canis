@@ -85,7 +85,7 @@ Efeito: Bloqueia. Status: PROPOSTO (D-10).
 
 **RN-EMP-008 Dados financeiros anuais.** Receita líquida, faturamento bruto, investimento em TI (CAPEX e OPEX) e Investimento em TI (CAPEX) são registrados como um valor por ano e métrica, com moeda, fonte e confiança. Em 02/12/2026 o dono do produto reduziu a lista ao essencial, com os nomes explícitos do Vezen, que faz os cálculos financeiros (D-59 item 17); saíram valores empenhado, orçado e licitado, os valores da pesquisa e OPEX sozinho, aprovados em 21 e 22/10/2026 (D-17). Adicionar um ano nunca apaga outro. É possível editar e remover uma linha, sempre com auditoria. A moeda padrão é a do país da empresa (Q-20). Sem conversão de moeda no R1. Status: histórico anual DECIDIDO na v0.1. Moeda, fonte e confiança PROPOSTAS (D-17).
 
-**RN-EMP-009 Porte e contatos.** "Porte" é uma faixa informada manualmente, com ano de referência. "Contatos no Canis" é calculado pelos vínculos atuais. Os dois aparecem separados e com rótulos distintos. Status: PROPOSTO (D-17). Substitui o campo "número de funcionários" da v0.1.
+**RN-EMP-009 Porte e contatos.** "Porte" é uma faixa informada manualmente, com ano de referência. "Contatos no Canis" é calculado pelos vínculos atuais. Os dois aparecem separados e com rótulos distintos; na ficha da empresa, o Porte fica no cabeçalho, e o número de contatos, na aba Pessoas (D-59 item 76). Status: PROPOSTO (D-17). Substitui o campo "número de funcionários" da v0.1.
 
 **RN-EMP-010 Empresa sem contatos.** Empresa sem vínculos atuais recebe saúde Informativo, não alerta vermelho. Status: PROPOSTO (D-27). Substitui o destaque em vermelho da v0.1.
 

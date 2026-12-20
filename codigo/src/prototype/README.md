@@ -58,4 +58,5 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 - 0.8.58 (20/12/2026): `canis-lists.js`: com células de várias linhas marcadas, as ações do menu do botão direito levam o nome do registro (D-59 item 72).
 - 0.8.59 (20/12/2026): `canis-lists.js`: a coluna de ações é sempre a última (D-59 item 73).
 - 0.8.60 (20/12/2026): `canis-lists.js`: sai a coluna Ações rápidas da Revisão (D-59 item 74).
+- 0.8.62 (20/12/2026): `canis-records.js`: sai Contatos no Canis do cabeçalho da empresa; o número fica na aba Pessoas (D-59 item 76).
 - 0.8.61 (20/12/2026): registro em página inteira do Grin 3.38 (D-59 item 75). `canis-records.js`: `recordLayer` passa `page` (posição, atalhos, Fechar) e `square`; `layer` deixa o cabeçalho e as margens da página para `.record-page` (`bodyCls`). `canis-app.js`: `sheetList`, `moveSheet` e Alt+↑ ↓ valem também na página inteira. Texto da Ajuda sobre Alt+↑ ↓ atualizado.

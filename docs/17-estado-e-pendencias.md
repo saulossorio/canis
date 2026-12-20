@@ -102,7 +102,8 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
-### Em teste desde 20/12/2026 (versão 0.8.61)
+### Em teste desde 20/12/2026 (versão 0.8.62)
+- Cabeçalho da empresa sem Contatos no Canis (D-59 item 76): o número fica na aba Pessoas.
 - Registro em página inteira com o componente do Grin 3.38 (D-59 item 75): falta o dono do produto ver no site.
 - Menu do botão direito (D-59 itens 64, 67 e 69): no Grin 3.34, no Canis, no Laika e no Vezen desde 20/12/2026 (item 71). Com várias linhas marcadas, as ações levam o nome do registro, só no Canis (item 72).
 - Borda animada das células copiadas (item 70): falta o dono do produto ver no site.

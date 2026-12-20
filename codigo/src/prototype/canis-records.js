@@ -120,7 +120,7 @@ export function install(App, K) {
 
   // ---------- Empresa: detalhe (6.8) ----------
   P.recEmpresa = function (e, tab, ctx) {
-    const X = this.X, db = this.db, can = this.can, Is = this.Is; const arch = e.status === 'Arquivado', ed = can.edit && !arch; const cont = X.cont.get(e.id) || 0;
+    const X = this.X, db = this.db, can = this.can, Is = this.Is; const arch = e.status === 'Arquivado', ed = can.edit && !arch;
     const atuais = [...X.vinc.values()].filter(v => v.empresaId === e.id && X.pes.get(v.pessoaId) && X.pes.get(v.pessoaId).status !== 'Arquivado');
     const ex = db.vinculos.filter(v => v.empresaId === e.id && v.fim && X.pes.get(v.pessoaId)).sort((a, b) => b.fim.localeCompare(a.fim));
     const fins = db.financeiro.filter(f => f.empresaId === e.id); const sols = db.solucoes.filter(s => s.empresaId === e.id && s.status === 'Ativo');
@@ -132,7 +132,7 @@ export function install(App, K) {
     if (e.status === 'Inativo') banners.push(this.bn('neutral', 'Empresa inativa.', 'Motivo: ' + e.statusMotivo + '.', [ed && { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([e.id], 'Ativo') }]));
     const hd = { title: e.nome, sub: e.razao || '', avatar: initials(e.nome), square: true, code: e.id, badges: [this.statusBadge(e, true), ...this.relBadges(e.relacionamento), ...this.selos(e.id)].filter(Boolean), health: this.healthVM(e.id, { big: true }),
       line: [{ text: [e.pais, C.identLabel(e)].filter(Boolean).join(' · '), isLink: false }],
-      meta: [this.ultimaAtu(e.id), { label: 'Porte', value: e.porte ? e.porte + ' · ' + e.porteAno : '—', help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }, { label: 'Contatos no Canis', value: cont === 1 ? '1 pessoa' : cont + ' pessoas', help: 'Pessoas com vínculo atual nesta empresa. Calculado.' }],
+      meta: [this.ultimaAtu(e.id), { label: 'Porte', value: e.porte ? e.porte + ' · ' + e.porteAno : '—', help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }],
       actions: [ed && this.B(this.vfAll(e.id).all ? 'Verificado' : 'Verificar', 'outline', 'sm', () => this.verificar(e.id, null), 'circleCheck', { title: this.vfAll(e.id).title, style: this.vfAll(e.id).style })], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(e.id), 260, true) } };
     let blocks = [];
     const BR = e.pais === 'Brasil';
