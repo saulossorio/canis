@@ -98,9 +98,6 @@ export function install(App, K) {
       rowActions: p => {
         const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(p.id) }];
         if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editPessoa(p.id) });
-        out.push({ group: 'copy', items: [{ label: 'Copiar e-mail', icon: 'mail', onClick: () => this.copy(p.email, 'E-mail') }, { label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(p.id), 'Link') }] });
-        if (can.edit) out.push(vin(p) ? { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: p.id }) } : { label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: p.id }) });
-        if (can.edit) out.push({ group: 'more', items: this.moreItems(p.id, true) });
         return out;
       },
       bulk: can.edit ? [
@@ -112,24 +109,22 @@ export function install(App, K) {
       empty: { module: 'Sem pessoas cadastradas.', moduleAction: can.edit ? { label: 'Criar pessoa', onClick: () => this.newPessoa() } : null, filter: 'Nenhuma pessoa corresponde aos filtros.' },
     };
   };
-  P.moreItems = function (code, inList) {
+  P.moreItems = function (code) {
     const mod = MOD_OF(code), r = this.rec(code), can = this.can, items = [];
     if (!r) return items;
     if (can.edit && r.status !== 'Arquivado') {
-      if (inList) items.push({ label: 'Verificar todas as áreas', icon: 'circleCheck', onClick: () => this.confirmar(code) });
-      if (mod === 'pessoas' && !inList) {
+      if (mod === 'pessoas') {
         const v = this.X.vinc.get(code);
         if (v) items.push({ label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: code }) }, { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: code }) });
         else items.push({ label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: code }) });
         items.push(r.naoContatar ? { label: 'Remover Não contatar', icon: 'ban', onClick: () => this.desmarcarNC(code) } : { label: 'Marcar Não contatar', icon: 'ban', onClick: () => this.dialog('naoContatar', { pid: code }) });
       }
-      if (mod === 'empresas' && inList) items.push({ label: 'Adicionar pessoa', icon: 'userPlus', onClick: () => this.dialog('funcionario', { eid: code }) });
       items.push({ sep: true });
       items.push(r.status === 'Inativo' ? { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([code], 'Ativo') } : { label: 'Inativar', icon: 'inativo', onClick: () => this.dialog('status', { codes: [code], to: 'Inativo' }) });
       items.push({ label: 'Arquivar', icon: 'archive', danger: true, onClick: () => this.dialog('status', { codes: [code], to: 'Arquivado' }) });
     }
-    if (!inList) { if (items.length) items.push({ sep: true }); items.push({ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(code), 'Link') }); }
-    if (!inList && mod === 'empresas' && can.authorize && r.status !== 'Arquivado') items.push({ label: 'Domínios de e-mail autorizados', icon: 'shield', onClick: () => this.dialog('dominios', { eid: code }) });
+    { if (items.length) items.push({ sep: true }); items.push({ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(code), 'Link') }); }
+    if (mod === 'empresas' && can.authorize && r.status !== 'Arquivado') items.push({ label: 'Domínios de e-mail autorizados', icon: 'shield', onClick: () => this.dialog('dominios', { eid: code }) });
     return items;
   };
 
@@ -195,8 +190,6 @@ export function install(App, K) {
       rowActions: e => {
         const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(e.id) }];
         if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editEmpresa(e.id) });
-        out.push({ group: 'copy', items: [{ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(e.id), 'Link') }, e.ident && { label: 'Copiar identificação', icon: 'copy', onClick: () => this.copy(C.fmtIdent(e.idTipo, e.ident), 'Identificação') }] });
-        if (can.edit) out.push({ group: 'more', items: this.moreItems(e.id, true) });
         return out;
       },
       bulk: [can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }, can.export && { label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'empresas', ids }) }].filter(Boolean),
@@ -591,7 +584,7 @@ export function install(App, K) {
     const cols = d.keys.map(k => K.cols[k]), lines = K.rows.slice(d.r0, d.r1 + 1).map(r => cols.map(c => { const x = this.cellText(c, r); return c.num && /^-?\d+\.\d+$/.test(x) ? x.replace('.', ',') : x; }).join('\t')); // decimais com vírgula, como o Excel em português lê
     if (d.column) lines.unshift(cols.map(c => c.label).join('\t')); return lines.join('\r\n');
   };
-  // Menu do botão direito: as ações do registro sob o ponteiro e a cópia das células marcadas. Fora do bloco marcado, a célula
+  // Menu do botão direito: ver, editar e copiar. Mudanças de estrutura (arquivar, inativar, desvincular) ficam só na ficha. Fora do bloco marcado, a célula
   // do clique é marcada antes, como no Excel. Também com Shift+F10 ou a tecla de menu numa linha em foco
   P.cellMenu = function (e) {
     const t = e.currentTarget, K = this._cells, G = window.Grin, tr = e.target.closest('tbody tr[data-row]'); if (!tr || !K || !G || e.target.closest('input')) return;
@@ -599,15 +592,14 @@ export function install(App, K) {
     const td = e.target.closest('td') || tr.querySelector('td.cell-selected'), th = td && t.tHead.rows[0].cells[td.cellIndex];
     if (td && th.dataset.key && !td.classList.contains('cell-selected')) { const c = [...t.querySelectorAll('thead th[data-key]')].indexOf(th); G.selectCells(t, [+tr.dataset.row, c], [+tr.dataset.row, c]); }
     const d = t.querySelector('td.cell-selected') ? this._sel : null, acts = K.cfg.rowActions ? K.cfg.rowActions(r) : [], n = d ? (d.r1 - d.r0 + 1) * (d.c1 - d.c0 + 1) : 0;
-    const prim = Object.values(K.cols).find(c => c.primary) || Object.values(K.cols)[0], group = k => acts.filter(a => a.group === k).flatMap(a => a.items).filter(Boolean);
+    const prim = Object.values(K.cols).find(c => c.primary) || Object.values(K.cols)[0];
     const items = [{ header: this.cellText(prim, r) || 'Registro' }];
     if (K.cfg.open && !acts.some(a => a.icon === 'eye')) items.push({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
-    items.push(...acts.filter(a => !a.group), { sep: true });
+    items.push(...acts);
     if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
-    items.push(...group('copy'), { sep: true }, ...group('more'));
-    this.menuRow = r.id; this.menu(null, items, 250);
+    this.menuRow = r.id; this.menu(null, items, 220);
     const b = td ? td.getBoundingClientRect() : tr.getBoundingClientRect(), x = e.clientX || b.left + 12, y = e.clientY || b.bottom, vw = window.innerWidth, vh = window.innerHeight, down = vh - y > 440 || vh - y >= y;
-    this.pop.keepCells = true; this.pop.style = { position: 'fixed', left: Math.max(8, Math.min(x, vw - 258)) + 'px', width: '250px', top: down ? y + 2 + 'px' : 'auto', bottom: down ? 'auto' : vh - y + 2 + 'px', maxHeight: (down ? vh - y - 12 : y - 12) + 'px' };
+    this.pop.keepCells = true; this.pop.style = { position: 'fixed', left: Math.max(8, Math.min(x, vw - 228)) + 'px', width: '220px', top: down ? y + 2 + 'px' : 'auto', bottom: down ? 'auto' : vh - y + 2 + 'px', maxHeight: (down ? vh - y - 12 : y - 12) + 'px' };
     this.render();
   };
   P.onCells = function (e) {

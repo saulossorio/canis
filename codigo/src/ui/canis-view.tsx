@@ -2213,7 +2213,7 @@ export function CanisView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
-              <div onPointerDown={pp?.keepCells ? (e: any) => e.nativeEvent.stopImmediatePropagation() : undefined} onMouseEnter={closing ? undefined : pp?.onEnter} onMouseLeave={closing ? undefined : pp?.onLeave} aria-hidden={closing || undefined} style={sx(closing ? { ...pp?.style, animation: "grin-scale-out var(--dur-fast) var(--ease) forwards", pointerEvents: "none" } : { ...pp?.style, animation: "grin-scale-in var(--dur) var(--ease)" })}>
+              <div onPointerDown={pp?.keepCells ? (e: any) => e.nativeEvent.stopImmediatePropagation() : undefined} onMouseEnter={closing ? undefined : pp?.onEnter} onMouseLeave={closing ? undefined : pp?.onLeave} aria-hidden={closing || undefined} style={sx(closing ? { ...pp?.style, animation: "grin-scale-out var(--dur-fast) var(--ease) forwards", pointerEvents: "none" } : { ...pp?.style, animation: pp?.keepCells ? undefined : "grin-scale-in var(--dur) var(--ease)" })}>
                 {" "}
                 <div style={{"background": "var(--popover)", "border": "1px solid var(--border)", "borderRadius": "var(--radius)", "boxShadow": "var(--shadow-lg)", "padding": "6px", "maxHeight": "inherit", "overflow": "auto", "fontSize": ".8125rem"}}>
                   {" "}

@@ -98,7 +98,7 @@ export class App {
   destroy() { window.removeEventListener('hashchange', this._onHash); window.removeEventListener('keydown', this._onKey); }
   iconsReady() { this.I = buildIcons(16); this.Is = buildIcons(14); this.Il = buildIcons(20); this.render(); }
   render() { this.rr(); }
-  save() { if (!this.cleared) writeLS(LS_DB, this.packDb()); }
+  save() { this.rev = (this.rev || 0) + 1; if (!this.cleared) writeLS(LS_DB, this.packDb()); }
   baseDb(filler) {
     this._base = this._base || {};
     if (!this._base[filler]) { const db = this.freshDb(filler), json = {}; for (const k of Object.keys(db)) if (Array.isArray(db[k]) && db[k].every(x => x && x.id != null)) json[k] = new Map(db[k].map(x => [x.id, JSON.stringify(x)])); this._base[filler] = { db, json }; }
@@ -166,8 +166,11 @@ export class App {
     setTimeout(() => { this.toasts = this.toasts.filter(x => x.id !== id); this.render(); }, ms);
   }
 
-  // ---------- índices derivados (recalculados a cada renderização) ----------
+  // ---------- índices derivados ----------
+  // Refeitos só quando os dados mudam: toda mudança passa por save(), que aumenta rev. A busca de duplicados compara todas as
+  // empresas entre si e custava cerca de 100 ms em cada desenho da tela
   derive() {
+    if (this.X && this._xRev === this.rev && this._xDb === this.db) return this.X;
     const db = this.db, X = {};
     X.emp = new Map(db.empresas.map(e => [e.id, e])); X.pes = new Map(db.pessoas.map(p => [p.id, p]));
     X.vinc = new Map(); for (const v of db.vinculos) if (!v.fim) X.vinc.set(v.pessoaId, v);
@@ -185,7 +188,7 @@ export class App {
     const papelSelo = { Patrocinadora: 'Patrocinador', Expositora: 'Expositor', Parceira: 'Parceiro', Apoiadora: 'Apoiador' };
     for (const ee of db.empresasEvento) { const ed = db.edicoes.find(x => x.id === ee.edicaoId); if (!ed) continue; const y = ed.inicio.slice(0, 4), key = papelSelo[ee.papel] + ' ' + y; if (!X.selos.has(ee.empresaId)) X.selos.set(ee.empresaId, new Map()); const m = X.selos.get(ee.empresaId); if (!m.has(key)) m.set(key, { label: key, year: y, eds: [] }); m.get(key).eds.push(ed.nome + (ee.cota ? ' · ' + ee.cota : '')); }
     X.criticos = [...X.h].filter(([id, h]) => { const r = X.pes.get(id) || X.emp.get(id); return r && r.status === 'Ativo' && h.level === 'critico'; }).length;
-    this.X = X; return X;
+    this.X = X; this._xRev = this.rev; this._xDb = this.db; return X;
   }
   rec(code) { return this.X.pes.get(code) || this.X.emp.get(code) || this.db.edicoes.find(x => x.id === code) || this.db.comunidades.find(x => x.id === code) || this.db.series.find(x => x.id === code) || this.db.solucoes.find(x => x.id === code) || this.db.financeiro.find(x => x.id === code); }
   pname(p) { return p ? [p.nome, p.sobrenome].filter(Boolean).join(' ') : 'Participante removido'; }
