@@ -53,3 +53,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 - 0.8.53 (19/12/2026): `canis-lists.js`: `rowActions` só com ver e editar; `canis-app.js`: `derive` guarda o resultado até o próximo `save` (D-59 item 67).
 - 0.8.54 (19/12/2026): `canis-app.js`: `healthVM` com `cell` e `healthPeek`; nas listas, Saúde é texto e não botão (D-59 item 68).
 - 0.8.55 (20/12/2026): `canis-lists.js`: a linha do menu do botão direito fica marcada, sem o nome no menu; Ações rápidas só para quem edita (D-59 item 69).
+- 0.8.56 (20/12/2026): `canis-lists.js`: a cópia pelo menu chama `Grin.markCopied` (D-59 item 70).

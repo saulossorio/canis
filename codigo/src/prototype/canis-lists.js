@@ -595,7 +595,7 @@ export function install(App, K) {
     const items = [];
     if (K.cfg.open && !acts.some(a => a.icon === 'eye')) items.push({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
     items.push(...acts);
-    if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
+    if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); if (ok) G.markCopied(document.querySelector('table[data-cells=lista]') || t); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
     this.menuRow = r.id; this.menu(null, items, 220);
     const b = td ? td.getBoundingClientRect() : tr.getBoundingClientRect(), x = e.clientX || b.left + 12, y = e.clientY || b.bottom, vw = window.innerWidth, vh = window.innerHeight, down = vh - y > 440 || vh - y >= y;
     this.pop.keepCells = true; this.pop.style = { position: 'fixed', left: Math.max(8, Math.min(x, vw - 228)) + 'px', width: '220px', top: down ? y + 2 + 'px' : 'auto', bottom: down ? 'auto' : vh - y + 2 + 'px', maxHeight: (down ? vh - y - 12 : y - 12) + 'px' };
