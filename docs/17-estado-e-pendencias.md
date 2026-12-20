@@ -102,6 +102,13 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
+### Em teste desde 20/12/2026 (versão 0.8.56)
+- Menu do botão direito (D-59 itens 64, 67 e 69): só no Canis, à espera do teste do dono do produto. Se aprovado, vai para o Grin e depois para o Laika e o Vezen.
+- Borda animada das células copiadas (item 70): falta o dono do produto ver no site.
+- A perguntar: fora da Revisão, a ficha ainda mostra Verificar no cabeçalho e Verificar tudo em Problemas. O dono do produto disse que o Canis é uma base de dados e não deve empurrar a pessoa a limpar dados, mas só pediu a retirada do botão do rodapé (itens 65 e 66).
+- Eventos: faltam a presença em lote e a retirada de participante.
+- Tour guiado: com falhas, não mexer até o dono do produto pedir.
+
 ### Inconsistências abertas de 16 §10
 Abertas: 1 a 5, 7 a 13, 15, 17 a 23, 27 e 30. Fechadas: 6, 14, 16, 24, 25, 26, 28, 29 e 31.
 - 27: o protótipo usa "Evento (CxOs)" e um relacionamento por empresa. Ao portar, usar as listas de `regras.js`.
