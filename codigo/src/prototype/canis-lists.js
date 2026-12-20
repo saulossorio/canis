@@ -98,9 +98,9 @@ export function install(App, K) {
       rowActions: p => {
         const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(p.id) }];
         if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editPessoa(p.id) });
-        out.push({ label: 'Copiar', icon: 'copy', menu: e => this.menu(e, [{ label: 'Copiar e-mail', icon: 'mail', onClick: () => this.copy(p.email, 'E-mail') }, { label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(p.id), 'Link') }], 200, true) });
+        out.push({ group: 'copy', items: [{ label: 'Copiar e-mail', icon: 'mail', onClick: () => this.copy(p.email, 'E-mail') }, { label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(p.id), 'Link') }] });
         if (can.edit) out.push(vin(p) ? { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: p.id }) } : { label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: p.id }) });
-        if (can.edit) out.push({ label: 'Mais', icon: 'more', menu: e => this.menu(e, this.moreItems(p.id, true), 220, true) });
+        if (can.edit) out.push({ group: 'more', items: this.moreItems(p.id, true) });
         return out;
       },
       bulk: can.edit ? [
@@ -195,8 +195,8 @@ export function install(App, K) {
       rowActions: e => {
         const out = [{ label: 'Ver', icon: 'eye', onClick: () => this.open(e.id) }];
         if (can.edit) out.push({ label: 'Editar', icon: 'pencil', onClick: () => this.editEmpresa(e.id) });
-        out.push({ label: 'Copiar', icon: 'copy', menu: ev => this.menu(ev, [{ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(e.id), 'Link') }, e.ident && { label: 'Copiar identificação', icon: 'copy', onClick: () => this.copy(C.fmtIdent(e.idTipo, e.ident), 'Identificação') }], 210, true) });
-        if (can.edit) out.push({ label: 'Mais', icon: 'more', menu: ev => this.menu(ev, this.moreItems(e.id, true), 230, true) });
+        out.push({ group: 'copy', items: [{ label: 'Copiar link', icon: 'link', onClick: () => this.copy(this.link(e.id), 'Link') }, e.ident && { label: 'Copiar identificação', icon: 'copy', onClick: () => this.copy(C.fmtIdent(e.idTipo, e.ident), 'Identificação') }] });
+        if (can.edit) out.push({ group: 'more', items: this.moreItems(e.id, true) });
         return out;
       },
       bulk: [can.edit && { label: 'Arquivar', icon: 'archive', onClick: ids => this.dialog('status', { codes: ids, to: 'Arquivado' }) }, can.export && { label: 'Exportar selecionadas', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'empresas', ids }) }].filter(Boolean),
@@ -525,21 +525,18 @@ export function install(App, K) {
     const base = can.export ? (s.page - 1) * s.size : 0;
     this._cells = { mod, cfg, s, all: can.export, rows: can.export ? rows : pageRows, cols: Object.fromEntries(visCols.map(c => [c.key, c])), key: JSON.stringify([mod, s.q, s.f, s.sort, can.export ? 0 : s.page, visCols.map(c => c.key)]) };
     const rowsVM = pageRows.map((r, ri) => {
-      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id || (!!this.pop && this.menuRow === r.id); // com o menu da linha aberto, a linha e seus botões continuam visíveis
+      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id || (!!this.pop && this.menuRow === r.id); // com o menu da linha aberto, a linha continua marcada
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
-      const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); this.menuRow = r.id; if (a.menu) a.menu(e); else a.onClick(e); } }));
-      const cells = visCols.map((c, i) => { let cv = c.cell(r, toks) || {}; if (i === pidx && cfg.open && cv.parts && !cv.isLink) cv = { ...cv, isText: false, isLink: true, linkStyle: { color: 'inherit' }, onClick: ev => { ev.stopPropagation(); cfg.open(r); } }; /* o nome abre o registro */ const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, ...(i === pidx && acts.length ? { rowActs: acts, showActs: hov ? 'true' : 'false', actsStyle: { background: 'linear-gradient(to right, transparent, ' + bg + ' 18px)' } } : {}), num: c.num ? 'true' : undefined, value: this.cellText(c, r), tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { '--canis-td': bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { let cv = c.cell(r, toks) || {}; if (i === pidx && cfg.open && cv.parts && !cv.isLink) cv = { ...cv, isText: false, isLink: true, linkStyle: { color: 'inherit' }, onClick: ev => { ev.stopPropagation(); cfg.open(r); } }; /* o nome abre o registro */ const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, num: c.num ? 'true' : undefined, value: this.cellText(c, r), tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { '--canis-td': bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
       return {
-        id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
+        id: r.id, cells, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
         onSel: e => { e.stopPropagation(); if (s.selAll) { s.selAll = false; s.sel = new Set(rows.map(x => x.id)); } if (s.sel.has(r.id)) s.sel.delete(r.id); else s.sel.add(r.id); this.render(); },
         row: base + ri, onKey: e => { if (e.key === 'Enter' && e.target === e.currentTarget && !e.currentTarget.closest('table').querySelector('.cell-selected')) { // com uma célula marcada, Enter abre a linha dela (grin:cellopen)
           e.preventDefault(); cfg.open && cfg.open(r); } },
         onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
         onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
         selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg },
-        actTd: { position: 'sticky', right: 0, zIndex: 1, background: hov ? bg : 'transparent', width: '1%' }, // vazia e transparente sem o mouse: não cobre as últimas colunas
-        actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, pointerEvents: hov ? 'auto' : 'none', transition: 'opacity var(--dur)' },
         trStyle: { cursor: 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
       };
     });
@@ -571,7 +568,7 @@ export function install(App, K) {
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
       undoBtn: can.edit ? { onClick: () => this.undoLast(), disabled: !this.hist_().undo.length } : null, redoBtn: can.edit ? { onClick: () => this.redoLast(), disabled: !this.hist_().redo.length } : null,
       exportBtn: can.export && !['revisao', 'arquivo', 'historico'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
-      cellRows: this._cells.rows.length, selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha ficam na coluna do nome (D-59 item 47)
+      cellRows: this._cells.rows.length, selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, onMenu: e => this.cellMenu(e), onMenuDown: e => { if (e.button === 0 && e.ctrlKey && /Mac/.test(navigator.platform)) e.nativeEvent.stopImmediatePropagation(); }, // ações da linha no menu do botão direito (D-59 item 64); no Mac, Ctrl+clique também o abre, sem desfazer a marca
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
       selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
       bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
@@ -589,16 +586,39 @@ export function install(App, K) {
     const t = document.querySelector('table[data-cells="lista"]'), K = this._cells, G = window.Grin; if (!t || !K || !G || this.loading()) return;
     if (this._cellsKey !== K.key) { this._cellsKey = K.key; G.clearCells(t); } else G.setupCells(t.parentElement);
   };
+  P.cellsText = function (d) { // o texto das células marcadas, separado por tabulação
+    const K = this._cells;
+    const cols = d.keys.map(k => K.cols[k]), lines = K.rows.slice(d.r0, d.r1 + 1).map(r => cols.map(c => { const x = this.cellText(c, r); return c.num && /^-?\d+\.\d+$/.test(x) ? x.replace('.', ',') : x; }).join('\t')); // decimais com vírgula, como o Excel em português lê
+    if (d.column) lines.unshift(cols.map(c => c.label).join('\t')); return lines.join('\r\n');
+  };
+  // Menu do botão direito: as ações do registro sob o ponteiro e a cópia das células marcadas. Fora do bloco marcado, a célula
+  // do clique é marcada antes, como no Excel. Também com Shift+F10 ou a tecla de menu numa linha em foco
+  P.cellMenu = function (e) {
+    const t = e.currentTarget, K = this._cells, G = window.Grin, tr = e.target.closest('tbody tr[data-row]'); if (!tr || !K || !G || e.target.closest('input')) return;
+    const r = K.rows[+tr.dataset.row]; if (!r) return; e.preventDefault(); clearTimeout(this._tipT);
+    const td = e.target.closest('td') || tr.querySelector('td.cell-selected'), th = td && t.tHead.rows[0].cells[td.cellIndex];
+    if (td && th.dataset.key && !td.classList.contains('cell-selected')) { const c = [...t.querySelectorAll('thead th[data-key]')].indexOf(th); G.selectCells(t, [+tr.dataset.row, c], [+tr.dataset.row, c]); }
+    const d = t.querySelector('td.cell-selected') ? this._sel : null, acts = K.cfg.rowActions ? K.cfg.rowActions(r) : [], n = d ? (d.r1 - d.r0 + 1) * (d.c1 - d.c0 + 1) : 0;
+    const prim = Object.values(K.cols).find(c => c.primary) || Object.values(K.cols)[0], group = k => acts.filter(a => a.group === k).flatMap(a => a.items).filter(Boolean);
+    const items = [{ header: this.cellText(prim, r) || 'Registro' }];
+    if (K.cfg.open && !acts.some(a => a.icon === 'eye')) items.push({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
+    items.push(...acts.filter(a => !a.group), { sep: true });
+    if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
+    items.push(...group('copy'), { sep: true }, ...group('more'));
+    this.menuRow = r.id; this.menu(null, items, 250);
+    const b = td ? td.getBoundingClientRect() : tr.getBoundingClientRect(), x = e.clientX || b.left + 12, y = e.clientY || b.bottom, vw = window.innerWidth, vh = window.innerHeight, down = vh - y > 440 || vh - y >= y;
+    this.pop.keepCells = true; this.pop.style = { position: 'fixed', left: Math.max(8, Math.min(x, vw - 258)) + 'px', width: '250px', top: down ? y + 2 + 'px' : 'auto', bottom: down ? 'auto' : vh - y + 2 + 'px', maxHeight: (down ? vh - y - 12 : y - 12) + 'px' };
+    this.render();
+  };
   P.onCells = function (e) {
     const t = e.target, d = e.detail, K = this._cells; if (!K || !t.matches || !t.matches('table[data-cells="lista"]')) return;
-    if (e.type === 'grin:cellselect') { // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
+    if (e.type === 'grin:cellselect') { this._sel = d; // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
       const c = d && d.keys.length === 1 && d.r1 > d.r0 && K.cols[d.keys[0]], el = document.getElementById('canis-cel-st'); if (!c || !c.num || !el) return;
       const vs = K.rows.slice(d.r0, d.r1 + 1).map(r => this.cellText(c, r)).filter(x => x !== '').map(Number).filter(Number.isFinite); if (!vs.length) return;
       const sum = vs.reduce((a, x) => a + x, 0), n = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
       e.preventDefault(); el.innerHTML = '<b>' + c.label + '</b> · ' + n(vs.length) + (vs.length === 1 ? ' valor' : ' valores') + ' · Soma <b>' + n(sum) + '</b> · Média <b>' + n(sum / vs.length) + '</b>';
     } else if (e.type === 'grin:cellcopy') {
-      const cols = d.keys.map(k => K.cols[k]), lines = K.rows.slice(d.r0, d.r1 + 1).map(r => cols.map(c => { const x = this.cellText(c, r); return c.num && /^-?\d+\.\d+$/.test(x) ? x.replace('.', ',') : x; }).join('\t')); // decimais com vírgula, como o Excel em português lê
-      if (d.column) lines.unshift(cols.map(c => c.label).join('\t')); d.text = lines.join('\r\n');
+      d.text = this.cellsText(d);
     } else if (e.type === 'grin:cellrow') { // a célula ativa fora da página: muda de página
       const p = Math.floor(d.row / K.s.size) + 1; if (K.all && p !== K.s.page) { K.s.page = p; this.startLoad(); this.sync(false); this.render(); }
     } else { const r = K.rows[d.row]; if (r && K.cfg.open) K.cfg.open(r); } // grin:cellopen: clique duplo ou Enter

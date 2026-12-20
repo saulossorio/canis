@@ -493,7 +493,7 @@ export class App {
   }
   popVM() {
     const p = this.pop; if (!p) return { show: false };
-    const base = { show: true, key: p._k || (p._k = ++this._popSeq || (this._popSeq = 1)), style: { ...p.style, zIndex: 90 }, catcher: !p.hover, onCatch: () => this.closePop(), onEnter: () => { clearTimeout(this._tipT); if (this.pop) this.pop.inside = true; }, onLeave: () => { if (this.pop) this.pop.inside = false; this.untip(); } };
+    const base = { show: true, key: p._k || (p._k = ++this._popSeq || (this._popSeq = 1)), style: { ...p.style, zIndex: 90 }, keepCells: !!p.keepCells, catcher: !p.hover, onCatch: () => this.closePop(), onEnter: () => { clearTimeout(this._tipT); if (this.pop) this.pop.inside = true; }, onLeave: () => { if (this.pop) this.pop.inside = false; this.untip(); } };
     if (p.kind === 'tip') return { ...base, isTip: true, lines: p.lines };
     if (p.kind === 'health') base.style = { ...base.style, padding: '8px', width: 'min(360px, calc(100vw - 24px))' };
     if (p.kind === 'health') {

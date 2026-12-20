@@ -121,8 +121,6 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 .canis-home-res{max-height:calc(100dvh - 240px)}
 
 /* Ações da linha (D-59 item 47): aparecem com o mouse dentro da coluna do nome, à direita dela, sem cobrir as outras colunas */
-.canis-row-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
-.canis-row-acts[data-show="true"]{opacity:1;pointer-events:auto}
 
 /* Conta (06/12/2026, opção C): avatar, nome e papel na linha do título, alinhados à margem direita da página.
    Exportar e a ação principal desceram para a linha da busca, então a linha do título só tem o título e a conta. */
