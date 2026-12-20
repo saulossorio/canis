@@ -40,7 +40,7 @@ export function install(App, K) {
       search: p => [this.pname(p), p.email, ...p.emailsAnteriores.map(x => x.email), em(p) && em(p).nome, p.id],
       defaultSort: [{ key: 'nome', dir: 'asc' }],
       cols: [
-        { key: 'saude', label: 'Saúde', w: 132, def: true, get: p => -rank(X.h.get(p.id)), cell: p => ({ health: this.healthVM(p.id) }), exp: p => lvlLabel(X.h.get(p.id)), desc: 'Nível mais grave dos problemas do registro (Crítico, Atenção ou Info). Vazio quando não há problemas.' },
+        { key: 'saude', label: 'Saúde', w: 132, def: true, get: p => -rank(X.h.get(p.id)), cell: p => ({ health: this.healthVM(p.id, { cell: true }) }), exp: p => lvlLabel(X.h.get(p.id)), desc: 'Nível mais grave dos problemas do registro (Crítico, Atenção ou Info). Vazio quando não há problemas.' },
         { key: 'nome', label: 'Nome', w: 220, def: true, primary: true, get: p => C.norm(this.pname(p)), cell: (p, t) => ({ ...T(this.pname(p), t, { fontWeight: 500 }), leads: this.rowLeads(p, 'Inativo') }), exp: p => this.pname(p), desc: 'Nome e sobrenome da pessoa.' },
         { key: 'empresa', label: 'Empresa', w: 190, def: true, prob: ['pendente', 'empStatus'], get: p => em(p) ? C.norm(em(p).nome) : p.afiliacao === 'sem' ? '~1' : '~2', cell: (p, t) => { const e = em(p); if (e) return { isLink: true, parts: parts(e.nome, t), onClick: ev => { ev.stopPropagation(); this.open(e.id); } }; if (p.afiliacao === 'sem') return M('Sem empresa'); return { ...T('Pendente', null, { color: 'var(--warn-fg)', fontWeight: 500 }), lead: Is.triangleAlert, leadTitle: 'Vínculo pendente', leadStyle: { display: 'inline-flex', color: 'var(--warn-fg)' } }; }, exp: p => em(p) ? em(p).nome : afl(p), desc: 'Nome comercial da empresa do vínculo atual, ou Sem empresa, ou Pendente.' },
         { key: 'cargo', label: 'Cargo', w: 210, def: true, get: p => C.norm(vin(p) && vin(p).cargo), cell: p => T(vin(p) && vin(p).cargo), exp: p => (vin(p) && vin(p).cargo) || '', desc: 'Cargo no vínculo atual, como a pessoa o descreve.' },
@@ -141,7 +141,7 @@ export function install(App, K) {
       search: e => [e.nome, e.razao, e.ident, C.fmtIdent(e.idTipo, e.ident), ...(e.dominios || []), e.id],
       defaultSort: [{ key: 'nome', dir: 'asc' }],
       cols: [
-        { key: 'saude', label: 'Saúde', w: 132, def: true, get: e => -rank(X.h.get(e.id)), cell: e => ({ health: this.healthVM(e.id) }), exp: e => lvlLabel(X.h.get(e.id)), desc: 'Nível mais grave dos problemas do registro.' },
+        { key: 'saude', label: 'Saúde', w: 132, def: true, get: e => -rank(X.h.get(e.id)), cell: e => ({ health: this.healthVM(e.id, { cell: true }) }), exp: e => lvlLabel(X.h.get(e.id)), desc: 'Nível mais grave dos problemas do registro.' },
         { key: 'nome', label: 'Nome comercial', w: 200, def: true, primary: true, get: e => C.norm(e.nome), cell: (e, t) => ({ ...T(e.nome, t, { fontWeight: 500 }), leads: this.rowLeads(e, 'Inativa') }), exp: e => e.nome, desc: 'Nome curto pelo qual a empresa é conhecida.' },
         { key: 'razao', label: 'Razão social', w: 240, def: true, get: e => C.norm(e.razao), cell: (e, t) => T(e.razao, t), exp: e => e.razao || '', desc: 'Nome jurídico registrado.' },
         { key: 'pais', label: 'País', w: 130, def: true, get: e => C.norm(e.pais), cell: e => T(e.pais), exp: e => e.pais, desc: 'País da empresa.' },
@@ -208,7 +208,7 @@ export function install(App, K) {
       key: 'revisao', title: 'Revisão', file: 'revisao', sing: 'registro', plur: 'registros', scope: false, noCreate: true,
       rows: () => rows, search: r => [r.name], defaultSort: [{ key: 'saude', dir: 'asc' }, { key: 'registro', dir: 'asc' }],
       cols: [
-        { key: 'saude', label: 'Saúde', w: 132, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
+        { key: 'saude', label: 'Saúde', w: 132, def: true, get: r => -rank(r.h), cell: r => ({ health: this.healthVM(r.id, { cell: true }) }), exp: r => lvlLabel(r.h), desc: 'Nível mais grave.' },
         { key: 'registro', label: 'Registro', w: 230, def: true, primary: true, get: r => C.norm(r.name), cell: (r, t) => ({ isLink: true, parts: parts(r.name, t, { fontWeight: 500 }), onClick: ev => { ev.stopPropagation(); this.open(r.id); } }), exp: r => r.name, desc: 'Nome do registro.' },
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
         { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas do registro.' },
@@ -401,7 +401,7 @@ export function install(App, K) {
         { key: 'porte', label: 'Porte', w: 150, get: f => e(f).porte || '~', cell: f => T(e(f).porte), exp: f => e(f).porte || '', desc: 'Faixa de funcionários da empresa.' },
         { key: 'confianca', label: 'Confiança', w: 120, def: true, get: f => ({ Alta: 3, Média: 2, Baixa: 1 })[f.confianca] || 0, cell: f => ({ badges: [this.badge(f.confianca, confTone(f.confianca))] }), exp: f => f.confianca, desc: 'Quanto confiamos no valor.' },
         { key: 'fonte', label: 'Fonte', w: 190, get: f => C.norm(f.fonte), cell: f => T(f.fonte), exp: f => f.fonte, desc: 'De onde veio o valor.' },
-        { key: 'saude', label: 'Saúde', w: 132, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
+        { key: 'saude', label: 'Saúde', w: 132, get: f => -rank(X.h.get(f.id)), cell: f => ({ health: this.healthVM(f.id, { cell: true }) }), exp: f => lvlLabel(X.h.get(f.id)), desc: 'Nível mais grave dos problemas do valor.' },
         { key: 'obs', label: 'Observações', w: 240, get: f => f.obs || '~', cell: f => f.obs ? T(f.obs) : M('—'), exp: f => f.obs || '', desc: 'Observações sobre o valor.' },
       ],
       filters: [

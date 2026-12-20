@@ -298,6 +298,11 @@ export class App {
   menu(e, items, w, alignRight) { if (e && e.stopPropagation) e.stopPropagation(); this.openPop('menu', e, { items }, w || 240, alignRight); setTimeout(() => { const b = document.querySelector('[data-pop-first]'); if (b) b.focus(); }, 30); }
   tip(e, lines) { clearTimeout(this._tipT); const s = this.anchor(e, 280); this.pop = { kind: 'tip', style: s, lines: Array.isArray(lines) ? lines : [lines], hover: true }; this.render(); }
   untip() { clearTimeout(this._tipT); this._tipT = setTimeout(() => { if (this.pop && (this.pop.kind === 'tip' || this.pop.kind === 'health') && this.pop.hover && !this.pop.inside) { this.pop = null; this.render(); } }, 160); }
+  healthPeek(e, code) {
+    clearTimeout(this._tipT); if (e.buttons || this.pop) return;
+    const el = e.currentTarget; this._tipT = setTimeout(() => { if (!el.isConnected || this.pop) return; this.pop = { kind: 'health', style: { ...this.anchor({ currentTarget: el }, 340), pointerEvents: 'none' }, code, hover: true, flat: true }; this.render(); }, 500);
+  }
+  healthPeekEnd() { clearTimeout(this._tipT); if (this.pop && this.pop.flat) { this.pop = null; this.render(); } }
   healthPop(e, code, pin) { if (e && e.stopPropagation) e.stopPropagation(); clearTimeout(this._tipT); this.pop = { kind: 'health', style: this.anchor(e, 340), code, hover: !pin }; this.render(); if (pin) setTimeout(() => { const b = document.querySelector('[data-pop-first]'); if (b) b.focus(); }, 30); }
 
   // ---------- calendário ----------
@@ -490,6 +495,8 @@ export class App {
   // Grin (D-59, versão 0.8.6): indicador de saúde do Grin (.health e .health-list); nível do Canis → tom do Grin
   healthVM(code, opts = {}) {
     const h = this.X.h.get(code); if (!h || !h.level) return null;
+    // Nas listas o nível é texto da célula: o clique só marca. A lista de problemas aparece depois de uma pausa, só para leitura e sem receber o ponteiro
+    if (opts.cell) return { label: C.LEVELS[h.level].label, icon: this.Is[LEVEL_ICON[h.level]], flat: true, cls: 'health ' + TONE[h.level], onEnter: e => this.healthPeek(e, code), onLeave: () => this.healthPeekEnd() };
     return { label: C.LEVELS[h.level].label, icon: this.Is[LEVEL_ICON[h.level]], aria: 'Saúde: ' + C.LEVELS[h.level].label + '. ' + h.problems.length + (h.problems.length === 1 ? ' problema' : ' problemas') + '. Pressione Enter para ver.', // Grin (D-59), como no Laika: na tabela, o nível é só ícone e texto na cor dele; no cabeçalho do registro (big), selo com fundo
       cls: opts.big ? 'badge ' + TONE[h.level] : 'health ' + TONE[h.level], onEnter: e => this.healthPop(e, code), onLeave: () => this.untip(), onClick: e => this.healthPop(e, code, true) };
   }
@@ -501,7 +508,7 @@ export class App {
     if (p.kind === 'health') {
       const h = this.X.h.get(p.code); if (!h || !h.level) return { show: false };
       let first = true;
-      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code), problems: h.problems.map(pr => { return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, tone: TONE[pr.level], icon: this.Is[LEVEL_ICON[pr.level]], actions: pr.actions.map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
+      return { ...base, isHealth: true, title: 'Saúde do registro: ' + C.LEVELS[h.level].label, sub: this.title(p.code), problems: h.problems.map(pr => { return { label: pr.label, detail: pr.detail, level: C.LEVELS[pr.level].label, tone: TONE[pr.level], icon: this.Is[LEVEL_ICON[pr.level]], actions: (p.flat ? [] : pr.actions).map(a => this.probAction(a, p.code, pr)).filter(Boolean).map(b => { if (first) { b.first = 'true'; first = false; } return b; }) }; }) };
     }
     if (p.kind === 'menu') {
       let first = true;

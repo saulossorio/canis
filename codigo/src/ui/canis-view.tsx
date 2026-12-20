@@ -410,12 +410,19 @@ export function CanisView({ v }: { v: any }) {
                                             {" "}
                                             {c?.health ? (
                                               <>
+                                                {c.health.flat ? (
+                                                  <span onMouseEnter={c.health.onEnter} onMouseLeave={c.health.onLeave} onPointerDown={c.health.onLeave} className={c.health.cls}>
+                                                    {txt(c.health.icon)}
+                                                    <span>{txt(c.health.label)}</span>
+                                                  </span>
+                                                ) : (
                                                 <button type="button" aria-label={c?.health?.aria} onMouseEnter={c?.health?.onEnter} onMouseLeave={c?.health?.onLeave} onFocus={c?.health?.onEnter} onBlur={c?.health?.onLeave} onClick={c?.health?.onClick} className={c?.health?.cls}>
                                                   {txt(c?.health?.icon)}
                                                   <span>
                                                     {txt(c?.health?.label)}
                                                   </span>
                                                 </button>
+                                                )}
                                               </>
                                             ) : null}
                                             {" "}

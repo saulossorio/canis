@@ -177,3 +177,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.83 | 19/12/2026 | App 0.8.51: Verificar tudo e ir para o próximo só na Revisão (D-59 item 65) |
 | v0.3.84 | 19/12/2026 | App 0.8.52: sai Verificar tudo e ir para o próximo, também da Revisão (D-59 item 66) |
 | v0.3.85 | 19/12/2026 | App 0.8.53: menu do botão direito só com ver, editar e copiar, e mais rápido (D-59 item 67) |
+| v0.3.86 | 19/12/2026 | App 0.8.54: nível da coluna Saúde sem clique nas listas (D-59 item 68) |

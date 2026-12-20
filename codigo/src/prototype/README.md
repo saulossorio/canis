@@ -51,3 +51,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 - 0.8.51 (19/12/2026): `canis-records.js` e `canis-app.js`: Verificar tudo e ir para o próximo, e Alt+Enter, só na Revisão (D-59 item 65).
 - 0.8.52 (19/12/2026): sai `confirmNext` (Verificar tudo e ir para o próximo e Alt+Enter) de todo o app (D-59 item 66).
 - 0.8.53 (19/12/2026): `canis-lists.js`: `rowActions` só com ver e editar; `canis-app.js`: `derive` guarda o resultado até o próximo `save` (D-59 item 67).
+- 0.8.54 (19/12/2026): `canis-app.js`: `healthVM` com `cell` e `healthPeek`; nas listas, Saúde é texto e não botão (D-59 item 68).

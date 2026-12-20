@@ -144,3 +144,6 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 /* Desfazer e refazer logo depois do título e da contagem (escolha do dono do produto, 17/12/2026) */
 .canis-desfazer { display: flex; gap: 6px; margin-left: 16px; align-self: center; }
 .field-filter-fields .field-filter-type { max-width: 60%; overflow: hidden; text-overflow: ellipsis; } /* filtro em uso: o valor escolhido pode ser longo */
+
+/* Saúde nas listas: texto da célula, não botão (D-59 item 68) */
+span.health, span.health:hover { background: transparent; cursor: inherit; }
