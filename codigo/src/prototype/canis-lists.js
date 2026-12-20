@@ -425,7 +425,7 @@ export function install(App, K) {
         { label: 'Confiança baixa', f: [{ key: 'confianca', op: 'any', values: ['Baixa'] }] },
       ],
       create: null, open: f => this.open(f.empresaId, { tab: 'financeiro' }),
-      rowActions: f => [{ label: 'Ver empresa', icon: 'eye', onClick: () => this.open(f.empresaId, { tab: 'financeiro' }) }, can.edit && { label: 'Editar valor', icon: 'pencil', onClick: () => this.dialog('financeiro', { eid: f.empresaId, id: f.id }) }].filter(Boolean),
+      rowActions: f => [{ label: 'Ver empresa', named: n => 'Ver ' + n, icon: 'eye', onClick: () => this.open(f.empresaId, { tab: 'financeiro' }) }, can.edit && { label: 'Editar valor', named: n => 'Editar valor de ' + n, icon: 'pencil', onClick: () => this.dialog('financeiro', { eid: f.empresaId, id: f.id }) }].filter(Boolean),
       bulk: [can.export && { label: 'Exportar selecionados', icon: 'download', onClick: ids => this.dialog('exportar', { mod: 'financeiro', ids }) }].filter(Boolean),
       empty: { module: 'Sem dados financeiros. O cadastro fica na aba Dados financeiros da empresa.', filter: 'Nenhum valor corresponde aos filtros.' },
     };
@@ -586,7 +586,7 @@ export function install(App, K) {
   };
   P.onCells = function (e) {
     const t = e.target, d = e.detail, K = this._cells; if (!K || !t.matches || !t.matches('table[data-cells="lista"]')) return;
-    if (e.type === 'grin:cellselect') { // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
+    if (e.type === 'grin:cellselect') { this._cellSel = d; // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
       const c = d && d.keys.length === 1 && d.r1 > d.r0 && K.cols[d.keys[0]], el = document.getElementById('canis-cel-st'); if (!c || !c.num || !el) return;
       const vs = K.rows.slice(d.r0, d.r1 + 1).map(r => this.cellText(c, r)).filter(x => x !== '').map(Number).filter(Number.isFinite); if (!vs.length) return;
       const sum = vs.reduce((a, x) => a + x, 0), n = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -598,7 +598,10 @@ export function install(App, K) {
     } else if (e.type === 'grin:cellmenu') { // botão direito (Grin): ver e editar; o Grin acrescenta a cópia. Arquivar, inativar e desvincular ficam só na ficha
       const r = K.rows[d.row], acts = r && K.cfg.rowActions ? K.cfg.rowActions(r) : []; if (!r) return; clearTimeout(this._tipT); if (this.pop) { this.pop = null; this.render(); }
       if (K.cfg.open && !acts.some(a => a.icon === 'eye')) acts.unshift({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
-      d.items.push(...acts.map(a => ({ label: a.label, icon: a.icon, onSelect: () => a.onClick() })));
+      // com células de várias linhas marcadas, a ação diz de qual registro é; com uma linha só, a marca da linha basta
+      const S = this._cellSel, many = S && S.r1 > S.r0 && d.row >= S.r0 && d.row <= S.r1 && S.keys.includes(d.key) && t.querySelector('td.cell-selected');
+      const name = many ? (r.empresaId && this.title(r.empresaId)) || r.name || (r.id && this.title(r.id)) || r.nome || '' : '';
+      d.items.push(...acts.map(a => ({ label: !name ? a.label : a.named ? a.named(name) : a.label + ' ' + name, icon: a.icon, onSelect: () => a.onClick() })));
     } else { const r = K.rows[d.row]; if (r && K.cfg.open) K.cfg.open(r); } // grin:cellopen: clique duplo ou Enter
   };
   // Duplo clique na borda: a coluna fica com a largura do maior conteúdo da página (cabeçalho incluído)
