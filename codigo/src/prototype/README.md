@@ -56,3 +56,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 - 0.8.56 (20/12/2026): `canis-lists.js`: a cópia pelo menu chama `Grin.markCopied` (D-59 item 70).
 - 0.8.57 (20/12/2026): `canis-lists.js`: sai `cellMenu`; as ações da linha vão para o menu do Grin em `grin:cellmenu` (D-59 item 71).
 - 0.8.58 (20/12/2026): `canis-lists.js`: com células de várias linhas marcadas, as ações do menu do botão direito levam o nome do registro (D-59 item 72).
+- 0.8.59 (20/12/2026): `canis-lists.js`: a coluna de ações é sempre a última (D-59 item 73).

@@ -458,6 +458,7 @@ export function install(App, K) {
   P.colPrefs = function (mod, cfg) {
     const c = this.prefs.cols[mod] || {}; const keys = cfg.cols.map(x => x.key);
     const order = (c.order || []).filter(k => keys.includes(k)); for (const k of keys) if (!order.includes(k)) order.push(k);
+    if (order.includes('acoes')) order.push(order.splice(order.indexOf('acoes'), 1)[0]); // a coluna de ações é sempre a última: no meio, partiria um bloco de células marcadas
     const vis = { ...Object.fromEntries(cfg.cols.map(x => [x.key, !!x.def])), ...(c.vis || {}) };
     return { order, vis, w: c.w || {} };
   };
