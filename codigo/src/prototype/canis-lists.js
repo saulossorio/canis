@@ -213,8 +213,7 @@ export function install(App, K) {
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
         { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas do registro.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
-        can.edit && { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true }, // o Leitor não edita: sem a coluna
-      ].filter(Boolean),
+      ],
       // O Filtro mostra os mesmos campos da lista do módulo escolhido no alto (Pessoas ou Empresas); Módulo fica oculto, é o próprio seletor
       filters: [
         { key: 'modulo', label: 'Módulo', type: 'list', hidden: true, options: ['Pessoas', 'Empresas'], get: r => r.mod },

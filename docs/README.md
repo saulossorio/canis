@@ -184,3 +184,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.90 | 20/12/2026 | App 0.8.57: menu do botão direito do Grin 3.34 no lugar do próprio (D-59 item 71) |
 | v0.3.91 | 20/12/2026 | App 0.8.58: o menu do botão direito diz o nome do registro com várias linhas marcadas (D-59 item 72) |
 | v0.3.92 | 20/12/2026 | App 0.8.59: a coluna de ações é sempre a última (D-59 item 73) |
+| v0.3.93 | 20/12/2026 | App 0.8.60: Ações rápidas congeladas, fora da Revisão (D-59 item 74) |

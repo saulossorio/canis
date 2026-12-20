@@ -102,10 +102,11 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
-### Em teste desde 20/12/2026 (versão 0.8.59)
+### Em teste desde 20/12/2026 (versão 0.8.60)
 - Menu do botão direito (D-59 itens 64, 67 e 69): no Grin 3.34, no Canis, no Laika e no Vezen desde 20/12/2026 (item 71). Com várias linhas marcadas, as ações levam o nome do registro, só no Canis (item 72).
 - Borda animada das células copiadas (item 70): falta o dono do produto ver no site.
 - A perguntar: fora da Revisão, a ficha ainda mostra Verificar no cabeçalho e Verificar tudo em Problemas. O dono do produto disse que o Canis é uma base de dados e não deve empurrar a pessoa a limpar dados, mas só pediu a retirada do botão do rodapé (itens 65 e 66).
+- Ações rápidas: congeladas e fora da Revisão desde 20/12/2026 (item 74). Não retomar sem pedido do dono do produto.
 - Eventos: faltam a presença em lote e a retirada de participante.
 - Tour guiado: com falhas, não mexer até o dono do produto pedir.
 
