@@ -334,7 +334,7 @@ export function CanisView({ v }: { v: any }) {
                     {" "}
                     <div style={{"flex": "1 1 auto", "minHeight": "0", "overflow": "auto", "borderTop": "1px solid var(--border)"}}>
                       {" "}
-                      <table className="table" style={sx(v.L?.tableStyle)}>
+                      <table className="table canis-lista" data-cells="lista" data-rows={v.L?.cellRows} data-cells-status="#canis-cel-st" style={sx(v.L?.tableStyle)}>
                         <thead>
                           <tr>
                             {v.L?.selectable ? (
@@ -346,32 +346,19 @@ export function CanisView({ v }: { v: any }) {
                             ) : null}
                             {arr(v.L?.columns).map((col, $index: number) => (
                               <Fragment key={$index}>
-                                <th scope="col" aria-sort={col?.ariaSort} style={sx(col?.thStyle)}>
-                                  {" "}
-                                  <div style={{"position": "relative", "display": "flex", "alignItems": "center"}}>
-                                    {" "}
-                                    <button type="button" onClick={col?.onSort} title={col?.sortTitle} style={sx(col?.btnStyle)}>
-                                      <span style={{"overflow": "hidden", "textOverflow": "ellipsis"}}>
-                                        {txt(col?.label)}
-                                      </span>
-                                      <span style={sx(col?.iconStyle)}>
-                                        {txt(col?.sortIcon)}
-                                      </span>
-                                      {col?.sortN ? (
-                                        <>
-                                          <span className="sort-order">
-                                            {txt(col?.sortN)}
-                                          </span>
-                                        </>
-                                      ) : null}
+                                <th scope="col" data-key={col?.key} className={col?.num} aria-sort={col?.ariaSort} style={sx(col?.thStyle)}>
+                                  <div style={sx(col?.headStyle)}>
+                                    <span className="th-label" title={col?.label}>{txt(col?.label)}</span>
+                                    <button type="button" className="th-sort" onClick={col?.onSort} title={col?.sortTitle} aria-label={col?.sortLabel}>
+                                      {txt(col?.sortIcon)}
+                                      {col?.sortN ? <span className="sort-order">{txt(col?.sortN)}</span> : null}
                                     </button>
-                                    {" "}
                                     {col?.probCount ? (
                                       <button type="button" onClick={col?.probCount?.onClick} title={col?.probCount?.title} aria-label={col?.probCount?.title} style={sx(col?.probCount?.style)}>
                                         {txt(col?.probCount?.n)}
                                       </button>
                                     ) : null}
-                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} onDoubleClick={col?.onAutoFit} title="Arrastar muda a largura; duplo clique ajusta ao conteúdo" style={{"position": "absolute", "right": "-4px", "top": "0", "bottom": "0", "width": "10px", "zIndex": 2, "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="hv-91314b88" />
+                                    <span role="separator" aria-orientation="vertical" aria-label="Redimensionar coluna" onMouseDown={col?.onResize} onDoubleClick={col?.onAutoFit} title="Arrastar muda a largura; duplo clique ajusta ao conteúdo" style={{"position": "absolute", "right": "-4px", "top": "0", "bottom": "0", "width": "10px", "zIndex": 2, "cursor": "col-resize", "borderRight": "2px solid transparent"}} className="col-resize hv-91314b88" />
                                     {" "}
                                   </div>
                                   {" "}
@@ -407,7 +394,7 @@ export function CanisView({ v }: { v: any }) {
                             <>
                               {arr(v.L?.rows).map((row, $index: number) => (
                                 <Fragment key={$index}>
-                                  <tr tabIndex={0} aria-selected={row?.ariaSel} onClick={row?.onClick} onKeyDown={row?.onKey} onMouseEnter={row?.onEnter} onMouseLeave={row?.onLeave} onFocus={row?.onFocus} onBlur={row?.onBlur} style={sx(row?.trStyle)}>
+                                  <tr tabIndex={0} data-row={row?.row} aria-selected={row?.ariaSel} onKeyDown={row?.onKey} onMouseEnter={row?.onEnter} onMouseLeave={row?.onLeave} onFocus={row?.onFocus} onBlur={row?.onBlur} style={sx(row?.trStyle)}>
                                     {v.L?.selectable ? (
                                       <>
                                         <td className="select-col" style={sx(row?.selTd)} onClick={row?.stop}>
@@ -417,7 +404,7 @@ export function CanisView({ v }: { v: any }) {
                                     ) : null}
                                     {arr(row?.cells).map((c, $index: number) => (
                                       <Fragment key={$index}>
-                                        <td className={c?.tdCls} data-num={c?.num} style={sx(c?.tdStyle)}>
+                                        <td className={c?.tdCls} data-num={c?.num} data-value={c?.value} style={sx(c?.tdStyle)}>
                                           {" "}
                                           <div style={{"display": "flex", "alignItems": "center", "gap": "6px", "flexWrap": "wrap", "minWidth": "0"}}>
                                             {" "}
@@ -443,7 +430,7 @@ export function CanisView({ v }: { v: any }) {
                                             {" "}
                                             {c?.isLink ? (
                                               <>
-                                                <button type="button" onClick={c?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "textAlign": "left", "fontWeight": "500", "minHeight": "24px", "overflow": "hidden", "textOverflow": "ellipsis"}} className="hv-b305c5e0">
+                                                <button type="button" onClick={c?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "textAlign": "left", "fontWeight": "500", "minHeight": "24px", "overflow": "hidden", "textOverflow": "ellipsis", ...(c?.linkStyle || {})}} className="hv-b305c5e0">
                                                   {arr(c?.parts).map((pt, $index: number) => (
                                                     <Fragment key={$index}>
                                                       <span style={sx(pt?.s)}>
@@ -602,6 +589,7 @@ export function CanisView({ v }: { v: any }) {
                       <span style={{"fontVariantNumeric": "tabular-nums"}}>
                         {txt(v.L?.pager?.text)}
                       </span>
+                      <span id="canis-cel-st" className="table-status" aria-live="polite" />
                       {" "}
                       <div style={{"display": "flex", "alignItems": "center", "gap": "10px"}}>
                         {" "}

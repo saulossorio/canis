@@ -69,6 +69,15 @@ export default function CanisClient() {
     G?.mountAppearance?.();
   }, [shell]);
 
+  // Células marcadas da lista (Grin, table[data-cells]): cópia, mudança de página e abertura do registro
+  React.useEffect(() => {
+    if (!app) return;
+    const names = ["grin:cellselect", "grin:cellcopy", "grin:cellrow", "grin:cellopen"], on = (e: Event) => app.onCells(e);
+    names.forEach((n) => document.addEventListener(n, on));
+    return () => names.forEach((n) => document.removeEventListener(n, on));
+  }, [app]);
+  React.useEffect(() => { app?.syncCells?.(); });
+
   let v: any = { notReady: true, err: error };
   if (app) {
     try {

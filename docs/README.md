@@ -172,3 +172,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.78 | 18/12/2026 | App 0.8.46: filtro em uso mostra o valor escolhido no menu Filtro (D-59 item 60) |
 | v0.3.79 | 18/12/2026 | App 0.8.47: Grin 3.28; página Ajuda no lugar do painel (D-59 item 61) |
 | v0.3.80 | 18/12/2026 | App 0.8.48: logo trocado com o do Vezen (D-59 item 62) |
+| v0.3.81 | 19/12/2026 | App 0.8.49: células marcadas como numa planilha nas listas; registro abre pelo nome, clique duplo ou Enter; Grin 3.32 (D-59 item 63) |

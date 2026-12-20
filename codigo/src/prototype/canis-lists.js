@@ -511,31 +511,36 @@ export function install(App, K) {
       const w = largura(c);
       let probCount = null; if (c.prob) { let n = 0, lv = null; for (const r of rows) { const l = probLvl(r, c.prob); if (l) { n++; if (!lv || RANKL[l] > RANKL[lv]) lv = l; } } if (n) probCount = { n: C.fmtInt(n), style: { ...st.badge(lv), height: '20px', padding: '0 7px', cursor: probFilter ? 'pointer' : 'default', fontFamily: 'inherit' }, title: n + (n === 1 ? ' linha com problema' : ' linhas com problemas') + ' nesta coluna' + (probFilter ? '. O clique filtra.' : ''), onClick: probFilter ? e => { e.stopPropagation(); addProbFilter(c.prob); } : undefined }; } const si = sort.findIndex(o => o.key === c.key); const so = si >= 0 ? sort[si] : null;
       return {
-        label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : 'none', sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '', iconStyle: { display: 'inline-flex', opacity: so ? 1 : 0.45 },
+        key: c.noExport ? undefined : c.key, num: c.num ? 'numeric' : undefined, label: c.label, ariaSort: so ? (so.dir === 'asc' ? 'ascending' : 'descending') : undefined, sortIcon: so ? (so.dir === 'asc' ? Is.arrowUp : Is.arrowDown) : Is.arrowUpDown, sortN: so && sort.length > 1 ? String(si + 1) : '',
         // Grin (D-59): fonte, altura, recuo e cores vêm de .table th; aqui só largura, coluna fixa e alinhamento
         thStyle: { width: w + 'px', minWidth: w + 'px', maxWidth: w + 'px', position: 'sticky', top: 0, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 4 : 3, textAlign: c.num ? 'right' : 'left', boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : undefined },
-        btnStyle: { width: '100%', justifyContent: c.num ? 'flex-end' : 'flex-start', cursor: 'pointer', whiteSpace: 'nowrap' },
+        headStyle: { position: 'relative', display: 'flex', alignItems: 'center', gap: '4px', minWidth: 0, justifyContent: c.num ? 'flex-end' : 'flex-start' },
         onSort: e => { const add = e.shiftKey; const cur = s.sort.find(o => o.key === c.key); if (!add) s.sort = cur ? (cur.dir === 'asc' ? [{ key: c.key, dir: 'desc' }] : []) : [{ key: c.key, dir: 'asc' }]; else { if (cur) { if (cur.dir === 'asc') cur.dir = 'desc'; else s.sort = s.sort.filter(o => o !== cur); } else s.sort.push({ key: c.key, dir: 'asc' }); } this.sync(false); this.render(); },
-        sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
+        sortLabel: 'Ordenar por ' + c.label, sortTitle: 'Ordenar por ' + c.label + '. Shift+clique soma uma ordenação secundária.',
         onResize: e => this.startResize(e, mod, c.key, w), onAutoFit: e => this.autoFit(e, mod, c.key), probCount,
       };
     });
-    const rowsVM = pageRows.map(r => {
+    // Células marcadas como numa planilha (Grin, table[data-cells]; igual ao Laika). Com permissão de exportar, a coluna marcada cobre
+    // todas as linhas dos filtros; sem ela, só as da página, para a cópia não valer como exportação
+    const base = can.export ? (s.page - 1) * s.size : 0;
+    this._cells = { mod, cfg, s, all: can.export, rows: can.export ? rows : pageRows, cols: Object.fromEntries(visCols.map(c => [c.key, c])), key: JSON.stringify([mod, s.q, s.f, s.sort, can.export ? 0 : s.page, visCols.map(c => c.key)]) };
+    const rowsVM = pageRows.map((r, ri) => {
       const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id || (!!this.pop && this.menuRow === r.id); // com o menu da linha aberto, a linha e seus botões continuam visíveis
       const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
       const acts = (cfg.rowActions ? cfg.rowActions(r) : []).map(a => ({ title: a.label, icon: Is[a.icon], style: st.btn('ghost', 'iconSm'), onClick: e => { e.stopPropagation(); this.menuRow = r.id; if (a.menu) a.menu(e); else a.onClick(e); } }));
-      const cells = visCols.map((c, i) => { const cv = c.cell(r, toks) || {}; const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, ...(i === pidx && acts.length ? { rowActs: acts, showActs: hov ? 'true' : 'false', actsStyle: { background: 'linear-gradient(to right, transparent, ' + bg + ' 18px)' } } : {}), num: c.num ? 'true' : undefined, tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { background: bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
+      const cells = visCols.map((c, i) => { let cv = c.cell(r, toks) || {}; if (i === pidx && cfg.open && cv.parts && !cv.isLink) cv = { ...cv, isText: false, isLink: true, linkStyle: { color: 'inherit' }, onClick: ev => { ev.stopPropagation(); cfg.open(r); } }; /* o nome abre o registro */ const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, ...(i === pidx && acts.length ? { rowActs: acts, showActs: hov ? 'true' : 'false', actsStyle: { background: 'linear-gradient(to right, transparent, ' + bg + ' 18px)' } } : {}), num: c.num ? 'true' : undefined, value: this.cellText(c, r), tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { '--canis-td': bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
       return {
         id: r.id, cells, acts, hasActs: acts.length > 0, selected: isSel, selLabel: 'Selecionar ' + (r.name || this.title(r.id)),
         onSel: e => { e.stopPropagation(); if (s.selAll) { s.selAll = false; s.sel = new Set(rows.map(x => x.id)); } if (s.sel.has(r.id)) s.sel.delete(r.id); else s.sel.add(r.id); this.render(); },
-        onClick: () => { if (cfg.open) cfg.open(r); }, onKey: e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); cfg.open && cfg.open(r); } },
+        row: base + ri, onKey: e => { if (e.key === 'Enter' && e.target === e.currentTarget && !e.currentTarget.closest('table').querySelector('.cell-selected')) { // com uma célula marcada, Enter abre a linha dela (grin:cellopen)
+          e.preventDefault(); cfg.open && cfg.open(r); } },
         onEnter: () => { if (this.hover !== r.id) { this.hover = r.id; this.render(); } }, onLeave: () => { if (this.hover === r.id) { this.hover = null; this.render(); } },
         onFocus: () => { if (this.focusRow !== r.id) { this.focusRow = r.id; this.render(); } }, onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) { this.focusRow = null; this.render(); } },
         selTd: { position: 'sticky', left: 0, zIndex: 1, background: bg },
         actTd: { position: 'sticky', right: 0, zIndex: 1, background: hov ? bg : 'transparent', width: '1%' }, // vazia e transparente sem o mouse: não cobre as últimas colunas
         actWrap: { display: 'flex', gap: '2px', justifyContent: 'flex-end', opacity: hov ? 1 : 0, pointerEvents: hov ? 'auto' : 'none', transition: 'opacity var(--dur)' },
-        trStyle: { cursor: cfg.open ? 'pointer' : 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
+        trStyle: { cursor: 'default' }, stop: e => e.stopPropagation(), ariaSel: isSel ? 'true' : 'false',
       };
     });
     const pageAll = pageRows.length > 0 && pageRows.every(r => s.selAll || sel.has(r.id));
@@ -566,7 +571,7 @@ export function install(App, K) {
       columnsBtn: e => this.openPop('columns', e, { mod }, 300, true),
       undoBtn: can.edit ? { onClick: () => this.undoLast(), disabled: !this.hist_().undo.length } : null, redoBtn: can.edit ? { onClick: () => this.redoLast(), disabled: !this.hist_().redo.length } : null,
       exportBtn: can.export && !['revisao', 'arquivo', 'historico'].includes(mod) ? () => this.dialog('exportar', { mod }) : null,
-      selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha ficam na coluna do nome (D-59 item 47)
+      cellRows: this._cells.rows.length, selectable, columns, rows: rowsVM, hasRows: rowsVM.length > 0, showRows: !this.loading() && rowsVM.length > 0, hasActs: false, // ações da linha ficam na coluna do nome (D-59 item 47)
       selAll: { checked: pageAll, onChange: () => { if (pageAll) { s.selAll = false; for (const r of pageRows) s.sel.delete(r.id); } else { for (const r of pageRows) s.sel.add(r.id); } this.render(); }, ref: el => { if (el) el.indeterminate = !pageAll && nSel > 0; } },
       selBanner: pageAll && !s.selAll && total > pageRows.length ? { text: 'Os ' + pageRows.length + ' registros desta página estão selecionados.', action: 'Selecionar todos os ' + C.fmtInt(total) + ' resultados', onClick: () => { s.selAll = true; this.render(); } } : (s.selAll && total > pageRows.length ? { text: 'Todos os ' + C.fmtInt(total) + ' resultados estão selecionados.', action: 'Limpar seleção', onClick: () => { s.selAll = false; s.sel = new Set(); this.render(); } } : null),
       bulkBar: nSel > 0 && bulk.length ? { text: nSel === 1 ? '1 selecionada' : C.fmtInt(nSel) + ' selecionadas', actions: bulk, clear: () => { s.sel = new Set(); s.selAll = false; this.render(); } } : null,
@@ -576,6 +581,27 @@ export function install(App, K) {
       headSel: { position: 'sticky', top: 0, left: 0, zIndex: 5 },
       headAct: { position: 'sticky', top: 0, right: 0, zIndex: 4, width: '190px', background: 'transparent', boxShadow: 'none', borderBottomColor: 'transparent' },
     };
+  };
+  // ---------- células marcadas (Grin, table[data-cells]) ----------
+  P.cellText = (c, r) => c.noExport || !c.exp ? '' : String(c.exp(r) ?? '').replace(/[\t\r\n]+/g, ' ');
+  // Depois de cada desenho: a marca some quando mudam o módulo, os filtros, a ordem ou as colunas; senão é redesenhada
+  P.syncCells = function () {
+    const t = document.querySelector('table[data-cells="lista"]'), K = this._cells, G = window.Grin; if (!t || !K || !G || this.loading()) return;
+    if (this._cellsKey !== K.key) { this._cellsKey = K.key; G.clearCells(t); } else G.setupCells(t.parentElement);
+  };
+  P.onCells = function (e) {
+    const t = e.target, d = e.detail, K = this._cells; if (!K || !t.matches || !t.matches('table[data-cells="lista"]')) return;
+    if (e.type === 'grin:cellselect') { // uma coluna de números: soma e média de todas as linhas marcadas, também as das outras páginas
+      const c = d && d.keys.length === 1 && d.r1 > d.r0 && K.cols[d.keys[0]], el = document.getElementById('canis-cel-st'); if (!c || !c.num || !el) return;
+      const vs = K.rows.slice(d.r0, d.r1 + 1).map(r => this.cellText(c, r)).filter(x => x !== '').map(Number).filter(Number.isFinite); if (!vs.length) return;
+      const sum = vs.reduce((a, x) => a + x, 0), n = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+      e.preventDefault(); el.innerHTML = '<b>' + c.label + '</b> · ' + n(vs.length) + (vs.length === 1 ? ' valor' : ' valores') + ' · Soma <b>' + n(sum) + '</b> · Média <b>' + n(sum / vs.length) + '</b>';
+    } else if (e.type === 'grin:cellcopy') {
+      const cols = d.keys.map(k => K.cols[k]), lines = K.rows.slice(d.r0, d.r1 + 1).map(r => cols.map(c => { const x = this.cellText(c, r); return c.num && /^-?\d+\.\d+$/.test(x) ? x.replace('.', ',') : x; }).join('\t')); // decimais com vírgula, como o Excel em português lê
+      if (d.column) lines.unshift(cols.map(c => c.label).join('\t')); d.text = lines.join('\r\n');
+    } else if (e.type === 'grin:cellrow') { // a célula ativa fora da página: muda de página
+      const p = Math.floor(d.row / K.s.size) + 1; if (K.all && p !== K.s.page) { K.s.page = p; this.startLoad(); this.sync(false); this.render(); }
+    } else { const r = K.rows[d.row]; if (r && K.cfg.open) K.cfg.open(r); } // grin:cellopen: clique duplo ou Enter
   };
   // Duplo clique na borda: a coluna fica com a largura do maior conteúdo da página (cabeçalho incluído)
   P.autoFit = function (e, mod, key) {

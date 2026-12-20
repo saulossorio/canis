@@ -46,3 +46,4 @@ com as classes do Grin (D-59); `Canis.dc.html` fica só como registro do templat
 - 0.8.46 (18/12/2026): `canis-lists.js`: no menu Filtro, o campo em uso mostra o resumo do filtro (`C.filterSummary`) no lugar de "em uso" (D-59 item 60).
 - 0.8.47 (18/12/2026): Grin 3.28. `canis-records.js`: `ajudaVM` e o item Ajuda no rodapé (`side.ajuda`); rota `ajuda` em `canis-app.js`; `canis-view.tsx`: `AjudaTexto` (índice à esquerda) e sai o painel `.help-menu` (D-59 item 61).
 - 0.8.48 (18/12/2026): logo trocado com o do Vezen em `../ui/canis-view.tsx` (`CanisMark`) e `../app/icon.svg` (D-59 item 62).
+- 0.8.49 (19/12/2026): células marcadas (Grin 3.32, D-59 item 63). `canis-lists.js`: `cellText`, `syncCells` e `onCells`, ligados em `../ui/canis-client.tsx`; o nome vira botão que abre o registro e a linha deixa de abrir com um clique. `canis-records.js`: seção Listas e células e atalhos na Ajuda.
