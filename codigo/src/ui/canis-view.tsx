@@ -828,194 +828,9 @@ export function CanisView({ v }: { v: any }) {
           </div>
           {/* Painel do Grin: Aparência (tema, contraste, densidade e fonte, preenchido pelo grin.js) */}
           <div className="popover appearance" id="canis-aparencia" data-appearance />
-          <ExitList items={arr(v.layers)} keyOf={(ly: any) => String(ly?.key)} render={(ly: any, closing: boolean) => (
-            <Fragment>
-              {" "}
-              {ly?.hasBackdrop ? (
-                <>
-                  <div aria-hidden="true" onClick={ly?.onBackdrop} style={sx(closing ? exitAnim(ly?.backStyle) : ly?.backStyle)} />
-                </>
-              ) : null}
-              {" "}
-              <div role={ly?.role} aria-modal={ly?.modal} aria-labelledby={ly?.labelId} data-layer-top={closing ? undefined : ly?.top} aria-hidden={closing || undefined} onKeyDown={ly?.onKey} className={ly?.cls} style={sx(closing ? exitAnim(ly?.boxStyle) : ly?.boxStyle)}>
-                {" "}
-                <div style={sx(ly?.hdStyle)}>
-                  {" "}
-                  <div style={{"display": "flex", "alignItems": "flex-start", "gap": "14px"}}>
-                    {" "}
-                    {ly?.hd?.avatar ? (
-                      <>
-                        <div aria-hidden="true" style={sx(ly?.hd?.avatarStyle)}>
-                          {txt(ly?.hd?.avatar)}
-                        </div>
-                      </>
-                    ) : null}
-                    {" "}
-                    <div style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "4px"}}>
-                      {" "}
-                      {ly?.hd?.crumb ? (
-                        <>
-                          <button type="button" onClick={ly?.hd?.crumb?.onClick} style={{"display": "inline-flex", "alignItems": "center", "gap": "4px", "alignSelf": "flex-start", "minHeight": "24px", "padding": "0", "border": "0", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer", "fontSize": ".8125rem"}} className="hv-60101100">
-                            {txt(v.Is?.arrowLeft)}
-                            <span>
-                              {txt(ly?.hd?.crumb?.label)}
-                            </span>
-                          </button>
-                        </>
-                      ) : null}
-                      {" "}
-                      <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "flexWrap": "wrap"}}>
-                        {" "}
-                        <h2 id={ly?.labelId} style={sx(ly?.hd?.titleStyle)}>
-                          {txt(ly?.hd?.title)}
-                        </h2>
-                        {" "}
-                        {arr(ly?.hd?.badges).map((bd, $index: number) => (
-                          <Fragment key={$index}>
-                            <span tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
-                              {txt(bd?.icon)}
-                              {txt(bd?.label)}
-                            </span>
-                          </Fragment>
-                        ))}
-                        {" "}
-                        {ly?.hd?.health ? (
-                          <>
-                            <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} className={ly?.hd?.health?.cls} style={{"cursor": "pointer"}}>
-                              {txt(ly?.hd?.health?.icon)}
-                              <span>
-                                {txt(ly?.hd?.health?.label)}
-                              </span>
-                            </button>
-                          </>
-                        ) : null}
-                        {" "}
-                      </div>
-                      {" "}
-                      {ly?.hd?.hasSub ? (
-                        <>
-                          <div style={{"color": "var(--muted-foreground)", "fontSize": ".875rem", "textWrap": "pretty"}}>
-                            {txt(ly?.hd?.sub)}
-                          </div>
-                        </>
-                      ) : null}
-                      {" "}
-                      {ly?.hd?.hasLine ? (
-                        <>
-                          <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "fontSize": ".875rem"}}>
-                            {arr(ly?.hd?.line).map((ln, $index: number) => (
-                              <Fragment key={$index}>
-                                {ln?.isLink ? (
-                                  <>
-                                    <button type="button" onClick={ln?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "fontWeight": "500", "minHeight": "24px"}} className="hv-b305c5e0">
-                                      {txt(ln?.text)}
-                                    </button>
-                                  </>
-                                ) : null}
-                                {ln?.isText ? (
-                                  <>
-                                    <span style={{"whiteSpace": "pre"}}>
-                                      {txt(ln?.text)}
-                                    </span>
-                                  </>
-                                ) : null}
-                              </Fragment>
-                            ))}
-                          </div>
-                        </>
-                      ) : null}
-                      {" "}
-                    </div>
-                    {" "}
-                    <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
-                      {ly?.hd?.more ? (
-                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
-                      ) : null}
-                      {arr(ly?.hd?.nav).map((nb, $index: number) => (
-                        <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>
-                          {txt(nb?.icon)}
-                        </button>
-                      ))}
-                      {ly?.hd?.expand ? (
-                        <>
-                          <button type="button" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                            {txt(ly?.hd?.expand?.icon)}
-                          </button>
-                        </>
-                      ) : null}
-                      {" "}
-                      {ly?.hd?.close ? (
-                        <>
-                          <button type="button" aria-label="Fechar" title="Fechar (Esc)" onClick={ly?.hd?.close} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
-                            {txt(v.I?.x)}
-                          </button>
-                        </>
-                      ) : null}
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                  {ly?.hd?.hasMeta || ly?.hasActions ? (
-                    <div className="canis-rec-bar">
-                      <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
-                        {arr(ly?.hd?.actions).map((a, $index: number) => (
-                          <Fragment key={$index}>
-                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
-                              {txt(a?.icon)}
-                              {a?.label ? (
-                                <>
-                                  <span>
-                                    {txt(a?.label)}
-                                  </span>
-                                </>
-                              ) : null}
-                            </button>
-                          </Fragment>
-                        ))}
-                      </div>
-                      <div className="canis-rec-meta">
-                        {arr(ly?.hd?.meta).map((mt, $index: number) => (
-                          <Fragment key={$index}>
-                            <span style={{"display": "inline-flex", "alignItems": "center", "gap": "4px"}}>
-                              <span>
-                                {txt(mt?.label)}
-                              </span>
-                              {mt?.help ? (
-                                <>
-                                  <button type="button" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
-                                    {txt(v.Is?.info)}
-                                  </button>
-                                </>
-                              ) : null}
-                              <span style={{"color": "var(--foreground)", "fontVariantNumeric": "tabular-nums"}}>
-                                {txt(mt?.value)}
-                              </span>
-                            </span>
-                          </Fragment>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-                  {" "}
-                  {ly?.hasTabs ? (
-                    <>
-                      <div role="tablist" aria-label="Seções do registro" className="tabs canis-rec-tabs">
-                        {arr(ly?.tabs).map((tb, $index: number) => (
-                          <button key={$index} type="button" role="tab" className="tab" aria-selected={tb?.selected} tabIndex={tb?.selected ? 0 : -1} onClick={tb?.onClick}>
-                            {txt(tb?.label)}
-                            {tb?.hasCount ? <span className="nav-count">{txt(tb?.count)}</span> : null}
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  ) : null}
-                  {" "}
-
-                  {" "}
-                </div>
-                {" "}
-                <div role={ly?.bodyRole} style={sx(ly?.bodyStyle)}>
+          <ExitList items={arr(v.layers)} keyOf={(ly: any) => String(ly?.key)} render={(ly: any, closing: boolean) => {
+                const body = (
+                <div role={ly?.bodyRole} className={ly?.bodyCls} style={sx(ly?.bodyStyle)}>
                   {" "}
                   <div style={sx(ly?.innerStyle)}>
                     {" "}
@@ -2177,7 +1992,293 @@ export function CanisView({ v }: { v: any }) {
                   </div>
                   {" "}
                 </div>
+                );
+                const tabs = (<>
+                        {arr(ly?.tabs).map((tb, $index: number) => (
+                          <button key={$index} type="button" role="tab" className="tab" aria-selected={tb?.selected} tabIndex={tb?.selected ? 0 : -1} onClick={tb?.onClick}>
+                            {txt(tb?.label)}
+                            {tb?.hasCount ? <span className="nav-count">{txt(tb?.count)}</span> : null}
+                          </button>
+                        ))}
+                </>);
+                return (
+            <Fragment>
+              {" "}
+              {ly?.hasBackdrop ? (
+                <>
+                  <div aria-hidden="true" onClick={ly?.onBackdrop} style={sx(closing ? exitAnim(ly?.backStyle) : ly?.backStyle)} />
+                </>
+              ) : null}
+              {" "}
+              <div role={ly?.role} aria-modal={ly?.modal} aria-labelledby={ly?.labelId} data-layer-top={closing ? undefined : ly?.top} aria-hidden={closing || undefined} onKeyDown={ly?.onKey} className={ly?.cls} style={sx(closing ? exitAnim(ly?.boxStyle) : ly?.boxStyle)}>
                 {" "}
+                {ly?.isPage ? (
+                  <div className="record-page">
+                    <header className="record-bar">
+                      {ly?.hd?.crumb ? (
+                        <button type="button" className="record-back" onClick={ly?.hd?.crumb?.onClick}>{txt(v.Is?.arrowLeft)}<span>{txt(ly?.hd?.crumb?.label)}</span></button>
+                      ) : null}
+                      <div className="record-tools">
+                        {ly?.page?.pos ? <span className="record-pos"><b>{txt(ly?.page?.pos?.n)}</b>{" de " + ly?.page?.pos?.total}</span> : null}
+                        {arr(ly?.hd?.nav).map((nb, $index: number) => (
+                          <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>{txt(nb?.icon)}</button>
+                        ))}
+                        {arr(ly?.hd?.nav).length ? <span className="divider-v" aria-hidden="true" /> : null}
+                        {ly?.hd?.more ? (
+                          <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
+                        ) : null}
+                        {ly?.hd?.expand ? (
+                          <button type="button" className="btn ghost icon record-collapse" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick}>{txt(ly?.hd?.expand?.icon)}</button>
+                        ) : null}
+                        {ly?.page?.close ? (
+                          <button type="button" className="btn ghost icon" aria-label={ly?.page?.close?.label} title={ly?.page?.close?.label} onClick={ly?.page?.close?.onClick}>{txt(v.I?.x)}</button>
+                        ) : null}
+                      </div>
+                    </header>
+                    <div className="record-scroll">
+                      <section className="record-head" aria-labelledby={ly?.labelId}>
+                        <div className="record-id">
+                          {ly?.hd?.avatar ? <span className={"avatar lg brand" + (ly?.hd?.square ? " square" : "")} aria-hidden="true">{txt(ly?.hd?.avatar)}</span> : null}
+                          <div className="record-name">
+                            <div className="record-title">
+                              <h1 id={ly?.labelId}>{txt(ly?.hd?.title)}</h1>
+                              {arr(ly?.hd?.badges).length || ly?.hd?.health ? (
+                                <span className="record-badges">
+                                  {arr(ly?.hd?.badges).map((bd, $index: number) => (
+                                    <span key={$index} tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>{txt(bd?.icon)}{txt(bd?.label)}</span>
+                                  ))}
+                                  {ly?.hd?.health ? (
+                                    <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} className={ly?.hd?.health?.cls} style={{"cursor": "pointer"}}>{txt(ly?.hd?.health?.icon)}<span>{txt(ly?.hd?.health?.label)}</span></button>
+                                  ) : null}
+                                </span>
+                              ) : null}
+                            </div>
+                            {ly?.hd?.hasSub ? <div className="record-sub">{txt(ly?.hd?.sub)}</div> : null}
+                            {ly?.hd?.hasLine ? (
+                              <div className={"record-sub" + (ly?.hd?.hasSub ? " canis-rec-line" : "")}>
+                                {arr(ly?.hd?.line).map((ln, $index: number) => (
+                                  <Fragment key={$index}>
+                                    {ln?.isLink ? <button type="button" onClick={ln?.onClick} className="canis-rec-link">{txt(ln?.text)}</button> : <span style={{"whiteSpace": "pre"}}>{txt(ln?.text)}</span>}
+                                  </Fragment>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
+                        {ly?.hd?.hasMeta || ly?.hasActions ? (
+                          <div className="record-side">
+                            {ly?.hd?.hasMeta ? (
+                              <dl className="record-meta">
+                                {arr(ly?.hd?.meta).map((mt, $index: number) => (
+                                  <Fragment key={$index}>
+                                    <dt>
+                                      {txt(mt?.label)}
+                                      {mt?.help ? <button type="button" className="canis-meta-help" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave}>{txt(v.Is?.info)}</button> : null}
+                                    </dt>
+                                    <dd>{txt(mt?.value)}</dd>
+                                  </Fragment>
+                                ))}
+                              </dl>
+                            ) : null}
+                            {ly?.hasActions ? (
+                              <div className="canis-rec-actions">
+                                {arr(ly?.hd?.actions).map((a, $index: number) => (
+                                  <button key={$index} type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                    {txt(a?.icon)}
+                                    {a?.label ? <span>{txt(a?.label)}</span> : null}
+                                  </button>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </section>
+                      {ly?.hasTabs ? (
+                        <div className="record-tabs">
+                          <div role="tablist" aria-label="Seções do registro" className="tabs">
+                            {tabs}
+                          </div>
+                        </div>
+                      ) : null}
+                      {body}
+                    </div>
+                    {ly?.ft?.show ? (
+                      <footer className="record-foot"><span className="record-keys">{txt(ly?.page?.keys)}</span>{ly?.page?.pos ? <span className="record-pos">{txt(ly?.page?.pos?.n) + " de " + ly?.page?.pos?.total}</span> : null}</footer>
+                    ) : null}
+                  </div>
+                ) : (
+                  <>
+                <div style={sx(ly?.hdStyle)}>
+                  {" "}
+                  <div style={{"display": "flex", "alignItems": "flex-start", "gap": "14px"}}>
+                    {" "}
+                    {ly?.hd?.avatar ? (
+                      <>
+                        <div aria-hidden="true" style={sx(ly?.hd?.avatarStyle)}>
+                          {txt(ly?.hd?.avatar)}
+                        </div>
+                      </>
+                    ) : null}
+                    {" "}
+                    <div style={{"flex": "1 1 auto", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "4px"}}>
+                      {" "}
+                      {ly?.hd?.crumb ? (
+                        <>
+                          <button type="button" onClick={ly?.hd?.crumb?.onClick} style={{"display": "inline-flex", "alignItems": "center", "gap": "4px", "alignSelf": "flex-start", "minHeight": "24px", "padding": "0", "border": "0", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer", "fontSize": ".8125rem"}} className="hv-60101100">
+                            {txt(v.Is?.arrowLeft)}
+                            <span>
+                              {txt(ly?.hd?.crumb?.label)}
+                            </span>
+                          </button>
+                        </>
+                      ) : null}
+                      {" "}
+                      <div style={{"display": "flex", "alignItems": "center", "gap": "8px", "flexWrap": "wrap"}}>
+                        {" "}
+                        <h2 id={ly?.labelId} style={sx(ly?.hd?.titleStyle)}>
+                          {txt(ly?.hd?.title)}
+                        </h2>
+                        {" "}
+                        {arr(ly?.hd?.badges).map((bd, $index: number) => (
+                          <Fragment key={$index}>
+                            <span tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
+                              {txt(bd?.icon)}
+                              {txt(bd?.label)}
+                            </span>
+                          </Fragment>
+                        ))}
+                        {" "}
+                        {ly?.hd?.health ? (
+                          <>
+                            <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} className={ly?.hd?.health?.cls} style={{"cursor": "pointer"}}>
+                              {txt(ly?.hd?.health?.icon)}
+                              <span>
+                                {txt(ly?.hd?.health?.label)}
+                              </span>
+                            </button>
+                          </>
+                        ) : null}
+                        {" "}
+                      </div>
+                      {" "}
+                      {ly?.hd?.hasSub ? (
+                        <>
+                          <div style={{"color": "var(--muted-foreground)", "fontSize": ".875rem", "textWrap": "pretty"}}>
+                            {txt(ly?.hd?.sub)}
+                          </div>
+                        </>
+                      ) : null}
+                      {" "}
+                      {ly?.hd?.hasLine ? (
+                        <>
+                          <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "fontSize": ".875rem"}}>
+                            {arr(ly?.hd?.line).map((ln, $index: number) => (
+                              <Fragment key={$index}>
+                                {ln?.isLink ? (
+                                  <>
+                                    <button type="button" onClick={ln?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "fontWeight": "500", "minHeight": "24px"}} className="hv-b305c5e0">
+                                      {txt(ln?.text)}
+                                    </button>
+                                  </>
+                                ) : null}
+                                {ln?.isText ? (
+                                  <>
+                                    <span style={{"whiteSpace": "pre"}}>
+                                      {txt(ln?.text)}
+                                    </span>
+                                  </>
+                                ) : null}
+                              </Fragment>
+                            ))}
+                          </div>
+                        </>
+                      ) : null}
+                      {" "}
+                    </div>
+                    {" "}
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
+                      {ly?.hd?.more ? (
+                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
+                      ) : null}
+                      {arr(ly?.hd?.nav).map((nb, $index: number) => (
+                        <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>
+                          {txt(nb?.icon)}
+                        </button>
+                      ))}
+                      {ly?.hd?.expand ? (
+                        <>
+                          <button type="button" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                            {txt(ly?.hd?.expand?.icon)}
+                          </button>
+                        </>
+                      ) : null}
+                      {" "}
+                      {ly?.hd?.close ? (
+                        <>
+                          <button type="button" aria-label="Fechar" title="Fechar (Esc)" onClick={ly?.hd?.close} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                            {txt(v.I?.x)}
+                          </button>
+                        </>
+                      ) : null}
+                      {" "}
+                    </div>
+                    {" "}
+                  </div>
+                  {" "}
+                  {ly?.hd?.hasMeta || ly?.hasActions ? (
+                    <div className="canis-rec-bar">
+                      <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
+                        {arr(ly?.hd?.actions).map((a, $index: number) => (
+                          <Fragment key={$index}>
+                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                              {txt(a?.icon)}
+                              {a?.label ? (
+                                <>
+                                  <span>
+                                    {txt(a?.label)}
+                                  </span>
+                                </>
+                              ) : null}
+                            </button>
+                          </Fragment>
+                        ))}
+                      </div>
+                      <div className="canis-rec-meta">
+                        {arr(ly?.hd?.meta).map((mt, $index: number) => (
+                          <Fragment key={$index}>
+                            <span style={{"display": "inline-flex", "alignItems": "center", "gap": "4px"}}>
+                              <span>
+                                {txt(mt?.label)}
+                              </span>
+                              {mt?.help ? (
+                                <>
+                                  <button type="button" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
+                                    {txt(v.Is?.info)}
+                                  </button>
+                                </>
+                              ) : null}
+                              <span style={{"color": "var(--foreground)", "fontVariantNumeric": "tabular-nums"}}>
+                                {txt(mt?.value)}
+                              </span>
+                            </span>
+                          </Fragment>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  {" "}
+                  {ly?.hasTabs ? (
+                    <>
+                      <div role="tablist" aria-label="Seções do registro" className="tabs canis-rec-tabs">
+                          {tabs}
+                      </div>
+                    </>
+                  ) : null}
+                  {" "}
+
+                  {" "}
+                </div>
+                {body}
                 {ly?.ft?.show ? (
                   <>
                     <div style={{"flex": "0 0 auto", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "16px 24px", "borderTop": "1px solid var(--border-soft)"}}>
@@ -2205,11 +2306,13 @@ export function CanisView({ v }: { v: any }) {
                     </div>
                   </>
                 ) : null}
+                  </>
+                )}
                 {" "}
               </div>
               {" "}
             </Fragment>
-          )} />
+          ); }} />
           {" "}
           <ExitList items={v.pop?.show ? [v.pop] : []} keyOf={(pp: any) => String(pp?.key)} ms={140} render={(pp: any, closing: boolean) => (
             <>

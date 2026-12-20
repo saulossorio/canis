@@ -257,9 +257,9 @@ export class App {
     this.r.sheet = code; this.r.sheetTab = opt.tab || null; this.ov = this.ov.filter(o => o.t !== 'record'); this.pop = null; this.pal = null; this.sync(true); this.render();
   }
   closeSheet() { this.r.sheet = null; this.r.sheetTab = null; this.sync(true); this.render(); }
-  // Como na gaveta do Laika (D-59): o painel aberto a partir de uma lista anda pela lista na ordem da tela
-  sheetList() { const mod = this.r.mod; if (!this.r.sheet || this.r.code || !LIST_MODS.includes(mod)) return null; const codes = this.computeList(mod, this.cfg(mod), this.ls_(mod)).rows.map(r => r.id); return { codes, idx: codes.indexOf(this.r.sheet) }; }
-  moveSheet(d) { const L = this.sheetList(); if (!L || L.idx < 0) return; const code = L.codes[L.idx + d]; if (!code) return; this.r.sheet = code; this.sync(false); this.render(); this.focus('canis-sheet-' + (d < 0 ? 'prev' : 'next'), 0); }
+  // Como na gaveta do Laika (D-59): o painel aberto a partir de uma lista, e a página inteira, andam pela lista na ordem da tela
+  sheetList() { const mod = this.r.mod, cur = this.r.code || this.r.sheet; if (!cur || !LIST_MODS.includes(mod)) return null; const codes = this.computeList(mod, this.cfg(mod), this.ls_(mod)).rows.map(r => r.id); return { codes, idx: codes.indexOf(cur) }; }
+  moveSheet(d) { const L = this.sheetList(); if (!L || L.idx < 0) return; const code = L.codes[L.idx + d]; if (!code) return; if (this.r.code) this.r.code = code; else this.r.sheet = code; this.sync(false); this.render(); this.focus('canis-sheet-' + (d < 0 ? 'prev' : 'next'), 0); }
   expand() { const code = this.r.sheet; const tab = this.r.sheetTab; this.r = { mod: MOD_OF(code), code, tab, sheet: null, sheetTab: null }; this.sync(true); this.render(); }
   collapse() { const code = this.r.code; const mod = MOD_OF(code); this.r = { mod, code: null, tab: null, sheet: code, sheetTab: this.r.tab }; this.sync(true); this.render(); }
   setTab(tab, isPage, peekIdx) { if (peekIdx != null) this.ov[peekIdx].tab = tab; else if (isPage) this.r.tab = tab; else this.r.sheetTab = tab; this.sync(false); this.render(); }
@@ -272,7 +272,7 @@ export class App {
     if (mod && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.openPalette(); return; }
     if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z' || e.key === 'y' || e.key === 'Y')) { const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); if (!typing && !this.ov.some(o => o.t === 'form' || o.t === 'dialog')) { e.preventDefault(); if ((e.key === 'z' || e.key === 'Z') && !e.shiftKey) this.undoLast(); else this.redoLast(); return; } }
     if (mod && e.key === 'Enter') { const top = this.ov[this.ov.length - 1]; if (top && (top.t === 'form' || top.t === 'dialog')) { e.preventDefault(); this.submit(top); } return; }
-    if (e.altKey && !mod && this.r.sheet && !this.ov.length && !this.pop && !this.pal) { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.moveSheet(e.key === 'ArrowUp' ? -1 : 1); return; } }
+    if (e.altKey && !mod && (this.r.sheet || this.r.code) && !this.ov.length && !this.pop && !this.pal) { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.moveSheet(e.key === 'ArrowUp' ? -1 : 1); return; } }
     if (e.key === 'Escape') {
       if (e.defaultPrevented) return;
       if (this.cal) { this.cal = null; this.render(); return; }

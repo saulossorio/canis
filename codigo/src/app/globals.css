@@ -1,5 +1,5 @@
 /*
- * Estilos globais do Canis sobre o Grin 3.34 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
+ * Estilos globais do Canis sobre o Grin 3.38 (src/grin/grin.css, importado antes deste arquivo em layout.tsx).
  * As cores, fontes, raios, sombras e temas são os do Grin. A tela ainda usa os nomes de token do protótipo,
  * que aqui apontam para os tokens do Grin; os que têm o mesmo nome nos dois não precisam de linha.
  */
@@ -147,3 +147,13 @@ td[data-num] > div { justify-content: flex-end; } /* números à direita, alinha
 
 /* Menu do botão direito: com o nome do registro, o texto longo termina em reticências */
 .cells-menu { max-width: min(380px, calc(100vw - 16px)); }
+
+/* Registro em página inteira: componente do Grin 3.38 (.record-page) dentro da camada fixa da página (D-59 item 75) */
+.canis-page-layer > .record-page { flex: 1 1 auto; min-height: 0; }
+body:has(.canis-page-layer) .canis-conta { display: none; } /* a barra do registro ocupa o alto da tela; a conta volta com a lista */
+.canis-rec-line { margin-top: 0; color: var(--foreground); } /* segunda linha (país e identificação) abaixo da razão social */
+.canis-rec-link { padding: 0; border: 0; background: transparent; color: var(--link); font: inherit; font-weight: var(--weight-medium); cursor: pointer; }
+.canis-rec-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.canis-meta-help { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -2px 0; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted-foreground); cursor: help; }
+.canis-rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.record-body dd button { max-width: 100%; overflow-wrap: anywhere; } /* site e e-mail longos quebram no celular em vez de passar da borda */
