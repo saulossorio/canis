@@ -174,3 +174,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.80 | 18/12/2026 | App 0.8.48: logo trocado com o do Vezen (D-59 item 62) |
 | v0.3.81 | 19/12/2026 | App 0.8.49: células marcadas como numa planilha nas listas; registro abre pelo nome, clique duplo ou Enter; Grin 3.32 (D-59 item 63) |
 | v0.3.82 | 19/12/2026 | App 0.8.50: ações da linha no menu do botão direito, no lugar dos ícones ao passar o mouse (D-59 item 64) |
+| v0.3.83 | 19/12/2026 | App 0.8.51: Verificar tudo e ir para o próximo só na Revisão (D-59 item 65) |

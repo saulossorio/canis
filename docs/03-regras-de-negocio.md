@@ -117,7 +117,7 @@ O aviso mostra o candidato com link. Critérios em `src/lib/regras/regras.js` (D
 **RN-ATU-002 O que conta como verificação.** A verificação é por área do registro (D-59 item 35).
 - Áreas da empresa: Identificação, Classificação, Contato e endereço, Descrição, Pessoas, Dados financeiros.
 - Áreas da pessoa: Identificação, Contato, Afiliação, Vínculos, Resumo.
-- Conta: clicar no ícone de verificar de uma área (verifica só ela) ou no ícone do cabeçalho, em "Verificar tudo e ir para o próximo" ou na ação em lote da Revisão (verificam todas).
+- Conta: clicar no ícone de verificar de uma área (verifica só ela) ou no ícone do cabeçalho, em "Verificar tudo e ir para o próximo" (só na Revisão) ou na ação em lote da Revisão (verificam todas).
 - "Verificado em" do registro é a data da área verificada há mais tempo. Área nunca verificada deixa o registro como "Nunca verificado".
 - Não conta: editar dados (desde 05/12/2026), importações (exceto quando um Gestor marca "Dados verificados na fonte"), migração, vínculos com eventos e comunidades, notas, mesclas e mudanças de status.
 
