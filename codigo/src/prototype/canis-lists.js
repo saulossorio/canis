@@ -213,8 +213,8 @@ export function install(App, K) {
         { key: 'modulo', label: 'Módulo', w: 110, def: false, get: r => r.mod, cell: r => T(r.mod), exp: r => r.mod, desc: 'Pessoas ou Empresas.' },
         { key: 'problemas', label: 'Problemas', w: 320, def: false, get: r => probs(r).length, cell: r => ({ badges: probs(r).map(p => this.badge(p.label, p.level, K.LEVEL_ICON[p.level])) }), exp: r => probs(r).map(p => p.label).join('; '), desc: 'Problemas do registro.' },
         { key: 'verificado', label: 'Verificado em', w: 140, def: true, prob: ['nunca', 'verif4', 'verif2'], get: r => r.rec.verificadoEm || '0', cell: r => DT(r.rec.verificadoEm, 'Nunca verificado'), exp: r => C.fmtDate(r.rec.verificadoEm), desc: 'Última verificação.' },
-        { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true },
-      ],
+        can.edit && { key: 'acoes', label: 'Ações rápidas', w: 440, def: true, get: () => 0, cell: r => { const seen = new Set(); const acts = []; for (const p of probs(r)) for (const a of p.actions) if (!seen.has(a)) { seen.add(a); const b = this.probAction(a, r.id, p); if (b) acts.push(b); } return { actions: acts.slice(0, 3) }; }, exp: () => '', desc: '', noExport: true }, // o Leitor não edita: sem a coluna
+      ].filter(Boolean),
       // O Filtro mostra os mesmos campos da lista do módulo escolhido no alto (Pessoas ou Empresas); Módulo fica oculto, é o próprio seletor
       filters: [
         { key: 'modulo', label: 'Módulo', type: 'list', hidden: true, options: ['Pessoas', 'Empresas'], get: r => r.mod },
@@ -518,8 +518,8 @@ export function install(App, K) {
     const base = can.export ? (s.page - 1) * s.size : 0;
     this._cells = { mod, cfg, s, all: can.export, rows: can.export ? rows : pageRows, cols: Object.fromEntries(visCols.map(c => [c.key, c])), key: JSON.stringify([mod, s.q, s.f, s.sort, can.export ? 0 : s.page, visCols.map(c => c.key)]) };
     const rowsVM = pageRows.map((r, ri) => {
-      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id || (!!this.pop && this.menuRow === r.id); // com o menu da linha aberto, a linha continua marcada
-      const bg = isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
+      const isSel = s.selAll || sel.has(r.id), hov = this.hover === r.id || this.focusRow === r.id, men = !!this.pop && this.pop.keepCells && this.menuRow === r.id; // a linha do menu do botão direito fica marcada enquanto ele está aberto
+      const bg = men ? 'color-mix(in oklch, var(--primary) 9%, var(--surface))' : isSel ? 'var(--row-selected)' : hov ? 'var(--row-hover)' : 'var(--surface)';
       const extra = cfg.rowStyle ? cfg.rowStyle(r) : null;
       const cells = visCols.map((c, i) => { let cv = c.cell(r, toks) || {}; if (i === pidx && cfg.open && cv.parts && !cv.isLink) cv = { ...cv, isText: false, isLink: true, linkStyle: { color: 'inherit' }, onClick: ev => { ev.stopPropagation(); cfg.open(r); } }; /* o nome abre o registro */ const pl = c.prob ? probLvl(r, c.prob) : null; return { ...cv, num: c.num ? 'true' : undefined, value: this.cellText(c, r), tdCls: pl === 'critico' ? 'cell-crit' : pl === 'atencao' ? 'cell-warn' : undefined, tdStyle: { '--canis-td': bg, textAlign: c.num ? 'right' : 'left', position: lefts[i] != null ? 'sticky' : undefined, left: lefts[i] != null ? lefts[i] + 'px' : undefined, zIndex: lefts[i] != null ? 1 : undefined, boxShadow: i === pidx ? 'inset -1px 0 0 var(--border)' : (i === 0 && extra ? extra.boxShadow : undefined), maxWidth: largura(c) + 'px', overflow: 'hidden' } }; });
       return {
@@ -592,8 +592,7 @@ export function install(App, K) {
     const td = e.target.closest('td') || tr.querySelector('td.cell-selected'), th = td && t.tHead.rows[0].cells[td.cellIndex];
     if (td && th.dataset.key && !td.classList.contains('cell-selected')) { const c = [...t.querySelectorAll('thead th[data-key]')].indexOf(th); G.selectCells(t, [+tr.dataset.row, c], [+tr.dataset.row, c]); }
     const d = t.querySelector('td.cell-selected') ? this._sel : null, acts = K.cfg.rowActions ? K.cfg.rowActions(r) : [], n = d ? (d.r1 - d.r0 + 1) * (d.c1 - d.c0 + 1) : 0;
-    const prim = Object.values(K.cols).find(c => c.primary) || Object.values(K.cols)[0];
-    const items = [{ header: this.cellText(prim, r) || 'Registro' }];
+    const items = [];
     if (K.cfg.open && !acts.some(a => a.icon === 'eye')) items.push({ label: 'Abrir', icon: 'eye', onClick: () => K.cfg.open(r) });
     items.push(...acts);
     if (d) items.push({ label: n === 1 ? 'Copiar célula' : 'Copiar ' + C.fmtInt(n) + ' células', icon: 'copy', hint: /Mac/.test(navigator.platform) ? '⌘C' : 'Ctrl+C', onClick: async () => { const ok = await C.copyText(this.cellsText(d)); this.toast(ok ? (n === 1 ? '1 célula copiada.' : C.fmtInt(n) + ' células copiadas.') : 'Não foi possível copiar.', { tone: ok ? 'success' : 'atencao' }); } });
