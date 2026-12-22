@@ -25,7 +25,7 @@ const chave = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
 const vazio = v => String(v ?? '').trim() === '';
 
 /* ---------- 2. Listas controladas (doc 02, Listas controladas) ----------
-   Valores iniciais do Canis, com os rótulos em português que saem nos arquivos.
+   Valores iniciais do Canis e listas do Laika, com os rótulos em português que saem nos arquivos.
    Comparação sem diferenciar acentos e maiúsculas (08 §2). O teste confere esta lista com a tabela do doc 02. */
 const LISTAS = {
   afiliacao: ['Empresa', 'Sem empresa'],
@@ -177,8 +177,8 @@ function erroIdent(tipo, bruto) {
   const c = limparIdent(bruto);
   if (tipo === 'CNPJ') {
     if (/^\d{11,13}$/.test(c)) return 'CNPJ com ' + c.length + ' dígitos: o Excel pode ter tirado os zeros à esquerda.';
-    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return 'CNPJ inválido: informe os 14 caracteres, por exemplo 48.291.735/0001-48.';
-    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return 'CNPJ inválido: dígito verificador não confere. Confira os dois últimos dígitos.';
+    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return 'CNPJ inválido: o CNPJ tem 14 caracteres, por exemplo 48.291.735/0001-48.';
+    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return 'CNPJ inválido: dígito verificador não confere. O erro costuma estar nos dois últimos dígitos.';
   } else if (tipo === 'NIT') {
     if (!/^\d{9,10}$/.test(c.slice(0, -1)) || !/^\d$/.test(c.slice(-1)) || nitDV(c.slice(0, -1)) !== c.slice(-1)) return 'NIT inválido: dígito verificador não confere.';
   } else if (tipo === 'RUT') {
@@ -192,20 +192,20 @@ const usuarioDe = e => ((e || '').split('@')[0] || '').toLowerCase().trim();
 function erroNome(v, rotulo) { // RN-PES-001
   v = (v || '').trim();
   if (/\d/.test(v)) return rotulo + ' não pode ter números.';
-  if (v.replace(/[\s'’-]/g, '').length < 2) return rotulo + ': informe pelo menos 2 letras.';
+  if (v.replace(/[\s'’-]/g, '').length < 2) return rotulo + ': precisa de pelo menos 2 letras.';
   if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'’-]+$/.test(v)) return rotulo + ' só aceita letras, espaço, apóstrofo e hífen.';
   return '';
 }
 function erroLinkedIn(v, tipo) { // RN-FMT-004
   const pre = 'linkedin.com/' + tipo + '/';
   const s = v.trim().replace(/^(https?:\/\/)?([a-z]{2,3}\.)?/i, '');
-  if (!s.toLowerCase().startsWith(pre)) return 'LinkedIn inválido: use um endereço com ' + pre + '.';
+  if (!s.toLowerCase().startsWith(pre)) return 'LinkedIn inválido: o endereço precisa começar com ' + pre + '.';
   if (!s.split(/[?#]/)[0].replace(/\/+$/, '').slice(pre.length)) return 'LinkedIn inválido: falta o nome do perfil depois de ' + pre + '.';
   return '';
 }
 function erroSite(v) { // RN-FMT-005
   try { const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v); if (!u.hostname.includes('.')) throw 0; return ''; }
-  catch (e) { return 'Site inválido: confira o endereço, por exemplo https://www.empresa.com.'; }
+  catch (e) { return 'Site inválido: o endereço esperado é como https://www.empresa.com.'; }
 }
 /* Domínios de e-mail pessoal (RN-PES-003) e usuários de e-mail de função (RN-PES-004), os mesmos no Canis e no Laika (D-58) */
 const DOMINIOS_PESSOAIS = new Set(['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.com.br', 'outlook.com', 'outlook.com.br', 'live.com', 'msn.com', 'yahoo.com', 'yahoo.com.br', 'ymail.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'bol.com.br', 'uol.com.br', 'terra.com.br', 'ig.com.br', 'protonmail.com', 'proton.me']);
@@ -271,7 +271,7 @@ function problemasDoValor(campo, bruto, ctx = {}) {
         break;
       }
       if (campo.lista === 'segmento' || campo.lista === 'subsegmento') { add('lista', 'critico', 'Valor fora da lista', '“' + v + '” não está na lista de ' + nome + '.', 'trocar'); break; }
-      if (LISTAS_ABERTAS.has(campo.lista)) add('lista', 'info', 'Valor novo na lista', '“' + v + '” não está na lista de ' + nome + ': no Canis, entra como valor novo.', 'trocar');
+      if (LISTAS_ABERTAS.has(campo.lista)) add('lista', 'info', 'Valor novo na lista', '“' + v + '” não está na lista de ' + nome + ': entra como valor novo.', 'trocar');
       else add('lista', 'critico', 'Valor fora da lista', '“' + v + '” não está na lista de ' + nome + '. Aceitos: ' + LISTAS[campo.lista].join(', ') + '.', 'trocar');
       break;
     }
@@ -283,21 +283,21 @@ function problemasDoValor(campo, bruto, ctx = {}) {
     case 'telefone': { // RN-FMT-003
       const d = v.replace(/\D/g, ''), intl = /^(\+|00)/.test(v);
       const ok = intl ? d.length >= 8 && d.length <= 15 : d.length === 10 || d.length === 11 || ((d.length === 12 || d.length === 13) && d.startsWith('55'));
-      if (!ok) add('telefone', 'atencao', 'Telefone a conferir', 'Telefone com ' + d.length + ' dígitos: confira o código de área e o número.');
+      if (!ok) add('telefone', 'atencao', 'Telefone a conferir', 'Telefone com ' + d.length + ' dígitos: pode faltar o código de área ou parte do número.');
       break;
     }
     case 'cep': if (brasil && v.replace(/\D/g, '').length !== 8) add('cep', 'atencao', 'CEP inválido', /^\d{5,7}$/.test(v) ? 'CEP com ' + v.length + ' dígitos: o Excel pode ter tirado os zeros à esquerda.' : 'CEP do Brasil tem 8 dígitos.'); break; // RN-FMT-002
     case 'uf': // sigla ou nome completo do estado valem (RN-FMT-002, dono do produto, 20/10/2026)
       if (!brasil || UFS.includes(v.toUpperCase()) || ufDeNome(v)) break;
-      add('uf', 'atencao', 'UF inválida', 'Use a sigla ou o nome do estado, por exemplo SP ou São Paulo.');
+      add('uf', 'atencao', 'UF inválida', 'O valor esperado é a sigla ou o nome do estado, por exemplo SP ou São Paulo.');
       break;
     case 'site': if ((e = erroSite(v))) add('site', 'atencao', 'Site inválido', e); break;
     case 'linkedin': if ((e = erroLinkedIn(v, campo.li || (/\/company\//i.test(v) ? 'company' : 'in')))) add('linkedin', 'atencao', 'LinkedIn fora do padrão', e); break;
-    case 'dominios': if (v.split(/[\s,;]+/).filter(Boolean).some(d => !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(d))) add('dominios', 'atencao', 'Domínio inválido', 'Separe os domínios por vírgula, por exemplo empresa.com.br, empresa.com.'); break;
+    case 'dominios': if (v.split(/[\s,;]+/).filter(Boolean).some(d => !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(d))) add('dominios', 'atencao', 'Domínio inválido', 'Os domínios vão separados por vírgula, por exemplo empresa.com.br, empresa.com.'); break;
     case 'cnae': if (!/^(\d{4}|\d{7})$/.test(v.replace(/[\s.\/-]/g, ''))) add('cnae', 'atencao', 'CNAE inválida', 'A CNAE tem 7 dígitos, por exemplo 6201-5/01 (a CIIU, 4).'); break;
-    case 'ano': if (!/^(19|20)\d\d$/.test(v)) add('ano', 'atencao', 'Ano inválido', 'Informe o ano com 4 dígitos.'); break;
-    case 'simnao': if (simNaoDe(v) === null) add('simnao', 'atencao', 'Sim ou Não', 'Use Sim ou Não.'); break;
-    case 'codigo': if (!new RegExp('^' + campo.prefixo + '-\\d{6}$', 'i').test(v)) add('codigo', 'atencao', 'Código fora do padrão', 'Use o formato ' + campo.prefixo + '-000123.'); break;
+    case 'ano': if (!/^(19|20)\d\d$/.test(v)) add('ano', 'atencao', 'Ano inválido', 'O ano precisa de 4 dígitos.'); break;
+    case 'simnao': if (simNaoDe(v) === null) add('simnao', 'atencao', 'Sim ou Não', 'Os valores aceitos são Sim e Não.'); break;
+    case 'codigo': if (!new RegExp('^' + campo.prefixo + '-\\d{6}$', 'i').test(v)) add('codigo', 'atencao', 'Código fora do padrão', 'O formato esperado é ' + campo.prefixo + '-000123.'); break;
   }
   return out;
 }
@@ -352,7 +352,7 @@ function problemasDaEmpresa(v, tem = () => true) {
   if (tem('tipo_relacionamento') && !valoresDeLista(v.tipo_relacionamento).length) out.push({ tipo: 'semRelacionamento', nivel: 'critico', rotulo: 'Empresa sem relacionamento', col: 'tipo_relacionamento', texto: 'A empresa precisa de pelo menos um relacionamento: ' + LISTAS.relacionamento.join(', ') + '.' });
   if (tem('identificacao') && vazio(v.identificacao) && !identificacaoNaoDisponivel(v)) {
     const br = ehPaisBrasil(v.pais);
-    out.push({ tipo: 'semIdentificacao', nivel: 'atencao', rotulo: br ? 'Empresa sem CNPJ' : 'Empresa sem identificação', col: 'identificacao', texto: br ? 'A empresa está sem CNPJ. O Canis aceita, mas sem ele fica mais difícil achar duplicados.' : 'A empresa está sem identificação. O Canis aceita, mas sem ela fica mais difícil achar duplicados.', acao: 'semIdentificacao' });
+    out.push({ tipo: 'semIdentificacao', nivel: 'atencao', rotulo: br ? 'Empresa sem CNPJ' : 'Empresa sem identificação', col: 'identificacao', texto: br ? 'A empresa está sem CNPJ. Sem ele, fica mais difícil achar duplicados.' : 'A empresa está sem identificação. Sem ela, fica mais difícil achar duplicados.', acao: 'semIdentificacao' });
   }
   /* Segmento (RN-EMP-006): subsegmento de outro segmento é aviso; a CNAE indica o segmento quando ele falta e avisa
      quando o informado é outro, que fica (quem cadastra decide) */
@@ -492,15 +492,15 @@ const simNaoDe = v => { const t = norm(String(v ?? '').trim()); return t === '' 
 function problemasDoFinanceiro(v, tem = () => true) {
   const out = [], g = k => String(v[k] ?? '').trim(), ano = g('ano'), valor = g('valor'), atual = new Date().getFullYear();
   if (tem('ano')) {
-    if (!ano) out.push({ tipo: 'semAno', nivel: 'critico', rotulo: 'Valor sem ano', col: 'ano', texto: 'O valor está sem o ano. O Canis guarda um valor por ano: informe o ano.', acao: 'semAno' });
-    else if (!/^\d{4}$/.test(ano) || +ano < 1990 || +ano > atual) out.push({ tipo: 'anoFinanceiro', nivel: 'critico', rotulo: 'Ano inválido', col: 'ano', texto: 'Use um ano de 1990 até ' + atual + '.' });
+    if (!ano) out.push({ tipo: 'semAno', nivel: 'critico', rotulo: 'Valor sem ano', col: 'ano', texto: 'O valor está sem o ano. Cada valor é guardado por ano, e o ano é obrigatório.', acao: 'semAno' });
+    else if (!/^\d{4}$/.test(ano) || +ano < 1990 || +ano > atual) out.push({ tipo: 'anoFinanceiro', nivel: 'critico', rotulo: 'Ano inválido', col: 'ano', texto: 'O ano precisa estar entre 1990 e ' + atual + '.' });
   }
   if (tem('valor')) {
-    if (!valor) out.push({ tipo: 'semValor', nivel: 'critico', rotulo: 'Sem valor', col: 'valor', texto: 'Informe o valor ou exclua a linha.' });
-    else if (numeroFinanceiro(valor) === null) out.push({ tipo: 'valorFinanceiro', nivel: 'critico', rotulo: 'Valor inválido', col: 'valor', texto: 'Use só o número, por exemplo 1.200.000,00.' });
+    if (!valor) out.push({ tipo: 'semValor', nivel: 'critico', rotulo: 'Sem valor', col: 'valor', texto: 'Falta o valor; sem ele, a linha pode ser excluída.' });
+    else if (numeroFinanceiro(valor) === null) out.push({ tipo: 'valorFinanceiro', nivel: 'critico', rotulo: 'Valor inválido', col: 'valor', texto: 'O valor esperado é só o número, por exemplo 1.200.000,00.' });
   }
   const moeda = g('moeda').toUpperCase(), doPais = moedaDoPais(g('empresa_pais'));
-  if (tem('moeda') && moeda && doPais && moeda !== doPais) out.push({ tipo: 'moedaPais', nivel: 'atencao', rotulo: 'Moeda diferente da do país', col: 'moeda', texto: moeda + ' não é a moeda de ' + (g('empresa_pais') || 'Brasil') + ' (' + doPais + '). Confira.' });
+  if (tem('moeda') && moeda && doPais && moeda !== doPais) out.push({ tipo: 'moedaPais', nivel: 'atencao', rotulo: 'Moeda diferente da do país', col: 'moeda', texto: moeda + ' não é a moeda de ' + (g('empresa_pais') || 'Brasil') + ' (' + doPais + '). O país pode estar errado.' });
   return out;
 }
 

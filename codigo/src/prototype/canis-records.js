@@ -79,7 +79,7 @@ export function install(App, K) {
     const line = e ? [{ text: (v.cargo || '') + ' · ', isLink: false }, { text: e.nome, isLink: true, onClick: () => this.open(e.id) }] : [{ text: p.afiliacao === 'sem' ? 'Sem empresa' : 'Vínculo pendente', isLink: false }];
     const hd = { title: nome, avatar: initials(nome), code: p.id, badges: [this.statusBadge(p, p.genero === 'Feminino')].filter(Boolean), health: this.healthVM(p.id, { big: true }), line,
       meta: [],
-      actions: [], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(p.id), 240, true) } };
+      actions: [], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(p.id), 260, true) } };
     let blocks = [];
     const tel = e && e.telefone;
     if (cur === 'dados') blocks = [

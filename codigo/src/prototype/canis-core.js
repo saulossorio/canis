@@ -79,12 +79,9 @@ export function validateIdent(tipo, raw) {
   const c = cleanIdent(raw);
   if (!c) return { error: tipo === 'CNPJ' ? 'Falta o CNPJ.' : 'Falta a identificação (ou Não disponível).' };
   if (tipo === 'CNPJ') {
-    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return { value: c, error: 'CNPJ inválido: são 14 caracteres, por exemplo 48.291.735/0001-48.' };
-    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return { value: c, error: 'CNPJ inválido: os dois últimos dígitos não conferem.' };
-    return { value: c };
+    const error = R.erroIdent(tipo, raw); return error ? { value: c, error } : { value: c };
   }
-  if (tipo === 'NIT') { if (!/^\d{9,10}$/.test(c.slice(0, -1)) || !/^\d$/.test(c.slice(-1)) || nitDV(c.slice(0, -1)) !== c.slice(-1)) return { value: c, error: 'NIT inválido: dígito verificador não confere.' }; return { value: c }; }
-  if (tipo === 'RUT') { if (!/^\d{7,8}[0-9K]$/.test(c) || rutDV(c.slice(0, -1)) !== c.slice(-1)) return { value: c, error: 'RUT inválido: dígito verificador não confere.' }; return { value: c }; }
+  if (tipo === 'NIT' || tipo === 'RUT') { const error = R.erroIdent(tipo, raw); return error ? { value: c, error } : { value: c }; } // regra compartilhada com o Laika (regras.js)
   return { value: raw.trim().toUpperCase() };
 }
 export function identInvalid(e) { if (e.identND || !e.ident) return false; return !!validateIdent(e.idTipo, e.ident).error; }
@@ -129,30 +126,25 @@ export function validatePhone(pais, num) {
 export const ddi = pais => DDI[pais] || '';
 
 // E-mail, nomes, URLs
-export const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((e || '').trim());
+export const emailOk = e => R.emailOk(e); // regra compartilhada com o Laika (regras.js)
 export const domainOf = e => ((e || '').split('@')[1] || '').toLowerCase().trim();
 export const localOf = e => ((e || '').split('@')[0] || '').toLowerCase().trim();
 export function validateName(v, rotulo = 'Nome') {
-  v = (v || '').trim();
-  if (/\d/.test(v)) return rotulo + ' não pode ter números.';
-  if (v.replace(/[\s'’-]/g, '').length < 2) return 'Informe pelo menos 2 letras.';
-  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'’-]+$/.test(v)) return rotulo + ' só aceita letras, espaço, apóstrofo e hífen.';
-  return null;
+  return R.erroNome(v, rotulo) || null; // RN-PES-001, regra compartilhada com o Laika (regras.js)
 }
 export function normLinkedIn(v, kind) {
   v = (v || '').trim(); if (!v) return { value: '' };
   const pre = 'linkedin.com/' + kind + '/';
   let s = v.replace(/^(https?:\/\/)?([a-z]{2,3}\.)?/i, '');
-  if (!s.toLowerCase().startsWith(pre)) return { error: 'LinkedIn inválido: o endereço começa com ' + pre + '.' };
+  const error = R.erroLinkedIn(v, kind); if (error) return { error }; // RN-FMT-004, regra compartilhada com o Laika (regras.js)
   s = s.split(/[?#]/)[0].replace(/\/+$/, ''); const slug = s.slice(pre.length);
-  if (!slug) return { error: 'LinkedIn inválido: falta o nome do perfil depois de ' + pre + '.' };
   return { value: 'https://www.' + pre + slug };
 }
 export function normSite(v) {
   v = (v || '').trim(); if (!v) return { value: '', domain: '' };
   const url = /^https?:\/\//i.test(v) ? v : 'https://' + v;
   try { const u = new URL(url); if (!u.hostname.includes('.')) throw 0; return { value: u.origin + (u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '')), domain: u.hostname.replace(/^www\./, '').toLowerCase() }; }
-  catch (e) { return { error: 'Site inválido: confira o endereço, por exemplo https://www.empresa.com.' }; }
+  catch (e) { return { error: R.erroSite(v) }; } // RN-FMT-005, regra compartilhada com o Laika (regras.js)
 }
 
 // Saúde do registro (7.8)

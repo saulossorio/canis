@@ -1436,7 +1436,7 @@ export function CanisView({ v }: { v: any }) {
                                       <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "gap": "6px"}}>
                                         {kv?.isLink ? (
                                           <>
-                                            <button type="button" onClick={kv?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "textAlign": "left", "fontWeight": "500", "minHeight": "22px"}} className="hv-b305c5e0">
+                                            <button type="button" onClick={kv?.onClick} style={{"padding": "0", "border": "0", "background": "transparent", "color": "var(--link)", "cursor": "pointer", "textAlign": "left", "fontSize": ".875rem", "fontWeight": "500", "minHeight": "22px"}} className="hv-b305c5e0">
                                               {txt(kv?.text)}
                                             </button>
                                           </>
@@ -2371,7 +2371,7 @@ export function CanisView({ v }: { v: any }) {
                           <Fragment key={$index}>
                             {mi?.isSep ? (
                               <>
-                                <div role="separator" style={{"height": "1px", "background": "var(--border)", "margin": "4px -6px"}} />
+                                <div role="separator" className="menu-separator" />
                               </>
                             ) : null}
                             {mi?.isHeader ? (
@@ -2384,27 +2384,10 @@ export function CanisView({ v }: { v: any }) {
                             ) : null}
                             {mi?.isItem ? (
                               <>
-                                <button type="button" role="menuitem" data-pop-first={mi?.first} onClick={mi?.onClick} style={sx(mi?.style)} className="hv-2da4ded6">
-                                  <span style={{"display": "inline-flex", "width": "16px", "flex": "0 0 auto"}}>
-                                    {txt(mi?.check)}
-                                  </span>
-                                  {mi?.icon ? (
-                                    <>
-                                      <span style={{"display": "inline-flex", "flex": "0 0 auto", "color": "var(--muted-foreground)"}}>
-                                        {txt(mi?.icon)}
-                                      </span>
-                                    </>
-                                  ) : null}
-                                  <span style={{"flex": "1 1 auto"}}>
-                                    {txt(mi?.label)}
-                                  </span>
-                                  {mi?.hint ? (
-                                    <>
-                                      <span style={{"fontSize": ".6875rem", "color": "var(--muted-foreground)"}}>
-                                        {txt(mi?.hint)}
-                                      </span>
-                                    </>
-                                  ) : null}
+                                <button type="button" role={mi?.checkable ? "menuitemcheckbox" : "menuitem"} aria-checked={mi?.checked} data-pop-first={mi?.first} onClick={mi?.onClick} style={sx(mi?.style)} className={mi?.cls}>
+                                  {mi?.icon ? txt(mi?.icon) : null}
+                                  <span className="menu-label">{txt(mi?.label)}</span>
+                                  {mi?.hint ? <span className="menu-hint">{txt(mi?.hint)}</span> : null}
                                 </button>
                               </>
                             ) : null}

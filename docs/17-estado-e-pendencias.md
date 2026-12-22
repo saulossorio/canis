@@ -10,6 +10,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 |---|---|
 | Visão, usuários, escopo, volume; papel do Canis e do novo EVE | 00 (seção "Canis e o EVE") |
 | Nomes no código | 01 |
+| Critérios de detecção do Canis e do Laika, lado a lado | 18 |
 | Entidades, campos, listas controladas, restrições do banco | 02 |
 | Regras de negócio (RN) e nível de cada problema de saúde | 03 (saúde em RN-SAU-002) |
 | Requisitos e critérios de aceite | 04 |
@@ -102,7 +103,8 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
-### Em teste desde 22/12/2026 (versão 0.8.63)
+### Em teste desde 22/12/2026 (versão 0.8.64)
+- Menus com o item do Grin e Site no tamanho dos valores, iguais ao Laika 1.30.0 (D-59 item 78). Validação de nome, e-mail, identificação, site e LinkedIn pelas regras compartilhadas, com os textos do Laika (item 79). Diferenças de critério que faltam: `docs/18`, seção 6, itens 2, 3, 4 e 6.
 - Cabeçalho de pessoas e empresas sem Última atualização, Porte e Verificar; Verificar tudo no menu Mais ações (D-59 item 77). Igual no Laika 1.29.0.
 - Cabeçalho da empresa sem Contatos no Canis (D-59 item 76): o número fica na aba Pessoas.
 - Registro em página inteira com o componente do Grin 3.38 (D-59 item 75): falta o dono do produto ver no site.
