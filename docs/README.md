@@ -188,6 +188,7 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.93 | 20/12/2026 | App 0.8.60: Ações rápidas congeladas, fora da Revisão (D-59 item 74) |
 | v0.3.95 | 20/12/2026 | App 0.8.62: sai Contatos no Canis do cabeçalho da empresa (D-59 item 76) |
 | v0.3.94 | 20/12/2026 | App 0.8.61: registro em página inteira com o componente do Grin 3.38 (D-59 item 75) |
+| v0.3.99 | 22/12/2026 | App 0.8.65: ficha igual à do Laika 1.31.0 (D-59 item 80) |
 | v0.3.98 | 22/12/2026 | App 0.8.64: menus com o item do Grin, como no Laika; validação pelas regras compartilhadas (D-59 itens 78 e 79) |
 | v0.3.97 | 22/12/2026 | Novo 18: critérios de detecção do Canis e do Laika, levantados do código, com seis diferenças a decidir |
 | v0.3.96 | 22/12/2026 | App 0.8.63: cabeçalho do registro sem Última atualização, Porte e Verificar; Verificar tudo no menu Mais ações (D-59 item 77) |

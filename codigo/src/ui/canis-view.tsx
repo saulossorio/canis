@@ -465,7 +465,7 @@ export function CanisView({ v }: { v: any }) {
                                             {" "}
                                             {arr(c?.badges).map((bd, $index: number) => (
                                               <Fragment key={$index}>
-                                                <span tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
+                                                <span tabIndex={bd?.tab} aria-label={bd?.aria} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
                                                   {txt(bd?.icon)}
                                                   {txt(bd?.label)}
                                                 </span>
@@ -2024,6 +2024,9 @@ export function CanisView({ v }: { v: any }) {
                           <button key={$index} type="button" id={nb?.id} className="btn ghost icon" aria-label={nb?.label} title={nb?.label} disabled={nb?.disabled} onClick={nb?.onClick}>{txt(nb?.icon)}</button>
                         ))}
                         {arr(ly?.hd?.nav).length ? <span className="divider-v" aria-hidden="true" /> : null}
+                        {ly?.hd?.verify ? (
+                          <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
+                        ) : null}
                         {ly?.hd?.more ? (
                           <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
                         ) : null}
@@ -2045,7 +2048,7 @@ export function CanisView({ v }: { v: any }) {
                               {arr(ly?.hd?.badges).length || ly?.hd?.health ? (
                                 <span className="record-badges">
                                   {arr(ly?.hd?.badges).map((bd, $index: number) => (
-                                    <span key={$index} tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>{txt(bd?.icon)}{txt(bd?.label)}</span>
+                                    <span key={$index} tabIndex={bd?.tab} aria-label={bd?.aria} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>{txt(bd?.icon)}{txt(bd?.label)}</span>
                                   ))}
                                   {ly?.hd?.health ? (
                                     <button type="button" aria-label={ly?.hd?.health?.aria} onMouseEnter={ly?.hd?.health?.onEnter} onMouseLeave={ly?.hd?.health?.onLeave} onFocus={ly?.hd?.health?.onEnter} onBlur={ly?.hd?.health?.onLeave} onClick={ly?.hd?.health?.onClick} className={ly?.hd?.health?.cls} style={{"cursor": "pointer"}}>{txt(ly?.hd?.health?.icon)}<span>{txt(ly?.hd?.health?.label)}</span></button>
@@ -2141,7 +2144,7 @@ export function CanisView({ v }: { v: any }) {
                         {" "}
                         {arr(ly?.hd?.badges).map((bd, $index: number) => (
                           <Fragment key={$index}>
-                            <span tabIndex={bd?.tab} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
+                            <span tabIndex={bd?.tab} aria-label={bd?.aria} onMouseEnter={bd?.onEnter} onMouseLeave={bd?.onLeave} onFocus={bd?.onEnter} onBlur={bd?.onLeave} style={sx(bd?.style)}>
                               {txt(bd?.icon)}
                               {txt(bd?.label)}
                             </span>
@@ -2171,7 +2174,7 @@ export function CanisView({ v }: { v: any }) {
                       {" "}
                       {ly?.hd?.hasLine ? (
                         <>
-                          <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "fontSize": ".875rem"}}>
+                          <div style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "marginTop": "6px", "fontSize": ".875rem", "lineHeight": "20px", "color": "var(--muted-foreground)"}}>
                             {arr(ly?.hd?.line).map((ln, $index: number) => (
                               <Fragment key={$index}>
                                 {ln?.isLink ? (
@@ -2196,7 +2199,10 @@ export function CanisView({ v }: { v: any }) {
                       {" "}
                     </div>
                     {" "}
-                    <div style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
+                    <div className="ficha-botoes" style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
+                      {ly?.hd?.verify ? (
+                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
+                      ) : null}
                       {ly?.hd?.more ? (
                         <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
                       ) : null}

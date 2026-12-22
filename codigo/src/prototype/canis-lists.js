@@ -13,7 +13,7 @@ export function install(App, K) {
   P.lv = function (k) { return (this.db.config.listas[k] || { valores: [] }).valores.filter(v => v.ativo).map(v => v.pt); };
   P.badge = function (label, tone, icon, extra) { return { label, icon: icon ? this.Is[icon] : null, style: st.badge(tone, extra), tab: undefined }; };
   P.relBadges = function (rels) { return [].concat(rels || []).map(r => this.relBadge(r)).filter(Boolean); };
-  P.relBadge = function (rel) { const ic = { Evento: 'usersRound', Patrocinador: 'award', Fornecedor: 'briefcase', Parceiro: 'handshake' }[rel]; return rel ? this.badge(rel, rel === 'Patrocinador' ? 'brand' : 'neutral', ic) : null; };
+  P.relBadge = function (rel) { const ic = { Evento: 'usersRound', Patrocinador: 'award', Fornecedor: 'briefcase', Parceiro: 'handshake' }[rel]; return rel ? this.badge(rel, rel === 'Patrocinador' ? 'info' : 'neutral', ic) : null; };
   P.selos = function (eid, max) {
     const m = this.X.selos.get(eid); if (!m) return [];
     const arr = [...m.values()].sort((a, b) => b.year.localeCompare(a.year) || a.label.localeCompare(b.label));
@@ -24,6 +24,12 @@ export function install(App, K) {
   };
   // Grin 3.16: indicadores do registro à esquerda do nome, só com ícone (inativo primeiro, cinza; não contatar, vermelho)
   P.rowLeads = function (r, inativoLabel) { const Is = this.Is, out = []; if (r.status === 'Inativo') out.push({ icon: Is.inativo, title: inativoLabel, style: { display: 'inline-flex', color: 'var(--muted-foreground)' } }); if (r.naoContatar) out.push({ icon: Is.ban, title: 'Não contatar', style: { display: 'inline-flex', color: 'var(--crit-fg)' } }); return out; };
+  // Prêmios no cabeçalho: um só ícone verde, se houver; ao passar o mouse, a lista dos prêmios
+  P.premiosBadge = function (id) {
+    const prs = this.db.premios.filter(pr => pr.premiados.some(x => x.id === id)).sort((a, b) => b.ano - a.ano); if (!prs.length) return null;
+    const lines = prs.map(pr => '• ' + pr.nome + (pr.categoria ? ' · ' + pr.categoria : '') + ' · ' + pr.ano); // um prêmio por linha, em lista
+    return { label: '', aria: 'Prêmios: ' + lines.join('; '), icon: this.Is.trophy, style: st.badge('success', { width: '24px', padding: 0, justifyContent: 'center' }), tab: 0, onEnter: e => this.tip(e, lines, 400), onLeave: () => this.untip() };
+  };
   P.statusBadge = function (r, fem) { if (!r || r.status === 'Ativo') return null; const lab = r.status === 'Inativo' ? (fem ? 'Inativa' : 'Inativo') : (fem ? 'Arquivada' : 'Arquivado'); return this.badge(lab, r.status === 'Inativo' ? 'neutral' : 'atencao', r.status === 'Inativo' ? 'inativo' : 'archive'); };
 
   // ---------- Pessoas (6.2) ----------
@@ -113,8 +119,6 @@ export function install(App, K) {
     const mod = MOD_OF(code), r = this.rec(code), can = this.can, items = [];
     if (!r) return items;
     if (can.edit && r.status !== 'Arquivado') {
-      // Verificar tudo: saiu do cabeçalho do registro para este menu (D-59 item 77)
-      if (mod === 'pessoas' || mod === 'empresas') items.push({ label: 'Verificar tudo', icon: 'circleCheck', onClick: () => this.verificar(code, null) }, { sep: true });
       if (mod === 'pessoas') {
         const v = this.X.vinc.get(code);
         if (v) items.push({ label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: code }) }, { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: code }) });

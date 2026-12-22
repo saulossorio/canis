@@ -296,7 +296,7 @@ export class App {
   openPop(kind, e, data, w, alignRight) { this.pop = { kind, style: this.anchor(e, w || 260, alignRight), ...data }; clearTimeout(this._tipT); this.render(); }
   closePop() { this.pop = null; this.render(); }
   menu(e, items, w, alignRight) { if (e && e.stopPropagation) e.stopPropagation(); this.openPop('menu', e, { items }, w || 240, alignRight); setTimeout(() => { const b = document.querySelector('[data-pop-first]'); if (b) b.focus(); }, 30); }
-  tip(e, lines) { clearTimeout(this._tipT); const s = this.anchor(e, 280); this.pop = { kind: 'tip', style: s, lines: Array.isArray(lines) ? lines : [lines], hover: true }; this.render(); }
+  tip(e, lines, w) { clearTimeout(this._tipT); const s = this.anchor(e, w || 280); this.pop = { kind: 'tip', style: s, lines: Array.isArray(lines) ? lines : [lines], hover: true }; this.render(); }
   untip() { clearTimeout(this._tipT); this._tipT = setTimeout(() => { if (this.pop && (this.pop.kind === 'tip' || this.pop.kind === 'health') && this.pop.hover && !this.pop.inside) { this.pop = null; this.render(); } }, 160); }
   healthPeek(e, code) {
     clearTimeout(this._tipT); if (e.buttons || this.pop) return;
