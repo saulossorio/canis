@@ -187,3 +187,4 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.93 | 20/12/2026 | App 0.8.60: Ações rápidas congeladas, fora da Revisão (D-59 item 74) |
 | v0.3.95 | 20/12/2026 | App 0.8.62: sai Contatos no Canis do cabeçalho da empresa (D-59 item 76) |
 | v0.3.94 | 20/12/2026 | App 0.8.61: registro em página inteira com o componente do Grin 3.38 (D-59 item 75) |
+| v0.3.96 | 22/12/2026 | App 0.8.63: cabeçalho do registro sem Última atualização, Porte e Verificar; Verificar tudo no menu Mais ações (D-59 item 77) |

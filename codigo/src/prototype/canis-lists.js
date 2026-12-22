@@ -113,6 +113,8 @@ export function install(App, K) {
     const mod = MOD_OF(code), r = this.rec(code), can = this.can, items = [];
     if (!r) return items;
     if (can.edit && r.status !== 'Arquivado') {
+      // Verificar tudo: saiu do cabeçalho do registro para este menu (D-59 item 77)
+      if (mod === 'pessoas' || mod === 'empresas') items.push({ label: 'Verificar tudo', icon: 'circleCheck', onClick: () => this.verificar(code, null) }, { sep: true });
       if (mod === 'pessoas') {
         const v = this.X.vinc.get(code);
         if (v) items.push({ label: 'Trocar de empresa', icon: 'swap', onClick: () => this.dialog('trocar', { pid: code }) }, { label: 'Desvincular', icon: 'unlink', onClick: () => this.dialog('desvincular', { pid: code }) });

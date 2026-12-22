@@ -17,9 +17,6 @@ export function install(App, K) {
   };
   // Verificado há até 30 dias: ícone verde; logo depois do clique, um pulso (D-59 item 36)
   P.vfStyle = function (recent, just) { return recent ? { color: 'var(--brand-fg)', background: 'var(--brand-bg)', boxShadow: 'inset 0 0 0 1px var(--brand-bd)', ...(just ? { animation: 'canis-verified 600ms var(--ease-spring)' } : {}) } : {}; };
-  P.vfAll = function (code) { const r = this.rec(code), areas = this.areasOf(code); const all = areas.every(([k]) => { const x = this.verifOf(r, k); return x && C.daysBetween(x.em, C.todayISO()) <= 30; }); const J = this._justVerified, just = !!J && J.code === code && J.area === null && Date.now() - J.t < 900; return { all, style: this.vfStyle(all, just), title: all ? 'Todas as áreas verificadas nos últimos 30 dias. Verificar de novo' : 'Verificar todas as áreas' }; };
-  // Última atualização: a mais recente entre editar e verificar qualquer área (D-59 item 38)
-  P.ultimaAtu = function (code) { const r = this.rec(code); let m = r.atualizadoEm || ''; for (const [k] of this.areasOf(code)) { const x = this.verifOf(r, k); if (x && x.em > m) m = x.em; } return { label: 'Última atualização em', value: m ? C.fmtDateTime(m) : '—', help: 'Data mais recente em que alguém editou ou verificou este registro. ' + this.vfHelp(code) }; };
   P.vfHelp = function (code) { const r = this.rec(code); return 'Data da área verificada há mais tempo. ' + this.areasOf(code).map(([k, l]) => { const x = this.verifOf(r, k); return l + ': ' + (x ? C.fmtDate(x.em) : 'nunca'); }).join(' · ') + '.'; };
   P.kv = function (title, rows, extra = {}) { return { isKV: true, title: title || '', hasTitle: !!title, rows: rows.filter(Boolean), ...extra }; };
   P.kr = function (label, value, o = {}) {
@@ -81,8 +78,8 @@ export function install(App, K) {
     if (p.afiliacao === 'pendente') banners.push(this.bn('critico', 'O vínculo de ' + nome + ' precisa de revisão.', '', [ed && { label: 'Vincular empresa', icon: 'link', onClick: () => this.dialog('vincular', { pid: p.id }) }, ed && { label: 'Marcar Sem empresa', icon: 'circleSlash', onClick: () => this.marcarSem(p.id) }]));
     const line = e ? [{ text: (v.cargo || '') + ' · ', isLink: false }, { text: e.nome, isLink: true, onClick: () => this.open(e.id) }] : [{ text: p.afiliacao === 'sem' ? 'Sem empresa' : 'Vínculo pendente', isLink: false }];
     const hd = { title: nome, avatar: initials(nome), code: p.id, badges: [this.statusBadge(p, p.genero === 'Feminino')].filter(Boolean), health: this.healthVM(p.id, { big: true }), line,
-      meta: [this.ultimaAtu(p.id)],
-      actions: [ed && this.B(this.vfAll(p.id).all ? 'Verificado' : 'Verificar', 'outline', 'sm', () => this.verificar(p.id, null), 'circleCheck', { title: this.vfAll(p.id).title, style: this.vfAll(p.id).style })], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(p.id), 240, true) } };
+      meta: [],
+      actions: [], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(p.id), 240, true) } };
     let blocks = [];
     const tel = e && e.telefone;
     if (cur === 'dados') blocks = [
@@ -132,8 +129,8 @@ export function install(App, K) {
     if (e.status === 'Inativo') banners.push(this.bn('neutral', 'Empresa inativa.', 'Motivo: ' + e.statusMotivo + '.', [ed && { label: 'Reativar', icon: 'reativar', onClick: () => this.setStatus([e.id], 'Ativo') }]));
     const hd = { title: e.nome, sub: e.razao || '', avatar: initials(e.nome), square: true, code: e.id, badges: [this.statusBadge(e, true), ...this.relBadges(e.relacionamento), ...this.selos(e.id)].filter(Boolean), health: this.healthVM(e.id, { big: true }),
       line: [{ text: [e.pais, C.identLabel(e)].filter(Boolean).join(' · '), isLink: false }],
-      meta: [this.ultimaAtu(e.id), { label: 'Porte', value: e.porte ? e.porte + ' · ' + e.porteAno : '—', help: 'Faixa de funcionários informada, com o ano da informação. Não é o número de pessoas cadastradas no Canis.' }],
-      actions: [ed && this.B(this.vfAll(e.id).all ? 'Verificado' : 'Verificar', 'outline', 'sm', () => this.verificar(e.id, null), 'circleCheck', { title: this.vfAll(e.id).title, style: this.vfAll(e.id).style })], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(e.id), 260, true) } };
+      meta: [],
+      actions: [], more: { label: ed ? 'Mais ações' : 'Mais', onClick: ev => this.menu(ev, this.moreItems(e.id), 260, true) } };
     let blocks = [];
     const BR = e.pais === 'Brasil';
     if (cur === 'dados') blocks = [
