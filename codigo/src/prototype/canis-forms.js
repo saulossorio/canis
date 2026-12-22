@@ -181,16 +181,18 @@ export function install(App, K) {
           { key: 'cel', label: 'Celular', kind: 'phone', paisKey: 'celPais', w: 'lg', hint: 'Inclui WhatsApp. Pode colar com espaços e símbolos.' },
           { key: 'linkedin', label: 'LinkedIn', w: 'full', max: 300, placeholder: 'https://www.linkedin.com/in/…', onBlur: () => { const r = C.normLinkedIn(v.linkedin, 'in'); if (r.value) v.linkedin = r.value; } },
         ] },
-        { title: 'Afiliação', fields: [
+        { title: 'Empresa e cargo', fields: [
           { key: 'afiliacao', label: 'Afiliação', req: true, kind: 'seg', w: 'full', help: 'Empresa: a pessoa trabalha em uma empresa cadastrada. Sem empresa: não trabalha em nenhuma, como uma consultora independente.', options: [{ value: 'empresa', label: 'Empresa', icon: 'building' }, { value: 'sem', label: 'Sem empresa', icon: 'circleSlash' }] },
           isE && { key: 'empresa', label: 'Empresa', req: true, kind: 'combo', qKey: 'empresaQ', w: 'lg', ...this.empresaCombo(F, 'empresa', 'empresaQ') },
           isE && { key: 'cargo', label: 'Cargo', req: true, w: 'lg', max: 120, help: 'O cargo como a pessoa o descreve.' },
           isE && { key: 'tipo', label: 'Tipo de cargo', kind: 'select', w: 'md', options: opts(this.lv('tipoCargo'), '—'), help: 'Função padronizada, usada em filtros e listas.' },
-          isE && { key: 'relacionamento', label: 'Relacionamento', kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Opcional. Cada relacionamento da pessoa precisa existir na empresa dela: numa empresa só de Evento, a pessoa não pode ser Patrocinador.' },
           isE && { key: 'nivel', label: 'Nível', kind: 'select', w: 'md', options: opts(['1', '2', '3'].map(x => ({ value: x, label: D.NIVEL_LABEL[x] })), '—'), help: 'Hierarquia: 1 C-level, 2 Diretoria, 3 Gerência.' },
           isE && { key: 'inicio', label: 'Início do vínculo', kind: 'date', w: 'md' },
           changed && { key: 'fimAnterior', label: v.afiliacao === 'empresa' ? 'Fim do vínculo anterior' : 'Fim do vínculo', req: true, kind: 'date', w: 'md' },
           changed && { key: 'avisoTroca', kind: 'notice', w: 'full', tone: 'atencao', text: 'Ao salvar, o vínculo com a ' + oldE.nome + ' será encerrado na data de fim indicada.' },
+        ] },
+        { title: 'Relacionamento', fields: [
+          isE && { key: 'relacionamento', label: 'Tipo', kind: 'multiseg', w: 'full', options: opts(this.lv('relacionamento')), help: 'Opcional. Cada relacionamento da pessoa precisa existir na empresa dela: numa empresa só de Evento, a pessoa não pode ser Patrocinador.' },
         ] },
         { title: 'Privacidade', fields: [
           { key: 'nc', label: 'Não contatar', kind: 'switch', w: 'full', help: 'Pedido da pessoa para não ser contatada. Ela fica fora de exportações e ações em lote.' },

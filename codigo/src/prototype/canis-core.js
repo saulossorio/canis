@@ -411,6 +411,6 @@ export async function copyText(t) {
 
 // Áreas de verificação (D-59 item 35): cada área tem a própria data; "Verificado em" do registro é a mais antiga
 export const AREAS = {
-  pessoas: [['identificacao', 'Identificação'], ['contato', 'Contato'], ['afiliacao', 'Afiliação'], ['vinculos', 'Vínculos'], ['resumo', 'Resumo']],
+  pessoas: [['identificacao', 'Identificação'], ['contato', 'Contato'], ['afiliacao', 'Empresa e cargo'], ['relacao', 'Relacionamento'], ['vinculos', 'Vínculos'], ['resumo', 'Resumo']],
   empresas: [['identificacao', 'Identificação'], ['classificacao', 'Classificação'], ['contato', 'Contato e endereço'], ['descricao', 'Descrição'], ['pessoas', 'Pessoas'], ['financeiro', 'Dados financeiros']],
 };

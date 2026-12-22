@@ -103,7 +103,8 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
-### Em teste desde 22/12/2026 (versão 0.8.65)
+### Em teste desde 22/12/2026 (versão 0.8.66)
+- Ficha da pessoa com os blocos Empresa e cargo e Relacionamento (campo Tipo, com o relacionamento da empresa abaixo), igual ao Laika 1.32.0 (D-59 item 81).
 - Ficha igual à do Laika 1.31.0: Verificar tudo como ícone ao lado de Mais ações, subtítulo único, imagem de 52 px, abas com contador (Eventos inclusive) e textos curtos (D-59 item 80).
 - Menus com o item do Grin e Site no tamanho dos valores, iguais ao Laika 1.30.0 (D-59 item 78). Validação de nome, e-mail, identificação, site e LinkedIn pelas regras compartilhadas, com os textos do Laika (item 79). Diferenças de critério que faltam: `docs/18`, seção 6, itens 2, 3, 4 e 6.
 - Cabeçalho de pessoas e empresas sem Última atualização, Porte e Verificar; Verificar tudo no menu Mais ações (D-59 item 77). Igual no Laika 1.29.0.
