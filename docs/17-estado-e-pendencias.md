@@ -11,6 +11,7 @@ Ponto de partida de cada sessão: leia este arquivo e o `CLAUDE.md`. Daqui se sa
 | Visão, usuários, escopo, volume; papel do Canis e do novo EVE | 00 (seção "Canis e o EVE") |
 | Nomes no código | 01 |
 | Critérios de detecção do Canis e do Laika, lado a lado | 18 |
+| Família de ferramentas (Canis, Laika, Vezen, Webb): o que é compartilhado, inconsistências abertas, achados e próximas revisões | 19 |
 | Entidades, campos, listas controladas, restrições do banco | 02 |
 | Regras de negócio (RN) e nível de cada problema de saúde | 03 (saúde em RN-SAU-002) |
 | Requisitos e critérios de aceite | 04 |
@@ -104,6 +105,7 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 ## 5. Outras pendências
 
 ### Em teste desde 22/12/2026 (versão 0.8.67)
+- Padronização com o Laika, o Vezen e o Webb: o que já está igual, as inconsistências abertas (Canis ↔ Laika no 19, seção 5; Vezen e Webb na seção 6), as lacunas do Grin e os diagnósticos que faltam estão em `docs/19`. O Laika 1.34.0 (no ar em 22/12/2026) tem os botões das abas do Canis. O que mudou nas gavetas está registrado no `BACKLOG.md` do Grin, sem publicar. Próxima a decidir: posição de "Verificado em". Plano para 23/12/2026: seguir corrigindo e, ao fim do dia, o dono do produto sobe as versões finais e refina o Grin.
 - Botões com o .btn do Grin e estado verificado com aria-pressed, iguais ao Laika 1.33.0 (D-59 item 82). Levar ao Grin a regra do botão ligado com o mouse em cima.
 - Ficha da pessoa com os blocos Empresa e cargo e Relacionamento (campo Tipo, com o relacionamento da empresa abaixo), igual ao Laika 1.32.0 (D-59 item 81).
 - Ficha igual à do Laika 1.31.0: Verificar tudo como ícone ao lado de Mais ações, subtítulo único, imagem de 52 px, abas com contador (Eventos inclusive) e textos curtos (D-59 item 80).
@@ -160,6 +162,8 @@ Decisão do dono do produto em 04/12/2026: o Canis segue em fase de teste, só n
    Formulários no Grin (04/12/2026, versão 0.8.3): Pessoa e Empresa na gaveta do Grin (480 px) e campos de formulários e diálogos com as classes do Grin (D-59 item 23). Diálogos com as medidas do Grin (480 px) na 0.8.4 (D-59 item 24). Próximo: a conversa sobre os 8 recursos do Canis que podem ir para o Grin.
    Recursos do Canis que vão para o Grin (aprovado em 04/12/2026, D-59 item 25): filtros por tipo de campo e busca avançada E/OU; indicador de saúde; máscaras por país (telefone, identificação); campo de data com calendário; opção "Criar" no combobox; na tabela, colunas redimensionáveis, segunda ordenação, linhas esqueleto e trecho buscado destacado. Ficam só no Canis: paleta de comandos (o dono do produto não a quer no Grin), painéis empilhados, selos de eventos, aviso no alto do registro, vínculos e "Ver como". No Grin desde 04/12/2026: 3.12 (opção Criar no combobox, campo de data, segunda ordenação, largura das colunas e linhas de carregamento) e 3.13 (máscaras de telefone e identificação, filtro por campo com operadores por tipo, indicador de saúde). A busca avançada E/OU foi deixada de lado pelo dono do produto em 04/12/2026, depois de ver três variantes (blocos, filtros na barra, frase): não seguir com ela sem novo pedido. O Canis está no Grin 3.38 (0.8.61, 20/12/2026) e usa a aparência desses componentes do Grin desde a 0.8.6 (D-59 item 27); o comportamento continua o do Canis. Na 0.8.7 (05/12/2026) entraram as correções do dono do produto na lista e no registro (D-59 item 28). Página inicial: a do Canis está feita (busca e atalhos, D-59 item 40; desde a 0.8.39 com o cabeçalho na posição de todas as telas, D-59 item 54). Desde a 0.8.39 vale a regra de tom do Grin, conferida por `pnpm check:tone` (D-59 item 54); faltam a recomendação de página inicial e do movimento na troca de tela nos padrões do Grin e as páginas do Laika, do Vezen e do Webb, ainda em escolha de modelo com o dono do produto. Duplicados saiu da barra lateral na 0.8.13 e voltou na 0.8.41, abaixo de Revisão, como no Laika, com filtro Tipos de duplicado; o diálogo de comparação da Revisão (0.8.14, D-59 item 36) foi retirado e o aviso leva à tela (D-59 item 55). A mescla foi decidida em 17/12/2026 e está na 0.8.44 (D-59 item 58). As regras gerais dessas correções foram para o Grin 3.15, e Canis (0.8.8), Laika e Vezen estão nessa versão (D-59 item 29). O redesenho do Vezen Personalizado segue pausado pelo dono do produto.
    Melhorias trazidas do Laika, na ordem combinada: Revisão (0.5.0), painel do registro (0.5.2) e tela Dados financeiros (0.6.0) e Duplicados (0.7.0) feitos; quantidades na barra lateral testadas na 0.5.3 e retiradas na 0.5.4 (D-59 item 13). A lista combinada está completa.
+
+   Padronização da família (22/12/2026): seguir `docs/19`, seções 5, 6.3 e 8, uma inconsistência por vez, com comparação e decisão do dono do produto antes de corrigir.
 
 1. Receber as respostas da seção 6 (2 a 4).
 2. F1: Docker e ambiente local com um comando.

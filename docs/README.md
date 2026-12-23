@@ -45,6 +45,7 @@ Este conjunto de arquivos é a fonte de verdade do Canis: regras de negócio, UX
 | [15-prototipo-mvp-claude-design.md](15-prototipo-mvp-claude-design.md) | Especificação do primeiro protótipo no Claude Design: escopo do MVP, erros do Sirius a evitar, telas, campos, mensagens, roteiro de teste e dados fictícios. Compilação dos arquivos 00 a 14; em divergência, valem eles | PO, UX, Claude Design |
 | [16-plano-do-mvp.md](16-plano-do-mvp.md) | Plano de construção do MVP: definição do MVP (D-54), uso como ferramenta de limpeza (D-55), fases, importação, login e papéis, revisão pela TI, engenharia, segurança do banco, escolha de ferramentas, pendências em lotes, inconsistências dos documentos e riscos | PO, Dev, TI |
 | [18-criterios-de-deteccao.md](18-criterios-de-deteccao.md) | Critérios de detecção e classificação de problemas do Canis e do Laika, lado a lado, com as diferenças a decidir | Todos, IA |
+| [19-familia-de-ferramentas.md](19-familia-de-ferramentas.md) | Família de ferramentas (Canis, Laika, Vezen, Webb): objetivo de cada uma, o que é compartilhado, método de padronização, inconsistências corrigidas e abertas, lacunas do Grin e diagnósticos que faltam | Todos, IA |
 | [17-estado-e-pendencias.md](17-estado-e-pendencias.md) | Estado atual do projeto e do código, o que falta para o MVP, decisões que bloqueiam cada fatia, pendências, perguntas sem resposta e próximos passos. Ponto de partida de cada sessão | Todos, IA |
 
 ## Convenções
@@ -188,6 +189,7 @@ Módulos nos IDs: GER (geral), PES (pessoas), EMP (empresas), SOL (soluções), 
 | v0.3.93 | 20/12/2026 | App 0.8.60: Ações rápidas congeladas, fora da Revisão (D-59 item 74) |
 | v0.3.95 | 20/12/2026 | App 0.8.62: sai Contatos no Canis do cabeçalho da empresa (D-59 item 76) |
 | v0.3.94 | 20/12/2026 | App 0.8.61: registro em página inteira com o componente do Grin 3.38 (D-59 item 75) |
+| v0.3.102 | 22/12/2026 | Novo 19: família de ferramentas, com a padronização Canis ↔ Laika, a primeira revisão do Vezen e do Webb e as próximas revisões. O que mudou nas gavetas foi registrado no `BACKLOG.md` do Grin |
 | v0.3.101 | 22/12/2026 | App 0.8.67: botões com o .btn do Grin; estado verificado com aria-pressed (D-59 item 82) |
 | v0.3.100 | 22/12/2026 | App 0.8.66: blocos Empresa e cargo e Relacionamento na ficha da pessoa (D-59 item 81) |
 | v0.3.99 | 22/12/2026 | App 0.8.65: ficha igual à do Laika 1.31.0 (D-59 item 80) |
