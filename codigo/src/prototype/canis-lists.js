@@ -283,7 +283,7 @@ export function install(App, K) {
         { key: 'em', label: 'Arquivado em', w: 150, def: true, get: r => r.rec.arquivadoEm || '', cell: r => T(C.fmtDateTime(r.rec.arquivadoEm), null, { fontVariantNumeric: 'tabular-nums' }), exp: r => C.fmtDateTime(r.rec.arquivadoEm), desc: 'Data e hora do arquivamento.' },
         { key: 'por', label: 'Por', w: 160, def: true, get: r => r.rec.arquivadoPor || '', cell: r => T(r.rec.arquivadoPor), exp: r => r.rec.arquivadoPor || '', desc: 'Quem arquivou.' },
         { key: 'tempo', label: 'Há quanto tempo', w: 220, def: true, get: r => r.dias, cell: r => ({ ...T(C.ago(r.rec.arquivadoEm)), badges: r.dias > 365 ? [this.badge('Mais de 12 meses', 'atencao', 'clock')] : [] }), exp: r => C.ago(r.rec.arquivadoEm), desc: 'Tempo desde o arquivamento. Mais de 12 meses fica destacado para decisão do Administrador.' },
-        { key: 'acoes', label: 'Ações', w: 300, def: true, get: () => 0, noExport: true, cell: r => ({ actions: [can.restore && { label: 'Restaurar', icon: this.Is.restore, style: st.btn('outline', 'xs'), title: 'Restaurar ' + r.name, onClick: ev => { ev.stopPropagation(); this.restaurar(r.id); } }, can.delete && r.mod !== 'Soluções' && { label: 'Excluir permanentemente', icon: this.Is.trash, style: st.btn('outline', 'xs', { color: 'var(--crit-fg)' }), title: 'Excluir permanentemente ' + r.name, onClick: ev => { ev.stopPropagation(); this.dialog('excluir', { code: r.id }); } }].filter(Boolean) }), exp: () => '' },
+        { key: 'acoes', label: 'Ações', w: 300, def: true, get: () => 0, noExport: true, cell: r => ({ actions: [can.restore && { label: 'Restaurar', icon: this.Is.restore, cls: 'btn xs', style: st.btn('outline', 'xs'), title: 'Restaurar ' + r.name, onClick: ev => { ev.stopPropagation(); this.restaurar(r.id); } }, can.delete && r.mod !== 'Soluções' && { label: 'Excluir permanentemente', icon: this.Is.trash, style: st.btn('outline', 'xs', { color: 'var(--crit-fg)' }), title: 'Excluir permanentemente ' + r.name, onClick: ev => { ev.stopPropagation(); this.dialog('excluir', { code: r.id }); } }].filter(Boolean) }), exp: () => '' },
       ],
       filters: [
         { key: 'modulo', label: 'Módulo', type: 'list', options: ['Pessoas', 'Empresas', 'Soluções'], get: r => r.mod },
@@ -546,7 +546,7 @@ export function install(App, K) {
     const chips = s.f.map((f, i) => cfg.probMenu && f.key === 'problema' ? null : chipOf(f, i)).filter(Boolean);
     const probChips = cfg.probMenu ? s.f.map((f, i) => f.key === 'problema' ? chipOf(f, i) : null).filter(Boolean) : [];
     const nConds = s.f.filter(f => !(cfg.filters.find(d => d.key === f.key) || {}).hidden).length + (s.q ? 1 : 0);
-    const bulk = (cfg.bulk || []).map(b => ({ label: b.label, icon: Is[b.icon], style: st.btn('outline', 'sm'), onClick: () => { const ids = s.selAll ? rows.map(x => x.id) : [...sel]; b.onClick(ids); } }));
+    const bulk = (cfg.bulk || []).map(b => ({ label: b.label, icon: Is[b.icon], cls: 'btn sm', style: st.btn('outline', 'sm'), onClick: () => { const ids = s.selAll ? rows.map(x => x.id) : [...sel]; b.onClick(ids); } }));
     const curView = cfg.views ? (cfg.views.find(v => JSON.stringify(v.f) === JSON.stringify(s.f)) || null) : null;
     const emptyKind = total ? null : (!cfg.rows().length ? 'module' : (s.q ? 'search' : 'filter'));
     const sum = cfg.summary ? cfg.summary() : null;

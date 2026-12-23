@@ -474,7 +474,7 @@ export function CanisView({ v }: { v: any }) {
                                             {" "}
                                             {arr(c?.actions).map((a, $index: number) => (
                                               <Fragment key={$index}>
-                                                <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                                <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                                   {txt(a?.icon)}
                                                   {a?.label ? (
                                                     <>
@@ -517,7 +517,7 @@ export function CanisView({ v }: { v: any }) {
                                           <div style={sx(row?.actWrap)}>
                                             {arr(row?.acts).map((a, $index: number) => (
                                               <Fragment key={$index}>
-                                                <button type="button" title={a?.title} aria-label={a?.title} onClick={a?.onClick} style={sx(a?.style)} className="hv-2da4ded6">
+                                                <button type="button" title={a?.title} aria-label={a?.title} onClick={a?.onClick} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-2da4ded6"} aria-pressed={a?.pressed}>
                                                   {txt(a?.icon)}
                                                 </button>
                                               </Fragment>
@@ -567,7 +567,7 @@ export function CanisView({ v }: { v: any }) {
                           {" "}
                           {arr(v.L?.bulkBar?.actions).map((a, $index: number) => (
                             <Fragment key={$index}>
-                              <button type="button" onClick={a?.onClick} style={sx(a?.style)} className="hv-7133d57f">
+                              <button type="button" onClick={a?.onClick} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                 {txt(a?.icon)}
                                 <span>
                                   {txt(a?.label)}
@@ -576,7 +576,7 @@ export function CanisView({ v }: { v: any }) {
                             </Fragment>
                           ))}
                           {" "}
-                          <button type="button" aria-label="Limpar seleção" title="Limpar seleção" onClick={v.L?.bulkBar?.clear} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                          <button type="button" aria-label="Limpar seleção" title="Limpar seleção" onClick={v.L?.bulkBar?.clear} className="btn ghost icon">
                             {txt(v.Is?.x)}
                           </button>
                           {" "}
@@ -608,11 +608,11 @@ export function CanisView({ v }: { v: any }) {
                           {txt(v.L?.pager?.page)}
                         </span>
                         {" "}
-                        <button type="button" aria-label="Página anterior" onClick={v.L?.pager?.prev} disabled={v.L?.pager?.prevDisabled} style={sx(v.L?.pager?.prevStyle)}>
+                        <button type="button" aria-label="Página anterior" onClick={v.L?.pager?.prev} disabled={v.L?.pager?.prevDisabled} className="btn icon">
                           {txt(v.Is?.chevronLeft)}
                         </button>
                         {" "}
-                        <button type="button" aria-label="Próxima página" onClick={v.L?.pager?.next} disabled={v.L?.pager?.nextDisabled} style={sx(v.L?.pager?.nextStyle)}>
+                        <button type="button" aria-label="Próxima página" onClick={v.L?.pager?.next} disabled={v.L?.pager?.nextDisabled} className="btn icon">
                           {txt(v.Is?.chevronRight)}
                         </button>
                         {" "}
@@ -756,7 +756,7 @@ export function CanisView({ v }: { v: any }) {
                           </p>
                         </div>
                         {" "}
-                        <button type="button" onClick={v.notas?.restore?.onClick} style={sx(v.notas?.restore?.style)} className="hv-7133d57f">
+                        <button type="button" onClick={v.notas?.restore?.onClick} style={sx(v.notas?.restore?.cls ? v.notas?.restore?.xs : v.notas?.restore?.style)} className={v.notas?.restore?.cls || "hv-7133d57f"} aria-pressed={v.notas?.restore?.pressed}>
                           {txt(v.notas?.restore?.icon)}
                           <span>
                             {txt(v.notas?.restore?.label)}
@@ -859,7 +859,7 @@ export function CanisView({ v }: { v: any }) {
                           <div style={{"display": "flex", "gap": "6px", "flexWrap": "wrap", "flex": "0 0 auto"}}>
                             {arr(bn?.actions).map((a, $index: number) => (
                               <Fragment key={$index}>
-                                <button type="button" onClick={a?.onClick} style={sx(a?.style)} className="hv-7133d57f">
+                                <button type="button" onClick={a?.onClick} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                   {txt(a?.icon)}
                                   <span>
                                     {txt(a?.label)}
@@ -965,7 +965,7 @@ export function CanisView({ v }: { v: any }) {
                                             </label>
                                             {fd?.help ? (
                                               <>
-                                                <button type="button" aria-label={fd?.help?.aria} onMouseEnter={fd?.help?.onEnter} onMouseLeave={fd?.help?.onLeave} onFocus={fd?.help?.onEnter} onBlur={fd?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
+                                                <button type="button" aria-label={fd?.help?.aria} onMouseEnter={fd?.help?.onEnter} onMouseLeave={fd?.help?.onLeave} onFocus={fd?.help?.onEnter} onBlur={fd?.help?.onLeave} className="help-button">
                                                   {txt(v.Is?.info)}
                                                 </button>
                                               </>
@@ -1200,7 +1200,7 @@ export function CanisView({ v }: { v: any }) {
                                                     <div style={{"display": "flex", "gap": "6px", "flex": "0 0 auto"}}>
                                                       {arr(it?.actions).map((a, $index: number) => (
                                                         <Fragment key={$index}>
-                                                          <button type="button" onClick={a?.onClick} style={sx(a?.style)} className="hv-7133d57f">
+                                                          <button type="button" onClick={a?.onClick} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                                             {txt(a?.label)}
                                                           </button>
                                                         </Fragment>
@@ -1245,7 +1245,7 @@ export function CanisView({ v }: { v: any }) {
                                       {" "}
                                       {fd?.isButton ? (
                                         <>
-                                          <button id={fd?.id} type="button" onClick={fd?.btn?.onClick} disabled={fd?.btn?.disabled} style={sx(fd?.btn?.style)} className="hv-7133d57f">
+                                          <button id={fd?.id} type="button" onClick={fd?.btn?.onClick} disabled={fd?.btn?.disabled} style={sx(fd?.btn?.cls ? fd?.btn?.xs : fd?.btn?.style)} className={fd?.btn?.cls || "hv-7133d57f"} aria-pressed={fd?.btn?.pressed}>
                                             {fd?.btn?.loading ? (
                                               <>
                                                 <span style={{"display": "inline-flex", "animation": "canis-spin .8s linear infinite"}}>
@@ -1411,7 +1411,7 @@ export function CanisView({ v }: { v: any }) {
                                     <>
                                       <span className="canis-area-date" style={sx(b?.vf?.textStyle)}>{txt(b?.vf?.text)}</span>
                                       {arr(b?.vf?.btns).map((a, i: number) => (
-                                        <button key={i} type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.title} style={sx(a?.style)} className="hv-7133d57f">{txt(a?.icon)}</button>
+                                        <button key={i} type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>{txt(a?.icon)}</button>
                                       ))}
                                     </>
                                   ) : null}
@@ -1426,7 +1426,7 @@ export function CanisView({ v }: { v: any }) {
                                       {txt(kv?.label)}
                                       {kv?.help ? (
                                         <>
-                                          <button type="button" aria-label={kv?.help?.aria} onMouseEnter={kv?.help?.onEnter} onMouseLeave={kv?.help?.onLeave} onFocus={kv?.help?.onEnter} onBlur={kv?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "20px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
+                                          <button type="button" aria-label={kv?.help?.aria} onMouseEnter={kv?.help?.onEnter} onMouseLeave={kv?.help?.onLeave} onFocus={kv?.help?.onEnter} onBlur={kv?.help?.onLeave} className="help-button">
                                             {txt(v.Is?.info)}
                                           </button>
                                         </>
@@ -1520,7 +1520,7 @@ export function CanisView({ v }: { v: any }) {
                                 <div style={{"display": "flex", "gap": "8px"}}>
                                   {arr(b?.actions).map((a, $index: number) => (
                                     <Fragment key={$index}>
-                                      <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                      <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                         {txt(a?.icon)}
                                         <span>
                                           {txt(a?.label)}
@@ -1568,7 +1568,7 @@ export function CanisView({ v }: { v: any }) {
                                 <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
                                   {arr(b?.actions).map((a, $index: number) => (
                                     <Fragment key={$index}>
-                                      <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                      <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                         {txt(a?.icon)}
                                         <span>
                                           {txt(a?.label)}
@@ -1608,7 +1608,7 @@ export function CanisView({ v }: { v: any }) {
                                                     ) : null}
                                                     {hc?.help ? (
                                                       <>
-                                                        <button type="button" aria-label={hc?.help?.aria} onMouseEnter={hc?.help?.onEnter} onMouseLeave={hc?.help?.onLeave} onFocus={hc?.help?.onEnter} onBlur={hc?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
+                                                        <button type="button" aria-label={hc?.help?.aria} onMouseEnter={hc?.help?.onEnter} onMouseLeave={hc?.help?.onLeave} onFocus={hc?.help?.onEnter} onBlur={hc?.help?.onLeave} className="help-button">
                                                           {txt(v.Is?.info)}
                                                         </button>
                                                       </>
@@ -1688,7 +1688,7 @@ export function CanisView({ v }: { v: any }) {
                                                         {" "}
                                                         {arr(c?.actions).map((a, $index: number) => (
                                                           <Fragment key={$index}>
-                                                            <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.title} style={sx(a?.style)} className="hv-2da4ded6">
+                                                            <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-2da4ded6"} aria-pressed={a?.pressed}>
                                                               {txt(a?.icon)}
                                                               {a?.label ? (
                                                                 <>
@@ -1802,7 +1802,7 @@ export function CanisView({ v }: { v: any }) {
                               <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
                                 {arr(b?.actions).map((a, $index: number) => (
                                   <Fragment key={$index}>
-                                    <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                    <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                       {txt(a?.icon)}
                                       <span>
                                         {txt(a?.label)}
@@ -1830,7 +1830,7 @@ export function CanisView({ v }: { v: any }) {
                                       <span style={{"fontSize": ".75rem", "color": "var(--muted-foreground)", "fontVariantNumeric": "tabular-nums"}}>
                                         {txt(b?.counter)}
                                       </span>
-                                      <button type="button" onClick={b?.postBtn?.onClick} disabled={b?.postBtn?.disabled} style={sx(b?.postBtn?.style)} className="hv-7133d57f">
+                                      <button type="button" onClick={b?.postBtn?.onClick} disabled={b?.postBtn?.disabled} style={sx(b?.postBtn?.cls ? b?.postBtn?.xs : b?.postBtn?.style)} className={b?.postBtn?.cls || "hv-7133d57f"} aria-pressed={b?.postBtn?.pressed}>
                                         {txt(b?.postBtn?.icon)}
                                         <span>
                                           {txt(b?.postBtn?.label)}
@@ -1870,7 +1870,7 @@ export function CanisView({ v }: { v: any }) {
                                           <div style={{"display": "flex", "gap": "4px"}}>
                                             {arr(n?.actions).map((a, $index: number) => (
                                               <Fragment key={$index}>
-                                                <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-2da4ded6">
+                                                <button type="button" onClick={a?.onClick} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-2da4ded6"} aria-pressed={a?.pressed}>
                                                   {txt(a?.icon)}
                                                   <span>
                                                     {txt(a?.label)}
@@ -1893,7 +1893,7 @@ export function CanisView({ v }: { v: any }) {
                                             <div style={{"display": "flex", "gap": "6px"}}>
                                               {arr(n?.editActions).map((a, $index: number) => (
                                                 <Fragment key={$index}>
-                                                  <button type="button" onClick={a?.onClick} style={sx(a?.style)} className="hv-7133d57f">
+                                                  <button type="button" onClick={a?.onClick} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                                     <span>
                                                       {txt(a?.label)}
                                                     </span>
@@ -2025,7 +2025,7 @@ export function CanisView({ v }: { v: any }) {
                         ))}
                         {arr(ly?.hd?.nav).length ? <span className="divider-v" aria-hidden="true" /> : null}
                         {ly?.hd?.verify ? (
-                          <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
+                          <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} aria-pressed={ly?.hd?.verify?.pressed} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
                         ) : null}
                         {ly?.hd?.more ? (
                           <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
@@ -2076,7 +2076,7 @@ export function CanisView({ v }: { v: any }) {
                                   <Fragment key={$index}>
                                     <dt>
                                       {txt(mt?.label)}
-                                      {mt?.help ? <button type="button" className="canis-meta-help" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave}>{txt(v.Is?.info)}</button> : null}
+                                      {mt?.help ? <button type="button" className="help-button" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave}>{txt(v.Is?.info)}</button> : null}
                                     </dt>
                                     <dd>{txt(mt?.value)}</dd>
                                   </Fragment>
@@ -2086,7 +2086,7 @@ export function CanisView({ v }: { v: any }) {
                             {ly?.hasActions ? (
                               <div className="canis-rec-actions">
                                 {arr(ly?.hd?.actions).map((a, $index: number) => (
-                                  <button key={$index} type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                                  <button key={$index} type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                                     {txt(a?.icon)}
                                     {a?.label ? <span>{txt(a?.label)}</span> : null}
                                   </button>
@@ -2201,7 +2201,7 @@ export function CanisView({ v }: { v: any }) {
                     {" "}
                     <div className="ficha-botoes" style={{"display": "flex", "alignItems": "center", "gap": "2px", "flex": "0 0 auto"}}>
                       {ly?.hd?.verify ? (
-                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
+                        <button type="button" className="btn ghost icon" aria-label={ly?.hd?.verify?.label} title={ly?.hd?.verify?.label} onClick={ly?.hd?.verify?.onClick} aria-pressed={ly?.hd?.verify?.pressed} style={sx(ly?.hd?.verify?.style)}>{txt(v.I?.circleCheck)}</button>
                       ) : null}
                       {ly?.hd?.more ? (
                         <button type="button" className="btn ghost icon" aria-label={ly?.hd?.more?.label} title={ly?.hd?.more?.label} aria-haspopup="menu" onClick={ly?.hd?.more?.onClick}>{txt(v.I?.more)}</button>
@@ -2213,7 +2213,7 @@ export function CanisView({ v }: { v: any }) {
                       ))}
                       {ly?.hd?.expand ? (
                         <>
-                          <button type="button" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                          <button type="button" aria-label={ly?.hd?.expand?.label} title={ly?.hd?.expand?.label} onClick={ly?.hd?.expand?.onClick} className="btn ghost icon">
                             {txt(ly?.hd?.expand?.icon)}
                           </button>
                         </>
@@ -2221,7 +2221,7 @@ export function CanisView({ v }: { v: any }) {
                       {" "}
                       {ly?.hd?.close ? (
                         <>
-                          <button type="button" aria-label="Fechar" title="Fechar (Esc)" onClick={ly?.hd?.close} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "32px", "height": "32px", "border": "0", "borderRadius": "var(--radius-sm)", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "pointer"}} className="hv-2da4ded6">
+                          <button type="button" aria-label="Fechar" title="Fechar (Esc)" onClick={ly?.hd?.close} className="btn ghost icon">
                             {txt(v.I?.x)}
                           </button>
                         </>
@@ -2236,7 +2236,7 @@ export function CanisView({ v }: { v: any }) {
                       <div style={{"display": "flex", "gap": "8px", "flexWrap": "wrap"}}>
                         {arr(ly?.hd?.actions).map((a, $index: number) => (
                           <Fragment key={$index}>
-                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                               {txt(a?.icon)}
                               {a?.label ? (
                                 <>
@@ -2258,7 +2258,7 @@ export function CanisView({ v }: { v: any }) {
                               </span>
                               {mt?.help ? (
                                 <>
-                                  <button type="button" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave} style={{"display": "inline-flex", "alignItems": "center", "justifyContent": "center", "width": "24px", "height": "24px", "border": "0", "borderRadius": "999px", "background": "transparent", "color": "var(--muted-foreground)", "cursor": "help", "padding": "0"}}>
+                                  <button type="button" aria-label={mt?.help?.aria} onMouseEnter={mt?.help?.onEnter} onMouseLeave={mt?.help?.onLeave} onFocus={mt?.help?.onEnter} onBlur={mt?.help?.onLeave} className="help-button">
                                     {txt(v.Is?.info)}
                                   </button>
                                 </>
@@ -2294,7 +2294,7 @@ export function CanisView({ v }: { v: any }) {
                       <div style={{"display": "flex", "gap": "12px"}}>
                         {arr(ly?.ft?.right).map((a, $index: number) => (
                           <Fragment key={$index}>
-                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.style)} className="hv-7133d57f">
+                            <button type="button" onClick={a?.onClick} disabled={a?.disabled} title={a?.title} aria-label={a?.label ? undefined : a?.title} style={sx(a?.cls ? a?.xs : a?.style)} className={a?.cls || "hv-7133d57f"} aria-pressed={a?.pressed}>
                               {a?.loading ? (
                                 <>
                                   <span style={{"display": "inline-flex", "animation": "canis-spin .8s linear infinite"}}>

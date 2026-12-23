@@ -163,3 +163,4 @@ body:has(.canis-page-layer) .canis-conta { display: none; } /* a barra do regist
 
 /* Ícones do cabeçalho do registro: 18px, como .record-tools do Grin e o Laika */
 .ficha-botoes .btn svg { width: 18px; height: 18px; }
+.btn[aria-pressed="true"]:hover { background: var(--brand-bg); color: var(--brand-fg); } /* botão ligado mantém a cor com o mouse em cima (falta no Grin 3.38; levar para o Grin) */

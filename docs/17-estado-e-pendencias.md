@@ -103,7 +103,8 @@ Proposta registrada em 23/10/2026: apresentar ao dono do produto um lote com as 
 
 ## 5. Outras pendências
 
-### Em teste desde 22/12/2026 (versão 0.8.66)
+### Em teste desde 22/12/2026 (versão 0.8.67)
+- Botões com o .btn do Grin e estado verificado com aria-pressed, iguais ao Laika 1.33.0 (D-59 item 82). Levar ao Grin a regra do botão ligado com o mouse em cima.
 - Ficha da pessoa com os blocos Empresa e cargo e Relacionamento (campo Tipo, com o relacionamento da empresa abaixo), igual ao Laika 1.32.0 (D-59 item 81).
 - Ficha igual à do Laika 1.31.0: Verificar tudo como ícone ao lado de Mais ações, subtítulo único, imagem de 52 px, abas com contador (Eventos inclusive) e textos curtos (D-59 item 80).
 - Menus com o item do Grin e Site no tamanho dos valores, iguais ao Laika 1.30.0 (D-59 item 78). Validação de nome, e-mail, identificação, site e LinkedIn pelas regras compartilhadas, com os textos do Laika (item 79). Diferenças de critério que faltam: `docs/18`, seção 6, itens 2, 3, 4 e 6.
