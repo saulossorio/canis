@@ -2,7 +2,7 @@
 
 Documento para quem retoma a revisão de padronização entre o Canis e as subferramentas (Laika, Vezen, Webb), humano ou IA. Escrito em 22/12/2026, ao fim da rodada Canis ↔ Laika (Canis 0.8.67, Laika 1.34.0) e de uma primeira revisão do Vezen e do Webb. Leia este arquivo inteiro antes de mexer em qualquer elemento compartilhado. O estado geral do Canis continua em `17-estado-e-pendencias.md`; os critérios de detecção, em `18-criterios-de-deteccao.md`.
 
-**Onde fica.** Este documento fica no Canis, a ferramenta geral da família. O `AGENTS.md` do Laika, do Vezen e do Webb aponta para ele. As pendências do próprio Grin ficam no `BACKLOG.md` do Grin, escritas sem citar as ferramentas, como manda o Grin.
+**Onde fica.** Este documento fica no Canis, a ferramenta geral da família. O `AGENTS.md` do Laika aponta para ele desde a 1.34.0. O do Vezen e o do Webb passam a apontar na próxima versão de cada um, porque as regras deles pedem versão nova e publicação a cada mudança (seção 8). As pendências do próprio Grin ficam no `BACKLOG.md` do Grin, escritas sem citar as ferramentas, como manda o Grin.
 
 Tudo o que está marcado como medido foi conferido no navegador (WebKit, 1440 × 1000) em 22/12/2026, com os scripts descritos na seção 3. O que está como "a medir" ainda não foi conferido.
 
@@ -198,6 +198,8 @@ A tela inicial e a troca de tela já têm regra obrigatória no Grin (seção 6.
 ## 8. Próximas rodadas
 
 Plano do dono do produto para 23/12/2026: seguir comparando e corrigindo as inconsistências entre as ferramentas e, ao fim do dia, subir as versões finais e refinar o Grin se precisar (a partir do `BACKLOG.md` do Grin).
+
+Na próxima versão do Vezen e do Webb, acrescentar no `AGENTS.md` de cada um, logo depois do parágrafo da família do Canis, o aviso que aponta para este documento, com o mesmo texto do Laika e a seção 6 no lugar das seções 4 e 5.
 
 1. Terminar a seção 5 (Canis ↔ Laika).
 2. Vezen ↔ Canis e Webb ↔ Canis, pela lista da seção 6.3.
